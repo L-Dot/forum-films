@@ -294,7 +294,7 @@ function start(data){
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
   SFN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.filter(x=>x[2]).map(([n,,sf])=>[g+'|'+n,sf])));
   if(deep&&films.some(f=>f.title===deep)){mode='films';sel=deep;history.replaceState(null,'',location.pathname);
-    setTimeout(()=>reveal(list.querySelector('details[open]')),120)}
+    setTimeout(()=>reveal(list.querySelector('details[name=film][open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
   render();
 }
@@ -444,7 +444,7 @@ function drawNotif(){
     <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p></section></div>`;
 }
 
-function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
+function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film][open]');(d||side).append(cal)}
 
 function drawPlan(){
   const rows=day?shown.flatMap(f=>f.shows.filter(s=>s.t&&ymd(s.date)===day)).sort((a,b)=>a.t.localeCompare(b.t)):[];
@@ -476,7 +476,7 @@ document.addEventListener('click',e=>{if(openG&&!e.target.closest('.fdd')){openG
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=openG;openG=null;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(g)}"]`)?.focus()}});
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
-  if(go){on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=go.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[open]')))}});
+  if(go){on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=go.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}});
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
   if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
@@ -522,7 +522,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')ret
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
     reveal(d)},180)}
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
-  else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
+  else if(sel===d.dataset.t&&!list.querySelector('details[name=film][open]'))sel=null;
   place();drawCal()},true);
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;
@@ -537,11 +537,11 @@ addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===mode)return;mode=b.dataset.view;
   const y=b.getBoundingClientRect().top;render();const nb=list.querySelector('.vtabs');if(nb)scrollBy(0,nb.getBoundingClientRect().top-y)});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;render();requestAnimationFrame(()=>reveal(list.querySelector('details[open]')))});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 $('q').addEventListener('input',render);
-$('dayplan').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;sel=g.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[open]')))});
+$('dayplan').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;sel=g.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))});
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';

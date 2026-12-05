@@ -48,7 +48,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De schuif plakt bovenaan tijdens het scrollen (sticky). Wisselen van tab houdt hem op dezelfde plek (scrollBy na render).
 - Kalenderdag kiezen gebruikt `softRender()`: lijsthoogte even vasthouden, soepel naar de bovenkant van de lijst, dan loslaten (geen harde sprong als de lijst korter wordt).
 - Alle automatische scrolls lopen via `reveal(el)`: alleen als het element boven beeld/onder de schuif of onderaan het scherm staat, en altijd soepel (`SMOOTH()`, respecteert reduced motion).
-- Let op-blok is inklapbaar (`<details class="alerts">`), stand onthouden in localStorage `letop`.
+- Let op-blok is inklapbaar (`<details class="alerts">`; zoek de open film daarom altijd met `details[name=film][open]`), stand onthouden in localStorage `letop`.
 - Deeplink `?film=<titel>` opent de site in tabblad Films met die film open; de Worker gebruikt dit als klik-link bij "Speeltijden bekend" en bij één nieuwe film.
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
