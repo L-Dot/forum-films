@@ -58,22 +58,20 @@ def meta(soup, *names):
             return tag["content"].strip()
 
 
-def field(text, label, pat=r"(.+?)"):
-    m = re.search(rf"\b{label}\s*:?\s*{pat}(?:\s{{2,}}|\n|$)", text)
-    return m.group(1).strip() if m else None
+def num(s):
+    m = re.search(r"\d+", s or "")
+    return int(m.group()) if m else None
 
 
-def film_info(path):
-    """Description, image and credits from the film's own Forum page (labels are best-effort)."""
-    soup = BeautifulSoup(get(f"{BASE}/nl/agenda/{path}"), "html.parser")
-    text = soup.get_text("\n")
+def film_info(path, html=None):
+    """Intro text, image and credits (.credits-inside title/content pairs) from the film's Forum page."""
+    soup = BeautifulSoup(html or get(f"{BASE}/nl/agenda/{path}"), "html.parser")
+    cred = {txt(c.select_one(".title")): txt(c.select_one(".content")) for c in soup.select(".credits-inside")}
     canon = soup.find("link", rel="canonical")
-    year = field(text, "Jaar", r"(\d{4})")
-    mins = field(text, "(?:Duur|Speelduur)", r"(\d{2,3})")
     return {"url": canon["href"] if canon else f"{BASE}/nl/agenda/{path}",
-            "desc": meta(soup, "og:description", "description"), "img": meta(soup, "og:image"),
-            "dir": field(text, "Regie"), "year": int(year) if year else None,
-            "min": int(mins) if mins else None, "land": field(text, "Land")}
+            "desc": txt(soup.select_one(".text.intro")) or meta(soup, "og:description", "description"),
+            "img": meta(soup, "og:image"), "dir": cred.get("Regie"), "year": num(cred.get("Jaar")),
+            "min": num(cred.get("Duur")), "land": cred.get("Land")}
 
 
 def slug(t):
@@ -165,6 +163,12 @@ def selftest():
     assert a == {"d": "05-12-2026", "t": "11:15", "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
                  "tk": "https://tickets.forum.nl/mtTicket/performance/10393594?lang=nl&format=&stlt=gf", "path": "film/paper-tiger"}, a
     assert b["st"] == "Uitverkocht" and b["tk"] is None and b["tag"] == "Film Special", b
+    film = """<link rel="canonical" href="https://forum.nl/nl/agenda/film/hen" /><div class="text intro"><p>Wat als de heldin een kip is?</p></div>
+      <div class="credits-inside"><p class="title">Regie</p><p class="content">Gy&#xF6;rgy P&#xE1;lfi</p></div>
+      <div class="credits-inside"><p class="title">Duur</p><p class="content">97 min</p></div>
+      <div class="credits-inside"><p class="title">Jaar</p><p class="content">2025</p></div>"""
+    i = film_info("film/hen", film)
+    assert (i["dir"], i["min"], i["year"], i["desc"]) == ("György Pálfi", 97, 2025, "Wat als de heldin een kip is?"), i
     assert clean_title("Classics: Rocky - 50th Anniversary") == "Rocky" and slug("Forêt ivre") == "foret-ivre"
     print("selftest ok")
 
