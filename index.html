@@ -155,9 +155,10 @@ const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!day||f.shows.some(s=
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';
-  const t0=ymd(today);
-  const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number);return {...r,date:new Date(yy,mm-1,dd)}})
-    .filter(r=>ymd(r.date)>=t0);
+  // Hide screenings that have started, by the viewer's clock, so the list stays current between scrapes.
+  const now=Date.now();
+  const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number),[hh,mi]=r.t.split(':').map(Number);return {...r,date:new Date(yy,mm-1,dd),start:new Date(yy,mm-1,dd,hh,mi)}})
+    .filter(r=>r.start>now);
   films=Object.values(rows.reduce((m,r)=>{(m[r.title]??={title:r.title,shows:[]}).shows.push(r);return m},{}))
     .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.series=/Kinderfilm/.test(f.tags)?null:series(f),f.info=INFO[f.shows[0].path]||{},f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));

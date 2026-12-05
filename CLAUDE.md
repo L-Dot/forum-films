@@ -11,7 +11,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `scrape.py`: haalt de agenda op (`/nl/agenda?categorie=film&p=N`) en per film één keer de filmpagina plus Letterboxd. Schrijft `films.json`.
 - `info.json`: cache met filminfo per pad, zodat een nachtelijke run alleen nieuwe films ophaalt. Verwijder het bestand om alles opnieuw op te halen (duurt ~9 min).
 - `debug/`: ruwe HTML van agendapagina 1 en een filmpagina, opgeslagen door de scraper. Gebruik deze bestanden als Forum de opmaak verandert.
-- `.github/workflows/scrape.yml`: draait elke nacht (04:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
+- `.github/workflows/scrape.yml`: draait 4x per dag (04:17, 10:17, 16:17, 22:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
 
 ## Datavorm (`films.json`)
 `{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM", title, tag, st, tk, path}], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
@@ -31,6 +31,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 
 ## Filters op de site
 - `THEMES` in `index.html`: tijdelijke thema's van Forum (Wes Anderson, Bergman, Kerst, ...). Voeg een regel toe als Forum een nieuw thema start.
+- Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
