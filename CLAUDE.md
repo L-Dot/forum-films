@@ -48,6 +48,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 
 ## Meldingen (Worker)
 - 🔔 Meldingen-knop staat naast ♥ Mijn lijst en opent een paneel met: gevolgde voorstellingen (met status en Stop), Mijn lijst, en instellingen (ntfy-onderwerp, testmelding, koppellink). Koppellink = `?koppel=<code>`: opent op een ander apparaat en koppelt automatisch (lijsten worden samengevoegd). Zonder koppelen maakt elk apparaat een eigen code én eigen ntfy-onderwerp.
+- Sync: zodra een apparaat gekoppeld is, is de Worker-kopie de waarheid. Bij laden en bij terugkeren naar het tabblad (`visibilitychange`) haalt `pull()` de lijst op en vervangt de lokale lijst (dus verwijderen werkt ook door). Alleen bij het koppelen worden lijsten samengevoegd. Elke wijziging gaat na 500 ms met PUT naar de Worker.
 - Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV-sleutel `u:<code>` = {code, topic, films, track, sent}. Endpoints: POST /list (nieuw), GET/PUT /list?code=, POST /test?code=.
 - Cron `7 * * * *`: leest films.json van de site en stuurt per film op de lijst eenmalig (sleutels in `sent`): laatste voorstelling, laatste kaarten, speeltijden bekend voor een première.
 - Cron `*/5 * * * *`: tracker. Haalt de filmpagina op voor gevolgde voorstellingen (`availability()`: rij met een tickets.forum.nl/mtTicket/performance-link = beschikbaar) en meldt de overgang uitverkocht → beschikbaar. Verlopen voorstellingen worden opgeruimd.

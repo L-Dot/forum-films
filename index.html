@@ -199,7 +199,7 @@ try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(loca
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track))}catch(e){}};
 const call=(m,path,body)=>fetch(API+path+(acct?.code?'?code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)})
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
-let syncT;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}),500)};
+let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
 const pass=(f,q,keys,useDay=true)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
@@ -327,6 +327,10 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   const k=b.dataset.trk,i=track.findIndex(t=>tkey(t)===k);
   if(i>=0)track.splice(i,1);else{const x=films.flatMap(f=>f.shows).find(s=>tkey(s)===k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
+// The server copy is the truth once a device is linked: deletions on one device then reach the others too.
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);
+  try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 function openPanel(o){$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif()}
 $('nbtn').addEventListener('click',()=>openPanel($('npanel').hidden));
 async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;
@@ -368,7 +372,7 @@ fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?
   if(kp&&/^[a-z0-9]{16}$/.test(kp)&&acct?.code!==kp){history.replaceState(null,'',location.pathname);
     linkCode(kp).then(()=>openPanel(true)).catch(e=>{acct=null;saveN();nmsg='Koppelen mislukt: '+e.message;openPanel(true)});return}
   if(kp)history.replaceState(null,'',location.pathname);
-  if(acct?.code)call('GET','/list').then(r=>{acct.topic=r.topic;r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();drawNotif();if(films.length)render()}).catch(()=>{})}).catch(()=>{});
+  if(acct?.code)pull()}).catch(()=>{});
 fetch('films.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start)
   .catch(e=>{list.innerHTML=`<p class="empty">Kon films.json niet laden (${esc(e.message)}).</p>`});
 }
