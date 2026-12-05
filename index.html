@@ -259,8 +259,8 @@ const call=(m,path,body)=>fetch(API+path+(acct?.code?'?code='+encodeURIComponent
 let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs,sel:picks}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
 // Screenings view: film-level filters (Soort, Reeks, ...) via the film, Zaal and Status per screening.
-// Filters: on = include, neg = exclude. Within Zaal any chosen hall matches (OR); other groups must all match.
-const OR=new Set(['Zaal']);
+// Filters: on = include, neg = exclude. Within Zaal and Reeks any choice matches (OR); other groups must all match.
+const OR=new Set(['Zaal','Reeks']);
 const ok=(keys,test)=>{const by={};keys.forEach(k=>(by[k.split('|')[0]]||=[]).push(k));return Object.entries(by).every(([g,ks])=>OR.has(g)?ks.some(test):ks.every(test))};
 const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't apply
 const passS=(s,f,q,keys)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
@@ -377,6 +377,11 @@ let tabFrom='shows';
 const SMOOTH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
+// Re-render without the page jumping: hold the list's height while it changes, glide to the top of the list, then let go.
+function softRender(){const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
+  const top=list.getBoundingClientRect().top+scrollY-10;
+  if(scrollY>top||mq.matches&&day)scrollTo({top,behavior:SMOOTH()});
+  clearTimeout(softRender.t);softRender.t=setTimeout(()=>{list.style.minHeight=''},900)}
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">Films</button></div>`;
 
 function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
@@ -519,8 +524,7 @@ function drawSort(){const star='<span class="str">★</span> ',L={az:dir>0?'A–
 $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day;day=day===k?null:k;
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
-  render();
-  if(day&&mq.matches)list.scrollIntoView({behavior:'smooth',block:'start'})});
+  softRender()});
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===mode)return;mode=b.dataset.view;
