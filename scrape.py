@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 BASE = "https://forum.nl"
 AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
-TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*\d{1,2}:\d{2}")
+TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})")
 OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
 LBV = 3  # bump when the Letterboxd matcher improves: every film is matched again once
 s = requests.Session(); s.headers.update(UA)
@@ -45,7 +45,7 @@ def parse_agenda(html):
             continue  # umbrella pages like a festival overview are not films
         btn = row.select_one(".btn-ticket")
         href = btn.get("data-href", "") if btn else ""
-        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5) if m else "",
+        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5) if m else "", "e": m.group(2).zfill(5) if m else "",
                       "pre": None if m else when,  # e.g. "Première": a date without a screening time
                       "title": txt(row.select_one(".title")) or a.get("data-title", ""),
                       "tag": " ".join(txt(x) for x in row.select(".tag-wrapper > *")),
@@ -323,7 +323,7 @@ def selftest():
       <div class="time item"><p> 15:30 <span class="space">-</span> 17:40 </p></div>
       <button data-href="https://forum.nl/nl/agenda/film/classics-amelie-25th-anniversary?date=06-12-2026" class="btn btn-ticket btn-sold-out "> Uitverkocht </button></div>"""
     a, b = parse_agenda(html)[:2]
-    assert a == {"d": "05-12-2026", "t": "11:15", "pre": None, "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
+    assert a == {"d": "05-12-2026", "t": "11:15", "e": "13:20", "pre": None, "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
                  "tk": "https://tickets.forum.nl/mtTicket/performance/10393594?lang=nl&format=&stlt=gf", "path": "film/paper-tiger"}, a
     assert b["st"] == "Uitverkocht" and b["tk"] is None and b["tag"] == "Film Special", b
     pre = parse_agenda("""<div class="ticket-row"><a class="link-event" href="https://forum.nl/nl/agenda/film/mouse?date=17-12-2026"></a>

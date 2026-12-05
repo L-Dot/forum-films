@@ -30,7 +30,11 @@ header .in{max-width:1600px;margin:0 auto}
 header h1{margin:0;font-size:clamp(32px,5vw,50px);text-wrap:balance}
 header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
-.top input{flex:1 1 220px;max-width:340px;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
+.qw{position:relative;flex:1 1 220px;max-width:340px;display:flex}
+.qw #qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#e3e8f7;color:#1b3a9e;font-size:22px;line-height:1;cursor:pointer}
+.qw #qx[hidden]{display:none}
+#q::-webkit-search-cancel-button{display:none}
+.top input{flex:1 1 auto;padding-right:44px!important;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
 #chips{display:grid;gap:8px;margin-top:12px}
 .mine{min-height:44px;padding:0 14px;border:1px solid #6f86d8;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
@@ -63,7 +67,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   <h1>Forum: filmagenda</h1>
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
-    <input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film">
+    <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
     <button class="mine" id="mine" aria-pressed="false">★ Mijn lijst</button>
     <span class="count" id="count"></span>
@@ -137,6 +141,14 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .grid .today{box-shadow:inset 0 0 0 2px var(--ink)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}
+#dayplan{list-style:none;margin:12px 0 0;padding:0;max-height:min(55vh,560px);overflow:auto}#dayplan:empty{display:none}
+#dayplan li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
+#dayplan .st{font:700 21px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+#dayplan .et{display:block;font-size:13px;color:var(--mut);padding-left:.7em;margin-top:3px;font-variant-numeric:tabular-nums}
+#dayplan button{border:0;background:none;padding:0;text-align:left;font:600 15px/1.25 Barlow,sans-serif;color:var(--ink);cursor:pointer}
+#dayplan button:hover{color:var(--acc);text-decoration:underline}#dayplan small{display:block;color:var(--mut);font-size:13px}
+#dayplan li.sold button{text-decoration:line-through;color:var(--mut)}
+@media(max-width:760px){#dayplan{display:none}}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 </style>
 <main>
@@ -146,6 +158,7 @@ aside{position:sticky;top:16px;align-self:start}
       <div class="ch"><button id="prev" aria-label="Vorige maand">‹</button><h2 id="mon"></h2><button id="next" aria-label="Volgende maand">›</button></div>
       <div class="grid" id="days"></div>
       <p class="leg" id="leg"></p>
+      <ol id="dayplan" aria-label="Voorstellingen op de gekozen dag"></ol>
     </div>
   </aside>
 </main>
@@ -237,7 +250,7 @@ function render(){
   $('mine').textContent=`★ Mijn lijst${mine.size?` (${mine.size})`:''}`;
   const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
   list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
-  drawChips(q);place();drawCal();
+  $('qx').hidden=!q;drawChips(q);place();drawCal();
 }
 
 // Heads-up for films on my list: last screening or last tickets.
@@ -259,6 +272,11 @@ function drawNotif(){
 
 function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
 
+function drawPlan(){
+  const rows=day?shown.flatMap(f=>f.shows.filter(s=>s.t&&ymd(s.date)===day)).sort((a,b)=>a.t.localeCompare(b.t)):[];
+  $('dayplan').innerHTML=rows.map(s=>`<li class="${isSold(s)?'sold':''}"><span><span class="st">${esc(s.t)}</span>${s.e?`<span class="et">${esc(s.e)}</span>`:''}</span><span><button data-go="${esc(s.title)}">${esc(s.title)}</button><small>${[s.zaal,isSold(s)&&'uitverkocht',isLast(s)&&'laatste kaarten'].filter(Boolean).map(esc).join(' · ')}</small></span></li>`).join('');
+}
+
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   const f=sel&&films.find(x=>x.title===sel),src=f?f.shows:shown.flatMap(x=>x.shows),days={};
@@ -269,7 +287,7 @@ function drawCal(){
     const c=['d',o&&(f?'on':'dot'),o&&f&&!o.open&&'sold',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}">${d}</button>`:`<span class="${c}">${d}</span>`}
-  $('days').innerHTML=h;
+  $('days').innerHTML=h;drawPlan();
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht · omlijnd = vandaag<br>Tik op een dag voor alle films van die dag.`
     :'Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.';
 }
@@ -310,6 +328,8 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 $('q').addEventListener('input',render);
+$('dayplan').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;sel=g.dataset.go;render();list.querySelector('details[open]')?.scrollIntoView({behavior:'smooth',block:'start'})});
+$('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';
 fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbox').hidden=false;
