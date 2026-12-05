@@ -50,7 +50,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Selectie (tickets bij elkaar)
 - Knop "🎟 Selectie" opent `#spanel`; per voorstelling (niet uitverkocht, met ticketlink) een knop "＋ Selectie" en altijd een 📅-link naar Google Agenda (template-URL met ctz Europe/Amsterdam, eindtijd `e` of +2 uur). In het paneel per item Reserveer (directe ticketpagina) + Agenda, en "Naar winkelmand" (tickets.forum.nl shoppingbasket) en "Alles in agenda (.ics)". Reserveren zelf gebeurt op Forum's site (Cineville), Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Opslag: localStorage `fsel` (variabele `picks`; `sel` is al de geselecteerde film), gesynct via de Worker als veld `sel`.
-- Kleuren: Laatste kaarten = rood (`--hot`), Laatste voorstelling = donkerrood (`--fin`), ook in de kalender.
+- Kleuren: Laatste voorstelling = rood (`--hot`), Laatste kaarten = oranje/geel (`--warn`), ook in de kalender. Selectie-knop is een rond + / ✓, agenda-knop een getekend kalendericoon (geen emoji).
 
 ## Meldingen (Worker)
 - Meldingenpaneel gebruikt kolommen die zich aanpassen aan de schermbreedte (`.ncols`, auto-fit minmax 320px): op pc naast elkaar, op mobiel onder elkaar. Let op: CSS voor voorstellingsregels is `#list ol li`, zodat het Let op-blok (ul) er niet onder valt.
@@ -65,12 +65,16 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 
+## Bewaking
+- Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaat (scraper kan de agenda niet uitlezen, publiceren mislukt, Worker-deploy mislukt). Test: Actions → Scrape en publiceer → Run workflow met "Stuur een testmelding" aangevinkt.
+
 ## Testen
 - `python scrape.py --selftest` test de parsers op ingekorte echte HTML (geen internet nodig). Draai dit na elke wijziging aan de scraper; de workflow draait het ook.
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
+- GEPARKEERD: filteren op voorstellingen i.p.v. films (bijv. alleen zaal 3), mogelijk via tabbladen "Films | Voorstellingen".
+- GEPARKEERD: stap 2 = de site als app op je telefoon (PWA: icoon, manifest, offline). Naam nog kiezen; moet herkenbaar Forum-specifiek zijn ("Doek" vond de gebruiker leuk maar te los van Forum).
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
-- Actions-versies bijwerken: GitHub waarschuwt dat Node 20 wordt uitgefaseerd.
 - De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.

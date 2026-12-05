@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 4,10,16,22 * * *"   # 4x per dag (UTC); GitHub slaat geplande runs soms over, zo valt er nooit lang een gat
   workflow_dispatch:        # handmatig starten via het tabblad Actions
+    inputs:
+      test_alert:
+        description: "Stuur een testmelding van de bewaking"
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -23,13 +28,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python scrape.py --selftest
       - name: Scrape Forum
+        id: scrape
         run: python scrape.py
         continue-on-error: true   # bij een fout blijft de vorige films.json online staan
       - name: Data opslaan in de repo
@@ -41,14 +47,23 @@ jobs:
           # main may have moved since checkout (re-runs, pushes during the run); fresh data wins on conflict
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true   # GitHub Pages sometimes answers "try again later"; retry once below
       - if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+      - name: Melding als er iets misging
+        if: failure() || steps.scrape.outcome == 'failure' || inputs.test_alert
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WHAT: ${{ inputs.test_alert && 'Test: de bewaking van de scraper werkt.' || steps.scrape.outcome == 'failure' && 'De scraper kon de agenda niet uitlezen; de site toont de vorige data.' || 'Het publiceren van de site is mislukt.' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          jq -n --arg t "$NTFY_TOPIC" --arg m "$WHAT" --arg c "$RUN" '{topic:$t,title:"Forum-scraper: actie nodig",message:$m,click:$c,tags:["warning"],priority:4}' | curl -fsS -d @- https://ntfy.sh/ >/dev/null
