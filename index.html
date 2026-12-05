@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum zeldzame films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: compact, confident cinema programme — a list you scan, not a brochure.
+   IDEA: the printed filmladder of an arthouse cinema, with series and themes as tabs.
+   PICTURE: the working list + month calendar; cobalt fills mark the playing days.
+   COLOUR and TYPE: white paper, black ink, one cobalt blue; Barlow Condensed titles + Barlow text.
+   LAYOUT: blue header band with filter chips, then list (left) and sticky calendar (right); under 760px the calendar folds into the open film. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#252a38);--acc:light-dark(#1f45c9,#7f9dff);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f5f7fb,#161a25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.t{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1b3a9e;color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) clamp(16px,2.5vw,26px)}
+header .in{max-width:1240px;margin:0 auto}
+header h1{margin:0;font-size:clamp(32px,5vw,50px);text-wrap:balance}
+header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
+.top input{flex:1 1 220px;max-width:340px;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
+.count{margin-left:auto;font-weight:600;white-space:nowrap}
+#chips{display:grid;gap:8px;margin-top:14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{width:5.2em;font-size:14px;color:#c3cfff}
+.chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
+.chip small{opacity:.7;margin-left:4px}
+.chip:disabled{opacity:.4;cursor:default}
+.chip[aria-pressed=true]{background:#fff;color:#1b3a9e;border-color:#fff;font-weight:600}
+.clear{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:36px;font-size:15px}
+@media(max-width:600px){.grp>span{width:100%}}
+</style>
+<header><div class="in">
+  <h1>Forum Groningen: wat draait er, en hoe vaak nog?</h1>
+  <p>Alle films uit de agenda op alfabet, zonder kinderfilms. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
+  <div class="top">
+    <input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film">
+    <span class="count" id="count"></span>
+  </div>
+  <div id="chips"></div>
+</div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,44px);max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+#list details{border-bottom:1px solid var(--line)}
+#list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 6px;min-height:44px}
+#list summary::-webkit-details-marker{display:none}
+#list summary:hover{background:var(--soft)}
+#list details[open]>summary{background:var(--tint)}
+.t{font-size:23px}
+.meta{grid-column:1;color:var(--mut);font-size:14px}
+.n{grid-row:1/3;grid-column:2;align-self:center;font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
+.n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500}
+.b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
+.b.sp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b.lk{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.b.uv{text-decoration:line-through}
+.info{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 6px 6px}
+.post{aspect-ratio:2/3;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
+.post small{font:500 13px Barlow,sans-serif;opacity:.8}
+.post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lbr{margin:2px 0 0;font-weight:600;color:var(--acc)}.lbr small{color:var(--mut);font-weight:400}
+.who{margin:0;font-weight:600}
+.sum{margin:4px 0 8px;max-width:62ch}
+.sum.none{color:var(--mut);font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.links a,#list li a{color:var(--acc);font-weight:600;text-decoration:none}
+.links a{padding:8px 0}
+.links a:hover,#list li a:hover{text-decoration:underline}
+#list ol{list-style:none;margin:0;padding:4px 6px 16px}
+#list li{display:grid;grid-template-columns:7.5em 3.4em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
+#list li time{white-space:nowrap;color:var(--mut)}
+#list li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#list li.sold>:not(a){opacity:.5}
+#list li a{padding:10px 2px;margin:-10px 0}
+.empty{padding:40px 6px;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin:18px 6px 0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
+  #list li{grid-template-columns:6.6em 3.2em minmax(0,1fr)}#list li a{grid-column:3;justify-self:start}
+  details>#cal{margin:4px 6px 18px}.info{grid-template-columns:76px minmax(0,1fr)}}
+</style>
+<style>
+aside{position:sticky;top:16px;align-self:start}
+#cal{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ch h2{margin:0;font-size:24px;text-transform:capitalize}
+.ch button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .h{font-size:13px;color:var(--mut);padding-bottom:2px}
+.grid .d{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-variant-numeric:tabular-nums;position:relative;font-size:15px}
+.grid .on{background:var(--acc);color:var(--bg);font-weight:700}
+.grid .on.sold{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);color:var(--ink)}
+.grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.grid .today{box-shadow:inset 0 0 0 2px var(--ink)}
+.leg{font-size:13px;color:var(--mut);margin:10px 0 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+<main>
+  <section id="list" aria-label="Films"></section>
+  <aside id="side">
+    <div id="cal" aria-live="polite">
+      <div class="ch"><button id="prev" aria-label="Vorige maand">‹</button><h2 id="mon"></h2><button id="next" aria-label="Volgende maand">›</button></div>
+      <div class="grid" id="days"></div>
+      <p class="leg" id="leg"></p>
+    </div>
+  </aside>
+</main>
+
+<script>
+{
+// Data comes from films.json, written by scrape.py (GitHub Actions). Shape: {updated, shows:[{d,t,title,tag,st,path}], info:{path:{url,desc,img,dir,year,min,land,lb}}}
+// Themes Forum runs for a while; add a line when a new one starts.
+const THEMES=[["Wes Anderson",/Wes Anderson/],["Bergman",/Persona|Fanny and Alexander|Seventh Seal|Wild Strawberries|Summer with Monika|Scenes from a Marriage/],["Roald Dahl",/Roald Dahl|Matilda|Fantastic Mr\. Fox/],["Kerst",/Christmas|Wonderful Life|Home Alone|Love Actually|Holdovers|Eyes Wide Shut/],["Zvjagintsev",/Leviathan|Loveless|Minotaur/],["Jubileum",/anniversary/i]];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
+const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
+const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
+const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\w+|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
+const clean=s=>s.replace(/\s*(#\d+|\d{4}|\(\d+\+\))\s*$/,'').trim();
+const series=f=>{const m=f.title.match(/^(.+?):\s/);if(m&&!/^(Classics|Docs)$/.test(m[1]))return clean(m[1]);
+  return /Film:/.test(f.tags)||/^(Sneak Preview|Koolhovens Keuze)/.test(f.title)?clean(f.title):null};
+const lbTitle=t=>t.replace(/^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*/,'').replace(/^Premièrefeest\s+/,'').replace(/\s*[-–]\s*\d+\w* anniversary.*$/i,'').replace(/\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)/g,'').trim();
+const $=id=>document.getElementById(id);
+const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
+const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+const today=new Date(),on=new Set();
+let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
+const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&keys.every(k=>FN[k](f));
+
+function start(data){
+  INFO=data.info||{};updated=data.updated||'';
+  const t0=ymd(today);
+  const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number);return {...r,date:new Date(yy,mm-1,dd)}})
+    .filter(r=>!/Kinderfilm/.test(r.tag)&&ymd(r.date)>=t0);
+  films=Object.values(rows.reduce((m,r)=>{(m[r.title]??={title:r.title,shows:[]}).shows.push(r);return m},{}))
+    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.series=series(f),f.info=INFO[f.shows[0].path]||{},f))
+    .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
+  const seriesCount={};films.forEach(f=>{if(f.series)seriesCount[f.series]=(seriesCount[f.series]||0)+f.shows.length});
+  GROUPS=[
+    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)]]],
+    ['Thema',THEMES.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)])],
+    ['Reeks',Object.keys(seriesCount).filter(k=>seriesCount[k]>1).sort((a,b)=>a.localeCompare(b,'nl')).map(k=>[k,f=>f.series===k])],
+    ['Status',[['Zeldzaam (max. 3×)',f=>f.shows.length<=3],['Special',f=>f.shows.some(isSpec)],['Laatste voorstelling',f=>f.shows.some(isFinal)],['Laatste kaarten',f=>f.shows.some(isLast)],['Uitverkocht',f=>f.shows.some(isSold)],['Letterboxd ★3,5+',f=>f.info.lb?.rating>=3.5]]]
+  ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
+  FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
+  console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky'&&clean('Groningse Nieuwe #152')==='Groningse Nieuwe','self-check');
+  render();
+}
+
+// All active chips must match (AND); each chip shows how many films remain if you add it.
+function drawChips(q){
+  $('chips').innerHTML=GROUPS.map(([g,items])=>`<div class="grp" role="group" aria-label="${g}"><span>${g}</span>${items.map(([n])=>{const k=g+'|'+n,c=films.filter(f=>pass(f,q,[...on,k])).length;
+    return `<button class="chip" data-k="${esc(k)}" aria-pressed="${on.has(k)}"${!c&&!on.has(k)?' disabled':''}>${esc(n)}<small>${c}</small></button>`}).join('')}</div>`).join('')
+    +(on.size?'<div class="grp"><span></span><button class="clear" id="clr">Wis filters</button></div>':'');
+}
+
+const stars=r=>r?`★ ${r.toFixed(1).replace('.',',')}`:'';
+function infoHTML(f){
+  const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=lb.poster||i.img;
+  return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span><small>${esc(i.year)}</small></div><div>
+    ${who?`<p class="who">${esc(who)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
+    <p class="sum${i.desc?'':' none'}">${i.desc?esc(i.desc):'Nog geen beschrijving; die komt mee met de volgende scraper-run.'}</p>
+    <p class="links"><a href="${esc(i.url||'https://forum.nl/nl/agenda/'+f.shows[0].path)}" target="_blank" rel="noopener">Filmpagina op Forum ↗</a><a href="${esc(lb.url||'https://letterboxd.com/search/films/'+encodeURIComponent(lbTitle(f.title))+'/')}" target="_blank" rel="noopener">Letterboxd ↗</a></p></div></div>`;
+}
+
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  shown=films.filter(f=>pass(f,q,[...on]));
+  $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+f.shows.length,0)} voorstellingen`;
+  if(sel&&!shown.some(f=>f.title===sel))sel=null;
+  list.innerHTML=shown.length?shown.map(f=>{
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),g=genre(s[0].tag),r=f.info.lb?.rating;
+    return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
+      <span class="t">${esc(f.title)}</span><span class="n">${s.length}<small>×</small></span>
+      <span class="meta">${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t)}</b><span>${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="https://forum.nl/nl/agenda/${esc(x.path)}?date=${esc(x.d)}" target="_blank" rel="noopener">Tickets ↗</a></li>`).join('')}</ol></details>`}).join('')
+    :'<p class="empty">Geen films gevonden met deze filters.</p>';
+  const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
+  list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
+  drawChips(q);place();drawCal();
+}
+
+function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
+
+function drawCal(){
+  const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  const f=sel&&films.find(x=>x.title===sel),src=f?f.shows:shown.flatMap(x=>x.shows),days={};
+  src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++}});
+  $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
+  let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
+  for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
+    const c=['d',o&&(f?'on':'dot'),o&&f&&!o.open&&'sold',t&&'today'].filter(Boolean).join(' ');
+    h+=`<span class="${c}"${o?` title="${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}"`:''}>${d}</span>`}
+  $('days').innerHTML=h;
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht · omlijnd = vandaag`
+    :'Kies een film om de speeldagen te zien. Een blauw puntje is een dag met een film uit de lijst.';
+}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='clr')on.clear();else{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k)}
+  render();const nb=document.querySelector(`[data-k="${CSS.escape(b.dataset.k||'')}"]`);(nb||$('q')).focus()});
+list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
+  if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
+  else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
+  place();drawCal()},true);
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
+$('q').addEventListener('input',render);
+mq.addEventListener('change',place);
+list.innerHTML='<p class="empty">Films laden…</p>';
+fetch('films.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start)
+  .catch(e=>{list.innerHTML=`<p class="empty">Kon films.json niet laden (${esc(e.message)}).</p>`});
+}
+</script>
+</body>
+</html>
