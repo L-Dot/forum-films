@@ -4,7 +4,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 
 ## Over de gebruiker
 - Spreekt Nederlands: antwoord in het Nederlands. Werkt vaak vanaf de telefoon, dus houd antwoorden kort en zorg dat de site goed werkt op een smal scherm.
-- Wensen tot nu toe: films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop of reeksknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
+- Wensen tot nu toe: films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
 
 ## Opbouw
 - `index.html`: de hele site (HTML, CSS en JS in één bestand), leest `films.json`. Geen build-stap, geen framework.
@@ -14,13 +14,15 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `.github/workflows/scrape.yml`: draait 4x per dag (04:17, 10:17, 16:17, 22:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
 
 ## Datavorm (`films.json`)
-`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM", title, tag, st, tk, path}], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
+`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM" of "", pre, title, tag, st, tk, path}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
 - `tag` = alle labels achter elkaar ("Film Drama Special, English subtitles"); de site haalt Special, Laatste voorstelling, Laatste kaarten enz. hier met regex uit.
 - `st` = "Tickets" of "Uitverkocht"; `tk` = directe bestellink op tickets.forum.nl (ontbreekt bij uitverkocht).
+- `t:""` + `pre` (bijv. "Première") = agenda-item zonder speeltijd. De site toont zo'n film met label "Première do 17 dec" en "nog geen tijden"; zo'n item verdwijnt aan het eind van die dag.
 - Films worden op `title` gegroepeerd; info hoort bij het pad van de eerste voorstelling.
 
 ## Forum-opmaak (stand december 2026)
 - Agenda: één `.ticket-row` per voorstelling, met `a.link-event[href]` (bevat `?date=`), `.title`, `.tag-wrapper > *` (labels), `.time`, en `.btn-ticket` (`data-href` = ticketlink; class `btn-sold-out` = uitverkocht).
+- Reeksenpagina (`/nl/film/filmseries-specials`, `parse_series()`): h2.content-title-secties "Filmspecials" en "Filmseries" met h3-kaarten in een link; retrospectieven zijn h2.title-blokken met een "Naar films"-knop. Bij elke reeks/retro haalt `load_series()` de landingspagina op en verzamelt de /nl/agenda/-links (= de films). Linkt een reeks direct naar een agendapagina, dan is dat pad het lid.
 - Filmpagina: intro in `.text.intro`, credits als `.credits-inside` met `.title`/`.content` (Regie, Jaar, Duur, Land), afbeelding in `og:image`, canonical link.
 - Sommige paden hebben `film/` ervoor, andere niet; gebruik altijd het pad uit de agenda.
 - Forum geeft HTTP 429 bij snel achter elkaar ophalen: `get()` wacht 1,5 s per verzoek en wacht langer bij 429. Houd dat zo.
@@ -30,19 +32,19 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering. Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
 
 ## Filters op de site
-- `THEMES` in `index.html`: tijdelijke thema's van Forum (Wes Anderson, Bergman, Kerst, ...). Voeg een regel toe als Forum een nieuw thema start.
+- Thema-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
-- Reeksen worden automatisch herkend: titelvoorvoegsel voor ":" (behalve Classics/Docs), of een avond met "Film: X" in de labels. Alleen reeksen met 2+ voorstellingen krijgen een knop.
 
 ## Testen
 - `python scrape.py --selftest` test de parsers op ingekorte echte HTML (geen internet nodig). Draai dit na elke wijziging aan de scraper; de workflow draait het ook.
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
+- Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
 - Uitverkocht-tracker: voorstellingen volgen en een melding sturen (Telegram/ntfy) als er weer tickets zijn. GitHub Actions is daarvoor traag (cron minimaal 5 min en vaak later); overweeg een aparte workflow of een kleine server.
 - Letterboxd: matchen op regisseur zou foute treffers nog verder uitsluiten.
 - Actions-versies bijwerken: GitHub waarschuwt dat Node 20 wordt uitgefaseerd.

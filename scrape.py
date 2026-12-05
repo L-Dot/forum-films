@@ -38,12 +38,15 @@ def parse_agenda(html):
     """One .ticket-row per screening (Forum markup as of Dec 2026)."""
     shows = []
     for row in BeautifulSoup(html, "html.parser").select(".ticket-row"):
-        a, m = row.select_one("a.link-event[href]"), TIME.search(txt(row.select_one(".time")))
-        if not a or not m:
-            continue  # all-day and première markers are not screenings
-        u, btn = urlparse(urljoin(BASE, a["href"])), row.select_one(".btn-ticket")
+        a, when = row.select_one("a.link-event[href]"), txt(row.select_one(".time"))
+        m = TIME.search(when)
+        u = urlparse(urljoin(BASE, a["href"])) if a else None
+        if not u or "/nl/agenda/" not in u.path:
+            continue  # umbrella pages like a festival overview are not films
+        btn = row.select_one(".btn-ticket")
         href = btn.get("data-href", "") if btn else ""
-        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5),
+        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5) if m else "",
+                      "pre": None if m else when,  # e.g. "Première": a date without a screening time
                       "title": txt(row.select_one(".title")) or a.get("data-title", ""),
                       "tag": " ".join(txt(x) for x in row.select(".tag-wrapper > *")),
                       "st": "Uitverkocht" if btn and "btn-sold-out" in btn.get("class", []) else (txt(btn) or "Tickets"),
@@ -161,35 +164,70 @@ def letterboxd(title, tags, year):
     return None
 
 
-def debug_pages():
+def agenda_path(url):
+    u = urljoin(BASE, url).split("?")[0]
+    return u.split("/nl/agenda/", 1)[1].strip("/") if "/nl/agenda/" in u else None
+
+
+def parse_series(html):
+    """Forum's series page: h2 sections "Filmspecials" and "Filmseries" with h3 cards, plus retrospective blocks with a "Naar films" button."""
+    soup, series, specials, section = BeautifulSoup(html, "html.parser"), [], [], None
+    for el in soup.find_all(["h2", "h3"]):
+        name, cls = txt(el), el.get("class", [])
+        if el.name == "h2" and "content-title" in cls:
+            section = name
+        elif el.name == "h2":
+            box = next((x for x in list(el.parents)[:3] if x.select_one("a[href]")), None)  # stay inside the retrospective's own block
+            btn = [x for x in box.select("a[href]") if "Naar films" in txt(x)] if box else []
+            if btn:
+                series.append({"name": name, "kind": "retro", "url": urljoin(BASE, btn[0]["href"])})
+        elif el.find_parent("a", href=True) and section in ("Filmspecials", "Filmseries"):
+            url = urljoin(BASE, el.find_parent("a", href=True)["href"]).split("?")[0]
+            if section == "Filmspecials":
+                specials.append(agenda_path(url))
+            else:
+                series.append({"name": name, "kind": "reeks", "url": url})
+    return series, [x for x in specials if x]
+
+
+def series_members(html):
+    return sorted({p for a in BeautifulSoup(html, "html.parser").select('a[href*="/nl/agenda/"]') if (p := agenda_path(a["href"]))})
+
+
+def load_series():
     html = get(BASE + "/nl/film/filmseries-specials")
     (DEBUG / "series.html").write_text(html)
-    links = {urljoin(BASE, a["href"]).split("?")[0] for a in BeautifulSoup(html, "html.parser").select("a[href]")}
-    for u in sorted(l for l in links if l.startswith(BASE + "/nl/") and "/nl/agenda" not in l and l.count("/") == 4)[:25]:
+    series, specials = parse_series(html)
+    for x in series:
+        p = agenda_path(x["url"])
         try:
-            (DEBUG / f"series-{u.rsplit('/', 1)[1]}.html").write_text(get(u))
-        except Exception as e:
-            print("debug skip", u, e)
+            x["paths"] = [p] if p else series_members(get(x["url"]))
+        except Exception as e:  # one broken landing page must not drop the rest
+            print("skip series:", x["name"], e); x["paths"] = []
+    return series, specials
 
 
 def main():
     DEBUG.mkdir(exist_ok=True)
-    shows, skipped = [], []
+    shows = []
     for p in range(1, 40):
         html = get(AGENDA.format(p))
         if p == 1:
             (DEBUG / "agenda-p1.html").write_text(html)
         page = parse_agenda(html)
-        skipped.extend(str(r) for r in BeautifulSoup(html, "html.parser").select(".ticket-row") if not TIME.search(txt(r.select_one(".time"))))
         new = [x for x in page if x not in shows]
         if not new:
             break
         shows += new
-    (DEBUG / "agenda-no-time.html").write_text("\n<!-- row -->\n".join(skipped))
-    debug_pages()  # shortcut: temporary, saves raw HTML so the series parser can be written; remove once it exists
     if len(shows) < 20:  # parser broke on a site change: keep the old data instead of publishing an empty site
         sys.exit(f"Only {len(shows)} screenings parsed; see debug/agenda-p1.html")
 
+    try:
+        series, specials = load_series()
+    except Exception as e:  # keep the last known series when the page fails
+        print("series failed:", e)
+        old = json.loads(OUT.read_text()) if OUT.exists() else {}
+        series, specials = old.get("series", []), old.get("specials", [])
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     first, tags = {}, {}
     for x in shows:
@@ -209,7 +247,7 @@ def main():
             print("skip info:", title, e)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
     OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "shows": shows,
-                               "info": {p: cache[p] for p in first.values() if p in cache}}, ensure_ascii=False))
+                               "series": series, "specials": specials, "info": {p: cache[p] for p in first.values() if p in cache}}, ensure_ascii=False))
     print(f"{len(shows)} screenings, {len(first)} films")
 
 
@@ -225,10 +263,22 @@ def selftest():
       <h5 class="title">Classics: Amélie</h5><div class="tag-wrapper"><span class="tag"> Film </span><span class="extra-info"> Special </span></div>
       <div class="time item"><p> 15:30 <span class="space">-</span> 17:40 </p></div>
       <button data-href="https://forum.nl/nl/agenda/film/classics-amelie-25th-anniversary?date=06-12-2026" class="btn btn-ticket btn-sold-out "> Uitverkocht </button></div>"""
-    a, b = parse_agenda(html)
-    assert a == {"d": "05-12-2026", "t": "11:15", "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
+    a, b = parse_agenda(html)[:2]
+    assert a == {"d": "05-12-2026", "t": "11:15", "pre": None, "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
                  "tk": "https://tickets.forum.nl/mtTicket/performance/10393594?lang=nl&format=&stlt=gf", "path": "film/paper-tiger"}, a
     assert b["st"] == "Uitverkocht" and b["tk"] is None and b["tag"] == "Film Special", b
+    pre = parse_agenda("""<div class="ticket-row"><a class="link-event" href="https://forum.nl/nl/agenda/film/mouse?date=17-12-2026"></a>
+      <h5 class="title">Mouse</h5><div class="time item"><p> Première </p></div></div>
+      <div class="ticket-row"><a class="link-event" href="https://forum.nl/nl/roald-dahl-festival?date=28-12-2026"></a><div class="time item"><p>Hele dag</p></div></div>""")
+    assert len(pre) == 1 and pre[0]["t"] == "" and pre[0]["pre"] == "Première" and pre[0]["path"] == "film/mouse", pre
+    page = """<h2 class="content-title">Filmspecials</h2><a href="https://forum.nl/nl/agenda/film/classics-persona"><h3 class="title">Classics: Persona</h3></a>
+      <div class="retro"><h2 class="title">The Films of Wes Anderson</h2><a href="https://forum.nl/nl/the-films-of-wes-anderson">Naar films</a></div>
+      <h2 class="content-title">Filmseries</h2><a href="https://forum.nl/nl/agenda/sneak-preview-2026"><h3 class="title">Sneak Preview 2026</h3></a>
+      <div><h2 class="heading-1 title">Blijf op de hoogte</h2><a href="https://forum.nl">Home</a></div>"""
+    page = f"<main><div><div><div>{page}</div></div></div></main>"  # outer blocks hold every link, including "Naar films"
+    ser, spec = parse_series(page)
+    assert spec == ["film/classics-persona"] and [(x["name"], x["kind"]) for x in ser] == [("The Films of Wes Anderson", "retro"), ("Sneak Preview 2026", "reeks")], (ser, spec)
+    assert series_members('<a href="https://forum.nl/nl/agenda/film/minotaur?date=1">x</a><a href="/nl/agenda">y</a>') == ["film/minotaur"]
     film = """<link rel="canonical" href="https://forum.nl/nl/agenda/film/hen" /><div class="text intro"><p>Wat als de heldin een kip is?</p></div>
       <div class="credits-inside"><p class="title">Regie</p><p class="content">Gy&#xF6;rgy P&#xE1;lfi</p></div>
       <div class="credits-inside"><p class="title">Duur</p><p class="content">97 min</p></div>

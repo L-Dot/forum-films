@@ -134,17 +134,12 @@ aside{position:sticky;top:16px;align-self:start}
 <script>
 {
 // Data comes from films.json, written by scrape.py (GitHub Actions). Shape: {updated, shows:[{d,t,title,tag,st,path}], info:{path:{url,desc,img,dir,year,min,land,lb}}}
-// Themes Forum runs for a while; add a line when a new one starts.
-const THEMES=[["Wes Anderson",/Wes Anderson/],["Bergman",/Persona|Fanny and Alexander|Seventh Seal|Wild Strawberries|Summer with Monika|Scenes from a Marriage/],["Roald Dahl",/Roald Dahl|Matilda|Fantastic Mr\. Fox/],["Kerst",/Christmas|Wonderful Life|Home Alone|Love Actually|Holdovers|Eyes Wide Shut/],["Zvjagintsev",/Leviathan|Loveless|Minotaur/],["Jubileum",/anniversary/i]];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
 const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\w+|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
-const clean=s=>s.replace(/\s*(#\d+|\d{4}|\(\d+\+\))\s*$/,'').trim();
-const series=f=>{const m=f.title.match(/^(.+?):\s/);if(m&&!/^(Classics|Docs)$/.test(m[1]))return clean(m[1]);
-  return /Film:/.test(f.tags)||/^(Sneak Preview|Koolhovens Keuze)/.test(f.title)?clean(f.title):null};
 const lbTitle=t=>t.replace(/^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*/,'').replace(/^Premièrefeest\s+/,'').replace(/\s*[-–]\s*\d+\w* anniversary.*$/i,'').replace(/\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)/g,'').trim();
 const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
@@ -155,22 +150,23 @@ const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!day||f.shows.some(s=
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';
+  const norm=p=>p.replace(/^film\//,''),SPEC=new Set((data.specials||[]).map(norm));
   // Hide screenings that have started, by the viewer's clock, so the list stays current between scrapes.
   const now=Date.now();
-  const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number),[hh,mi]=r.t.split(':').map(Number);return {...r,date:new Date(yy,mm-1,dd),start:new Date(yy,mm-1,dd,hh,mi)}})
+  const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number),[hh,mi]=r.t?r.t.split(':').map(Number):[23,59];return {...r,date:new Date(yy,mm-1,dd),start:new Date(yy,mm-1,dd,hh,mi)}})
     .filter(r=>r.start>now);
   films=Object.values(rows.reduce((m,r)=>{(m[r.title]??={title:r.title,shows:[]}).shows.push(r);return m},{}))
-    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.series=/Kinderfilm/.test(f.tags)?null:series(f),f.info=INFO[f.shows[0].path]||{},f))
+    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.paths=new Set(f.shows.map(s=>norm(s.path))),f.real=f.shows.filter(s=>s.t),f.pre=f.shows.filter(s=>!s.t),f.info=INFO[f.shows[0].path]||{},f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
-  const seriesCount={};films.forEach(f=>{if(f.series)seriesCount[f.series]=(seriesCount[f.series]||0)+f.shows.length});
   GROUPS=[
-    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]],
-    ['Thema',[...THEMES.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)]),
-      ...Object.keys(seriesCount).filter(k=>seriesCount[k]>1&&!/baby friendly/i.test(k)).sort((a,b)=>a.localeCompare(b,'nl')).map(k=>[k,f=>f.series===k])]],
+    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]],
+    // Series and retrospectives as listed on forum.nl/nl/film/filmseries-specials; names as Forum writes them.
+    ['Thema',(data.series||[]).filter(x=>!/baby friendly/i.test(x.name)).map(x=>{const P=new Set((x.paths||[]).map(norm)),base=x.name.split(': ')[0].replace(/\s+\d{4}$/,'');
+      return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]})],
     ['Status',[['Laatste voorstelling',f=>f.shows.some(isFinal)],['Laatste kaarten',f=>f.shows.some(isLast)],['Uitverkocht',f=>f.shows.some(isSold)]]]
   ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
-  console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky'&&clean('Groningse Nieuwe #152')==='Groningse Nieuwe','self-check');
+  console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
   render();
 }
 
@@ -200,11 +196,11 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.innerHTML=shown.length?shown.map(f=>{
-    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),g=genre(s[0].tag),r=f.info.lb?.rating;
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b lk">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating;
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
-      <span class="t">${esc(f.title)}</span><span class="n">${s.length}<small>×</small></span>
-      <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>x.t).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
-    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t)}</b><span>${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
+      <span class="t">${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
+      <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>x.t||x.pre).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span>${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
     :'<p class="empty">Geen films gevonden met deze filters.</p>';
   const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
   list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
