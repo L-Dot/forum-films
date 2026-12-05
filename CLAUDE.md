@@ -40,12 +40,14 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Bij een gekozen dag staat onder de kalender (alleen desktop) een dagprogramma: starttijd groot, eindtijd klein en grijs, titel klikbaar, zaal eronder. Zoekveld heeft een eigen ×-knop.
+- Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
 ## Meldingen (Worker)
+- 🔔 Meldingen-knop staat naast ♥ Mijn lijst en opent een paneel met: gevolgde voorstellingen (met status en Stop), Mijn lijst, en instellingen (ntfy-onderwerp, testmelding, koppellink). Koppellink = `?koppel=<code>`: opent op een ander apparaat en koppelt automatisch (lijsten worden samengevoegd). Zonder koppelen maakt elk apparaat een eigen code én eigen ntfy-onderwerp.
 - Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV-sleutel `u:<code>` = {code, topic, films, track, sent}. Endpoints: POST /list (nieuw), GET/PUT /list?code=, POST /test?code=.
 - Cron `7 * * * *`: leest films.json van de site en stuurt per film op de lijst eenmalig (sleutels in `sent`): laatste voorstelling, laatste kaarten, speeltijden bekend voor een première.
 - Cron `*/5 * * * *`: tracker. Haalt de filmpagina op voor gevolgde voorstellingen (`availability()`: rij met een tickets.forum.nl/mtTicket/performance-link = beschikbaar) en meldt de overgang uitverkocht → beschikbaar. Verlopen voorstellingen worden opgeruimd.

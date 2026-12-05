@@ -43,10 +43,13 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px}#daybar:empty{display:none}
-#fbox,#nbox{margin-top:12px}#nbox{margin-left:8px;display:inline-block;vertical-align:top}#nbox[open]{display:block;margin-left:0}
-#nbox>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #6f86d8;border-radius:22px;cursor:pointer;list-style:none;font-weight:600}
-#nbox>summary::-webkit-details-marker{display:none}
-#npanel{margin-top:10px;max-width:62ch;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
+#fbox{margin-top:12px}
+#nbtn[hidden]{display:none}#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
+#npanel{margin-top:12px;max-width:72ch;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
+#npanel p,#npanel li,#npanel h3{color:#111522}#npanel a{color:#1f45c9;font-weight:600}#npanel h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+#npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
+#npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
+#npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
 #npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 #npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
 #npanel button.ghost{background:#fff;color:#1b3a9e}#npanel input{min-height:40px;padding:6px 10px;border:1px solid #b9c3e6;border-radius:8px;font-size:16px;width:12em}
@@ -70,11 +73,12 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
     <button class="mine" id="mine" aria-pressed="false">♥ Mijn lijst</button>
+    <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
     <span class="count" id="count"></span>
   </div>
   <div id="daybar"></div>
   <details id="fbox"><summary id="fsum">Filters</summary><div id="chips"></div></details>
-  <details id="nbox" hidden><summary>🔔 Meldingen</summary><div id="npanel"></div></details>
+  <div id="npanel" hidden></div>
 </div></header>
 
 <style>
@@ -111,7 +115,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .trk[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 #list li.sold>.trkw{opacity:1}
 .zl{color:var(--mut);font-size:14px;margin-right:8px;white-space:nowrap}
-.lbr{margin:2px 0 0;font-weight:600;color:var(--acc)}.lbr small{color:var(--mut);font-weight:400}
+.str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
+.lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
 .who{margin:0;font-weight:600}
 .sum{margin:4px 0 8px;max-width:62ch}
 .sum.none{color:var(--mut);font-size:14px}
@@ -196,7 +201,7 @@ const call=(m,path,body)=>fetch(API+path+(acct?.code?'?code='+encodeURIComponent
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
 let syncT;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
-const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
+const pass=(f,q,keys,useDay=true)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';
@@ -231,7 +236,7 @@ function drawChips(q){
     +(on.size?'<div class="grp"><span></span><button class="clear" id="clr">Wis filters</button></div>':'');
 }
 
-const stars=r=>r?`★ ${r.toFixed(1).replace('.',',')}`:'';
+const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=i.img||lb.poster;
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div><div>
@@ -272,13 +277,20 @@ function alerts(){
 }
 
 function drawNotif(){
-  const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
-  p.innerHTML=!acct?`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (🔔 Volg).</p>
-      <p><button data-act="on">Meldingen aanzetten</button></p><p>Al ingesteld op een ander apparaat? Vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`
-    :`${m}<p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op dit onderwerp: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button><br>of open <a href="https://ntfy.sh/${esc(acct.topic||'')}" target="_blank" rel="noopener">ntfy.sh/${esc(acct.topic||'')}</a> op je telefoon.</p>
-      <p>3. <button data-act="test">Stuur testmelding</button></p>
-      <p>Je lijst (${mine.size} films) en ${track.length} gevolgde voorstelling${track.length===1?'':'en'} worden bewaard onder code <code>${esc(acct.code)}</code>. Vul die code in op een ander apparaat om dezelfde lijst te krijgen.</p>
-      <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p>`;
+  const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'',link=location.origin+location.pathname+'?koppel='+(acct?.code||'');
+  if(!acct){p.innerHTML=`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (🔔 Volg).</p>
+      <p><button data-act="on">Meldingen aanzetten</button></p><p><b>Al ingesteld op een ander apparaat?</b> Open daar de koppellink uit dit menu, of vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`;return}
+  const all=films.flatMap(f=>f.shows),state=t=>{const x=all.find(s=>tkey(s)===tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
+  const listFilms=[...mine].sort((a,b)=>a.localeCompare(b,'nl'));
+  p.innerHTML=`${m}<h3>Gevolgde voorstellingen (${track.length})</h3>
+    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}
+    <h3>Mijn lijst (${mine.size})</h3>
+    ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Je krijgt een melding bij een laatste voorstelling, laatste kaarten of nieuwe speeltijden.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
+    <hr><h3>Instellingen</h3>
+    <p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button></p>
+    <p>3. <button data-act="test">Stuur testmelding</button></p>
+    <p><b>Ander apparaat?</b> Open deze koppellink daar (of vul code <code>${esc(acct.code)}</code> in). Dan delen beide apparaten dezelfde lijst en meldingen.<br><button class="ghost" data-act="copylink">Kopieer koppellink</button></p>
+    <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p>`;
 }
 
 function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
@@ -290,7 +302,7 @@ function drawPlan(){
 
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-  const f=sel&&films.find(x=>x.title===sel),src=f?f.shows:shown.flatMap(x=>x.shows),days={};
+  const f=sel&&films.find(x=>x.title===sel),q=$('q').value.trim().toLowerCase(),src=f?f.shows:films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),days={};
   src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++}});
   $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
   let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
@@ -311,15 +323,20 @@ list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.targe
   if(go){sel=go.dataset.go;render();list.querySelector('details[open]')?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
-  if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';$('nbox').open=true;drawNotif();$('nbox').scrollIntoView({behavior:'smooth'});return}
+  if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
   const k=b.dataset.trk,i=track.findIndex(t=>tkey(t)===k);
   if(i>=0)track.splice(i,1);else{const x=films.flatMap(f=>f.shows).find(s=>tkey(s)===k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
+function openPanel(o){$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif()}
+$('nbtn').addEventListener('click',()=>openPanel($('npanel').hidden));
+async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;
+  r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
 $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
   try{
     if(a==='on'){acct=null;const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track});nmsg='Meldingen staan aan. Volg nu stap 1 en 2.'}
-    if(a==='link'){const c=$('ncode').value.trim().toLowerCase();acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;
-      r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();render();nmsg='Gekoppeld. Je lijst is samengevoegd.'}
+    if(a==='link')await linkCode($('ncode').value.trim().toLowerCase());
+    if(a==='copylink'){await navigator.clipboard.writeText(location.origin+location.pathname+'?koppel='+acct.code);nmsg='Koppellink gekopieerd. Open hem op je andere apparaat.'}
+    if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
     if(a==='test'){await call('POST','/test');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
@@ -343,9 +360,14 @@ $('dayplan').addEventListener('click',e=>{const g=e.target.closest('[data-go]');
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';
-fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbox').hidden=false;
+fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;
   const now=Date.now();track=track.filter(t=>{const [d,m,y]=t.d.split('-').map(Number),[hh,mi]=t.t.split(':').map(Number);return new Date(y,m-1,d,hh,mi)>now});
   drawNotif();if(films.length)render();
+  // ?koppel=<code> from the "Kopieer koppellink" button links this device to the same list and notifications
+  const kp=new URLSearchParams(location.search).get('koppel');
+  if(kp&&/^[a-z0-9]{16}$/.test(kp)&&acct?.code!==kp){history.replaceState(null,'',location.pathname);
+    linkCode(kp).then(()=>openPanel(true)).catch(e=>{acct=null;saveN();nmsg='Koppelen mislukt: '+e.message;openPanel(true)});return}
+  if(kp)history.replaceState(null,'',location.pathname);
   if(acct?.code)call('GET','/list').then(r=>{acct.topic=r.topic;r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();drawNotif();if(films.length)render()}).catch(()=>{})}).catch(()=>{});
 fetch('films.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start)
   .catch(e=>{list.innerHTML=`<p class="empty">Kon films.json niet laden (${esc(e.message)}).</p>`});
