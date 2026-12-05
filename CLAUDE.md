@@ -54,6 +54,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Geselecteerde film (`sel`) wordt in Voorstellingen en in het dagprogramma gemarkeerd (`.hl`); in Voorstellingen selecteer je een film door op een regel te tikken (niet op knoppen/links), de titel blijft naar Films springen. Labels staan in vaste kolommen: zaal 8.6em breed, labels erachter; in Films een labelkolom van vaste breedte.
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
+- Kalender: vandaag = blauw vet getal met streepje erboven; gekozen dag = wit vlak met blauwe ring; legenda noemt de gekozen dag.
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
@@ -89,6 +90,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Mobiele weergave nog eens goed nalopen (samen met stap 2, de app).
 - Optioneel: zelf "✓ Geboekt" aanvinken per voorstelling (gebruiker wil géén mail- of Forum-koppeling).
 - Agenda-abonnement voor de selectie (Worker-ICS-feed, "Via URL" in Google Agenda) — voorgesteld, nog niet gebouwd.
+- GEPARKEERD: logo (drie gestileerde torens afgewezen; liever opnieuw met een referentie of als woordmerk).
 - GEPARKEERD: stap 2 = de site als app op je telefoon (PWA: icoon, manifest, offline). Naam nog kiezen; moet herkenbaar Forum-specifiek zijn ("Doek" vond de gebruiker leuk maar te los van Forum).
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
