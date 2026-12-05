@@ -35,7 +35,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
-- Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
+- Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. Reeksen die Forum niet op de reeksenpagina zet staan in `EXTRA_REEKSEN` in index.html (nu: Framed), gematcht op titel + labels. "Special" = Forum's specials-lijst of het label Special.
 - Uitklappen: `.body` met fade/slide en `::details-content`-hoogteovergang (interpolate-size, waar ondersteund); na een klik op een film scrollt de pagina die film in beeld (alleen bij een echte klik, niet bij hertekenen).
 - Filmrij (compact): poster links | bij dagfilter de tijden (start groot, eind klein en iets omhoog) | titel met genre/data/score eronder | labels rechts, verticaal gecentreerd | aantal | hartje voor Mijn lijst. Op mobiel gaan de labels onder de titel.
 - "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
@@ -48,6 +48,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
 ## Meldingen (Worker)
+- Meldingenpaneel gebruikt kolommen die zich aanpassen aan de schermbreedte (`.ncols`, auto-fit minmax 320px): op pc naast elkaar, op mobiel onder elkaar. Let op: CSS voor voorstellingsregels is `#list ol li`, zodat het Let op-blok (ul) er niet onder valt.
 - 🔔 Meldingen-knop staat naast ♥ Mijn lijst en opent een paneel met: gevolgde voorstellingen (met status en Stop), Mijn lijst, en instellingen (ntfy-onderwerp, testmelding, koppellink). Koppellink = `?koppel=<code>`: opent op een ander apparaat en koppelt automatisch (lijsten worden samengevoegd). Zonder koppelen maakt elk apparaat een eigen code én eigen ntfy-onderwerp.
 - Sync: zodra een apparaat gekoppeld is, is de Worker-kopie de waarheid. Bij laden en bij terugkeren naar het tabblad (`visibilitychange`) haalt `pull()` de lijst op en vervangt de lokale lijst (dus verwijderen werkt ook door). Alleen bij het koppelen worden lijsten samengevoegd. Elke wijziging gaat na 500 ms met PUT naar de Worker.
 - Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV-sleutel `u:<code>` = {code, topic, films, track, sent}. Endpoints: POST /list (nieuw), GET/PUT /list?code=, POST /test?code=.

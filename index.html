@@ -45,11 +45,13 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #daybar{margin-top:12px}#daybar:empty{display:none}
 #fbox{margin-top:12px}
 #nbtn[hidden]{display:none}#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
-#npanel{margin-top:12px;max-width:72ch;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
+#npanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
 #npanel p,#npanel li,#npanel h3{color:#111522}#npanel a{color:#1f45c9;font-weight:600}#npanel h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
 #npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
 #npanel input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#1b3a9e}#npanel label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+#npanel .ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
+#npanel .ncols>section{min-width:0}
 #npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
 #npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 #npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
@@ -121,7 +123,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts small{color:var(--mut);margin-left:auto;white-space:nowrap}
 .trk{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:2px 10px;font:600 13px Barlow,sans-serif;cursor:pointer;opacity:1!important;min-height:28px}
 .trk[aria-pressed=true]{background:var(--acc);color:var(--bg)}
-#list li.sold>.trkw{opacity:1}
+#list ol li.sold>.trkw{opacity:1}
 .zl{color:var(--mut);font-size:14px;margin-right:8px;white-space:nowrap}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
@@ -129,19 +131,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .sum{margin:4px 0 8px;max-width:62ch}
 .sum.none{color:var(--mut);font-size:14px}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px}
-.links a,#list li a{color:var(--acc);font-weight:600;text-decoration:none}
+.links a,#list ol li a{color:var(--acc);font-weight:600;text-decoration:none}
 .links a{padding:8px 0}
-.links a:hover,#list li a:hover{text-decoration:underline}
+.links a:hover,#list ol li a:hover{text-decoration:underline}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
-#list li{display:grid;grid-template-columns:7.5em 3.4em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
-#list li time{white-space:nowrap;color:var(--mut)}
-#list li b{font-variant-numeric:tabular-nums;white-space:nowrap}
-#list li.sold>:not(a){opacity:.5}
-#list li a{padding:10px 2px;margin:-10px 0}
+#list ol li{display:grid;grid-template-columns:7.5em 3.4em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
+#list ol li time{white-space:nowrap;color:var(--mut)}
+#list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#list ol li.sold>:not(a){opacity:.5}
+#list ol li a{padding:10px 2px;margin:-10px 0}
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
-  #list li{grid-template-columns:6.6em 3.2em minmax(0,1fr)}#list li a{grid-column:3;justify-self:start}
+  #list ol li{grid-template-columns:6.6em 3.2em minmax(0,1fr)}#list ol li a{grid-column:3;justify-self:start}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
@@ -192,6 +194,8 @@ const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
 const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\w+|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
+// Series Forum runs but leaves off its series page (matched on title and labels). Add a line for a new one.
+const EXTRA_REEKSEN=[['Framed',/\bFramed\b/i]];
 const lbTitle=t=>t.replace(/^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*/,'').replace(/^Premièrefeest\s+/,'').replace(/\s*[-–]\s*\d+\w* anniversary.*$/i,'').replace(/\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)/g,'').trim();
 const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
@@ -224,8 +228,9 @@ function start(data){
   GROUPS=[
     ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]],
     // Series and retrospectives as listed on forum.nl/nl/film/filmseries-specials; names as Forum writes them.
-    ['Reeks',(data.series||[]).filter(x=>!/baby friendly/i.test(x.name)).map(x=>{const P=new Set((x.paths||[]).map(norm)),base=x.name.split(': ')[0].replace(/\s+\d{4}$/,'');
-      return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]})],
+    ['Reeks',[...(data.series||[]).filter(x=>!/baby friendly/i.test(x.name)).map(x=>{const P=new Set((x.paths||[]).map(norm)),base=x.name.split(': ')[0].replace(/\s+\d{4}$/,'');
+      return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]}),
+      ...EXTRA_REEKSEN.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)])]],
     ['Zaal',[...new Set(rows.map(s=>s.zaal).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})).map(z=>[z,f=>f.shows.some(s=>s.zaal===z&&(!day||ymd(s.date)===day))])],
     ['Status',[['Première',f=>f.pre.length>0],['Laatste voorstelling',f=>f.shows.some(isFinal)],['Laatste kaarten',f=>f.shows.some(isLast)],['Uitverkocht',f=>f.shows.some(isSold)]]]
   ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
@@ -292,20 +297,20 @@ function drawNotif(){
       <p><button data-act="on">Meldingen aanzetten</button></p><p><b>Al ingesteld op een ander apparaat?</b> Open daar de koppellink uit dit menu, of vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`;return}
   const all=films.flatMap(f=>f.shows),state=t=>{const x=all.find(s=>tkey(s)===tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
   const listFilms=[...mine].sort((a,b)=>a.localeCompare(b,'nl'));
-  p.innerHTML=`${m}<h3>Gevolgde voorstellingen (${track.length})</h3>
-    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}
-    <h3>Mijn lijst (${mine.size})</h3>
+  p.innerHTML=`${m}<div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
+    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}</section>
+    <section><h3>Mijn lijst (${mine.size})</h3>
     ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Voor deze films krijg je een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en, alleen bij films die nog in première moeten gaan, zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
     <h3>Ook melden <small>(alle films, niet alleen je lijst)</small></h3>
     <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
     <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>
-    <h3>Testen</h3>
+    </section><section><h3>Testen</h3>
     <p><button data-act="check">Controleer nu</button> <small>Kijkt meteen wat er voor jouw lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></p>${checkHTML()}
-    <hr><h3>Instellingen</h3>
+    <h3>Instellingen</h3>
     <p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button></p>
     <p>3. <button data-act="test">Stuur testmelding</button></p>
     <p><b>Ander apparaat?</b> Open deze koppellink daar (of vul code <code>${esc(acct.code)}</code> in). Dan delen beide apparaten dezelfde lijst en meldingen.<br><button class="ghost" data-act="copylink">Kopieer koppellink</button></p>
-    <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p>`;
+    <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p></section></div>`;
 }
 
 function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
