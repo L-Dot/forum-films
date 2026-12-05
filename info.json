@@ -365,7 +365,7 @@
   "min": null,
   "land": "Verenigd Koninkrijk",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.27921/-s240x320.jpg"
  },
  "film/docs-the-cycle-of-love": {
@@ -665,7 +665,7 @@
   "min": 100,
   "land": "Italië",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.27267/-s240x320.jpg"
  },
  "film/classics-loveless": {
@@ -789,7 +789,7 @@
   "min": 88,
   "land": "Verenigd Koninkrijk",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28270/-s240x320.jpg"
  },
  "film/classics-moonrise-kingdom": {
@@ -817,7 +817,7 @@
   "min": 150,
   "land": "diverse landen",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.29012/-s240x320.jpg"
  },
  "film/dune-part-one": {
@@ -828,8 +828,12 @@
   "year": 2021,
   "min": 166,
   "land": "VS",
-  "lb": null,
-  "lbv": 3,
+  "lb": {
+   "url": "https://letterboxd.com/film/dune-2021/",
+   "rating": 3.9,
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751"
+  },
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.17093/-s240x320.jpg"
  },
  "groningse-nieuwe-152-parel-van-de-maiden": {
@@ -841,7 +845,7 @@
   "min": 72,
   "land": "Nederland",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28844/-s240x320.jpg"
  },
  "film/dune-part-two": {
@@ -869,7 +873,7 @@
   "min": 120,
   "land": "Japan",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.26769/-s240x320.jpg"
  },
  "film/classics-the-grand-budapest-hotel": {
@@ -913,7 +917,7 @@
   "min": null,
   "land": null,
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.21698/-s240x320.jpg"
  },
  "film/classics-fanny-and-alexander": {
@@ -1165,7 +1169,7 @@
   "min": null,
   "land": "Nederland",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28777/-s240x320.jpg"
  },
  "film/the-lord-of-the-rings-the-return-of-the-king-extended-edition": {
@@ -1209,7 +1213,7 @@
   "min": 73,
   "land": "Letland, Polen, Tsjechië,",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28773/-s240x320.jpg"
  },
  "film/missie-muizenjacht-6": {
@@ -1221,7 +1225,7 @@
   "min": null,
   "land": "Noorwegen",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.29052/-s240x320.jpg"
  },
  "kinderfilmspecial-matilda": {
@@ -1345,7 +1349,7 @@
   "min": null,
   "land": null,
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": null
  },
  "film/la-bola-negra": {
@@ -1485,7 +1489,7 @@
   "min": null,
   "land": null,
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.21698/-s240x320.jpg"
  },
  "film/classics-the-life-aquatic-with-steve-zissou": {
@@ -1753,7 +1757,7 @@
   "min": 120,
   "land": "VS",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28381/-s240x320.jpg"
  },
  "film/la-vie-dune-femme": {
@@ -1781,7 +1785,7 @@
   "min": null,
   "land": "Nederland",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.28777/-s240x320.jpg"
  },
  "everybody-to-kenmure-street": {
@@ -1825,7 +1829,7 @@
   "min": 92,
   "land": "Frankrijk",
   "lb": null,
-  "lbv": 3,
+  "lbv": 4,
   "poster": "https://static.forum.nl/cache/.29236/-s240x320.jpg"
  },
  "tristan-forever": {
