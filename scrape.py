@@ -74,7 +74,7 @@ def film_info(path, html=None):
     canon = soup.find("link", rel="canonical")
     return {"url": canon["href"] if canon else f"{BASE}/nl/agenda/{path}",
             "desc": txt(soup.select_one(".text.intro")) or meta(soup, "og:description", "description"),
-            "img": meta(soup, "og:image"), "dir": cred.get("Regie"), "year": num(cred.get("Jaar")),
+            "img": meta(soup, "og:image"), "poster": (soup.select_one(".poster-img img[src]") or {}).get("src"), "dir": cred.get("Regie"), "year": num(cred.get("Jaar")),
             "min": num(cred.get("Duur")), "land": cred.get("Land")}
 
 
@@ -298,6 +298,8 @@ def main():
         try:
             if not info:
                 info = film_info(path)
+            elif "poster" not in info:  # added later: fetch once for films cached before posters existed
+                info["poster"] = film_info(path)["poster"]
             if (info.get("lbv") or 0) < LBV:  # match again once per matcher version, not every night
                 info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"], info.get("dir")), LBV
                 print("info:", title, "| lb:", bool(info["lb"]))
@@ -343,11 +345,13 @@ def selftest():
     assert halls == {"8-12 18:45": "Camera 3 Deluxe", "9-12 12:00": "Camera 1"} and hall_key("08-12-2026", "18:45") == "8-12 18:45", halls
     assert series_members('<a href="https://forum.nl/nl/agenda/film/minotaur?date=1">x</a><a href="/nl/agenda">y</a>') == ["film/minotaur"]
     film = """<link rel="canonical" href="https://forum.nl/nl/agenda/film/hen" /><div class="text intro"><p>Wat als de heldin een kip is?</p></div>
+      <div class="poster-img sm-hide"><div class="poster-wrapper"><img src="https://static.forum.nl/cache/.29307/-s240x320.jpg" loading="lazy" /></div></div>
       <div class="credits-inside"><p class="title">Regie</p><p class="content">Gy&#xF6;rgy P&#xE1;lfi</p></div>
       <div class="credits-inside"><p class="title">Duur</p><p class="content">97 min</p></div>
       <div class="credits-inside"><p class="title">Jaar</p><p class="content">2025</p></div>"""
     i = film_info("film/hen", film)
     assert (i["dir"], i["min"], i["year"], i["desc"]) == ("György Pálfi", 97, 2025, "Wat als de heldin een kip is?"), i
+    assert i["poster"] == "https://static.forum.nl/cache/.29307/-s240x320.jpg", i
     assert clean_title("Classics: Rocky - 50th Anniversary") == "Rocky" and slug("Forêt ivre") == "foret-ivre"
     assert same_director("John G. Avildsen", "John G. Avildsen") and not same_director("John G. Avildsen", "Some Body")
     assert same_director("Rachel Szor en Yuval Abraham", "Yuval Abraham, Rachel Szor") and same_director("Paweł Pawlikowski", "Pawel Pawlikowski")

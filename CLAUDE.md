@@ -15,7 +15,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `.github/workflows/scrape.yml`: draait 4x per dag (04:17, 10:17, 16:17, 22:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
 
 ## Datavorm (`films.json`)
-`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM" of "", e:"HH:MM" (eindtijd), pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
+`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM" of "", e:"HH:MM" (eindtijd), pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], info:{path:{url, desc, img, poster (staande poster van de filmpagina, `.poster-img img`), dir, year, min, land, lb:{url, rating, poster}}}}`
 - `tag` = alle labels achter elkaar ("Film Drama Special, English subtitles"); de site haalt Special, Laatste voorstelling, Laatste kaarten enz. hier met regex uit.
 - `st` = "Tickets" of "Uitverkocht"; `tk` = directe bestellink op tickets.forum.nl (ontbreekt bij uitverkocht).
 - `t:""` + `pre` (bijv. "Première") = agenda-item zonder speeltijd. De site toont zo'n film met label "Première do 17 dec" en "nog geen tijden"; zo'n item verdwijnt aan het eind van die dag.
@@ -36,7 +36,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
 - Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
-- "Mijn lijst": ☆/★ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
+- Filmrij (compact): poster links | bij dagfilter de tijden (start groot, eind klein en iets omhoog) | titel met genre/data/score eronder | labels rechts, verticaal gecentreerd | aantal | hartje voor Mijn lijst. Op mobiel gaan de labels onder de titel.
+- "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Bij een gekozen dag staat onder de kalender (alleen desktop) een dagprogramma: starttijd groot, eindtijd klein en grijs, titel klikbaar, zaal eronder. Zoekveld heeft een eigen ×-knop.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.

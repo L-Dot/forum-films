@@ -69,7 +69,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
-    <button class="mine" id="mine" aria-pressed="false">★ Mijn lijst</button>
+    <button class="mine" id="mine" aria-pressed="false">♥ Mijn lijst</button>
     <span class="count" id="count"></span>
   </div>
   <div id="daybar"></div>
@@ -78,15 +78,23 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 </div></header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:1600px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list details{border-bottom:1px solid var(--line)}
-#list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 6px;min-height:44px}
+#list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 14px;padding:8px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft)}
 #list details[open]>summary{background:var(--tint)}
-.t{font-size:23px}
-.meta{grid-column:1;color:var(--mut);font-size:14px}
-.n{grid-row:1/3;grid-column:2;align-self:center;font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
+.t{display:block;font-size:22px;line-height:1.1}
+.tm{flex:1 1 auto;min-width:0}
+.pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
+.bs{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:38%}.bs .b{margin:0}
+.dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
+.dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.dt sup{font-size:12px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
+.heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
+@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;max-width:none;justify-content:flex-start;padding-left:62px}.pst{width:42px;height:56px}.t{font-size:20px}}
+.meta{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
+.n{flex:none;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500}
 .b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
 .b.sp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -97,7 +105,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.star{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;cursor:pointer;padding:0 8px 0 0;min-width:36px;min-height:36px;vertical-align:-2px}
 .alerts{background:var(--tint);border-radius:10px;padding:12px 14px;margin:0 0 14px}.alerts h2{margin:0 0 6px;font-size:22px}
 .alerts ul{margin:0;padding:0;list-style:none}.alerts li{padding:4px 0}.alerts button{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-align:left}
 .trk{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:2px 10px;font:600 13px Barlow,sans-serif;cursor:pointer;opacity:1!important;min-height:28px}
@@ -240,14 +247,18 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.innerHTML=shown.length?shown.map(f=>{
-    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating;
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
-      <span class="t"><button class="star" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'★':'☆'}</button>${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
-      <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>(x.t||x.pre)+(x.zaal?` (${x.zaal})`:'')).map(esc).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+      ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
+      ${day?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
+      <span class="tm"><span class="t">${esc(f.title)}</span><span class="meta">${day&&ds.some(x=>x.zaal)?esc([...new Set(ds.map(x=>x.zaal).filter(Boolean))].join(', '))+' · ':''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}</span></span>
+      <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+      <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
+      <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
     </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span class="trkw">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${API&&isSold(x)&&x.t?`<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${track.some(t=>tkey(t)===tkey(x))}">🔔 ${track.some(t=>tkey(t)===tkey(x))?'Gevolgd':'Volg'}</button>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
-    :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ☆ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
+    :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts());
-  $('mine').textContent=`★ Mijn lijst${mine.size?` (${mine.size})`:''}`;
+  $('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;
   const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
   list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();
@@ -295,7 +306,7 @@ function drawCal(){
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='clr')on.clear();else{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k)}
   render();const nb=document.querySelector(`[data-k="${CSS.escape(b.dataset.k||'')}"]`);(nb||$('q')).focus()});
-list.addEventListener('click',e=>{const st=e.target.closest('.star'),go=e.target.closest('[data-go]');
+list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go){sel=go.dataset.go;render();list.querySelector('details[open]')?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
