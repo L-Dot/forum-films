@@ -12,10 +12,10 @@
    PICTURE: the working list + month calendar; cobalt fills mark the playing days.
    COLOUR and TYPE: white paper, black ink, one cobalt blue; Barlow Condensed titles + Barlow text.
    LAYOUT: blue header band with filter chips, then list (left) and sticky calendar (right); under 760px the calendar folds into the open film. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#252a38);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f5f7fb,#161a25)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.t{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -106,6 +106,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+#list{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:8px 12px 12px;align-self:start}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 :root{interpolate-size:allow-keywords}
 #list details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
@@ -188,14 +189,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list ol li a.tkt{padding:10px 2px;margin:-10px 0}
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
-@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){#list{padding:6px 8px 10px}main{grid-template-columns:minmax(0,1fr)}
   #list ol li{grid-template-columns:6.6em 5.8em minmax(0,1fr)}#list ol li a.tkt{grid-column:3;justify-self:start}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
 aside{position:sticky;top:16px;align-self:start}
 @media(max-width:760px){aside{position:static;order:-1}}
-#cal{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+#cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
 .ch button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;font-size:20px}
