@@ -76,13 +76,14 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Opt-in (`prefs` per bezoeker, vinkjes onder "Ook melden"): `newFilms` = gebundeld bericht met nieuwe titels, `newSeries` = één bericht per nieuwe reeks. Vergelijking tegen KV-sleutel `state:seen` (alle ooit geziene titels/reeksen, groeit alleen); de eerste run legt alleen een nulmeting vast.
 - POST /check?code=: draait beide controles direct voor één bezoeker (stuurt nieuwe meldingen meteen) en geeft terug wat er speelt, incl. tracker-status per voorstelling ("Forum niet bereikbaar" = Cloudflare wordt geblokkeerd). Knop "Controleer nu" in het paneel.
 - "Speeltijden bekend" geldt alleen voor films die nog een première-item hebben; gewone extra voorstellingen geven geen melding.
-- Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
+- Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). `notify()` geeft "" bij succes, anders een reden (bijv. "ntfy 429"); een melding telt pas als verstuurd (`sent`, tracker-`avail`) als ntfy hem aannam, anders probeert de volgende ronde opnieuw. "Controleer nu" en de testknop tonen zo'n fout. Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 
 ## Indeling tabbladen (dec 2026)
 - Beide tabbladen hebben dezelfde opbouw: schuif op de pagina, kop (`.dhead`), lijst in panelen (`.dayblk`). Voorstellingen: één paneel per dag; Films: één paneel met kop "Films A–Z" / "op eerstvolgende voorstelling" / "op Letterboxd-score". `#list` heeft altijd class `days`. Poster in beide 36×48, titel 20px.
 - Hartjes alleen in Films (niet in Voorstellingen).
-- Let op-blok staat UIT op verzoek ("moet er even uit"): `alerts()` bestaat nog maar wordt niet meer aangeroepen in `render()`.
+- Let op-blok staat in beide tabbladen boven de schuif, op de pagina (niet in het lijstpaneel). De toggle-handler voor films negeert het (alleen `details[name=film]`).
+- Mobiel voorstellingsregel: regel 1 tijd | poster | titel | + | 📅; regel 2 zaal + labels | Tickets rechts onder de twee knoppen. Hartje in de Mijn lijst-knop is rood (`.rh`).
 - Swipen over de lijst wisselt van tabblad (links = Films, rechts = Voorstellingen; >70px en duidelijk horizontaal). Tabknoppen en swipe gaan via `setMode(m)`.
 
 ## App en agenda-abonnement

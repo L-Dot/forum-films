@@ -19,8 +19,14 @@ function nowAms() {
   return p.year + p.month + p.day + p.hour + p.minute;
 }
 
+// Returns "" when ntfy accepted the message, otherwise a short reason (so callers don't mark it as sent).
 async function notify(topic, title, message, click) {
-  await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic, title, message, click, tags: ["clapper"] }) });
+  try {
+    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic, title, message, click, tags: ["clapper"] }) });
+    if (r.ok) return "";
+    console.log("ntfy", r.status, await r.text());
+    return "ntfy " + r.status;
+  } catch (e) { console.log("ntfy", e.message); return "ntfy onbereikbaar"; }
 }
 
 async function getUser(env, code) {
@@ -67,8 +73,8 @@ export default {
       return json({ list, track });
     }
     if (url.pathname === "/test" && req.method === "POST") {
-      await notify(u.topic, "Forum filmagenda plus", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
-      return json({ ok: true });
+      const err = await notify(u.topic, "Forum filmagenda plus", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
+      return json({ ok: !err, err });
     }
     return json({ error: "niet gevonden" }, 404);
   },
@@ -116,9 +122,9 @@ function listEvents(u, byTitle) {
 async function sendList(env, u, byTitle) {
   const sent = new Set(u.sent), out = [];
   for (const [k, title, msg, click] of listEvents(u, byTitle)) {
-    const fresh = !sent.has(k);
-    if (fresh) { await notify(u.topic, title, msg, click || SITE); sent.add(k); }
-    out.push({ title, msg, fresh });
+    const err = sent.has(k) ? "" : await notify(u.topic, title, msg, click || SITE), fresh = !sent.has(k) && !err;
+    if (fresh) sent.add(k);
+    out.push({ title, msg, fresh, err });
   }
   if (out.some((x) => x.fresh)) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
   return out;
@@ -171,8 +177,8 @@ async function trackUser(env, u, pages, now) {
     const page = await pages[t.path], [dd, mm] = t.d.split("-"), found = page.map[`${+dd}-${+mm} ${t.t}`], avail = found === undefined ? undefined : !!found;
     out.push({ title: t.title, d: t.d, t: t.t, state: !page.ok ? "Forum niet bereikbaar" : avail === undefined ? "niet gevonden op de filmpagina" : avail ? "tickets beschikbaar" : "uitverkocht" });
     if (avail === undefined || avail === t.avail) continue;
+    if (avail && await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn! Tik om direct te boeken.`, found || FORUM + t.path)) continue;
     t.avail = avail; changed = true;
-    if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn! Tik om direct te boeken.`, found || FORUM + t.path);
   }
   if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
   return out;
