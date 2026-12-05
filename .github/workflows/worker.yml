@@ -1,0 +1,47 @@
+name: Worker deployen (Mijn lijst, meldingen, tracker)
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", "wrangler.toml", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Geheimen aanwezig?
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Zet CLOUDFLARE_API_TOKEN en CLOUDFLARE_ACCOUNT_ID onder Settings → Secrets and variables → Actions"; exit 1; fi
+      - name: KV-opslag zoeken of aanmaken
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          AUTH="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          ID=$(curl -fsS -H "$AUTH" "$API?per_page=100" | jq -r '.result[] | select(.title=="forum-films-lists") | .id')
+          [ -n "$ID" ] || ID=$(curl -fsS -X POST -H "$AUTH" -H "content-type: application/json" -d '{"title":"forum-films-lists"}' "$API" | jq -r .result.id)
+          [ -n "$ID" ] && [ "$ID" != null ] || { echo "::error::KV-opslag aanmaken mislukt (rechten van de API-token?)"; exit 1; }
+          sed -i "s/__KV_ID__/$ID/" wrangler.toml
+      - name: Deploy
+        shell: bash   # pipefail: a failed deploy must fail the step despite tee
+        run: npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+      - name: Adres van de Worker doorgeven aan de site
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$URL" ] || { echo "::error::Geen workers.dev-adres gevonden. Open in Cloudflare eenmalig Workers & Pages om een subdomein te kiezen."; exit 1; }
+          echo "{\"api\": \"$URL\"}" > api.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api.json
+          git diff --cached --quiet || { git commit -m "Worker-adres bijgewerkt [skip ci]"; git pull --rebase origin main; git push origin HEAD:main; }
+          gh workflow run scrape.yml   # publish the site with api.json (pushes by this token start no workflows)
+        env:
+          GH_TOKEN: ${{ github.token }}

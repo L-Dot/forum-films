@@ -1,0 +1,126 @@
+// Forum: filmagenda — per-visitor list storage, ntfy notifications and a sold-out tracker (Cloudflare Worker + KV).
+// A visitor is identified only by a random code that the site keeps in localStorage; the ntfy topic is random too.
+const SITE = "https://l-dot.github.io/forum-films/";
+const FORUM = "https://forum.nl/nl/agenda/";
+const UA = { "User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type" };
+const MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split(" ");
+
+const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
+const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track });
+const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
+// "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
+const stamp = (d, t) => d.split("-").reverse().join("") + t.replace(":", "");
+function nowAms() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("nl-NL", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return p.year + p.month + p.day + p.hour + p.minute;
+}
+
+async function notify(topic, title, message, click) {
+  await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic, title, message, click, tags: ["clapper"] }) });
+}
+
+async function getUser(env, code) {
+  return /^[a-z0-9]{16}$/.test(code || "") ? JSON.parse((await env.LISTS.get("u:" + code)) || "null") : null;
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+    const url = new URL(req.url);
+    if (url.pathname === "/list" && req.method === "POST") {
+      const u = { code: rand(16), topic: "forum-" + rand(16), films: [], track: [], sent: [] };
+      await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+      return json(pub(u));
+    }
+    const u = await getUser(env, url.searchParams.get("code"));
+    if (!u) return json({ error: "onbekende code" }, 404);
+    if (url.pathname === "/list" && req.method === "GET") return json(pub(u));
+    if (url.pathname === "/list" && req.method === "PUT") {
+      const b = await req.json().catch(() => ({}));
+      if (Array.isArray(b.films)) u.films = b.films.slice(0, 500).map((x) => String(x).slice(0, 200));
+      if (Array.isArray(b.track)) {
+        const old = Object.fromEntries(u.track.map((t) => [t.path + t.d + t.t, t]));
+        u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
+      }
+      await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+      return json(pub(u));
+    }
+    if (url.pathname === "/test" && req.method === "POST") {
+      await notify(u.topic, "Forum: filmagenda", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
+      return json({ ok: true });
+    }
+    return json({ error: "niet gevonden" }, 404);
+  },
+
+  async scheduled(evt, env, ctx) {
+    ctx.waitUntil(evt.cron === "*/5 * * * *" ? tracker(env) : listAlerts(env));
+  },
+};
+
+async function users(env) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await env.LISTS.list({ prefix: "u:", cursor });
+    for (const k of page.keys) out.push(JSON.parse((await env.LISTS.get(k.name)) || "null"));
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return out.filter(Boolean);
+}
+
+// Hourly: compare the scraped agenda with each list; each event is sent once (kept in u.sent).
+async function listAlerts(env) {
+  const data = await (await fetch(SITE + "films.json?" + Date.now())).json();
+  const now = nowAms(), byTitle = {};
+  for (const s of data.shows) if (stamp(s.d, s.t || "23:59") > now) (byTitle[s.title] ||= []).push(s);
+  for (const u of await users(env)) {
+    const sent = new Set(u.sent), msgs = [];
+    for (const title of u.films) {
+      const shows = byTitle[title] || [], real = shows.filter((s) => s.t);
+      const fin = real.find((s) => /laatste voorstelling/i.test(s.tag));
+      if (fin) msgs.push([`final|${title}|${fin.d} ${fin.t}`, `Laatste voorstelling: ${title}`, `${fin.d} om ${fin.t}${fin.zaal ? ", " + fin.zaal : ""}`, fin.tk]);
+      for (const s of real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)))
+        msgs.push([`last|${title}|${s.d} ${s.t}`, `Laatste kaarten: ${title}`, `${s.d} om ${s.t}`, s.tk]);
+      if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, SITE]);
+    }
+    const fresh = msgs.filter(([k]) => !sent.has(k));
+    for (const [k, title, msg, click] of fresh) { await notify(u.topic, title, msg, click || SITE); sent.add(k); }
+    if (fresh.length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
+  }
+}
+
+// Every 5 minutes: for tracked sold-out screenings, check the film page; a row with a ticket link means tickets are back.
+function availability(html) {
+  const out = {};
+  for (const day of html.split(/class="calendar-day\b/).slice(1)) {
+    const m = /date-title">\s*\S+\s+(\d{1,2})\s+([a-z]+)/i.exec(day);
+    if (!m || !MONTHS.includes(m[2].toLowerCase())) continue;
+    const dm = `${+m[1]}-${MONTHS.indexOf(m[2].toLowerCase()) + 1}`;
+    for (const row of day.split(/class="ticket-row\b/).slice(1)) {
+      const t = /(\d{1,2}:\d{2})\s*<span[^>]*>\s*-/.exec(row) || /(\d{1,2}:\d{2})\s*-/.exec(row);
+      if (t) out[`${dm} ${t[1].padStart(5, "0")}`] = /tickets\.forum\.nl\/mtTicket\/performance/.test(row);
+    }
+  }
+  return out;
+}
+
+async function tracker(env) {
+  const now = nowAms(), all = await users(env), pages = {};
+  for (const u of all) {
+    const live = u.track.filter((t) => stamp(t.d, t.t) > now);
+    let changed = live.length !== u.track.length;
+    u.track = live;
+    for (const t of live) {
+      pages[t.path] ||= fetch(FORUM + t.path, { headers: UA }).then((r) => (r.ok ? r.text() : "")).then(availability).catch(() => ({}));
+      const [dd, mm] = t.d.split("-");
+      const avail = (await pages[t.path])[`${+dd}-${+mm} ${t.t}`];
+      if (avail === undefined || avail === t.avail) continue;
+      t.avail = avail; changed = true;
+      if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn!`, FORUM + t.path);
+    }
+    if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+  }
+}

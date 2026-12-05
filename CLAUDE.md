@@ -11,6 +11,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `scrape.py`: haalt de agenda op (`/nl/agenda?categorie=film&p=N`) en per film één keer de filmpagina plus Letterboxd. Schrijft `films.json`.
 - `info.json`: cache met filminfo per pad, zodat een nachtelijke run alleen nieuwe films ophaalt. Verwijder het bestand om alles opnieuw op te halen (duurt ~9 min).
 - `debug/`: ruwe HTML van agendapagina 1 en een filmpagina, opgeslagen door de scraper. Gebruik deze bestanden als Forum de opmaak verandert.
+- `worker/worker.js` + `wrangler.toml` + `.github/workflows/worker.yml`: Cloudflare Worker (KV `forum-films-lists`) voor Mijn lijst-sync, ntfy-meldingen en de uitverkocht-tracker. Deploy via de workflow met secrets `CLOUDFLARE_API_TOKEN` en `CLOUDFLARE_ACCOUNT_ID`; de workflow maakt de KV-opslag aan als die er niet is en schrijft het Worker-adres naar `api.json` (de site toont het 🔔-paneel alleen als `api.json` bestaat).
 - `.github/workflows/scrape.yml`: draait 4x per dag (04:17, 10:17, 16:17, 22:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
 
 ## Datavorm (`films.json`)
@@ -42,15 +43,19 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
+## Meldingen (Worker)
+- Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV-sleutel `u:<code>` = {code, topic, films, track, sent}. Endpoints: POST /list (nieuw), GET/PUT /list?code=, POST /test?code=.
+- Cron `7 * * * *`: leest films.json van de site en stuurt per film op de lijst eenmalig (sleutels in `sent`): laatste voorstelling, laatste kaarten, speeltijden bekend voor een première.
+- Cron `*/5 * * * *`: tracker. Haalt de filmpagina op voor gevolgde voorstellingen (`availability()`: rij met een tickets.forum.nl/mtTicket/performance-link = beschikbaar) en meldt de overgang uitverkocht → beschikbaar. Verlopen voorstellingen worden opgeruimd.
+- Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
+- `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
+
 ## Testen
 - `python scrape.py --selftest` test de parsers op ingekorte echte HTML (geen internet nodig). Draai dit na elke wijziging aan de scraper; de workflow draait het ook.
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
-- Pushmeldingen voor Mijn lijst (ook als de site dicht is): lijst moet dan server-side staan. Plan: Cloudflare Worker + KV (gratis) bewaart per bezoeker een geheime code met lijst + ntfy-topic; na elke scrape vergelijkt de Worker films.json en stuurt ntfy-berichten (laatste voorstelling, nieuwe tijden voor een première, laatste kaarten). De code synchroniseert meteen de lijst tussen apparaten.
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
-- Uitverkocht-tracker: voorstellingen volgen en een melding sturen (Telegram/ntfy) als er weer tickets zijn. GitHub Actions is daarvoor traag (cron minimaal 5 min en vaak later); overweeg een aparte workflow of een kleine server.
-- Letterboxd: matchen op regisseur zou foute treffers nog verder uitsluiten.
 - Actions-versies bijwerken: GitHub waarschuwt dat Node 20 wordt uitgefaseerd.
 - De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.

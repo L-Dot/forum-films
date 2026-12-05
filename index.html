@@ -39,7 +39,14 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px}#daybar:empty{display:none}
-#fbox{margin-top:12px}
+#fbox,#nbox{margin-top:12px}#nbox{margin-left:8px;display:inline-block;vertical-align:top}#nbox[open]{display:block;margin-left:0}
+#nbox>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #6f86d8;border-radius:22px;cursor:pointer;list-style:none;font-weight:600}
+#nbox>summary::-webkit-details-marker{display:none}
+#npanel{margin-top:10px;max-width:62ch;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
+#npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+#npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
+#npanel button.ghost{background:#fff;color:#1b3a9e}#npanel input{min-height:40px;padding:6px 10px;border:1px solid #b9c3e6;border-radius:8px;font-size:16px;width:12em}
+#npanel .msg{color:#1f45c9;font-weight:600}
 #fbox>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #6f86d8;border-radius:22px;cursor:pointer;list-style:none;font-weight:600}
 #fbox>summary::-webkit-details-marker{display:none}
 #fbox>summary::after{content:"▾"}#fbox[open]>summary::after{content:"▴"}
@@ -63,6 +70,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   </div>
   <div id="daybar"></div>
   <details id="fbox"><summary id="fsum">Filters</summary><div id="chips"></div></details>
+  <details id="nbox" hidden><summary>🔔 Meldingen</summary><div id="npanel"></div></details>
 </div></header>
 
 <style>
@@ -88,6 +96,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .star{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;cursor:pointer;padding:0 8px 0 0;min-width:36px;min-height:36px;vertical-align:-2px}
 .alerts{background:var(--tint);border-radius:10px;padding:12px 14px;margin:0 0 14px}.alerts h2{margin:0 0 6px;font-size:22px}
 .alerts ul{margin:0;padding:0;list-style:none}.alerts li{padding:4px 0}.alerts button{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-align:left}
+.trk{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:2px 10px;font:600 13px Barlow,sans-serif;cursor:pointer;opacity:1!important;min-height:28px}
+.trk[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+#list li.sold>.trkw{opacity:1}
 .zl{color:var(--mut);font-size:14px;margin-right:8px;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--acc)}.lbr small{color:var(--mut);font-weight:400}
 .who{margin:0;font-weight:600}
@@ -156,7 +167,15 @@ const today=new Date(),on=new Set();
 let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
 // "Mijn lijst": film titles saved in this browser only (per visitor, per device).
 let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getItem('mijnlijst')||'[]'))}catch(e){}
-const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){}};
+const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
+// Notifications (Cloudflare Worker from api.json): a random code per visitor syncs the list and the sold-out tracker; pushes go via ntfy.
+let API=null,acct=null,track=[],nmsg='';
+try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]')}catch(e){}
+const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track))}catch(e){}};
+const call=(m,path,body)=>fetch(API+path+(acct?.code?'?code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)})
+  .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
+let syncT;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}),500)};
+const tkey=x=>x.path+'|'+x.d+'|'+x.t;
 const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
 function start(data){
@@ -212,7 +231,7 @@ function render(){
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       <span class="t"><button class="star" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'★':'☆'}</button>${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>(x.t||x.pre)+(x.zaal?` (${x.zaal})`:'')).map(esc).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
-    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span>${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
+    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span class="trkw">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${API&&isSold(x)&&x.t?`<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${track.some(t=>tkey(t)===tkey(x))}">🔔 ${track.some(t=>tkey(t)===tkey(x))?'Gevolgd':'Volg'}</button>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ☆ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts());
   $('mine').textContent=`★ Mijn lijst${mine.size?` (${mine.size})`:''}`;
@@ -226,6 +245,16 @@ function alerts(){
   const out=films.filter(f=>mine.has(f.title)).flatMap(f=>{const fin=f.shows.find(isFinal),last=f.shows.find(isLast);
     return fin?[[f,`laatste voorstelling ${fmtD(fin.date)} ${fin.t}`]]:last?[[f,`laatste kaarten voor ${fmtD(last.date)} ${last.t}`]]:[]});
   return out.length?`<div class="alerts" role="status"><h2>Let op</h2><ul>${out.map(([f,m])=>`<li><button data-go="${esc(f.title)}">${esc(f.title)}</button>: ${esc(m)}</li>`).join('')}</ul></div>`:'';
+}
+
+function drawNotif(){
+  const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
+  p.innerHTML=!acct?`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (🔔 Volg).</p>
+      <p><button data-act="on">Meldingen aanzetten</button></p><p>Al ingesteld op een ander apparaat? Vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`
+    :`${m}<p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op dit onderwerp: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button><br>of open <a href="https://ntfy.sh/${esc(acct.topic||'')}" target="_blank" rel="noopener">ntfy.sh/${esc(acct.topic||'')}</a> op je telefoon.</p>
+      <p>3. <button data-act="test">Stuur testmelding</button></p>
+      <p>Je lijst (${mine.size} films) en ${track.length} gevolgde voorstelling${track.length===1?'':'en'} worden bewaard onder code <code>${esc(acct.code)}</code>. Vul die code in op een ander apparaat om dezelfde lijst te krijgen.</p>
+      <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p>`;
 }
 
 function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
@@ -252,6 +281,21 @@ list.addEventListener('click',e=>{const st=e.target.closest('.star'),go=e.target
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go){sel=go.dataset.go;render();list.querySelector('details[open]')?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
+list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
+  if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';$('nbox').open=true;drawNotif();$('nbox').scrollIntoView({behavior:'smooth'});return}
+  const k=b.dataset.trk,i=track.findIndex(t=>tkey(t)===k);
+  if(i>=0)track.splice(i,1);else{const x=films.flatMap(f=>f.shows).find(s=>tkey(s)===k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
+  saveN();sync();render()});
+$('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
+  try{
+    if(a==='on'){acct=null;const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track});nmsg='Meldingen staan aan. Volg nu stap 1 en 2.'}
+    if(a==='link'){const c=$('ncode').value.trim().toLowerCase();acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;
+      r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();render();nmsg='Gekoppeld. Je lijst is samengevoegd.'}
+    if(a==='test'){await call('POST','/test');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
+    if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
+    if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
+  }catch(err){if(a==='link'||a==='on')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
+  drawNotif()});
 list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
@@ -268,6 +312,10 @@ $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);dra
 $('q').addEventListener('input',render);
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';
+fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbox').hidden=false;
+  const now=Date.now();track=track.filter(t=>{const [d,m,y]=t.d.split('-').map(Number),[hh,mi]=t.t.split(':').map(Number);return new Date(y,m-1,d,hh,mi)>now});
+  drawNotif();if(films.length)render();
+  if(acct?.code)call('GET','/list').then(r=>{acct.topic=r.topic;r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();drawNotif();if(films.length)render()}).catch(()=>{})}).catch(()=>{});
 fetch('films.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start)
   .catch(e=>{list.innerHTML=`<p class="empty">Kon films.json niet laden (${esc(e.message)}).</p>`});
 }

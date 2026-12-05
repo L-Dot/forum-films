@@ -1,0 +1,11 @@
+name = "forum-films"
+main = "worker/worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+# every 5 min: sold-out tracker; hourly at :07: alerts for "Mijn lijst"
+crons = ["*/5 * * * *", "7 * * * *"]
+
+[[kv_namespaces]]
+binding = "LISTS"
+id = "__KV_ID__"  # filled in by .github/workflows/worker.yml

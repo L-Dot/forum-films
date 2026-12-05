@@ -279,6 +279,9 @@ def main():
             print("ticket debug:", e)
     x = [s for s in shows if s["t"]][len(shows) // 3]  # fresh copy of a film page with upcoming screenings, for debugging the layout
     (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{x['path']}?date={x['d']}"))
+    sold = next((s for s in shows if s["st"] == "Uitverkocht"), None)  # the Worker's ticket tracker reads this layout
+    if sold:
+        (DEBUG / "film-page-soldout.html").write_text(get(f"{BASE}/nl/agenda/{sold['path']}"))
     add_halls(shows)
     try:
         series, specials = load_series()
