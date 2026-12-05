@@ -115,7 +115,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list.days{background:none;border:0;padding:0}
 .dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list.days .dhead{background:none!important;border:0!important;padding:0 4px!important;margin:26px 0 8px!important;color:var(--ink)!important;font:700 26px/1.1 "Barlow Condensed",sans-serif!important;text-transform:capitalize;letter-spacing:0}
-#list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child{border-bottom:0}
+#list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child,.dayblk details:last-child{border-bottom:0}#list summary .pst{width:36px;height:48px}#list summary .t{font-size:20px;font-weight:600}
 #list.days .alerts{background:var(--bg)}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 :root{interpolate-size:allow-keywords}
@@ -135,7 +135,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
-@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:62px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#list .n{width:auto;font-size:20px}#list .n small{display:inline-block;max-width:4.5em;white-space:normal;line-height:1.1;font-size:13px}#upd{white-space:normal}header .in>p{display:none}}
+@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:56px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#list .n{width:auto;font-size:20px}#list .n small{display:inline-block;max-width:4.5em;white-space:normal;line-height:1.1;font-size:13px}#upd{white-space:normal}header .in>p{display:none}}
 .meta{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
@@ -167,7 +167,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #totop[hidden]{display:none}#totop:hover{background:#1f45c9}
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
-.srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px 40px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:700 20px/1.1 "Barlow Condensed",sans-serif;text-align:left;cursor:pointer}
 .stitle:hover{color:var(--acc)}
@@ -178,7 +178,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dhead{padding:7px 10px;margin:22px 0 2px!important;border-radius:6px;background:var(--tint);border-left:4px solid var(--acc);color:var(--ink);font:700 17px Barlow,sans-serif!important;letter-spacing:.01em}
 .stk{text-align:right}.stk a.tkt{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .gcal,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
-@media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px 30px 36px;gap:6px 8px}.srow .dt{grid-area:1/1}.srow .pst{grid-area:1/2}.srow .tm{grid-column:3/-1;grid-row:1}
+@media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px 30px;gap:6px 8px}.srow .dt{grid-area:1/1}.srow .pst{grid-area:1/2}.srow .tm{grid-column:3/-1;grid-row:1}
   .smid{grid-column:3/4;grid-row:2;display:flex;flex-wrap:wrap}.stk{grid-column:1/3;grid-row:2;text-align:left}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.smid{min-width:0}.smid .zl{white-space:normal}}
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
@@ -347,9 +347,9 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
-  document.querySelector('.seg').hidden=mode==='shows';list.classList.toggle('days',mode==='shows');
-  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
-  list.innerHTML=shown.length?shown.map(f=>{
+  document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
+  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',tabs());slideTabs();$('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
+  list.innerHTML=shown.length?`<h3 class="dhead">${{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
@@ -358,9 +358,9 @@ function render(){
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
-    </summary><div class="body">${infoHTML(f)}<ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b>${bits(x)}</li>`}).join('')}</ol></div></details>`}).join('')
+    </summary><div class="body">${infoHTML(f)}<ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b>${bits(x)}</li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
-  list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
+  list.insertAdjacentHTML('afterbegin',tabs());slideTabs();
   $('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;
   list.insertAdjacentHTML('beforeend',`<p class="note">Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();
@@ -387,8 +387,7 @@ function renderShows(q){
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       <span class="tm"><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button></span>
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
-      <span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span>
-      <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button></div>`}
+      <span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></div>`}
   list.innerHTML=out?out+'</section>':'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
   list.insertAdjacentHTML('beforeend','<p class="note">Bron: de filmagenda van Forum Groningen.</p>');
 }
@@ -563,10 +562,16 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day
   softRender()});
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
-list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===mode)return;mode=b.dataset.view;
-  const y=b.getBoundingClientRect().top;render();const nb=list.querySelector('.vtabs');if(nb)scrollBy(0,nb.getBoundingClientRect().top-y);
+function setMode(m){if(m===mode)return;const y=list.querySelector('.vtabs')?.getBoundingClientRect().top;mode=m;render();
+  const nb=list.querySelector('.vtabs');if(nb&&y!=null)scrollBy(0,nb.getBoundingClientRect().top-y);
   // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
-  if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.srow.hl')))});
+  if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.srow.hl')))}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setMode(b.dataset.view)});
+// swipe left = Films, right = Voorstellingen; only clearly horizontal swipes, so scrolling stays untouched
+let sx=null,sy=0;
+list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});
+list.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))setMode(dx<0?'films':'shows')},{passive:true});
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))});
 list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.target.closest('button,a'))return;
   sel=sel===r.dataset.film?null:r.dataset.film;const f=sel&&films.find(x=>x.title===sel);if(f){const s=f.shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}render()});

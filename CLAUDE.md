@@ -79,6 +79,12 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 
+## Indeling tabbladen (dec 2026)
+- Beide tabbladen hebben dezelfde opbouw: schuif op de pagina, kop (`.dhead`), lijst in panelen (`.dayblk`). Voorstellingen: één paneel per dag; Films: één paneel met kop "Films A–Z" / "op eerstvolgende voorstelling" / "op Letterboxd-score". `#list` heeft altijd class `days`. Poster in beide 36×48, titel 20px.
+- Hartjes alleen in Films (niet in Voorstellingen).
+- Let op-blok staat UIT op verzoek ("moet er even uit"): `alerts()` bestaat nog maar wordt niet meer aangeroepen in `render()`.
+- Swipen over de lijst wisselt van tabblad (links = Films, rechts = Voorstellingen; >70px en duidelijk horizontaal). Tabknoppen en swipe gaan via `setMode(m)`.
+
 ## App en agenda-abonnement
 - PWA: `manifest.webmanifest`, `sw.js` (network-first, laatste kopie offline), `icon-192/512.png`, `apple-touch-icon.png`. Iconen gemaakt met PIL (Inter Display Black, "F+" op #1f45c9).
 - Agenda-abonnement: Worker `GET /cal/<token>.ics` (iCalendar van `u.sel`; eindtijd/zaal/ticketlink uit films.json, na middernacht = volgende dag). Token `u.cal` is apart van de lijstcode (die geeft schrijfrechten) en wordt bij `GET /list` aangemaakt; KV `c:<token>` → code. Selectiepaneel toont Google Agenda (`calendar.google.com/calendar/render?cid=webcal://…`), webcal-link (iPhone/Mac) en Kopieer link; alleen met Meldingen aan.
