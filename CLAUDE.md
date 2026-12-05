@@ -36,6 +36,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
 - Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
+- Uitklappen: `.body` met fade/slide en `::details-content`-hoogteovergang (interpolate-size, waar ondersteund); na een klik op een film scrollt de pagina die film in beeld (alleen bij een echte klik, niet bij hertekenen).
 - Filmrij (compact): poster links | bij dagfilter de tijden (start groot, eind klein en iets omhoog) | titel met genre/data/score eronder | labels rechts, verticaal gecentreerd | aantal | hartje voor Mijn lijst. Op mobiel gaan de labels onder de titel.
 - "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
@@ -53,6 +54,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Cron `7 * * * *`: leest films.json van de site en stuurt per film op de lijst eenmalig (sleutels in `sent`): laatste voorstelling, laatste kaarten, speeltijden bekend voor een première.
 - Cron `*/5 * * * *`: tracker. Haalt de filmpagina op voor gevolgde voorstellingen (`availability()`: rij met een tickets.forum.nl/mtTicket/performance-link = beschikbaar) en meldt de overgang uitverkocht → beschikbaar. Verlopen voorstellingen worden opgeruimd.
 - Opt-in (`prefs` per bezoeker, vinkjes onder "Ook melden"): `newFilms` = gebundeld bericht met nieuwe titels, `newSeries` = één bericht per nieuwe reeks. Vergelijking tegen KV-sleutel `state:seen` (alle ooit geziene titels/reeksen, groeit alleen); de eerste run legt alleen een nulmeting vast.
+- POST /check?code=: draait beide controles direct voor één bezoeker (stuurt nieuwe meldingen meteen) en geeft terug wat er speelt, incl. tracker-status per voorstelling ("Forum niet bereikbaar" = Cloudflare wordt geblokkeerd). Knop "Controleer nu" in het paneel.
+- "Speeltijden bekend" geldt alleen voor films die nog een première-item hebben; gewone extra voorstellingen geven geen melding.
 - Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 

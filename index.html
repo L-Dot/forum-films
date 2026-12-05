@@ -49,7 +49,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #npanel p,#npanel li,#npanel h3{color:#111522}#npanel a{color:#1f45c9;font-weight:600}#npanel h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
 #npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
-#npanel input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;margin:6px 8px 6px 0;accent-color:#1b3a9e}#npanel label{cursor:pointer}
+#npanel input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#1b3a9e}#npanel label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 #npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
 #npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 #npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
@@ -84,7 +84,11 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
-#list details{border-bottom:1px solid var(--line)}
+#list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
+:root{interpolate-size:allow-keywords}
+#list details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
+#list details[open]::details-content{height:auto}
+#list details[open]>.body{animation:fold .3s ease-out}@keyframes fold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 14px;padding:8px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft)}
@@ -110,8 +114,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.alerts{background:var(--tint);border-radius:10px;padding:12px 14px;margin:0 0 14px}.alerts h2{margin:0 0 6px;font-size:22px}
-.alerts ul{margin:0;padding:0;list-style:none}.alerts li{padding:4px 0}.alerts button{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-align:left}
+.alerts{border:1px solid var(--line);border-left:4px solid var(--hot);background:var(--soft);border-radius:10px;padding:10px 14px 4px;margin:0 0 14px}
+.alerts h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:20px}.alerts h2 small{font:400 13px Barlow,sans-serif;color:var(--mut)}
+.alerts ul{margin:0;padding:0;list-style:none}.alerts li+li{border-top:1px solid var(--line)}
+.alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts small{color:var(--mut);margin-left:auto;white-space:nowrap}
 .trk{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:2px 10px;font:600 13px Barlow,sans-serif;cursor:pointer;opacity:1!important;min-height:28px}
 .trk[aria-pressed=true]{background:var(--acc);color:var(--bg)}
 #list li.sold>.trkw{opacity:1}
@@ -261,7 +268,7 @@ function render(){
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
-    </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span class="trkw">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${API&&isSold(x)&&x.t?`<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${track.some(t=>tkey(t)===tkey(x))}">🔔 ${track.some(t=>tkey(t)===tkey(x))?'Gevolgd':'Volg'}</button>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
+    </summary><div class="body">${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span class="trkw">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${API&&isSold(x)&&x.t?`<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${track.some(t=>tkey(t)===tkey(x))}">🔔 ${track.some(t=>tkey(t)===tkey(x))?'Gevolgd':'Volg'}</button>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></div></details>`}).join('')
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts());
   $('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;
@@ -272,11 +279,13 @@ function render(){
 
 // Heads-up for films on my list: last screening or last tickets.
 function alerts(){
-  const out=films.filter(f=>mine.has(f.title)).flatMap(f=>{const fin=f.shows.find(isFinal),last=f.shows.find(isLast);
-    return fin?[[f,`laatste voorstelling ${fmtD(fin.date)} ${fin.t}`]]:last?[[f,`laatste kaarten voor ${fmtD(last.date)} ${last.t}`]]:[]});
-  return out.length?`<div class="alerts" role="status"><h2>Let op</h2><ul>${out.map(([f,m])=>`<li><button data-go="${esc(f.title)}">${esc(f.title)}</button>: ${esc(m)}</li>`).join('')}</ul></div>`:'';
+  const out=films.filter(f=>mine.has(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b pr',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
+  return out.length?`<section class="alerts" aria-label="Let op"><h2><span aria-hidden="true">🔔</span>Let op<small>films op je lijst</small></h2><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><small>${fmtD(s.date)} ${esc(s.t)}${s.zaal?' · '+esc(s.zaal):''}</small></button></li>`).join('')}</ul></section>`:'';
 }
 
+let checkRes=null;
+const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(x.msg)} · ${x.fresh?'net verstuurd':'eerder al verstuurd'}</small></span></li>`).join('')||'<li><span>Geen meldingen voor je lijst op dit moment.</span></li>'}
+  ${checkRes.track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(t.d)} ${esc(t.t)} · ${esc(t.state)}</small></span></li>`).join('')}</ul>`;
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'',link=location.origin+location.pathname+'?koppel='+(acct?.code||'');
   if(!acct){p.innerHTML=`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (🔔 Volg).</p>
@@ -286,10 +295,12 @@ function drawNotif(){
   p.innerHTML=`${m}<h3>Gevolgde voorstellingen (${track.length})</h3>
     ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}
     <h3>Mijn lijst (${mine.size})</h3>
-    ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Je krijgt een melding bij een laatste voorstelling, laatste kaarten of nieuwe speeltijden.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
-    <h3>Ook melden</h3>
-    <p><label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}> Nieuwe films in de agenda <small>(gebundeld per update)</small></label><br>
-      <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}> Nieuwe reeksen en retrospectieven</label></p>
+    ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Voor deze films krijg je een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en, alleen bij films die nog in première moeten gaan, zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
+    <h3>Ook melden <small>(alle films, niet alleen je lijst)</small></h3>
+    <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
+    <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>
+    <h3>Testen</h3>
+    <p><button data-act="check">Controleer nu</button> <small>Kijkt meteen wat er voor jouw lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></p>${checkHTML()}
     <hr><h3>Instellingen</h3>
     <p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button></p>
     <p>3. <button data-act="test">Stuur testmelding</button></p>
@@ -346,12 +357,15 @@ $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-a
     if(a==='link')await linkCode($('ncode').value.trim().toLowerCase());
     if(a==='copylink'){await navigator.clipboard.writeText(location.origin+location.pathname+'?koppel='+acct.code);nmsg='Koppellink gekopieerd. Open hem op je andere apparaat.'}
     if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
+    if(a==='check'){nmsg='Bezig met controleren…';drawNotif();checkRes=await call('POST','/check');nmsg='Controle klaar.'}
     if(a==='test'){await call('POST','/test');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
   drawNotif()});
+let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
 list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
+  if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),80)}
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
   place();drawCal()},true);

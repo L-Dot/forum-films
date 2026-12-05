@@ -49,6 +49,11 @@ export default {
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));
     }
+    if (url.pathname === "/check" && req.method === "POST") {
+      const { byTitle } = await agenda();
+      const list = await sendList(env, u, byTitle), track = await trackUser(env, u, {}, nowAms());
+      return json({ list, track });
+    }
     if (url.pathname === "/test" && req.method === "POST") {
       await notify(u.topic, "Forum: filmagenda", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
       return json({ ok: true });
@@ -72,11 +77,44 @@ async function users(env) {
   return out.filter(Boolean);
 }
 
-// Hourly: compare the scraped agenda with each list; each event is sent once (kept in u.sent).
-async function listAlerts(env) {
+// Upcoming screenings from the published site data, grouped by film title.
+async function agenda() {
   const data = await (await fetch(SITE + "films.json?" + Date.now())).json();
   const now = nowAms(), byTitle = {};
   for (const s of data.shows) if (stamp(s.d, s.t || "23:59") > now) (byTitle[s.title] ||= []).push(s);
+  return { data, byTitle };
+}
+
+// Events for films on one visitor's list: [key, title, message, click]. Keys make each event go out once.
+function listEvents(u, byTitle) {
+  const msgs = [];
+  for (const title of u.films) {
+    const shows = byTitle[title] || [], real = shows.filter((s) => s.t);
+    const fin = real.find((s) => /laatste voorstelling/i.test(s.tag));
+    if (fin) msgs.push([`final|${title}|${fin.d} ${fin.t}`, `Laatste voorstelling: ${title}`, `${fin.d} om ${fin.t}${fin.zaal ? ", " + fin.zaal : ""}`, fin.tk]);
+    for (const s of real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)))
+      msgs.push([`last|${title}|${s.d} ${s.t}`, `Laatste kaarten: ${title}`, `${s.d} om ${s.t}`, s.tk]);
+    // only for films that are still awaiting their première: the moment real times appear
+    if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, SITE]);
+  }
+  return msgs;
+}
+
+// Send the events not sent before; returns every current event with whether it went out now.
+async function sendList(env, u, byTitle) {
+  const sent = new Set(u.sent), out = [];
+  for (const [k, title, msg, click] of listEvents(u, byTitle)) {
+    const fresh = !sent.has(k);
+    if (fresh) { await notify(u.topic, title, msg, click || SITE); sent.add(k); }
+    out.push({ title, msg, fresh });
+  }
+  if (out.some((x) => x.fresh)) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
+  return out;
+}
+
+// Hourly: list events per visitor, plus opt-in alerts for new films and new series.
+async function listAlerts(env) {
+  const { data, byTitle } = await agenda();
   // New films and series: compare with everything seen before (only grows, so a film that drops out and returns is not "new").
   const seen = JSON.parse((await env.LISTS.get("state:seen")) || "null");
   const titles = Object.keys(byTitle), series = (data.series || []).map((x) => x.name);
@@ -90,18 +128,7 @@ async function listAlerts(env) {
       await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
         newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), SITE);
     if (u.prefs?.newSeries) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE);
-    const sent = new Set(u.sent), msgs = [];
-    for (const title of u.films) {
-      const shows = byTitle[title] || [], real = shows.filter((s) => s.t);
-      const fin = real.find((s) => /laatste voorstelling/i.test(s.tag));
-      if (fin) msgs.push([`final|${title}|${fin.d} ${fin.t}`, `Laatste voorstelling: ${title}`, `${fin.d} om ${fin.t}${fin.zaal ? ", " + fin.zaal : ""}`, fin.tk]);
-      for (const s of real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)))
-        msgs.push([`last|${title}|${s.d} ${s.t}`, `Laatste kaarten: ${title}`, `${s.d} om ${s.t}`, s.tk]);
-      if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, SITE]);
-    }
-    const fresh = msgs.filter(([k]) => !sent.has(k));
-    for (const [k, title, msg, click] of fresh) { await notify(u.topic, title, msg, click || SITE); sent.add(k); }
-    if (fresh.length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
+    await sendList(env, u, byTitle);
   }
 }
 
@@ -120,20 +147,24 @@ function availability(html) {
   return out;
 }
 
-async function tracker(env) {
-  const now = nowAms(), all = await users(env), pages = {};
-  for (const u of all) {
-    const live = u.track.filter((t) => stamp(t.d, t.t) > now);
-    let changed = live.length !== u.track.length;
-    u.track = live;
-    for (const t of live) {
-      pages[t.path] ||= fetch(FORUM + t.path, { headers: UA }).then((r) => (r.ok ? r.text() : "")).then(availability).catch(() => ({}));
-      const [dd, mm] = t.d.split("-");
-      const avail = (await pages[t.path])[`${+dd}-${+mm} ${t.t}`];
-      if (avail === undefined || avail === t.avail) continue;
-      t.avail = avail; changed = true;
-      if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn!`, FORUM + t.path);
-    }
-    if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+// One visitor's followed screenings: drop past ones, notify on sold out -> available. pages caches one fetch per film page.
+async function trackUser(env, u, pages, now) {
+  const live = u.track.filter((t) => stamp(t.d, t.t) > now), out = [];
+  let changed = live.length !== u.track.length;
+  u.track = live;
+  for (const t of live) {
+    pages[t.path] ||= fetch(FORUM + t.path, { headers: UA }).then(async (r) => ({ ok: r.ok, map: r.ok ? availability(await r.text()) : {} })).catch(() => ({ ok: false, map: {} }));
+    const page = await pages[t.path], [dd, mm] = t.d.split("-"), avail = page.map[`${+dd}-${+mm} ${t.t}`];
+    out.push({ title: t.title, d: t.d, t: t.t, state: !page.ok ? "Forum niet bereikbaar" : avail === undefined ? "niet gevonden op de filmpagina" : avail ? "tickets beschikbaar" : "uitverkocht" });
+    if (avail === undefined || avail === t.avail) continue;
+    t.avail = avail; changed = true;
+    if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn!`, FORUM + t.path);
   }
+  if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+  return out;
+}
+
+async function tracker(env) {
+  const now = nowAms(), pages = {};
+  for (const u of await users(env)) await trackUser(env, u, pages, now);
 }
