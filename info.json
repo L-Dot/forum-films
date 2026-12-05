@@ -1475,5 +1475,346 @@
    "rating": 3.54,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/2/5/0/4/7/1025047-the-phoenician-scheme-0-600-0-900-crop.jpg?v=606059b69f"
   }
+ },
+ "film/victorian-psycho": {
+  "url": "https://forum.nl/nl/agenda/film/victorian-psycho",
+  "desc": "Zachary Wigon ( Sanctuary ) regisseert de boekverfilming van de gelijknamige bestseller geschreven door Virginia Feito, Victorian Psycho.",
+  "img": "https://static.forum.nl/cache/victorian-psycho.28327/victorian-psycho-s1920x1080.jpg",
+  "dir": "Zachary Wigon",
+  "year": 2026,
+  "min": 91,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/victorian-psycho/",
+   "rating": 2.93,
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/ib/lf/xo/vv/VictorianPsycho_2000x3000-0-600-0-900-crop.jpg?v=22d85ce827"
+  },
+  "lbv": 2
+ },
+ "film/violette": {
+  "url": "https://forum.nl/nl/agenda/film/violette",
+  "desc": "In Violette verfilmt Amélie-regisseur Jean-Pierre Jeunet de bestseller Changer l’eau des fleurs van Valérie Perrin, die wereldwijd ruim drie miljoen keer verkocht werd.",
+  "img": "https://static.forum.nl/cache/violette.29372/violette-s1920x1080.jpg",
+  "dir": "Jean-Pierre Jeunet",
+  "year": 2026,
+  "min": 138,
+  "land": "Frankrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/violette-2026/",
+   "rating": 3.43,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/1/9/9/6/1301996-violette-2026-0-600-0-900-crop.jpg?v=fa464a02f1"
+  },
+  "lbv": 2
+ },
+ "film/the-diary-of-a-chambermaid": {
+  "url": "https://forum.nl/nl/agenda/film/the-diary-of-a-chambermaid",
+  "desc": "Een jonge Roemeense vrouw werkt voor een Frans gezin en sluit zich aan bij een theatergezelschap dat een bewerking maakt van Het dagboek van een kamermeisje van Octave Mirbeau.",
+  "img": "https://static.forum.nl/cache/the-diary-of-a-chambermaid.28942/the-diary-of-a-chambermaid-s1920x1080.jpg",
+  "dir": "Radu Jude",
+  "year": 2026,
+  "min": 94,
+  "land": "Frankrijk, Roemenië",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-diary-of-a-chambermaid-2026/",
+   "rating": 3.69,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/4/9/9/2/4/1349924-the-diary-of-a-chambermaid-2026-0-600-0-900-crop.jpg?v=d72580befb"
+  },
+  "lbv": 2
+ },
+ "film/the-debut": {
+  "url": "https://forum.nl/nl/agenda/film/the-debut",
+  "desc": "Komisch muzikaal drama, geregisseerd door Jesse Eisenberg ( The Social Network ). Wat gebeurt er als een onopvallende huisvrouw (Julianne Moore) zich aan het amateurtoneel waagt?",
+  "img": "https://static.forum.nl/cache/the-debut.28451/the-debut-s1920x1080.jpg",
+  "dir": "Jesse Eisenberg",
+  "year": 2026,
+  "min": null,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-debut-2026/",
+   "rating": 4.06,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/4/9/7/1275497-the-debut-2026-0-600-0-900-crop.jpg?v=76be53a57f"
+  },
+  "lbv": 2
+ },
+ "film/classics-la-la-land-10th-anniversary": {
+  "url": "https://forum.nl/nl/agenda/film/classics-la-la-land-10th-anniversary",
+  "desc": "Tien jaar geleden veroverden Mia en Sebastian onze harten. Een pianist en een actrice in de city of stars: een decennium na de release is Oscarwinnaar La La Land nog steeds een feelgood-klassieker.",
+  "img": "https://static.forum.nl/cache/classics-la-la-land-10th-anniversary.29376/classics-la-la-land-10th-anniversary-s1920x1080.jpg",
+  "dir": "Damien Chazelle",
+  "year": 2016,
+  "min": 128,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/la-la-land/",
+   "rating": 4.13,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84"
+  },
+  "lbv": 2
+ },
+ "film/docs-tin-castle": {
+  "url": "https://forum.nl/nl/agenda/film/docs-tin-castle",
+  "desc": "In een uithoek van het Ierse platteland wonen de O'Reillys in een vervallen woonwagen. Wanneer uitzetting dreigt, bieden ze weerstand.",
+  "img": "https://static.forum.nl/cache/docs-tin-castle.28950/docs-tin-castle-s1920x1080.jpg",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/tin-castle/",
+   "rating": 3.69,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/2/5/6/1529256-tin-castle-0-600-0-900-crop.jpg?v=ba176c3fab"
+  },
+  "lbv": 2
+ },
+ "film/mouse": {
+  "url": "https://forum.nl/nl/agenda/film/mouse",
+  "desc": "Derde speelfilm van het echtpaar Kelly O’Sullivan en Alex Thompson ( Saint Frances en Ghostlight) . Oprecht en diep menselijk portret van de complexiteit van het omgaan met verlies, ongeacht de leeftijd.",
+  "img": "https://static.forum.nl/cache/mouse.28402/mouse-s1920x1080.png",
+  "dir": "Kelly O’Sullivan",
+  "year": 2026,
+  "min": 120,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/mouse-2026/",
+   "rating": 4.04,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/2/4/2/8/8/1124288-mouse-2026-0-600-0-900-crop.jpg?v=cdf75b6edd"
+  },
+  "lbv": 2
+ },
+ "film/la-vie-dune-femme": {
+  "url": "https://forum.nl/nl/agenda/film/la-vie-dune-femme",
+  "desc": "Een genuanceerd, ontroerend en rijk gelaagd portret van een 55-jarige vrouw die probeert los te breken van het leven wat ze heeft opgebouwd. Geselecteerd voor de hoofdcompetitie in Cannes.",
+  "img": "https://static.forum.nl/cache/la-vie-dune-femme.28454/la-vie-dune-femme-s1920x1080.jpg",
+  "dir": "Charline Bourgeois-Tacquet",
+  "year": 2026,
+  "min": 98,
+  "land": "Frankrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/a-womans-life-2026/",
+   "rating": 3.23,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/4/2/3/0/0/1142300-a-womans-life-1-0-600-0-900-crop.jpg?v=238dd18bbd"
+  },
+  "lbv": 2
+ },
+ "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek": {
+  "url": "https://forum.nl/nl/agenda/film/dikkie-dik-3-dikkie-dik-krijgt-bezoek",
+  "desc": "De beroemdste oranje kater van Nederland keert terug met een nieuw avontuur! Samen met Poes Muis, oude vriendjes en de nieuwkomers Kraai en Spinnetje beleeft hij een vrolijk verhaal over vriendschap, ruzie maken én het weer goedmaken.",
+  "img": "https://static.forum.nl/cache/dikkie-dik-3-dikkie-dik-krijgt-bezoek-3.28780/dikkie-dik-3-dikkie-dik-krijgt-bezoek-3-s1920x1080.png",
+  "dir": "Joost van den Bosch",
+  "year": 2026,
+  "min": null,
+  "land": "Nederland",
+  "lb": {
+   "url": "https://letterboxd.com/film/tummy-tom-3-look-whos-visiting-tummy-tom/",
+   "rating": null,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/0/5/2/2/5/1605225-tummy-tom-3-look-whos-visiting-tummy-tom-0-600-0-900-crop.jpg?v=7ed447180b"
+  },
+  "lbv": 2
+ },
+ "everybody-to-kenmure-street": {
+  "url": "https://forum.nl/nl/agenda/everybody-to-kenmure-street",
+  "desc": "In mei 2021 komen honderden bewoners van een wijk in Glasgow in opstand als twee van hun buren door de immigratiepolitie worden opgehaald. Aanstekelijke film met videobeelden, deels gemaakt door demonstranten, afgewisseld met interviews waarin buurtgenoten en activisten terugkijken op de opstand.",
+  "img": "https://static.forum.nl/cache/everybody-to-kenmure-street.28657/everybody-to-kenmure-street-s1920x1080.jpg",
+  "dir": "Felipe Bustos Sierra",
+  "year": 2026,
+  "min": 95,
+  "land": "Verenigd Koninkrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/everybody-to-kenmure-street/",
+   "rating": 4.06,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/6/1/4/3/7/1361437-everybody-to-kenmure-street-0-600-0-900-crop.jpg?v=c8cae82e95"
+  },
+  "lbv": 2
+ },
+ "film/everybody-digs-bill-evans": {
+  "url": "https://forum.nl/nl/agenda/film/everybody-digs-bill-evans",
+  "desc": "In juni 1961 speelt jazzpianist Bill Evans in New York met zijn perfecte muzikale trio, maar na de tragische dood van zijn bassist twijfelt hij of hij muziek kan blijven maken.",
+  "img": "https://static.forum.nl/cache/everybody-digs-bill-evans.29374/everybody-digs-bill-evans-s1920x1080.jpg",
+  "dir": "Grant Gee",
+  "year": 2026,
+  "min": 103,
+  "land": "Verenigd Koninkrijk, Ierland",
+  "lb": {
+   "url": "https://letterboxd.com/film/everybody-digs-bill-evans/",
+   "rating": 3.36,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/4/9/4/7/1264947-everybody-digs-bill-evans-0-600-0-900-crop.jpg?v=0f2fe6eb36"
+  },
+  "lbv": 2
+ },
+ "film/camembert-family-quiz": {
+  "url": "https://forum.nl/nl/agenda/film/camembert-family-quiz",
+  "desc": "Scherpe Franse komedie met Kristin Scott Thomas ( The Party, Low Horses ) als elitaire matriarch. Op haar verjaardag draait alles bij de familie om een potje Triviant, maar iedere familie heeft zo haar eigen spelregels...",
+  "img": "https://static.forum.nl/cache/camembert-family-quiz.29237/camembert-family-quiz-s1920x1080.jpg",
+  "dir": "Matthieu Rumani",
+  "year": 2026,
+  "min": 92,
+  "land": "Frankrijk",
+  "lb": null,
+  "lbv": 2
+ },
+ "tristan-forever": {
+  "url": "https://forum.nl/nl/agenda/tristan-forever",
+  "desc": "Tristan da Cunha is het meest afgelegen bewoonde eiland ter wereld. De Parijse Loran Bonnardot komt al dertig jaar op het eiland en wil zich er permanent vestigen. Dat gaat niet zomaar.",
+  "img": "https://static.forum.nl/cache/tristan-forever.28705/tristan-forever-s1920x1080.jpg",
+  "dir": "Tobias Nölle",
+  "year": 2026,
+  "min": 90,
+  "land": "Zwitserland",
+  "lb": {
+   "url": "https://letterboxd.com/film/tristan-forever/",
+   "rating": 3.51,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/5/7/9/8/1485798-tristan-forever-0-600-0-900-crop.jpg?v=e4db654454"
+  },
+  "lbv": 2
+ },
+ "film/a-talent-for-murder": {
+  "url": "https://forum.nl/nl/agenda/film/a-talent-for-murder",
+  "desc": "A Talent for Murder is de eerste speelfilm van Nederlandse fotograaf en regisseur Anton Corbijn ( Control, The American, A Most Wanted Man ) in meer dan tien jaar.",
+  "img": "https://static.forum.nl/cache/a-talent-for-murder.28379/a-talent-for-murder-s1920x1080.jpg",
+  "dir": "Anton Corbijn",
+  "year": 2026,
+  "min": 106,
+  "land": "VS, Verenigd Koninkrijk, Zwitserland, Italië",
+  "lb": {
+   "url": "https://letterboxd.com/film/a-talent-for-murder-2026/",
+   "rating": 3.13,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/6/0/2/977602-a-talent-for-murder-2026-0-600-0-900-crop.jpg?v=43addda2b4"
+  },
+  "lbv": 2
+ },
+ "film/ink": {
+  "url": "https://forum.nl/nl/agenda/film/ink",
+  "desc": "De nieuwe film van regisseur Danny Boyle brengt op meeslepende wijze de bliksemsnelle opkomst in kaart van Rupert Murdochs beruchte krant The Sun , terwijl hij en hoofdredacteur Larry Lamb de blauwdruk leggen voor de Britse tabloidcultuur. Met hoofdrollen voor Guy Pearce en Jack O’Connell.",
+  "img": "https://static.forum.nl/cache/ink.28376/ink-s1920x1080.jpg",
+  "dir": "Danny Boyle",
+  "year": 2026,
+  "min": null,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/ink-2026/",
+   "rating": 3.42,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/0/7/5/9/2/1407592-ink-2026-0-600-0-900-crop.jpg?v=39004eea0a"
+  },
+  "lbv": 2
+ },
+ "to-hold-a-mountain": {
+  "url": "https://forum.nl/nl/agenda/to-hold-a-mountain",
+  "desc": "De dertienjarige Nada woont bij haar tante Gara in een klein dorp in Montenegro. Tot schrik van de bewoners moeten hun grazende schapen plaats maken voor een NAVO-oefenterrein.",
+  "img": "https://static.forum.nl/cache/to-hold-a-mountain.28446/to-hold-a-mountain-s1920x1080.jpg",
+  "dir": "Biljana Tutorov",
+  "year": 2026,
+  "min": 103,
+  "land": "Montenegro, Servië, Kroatië",
+  "lb": {
+   "url": "https://letterboxd.com/film/to-hold-a-mountain/",
+   "rating": 3.84,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/9/1/3/1464913-to-hold-a-mountain-0-600-0-900-crop.jpg?v=a690729c19"
+  },
+  "lbv": 2
+ },
+ "film/flesh-and-fuel": {
+  "url": "https://forum.nl/nl/agenda/film/flesh-and-fuel",
+  "desc": "Flesh and Fuel ( Du fioul dans les artères ) is een ontroerend en liefdevol liefdesdrama over twee mannen die onverwacht naar elkaar toe groeien. Tegen het decor van verlaten parkeerplaatsen en eindeloze snelwegen toont regisseur Pierre Le Gall hoe liefde kan ontstaan op plekken waar niemand lang blijft.",
+  "img": "https://static.forum.nl/cache/flesh-and-fuel.28847/flesh-and-fuel-s1920x1080.jpg",
+  "dir": "Pierre le Gall",
+  "year": 2026,
+  "min": 90,
+  "land": "Frankrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/flesh-fuel/",
+   "rating": 3.79,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/8/0/1/0/978010-flesh-fuel-0-600-0-900-crop.jpg?v=2b4bd81078"
+  },
+  "lbv": 2
+ },
+ "film/rose": {
+  "url": "https://forum.nl/nl/agenda/film/rose",
+  "desc": "Na de Dertigjarige Oorlog, in het Duitsland van de 17e eeuw, begint Rose als soldaat aan een nieuw even, terwijl niemand weet dat ze eigenlijk een vrouw is.",
+  "img": "https://static.forum.nl/cache/rose.29308/rose-s1920x1080.jpg",
+  "dir": "Markus Schleinzer",
+  "year": 2026,
+  "min": 95,
+  "land": "Oostenrijk, Duitsland",
+  "lb": {
+   "url": "https://letterboxd.com/film/rose-2026/",
+   "rating": 3.86,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/6/3/5/0/7/1063507-rose-2026-0-600-0-900-crop.jpg?v=b2291a7e52"
+  },
+  "lbv": 2
+ },
+ "rehearsals-for-a-revolution": {
+  "url": "https://forum.nl/nl/agenda/rehearsals-for-a-revolution",
+  "desc": "In vijf indringende portretten van familieleden en dierbaren vervlecht de Iraanse filmmaker en acteur Pegah Ahangarani haar levensgeschiedenis met die van Iran.",
+  "img": "https://static.forum.nl/cache/rehearsals-for-a-revolution.28692/rehearsals-for-a-revolution-s1920x1080.png",
+  "dir": "Pegah Ahangarani",
+  "year": 2026,
+  "min": 95,
+  "land": "Tsjechië, Spanje",
+  "lb": {
+   "url": "https://letterboxd.com/film/rehearsals-for-a-revolution/",
+   "rating": 3.89,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/4/6/9/1529469-rehearsals-for-a-revolution-0-600-0-900-crop.jpg?v=ef7b4c2805"
+  },
+  "lbv": 2
+ },
+ "the-clearing": {
+  "url": "https://forum.nl/nl/agenda/the-clearing",
+  "desc": "In de vroege twintigste eeuw wordt een Javaans meisje naar een Nederlandse koloniale rubberplantage op buureiland Sumatra gelokt met valse beloftes van een beter leven.",
+  "img": "https://static.forum.nl/cache/the-clearing.28736/the-clearing-s1920x1080.jpg",
+  "dir": "Sabine Groenewegen",
+  "year": 2026,
+  "min": 89,
+  "land": "Nederland, Indonesië",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-clearing-2026/",
+   "rating": null,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/7/7/0/0/7/1577007-the-clearing-2026-0-600-0-900-crop.jpg?v=4dd6e5eff7"
+  },
+  "lbv": 2
+ },
+ "gabin": {
+  "url": "https://forum.nl/nl/agenda/gabin",
+  "desc": "Gedurende tien jaar volgt de film Gabin, die opgroeit op het Noord-Franse platteland tussen de veeboerderij van zijn liefdevolle moeder en de slagerij van zijn stugge vader.",
+  "img": "https://static.forum.nl/cache/gabin.28725/gabin-s1920x1080.jpg",
+  "dir": "Maxence Voiseux",
+  "year": 2026,
+  "min": 105,
+  "land": "Frankrijk, Zwitserland",
+  "lb": {
+   "url": "https://letterboxd.com/film/gabin/",
+   "rating": 3.6,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/3/5/6/2/1193562-gabin-0-600-0-900-crop.jpg?v=e0c6447981"
+  },
+  "lbv": 2
+ },
+ "the-siege-of-paradise": {
+  "url": "https://forum.nl/nl/agenda/the-siege-of-paradise",
+  "desc": "Is dit het paradijs? De 3,5 miljoen toeristen die jaarlijks het Italiaanse Cinque Terre bezoeken vinden van wel. De 4000 bewoners zelf zijn er niet meer zo zeker van, elke zomer worden ze overspoeld door toeristen.",
+  "img": "https://static.forum.nl/cache/the-siege-of-paradise.28461/the-siege-of-paradise-s1920x1080.jpg",
+  "dir": "Gar O'Rourke",
+  "year": 2026,
+  "min": 82,
+  "land": "Ierland, Italië",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-siege-of-paradise/",
+   "rating": 3.57,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/8/2/3/1541823-the-siege-of-paradise-0-600-0-900-crop.jpg?v=dfb2982659"
+  },
+  "lbv": 2
+ },
+ "the-illusion-of-an-everlasting-summer": {
+  "url": "https://forum.nl/nl/agenda/the-illusion-of-an-everlasting-summer",
+  "desc": "De nichtjes Belinda en Guillermina wonen naast elkaar op de uitgestrekte Argentijnse vlaktes. Hun buurvrouw Alessandra Sanguinetti is filmmaker en volgt vijfentwintig jaar lang hun kinderspel, dromen en ontluikende verlangens.",
+  "img": "https://static.forum.nl/cache/the-illusion-of-an-everlasting-summer.28702/the-illusion-of-an-everlasting-summer-s1920x1080.jpg",
+  "dir": "Alessandra Sanguinetti",
+  "year": 2026,
+  "min": 94,
+  "land": "Argentinië, VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-illusion-of-an-everlasting-summer/",
+   "rating": 4.12,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/9/5/9/1/4/1595914-la-ilusion-de-un-verano-sin-fin-0-600-0-900-crop.jpg?v=6f2ca3a4ee"
+  },
+  "lbv": 2
  }
 }
