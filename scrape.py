@@ -15,8 +15,6 @@ BASE = "https://forum.nl"
 AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*\d{1,2}:\d{2}")
-STATUS = re.compile(r"Uitverkocht|Laatste kaarten|Reeds gestart")
-NOISE = re.compile(r"€\s*\d+,\d{2}|Gratis|\bTickets\b|Aanmelden|Meer info|Reeds gestart|Uitverkocht")
 OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
 s = requests.Session(); s.headers.update(UA)
 
@@ -31,34 +29,24 @@ def get(url, tries=3):
     raise RuntimeError(f"rate limited: {url}")
 
 
+def txt(el):
+    return " ".join(el.get_text(" ").split()) if el else ""
+
+
 def parse_agenda(html):
-    """Each listing is the smallest element around one '?date=' link that also holds a time range."""
-    soup, shows, seen = BeautifulSoup(html, "html.parser"), [], set()
-    for a in soup.select('a[href*="?date="]'):
-        href = urljoin(BASE, a["href"])
-        if "/nl/agenda/" not in href or href in seen:
-            continue
-        card = a
-        while card.parent is not None:
-            links = {x["href"] for x in card.select('a[href*="?date="]')}
-            if len(links) > 1:
-                card = None; break
-            if TIME.search(card.get_text(" ")) or "Hele dag" in card.get_text(" "):
-                break
-            card = card.parent
-        if card is None or card.parent is None:
-            continue
-        seen.add(href)
-        text = " ".join(card.get_text(" ").split())
-        head = card.find(["h2", "h3", "h4"])
-        title = " ".join((head or max(card.select("a"), key=lambda x: len(x.get_text(strip=True)))).get_text(" ").split())
-        m, u = TIME.search(text), urlparse(href)
-        if not m or not title:
+    """One .ticket-row per screening (Forum markup as of Dec 2026)."""
+    shows = []
+    for row in BeautifulSoup(html, "html.parser").select(".ticket-row"):
+        a, m = row.select_one("a.link-event[href]"), TIME.search(txt(row.select_one(".time")))
+        if not a or not m:
             continue  # all-day and première markers are not screenings
-        st = STATUS.search(text)
-        tag = NOISE.sub(" ", TIME.sub(" ", text.replace(title, " ", 1)))
-        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5), "title": title,
-                      "tag": " ".join(tag.split()), "st": st.group(0) if st else "Tickets",
+        u, btn = urlparse(urljoin(BASE, a["href"])), row.select_one(".btn-ticket")
+        href = btn.get("data-href", "") if btn else ""
+        shows.append({"d": parse_qs(u.query)["date"][0], "t": m.group(1).zfill(5),
+                      "title": txt(row.select_one(".title")) or a.get("data-title", ""),
+                      "tag": " ".join(txt(x) for x in row.select(".tag-wrapper > *")),
+                      "st": "Uitverkocht" if btn and "btn-sold-out" in btn.get("class", []) else (txt(btn) or "Tickets"),
+                      "tk": href.split("?date=")[0] if "tickets.forum.nl" in href else None,
                       "path": u.path.split("/nl/agenda/", 1)[1].strip("/")})
     return shows
 
@@ -162,16 +150,21 @@ def main():
 
 
 def selftest():
-    html = """<div class=day><h2>Morgen</h2>
-      <div class=card><a href="/nl/agenda/film/paper-tiger?date=05-12-2026"><img></a>
-        <h3><a href="/nl/agenda/film/paper-tiger?date=05-12-2026">Paper Tiger</a></h3>
-        <span>Film</span><span>Laatste kaarten</span><span>Drama</span><span>21:20 - 23:25</span><span>€ 15,00</span><a>Tickets</a></div>
-      <div class=card><h3><a href="/nl/agenda/docs-naza?date=06-12-2026">Docs: Naza</a></h3>
-        <span>Doc</span><span>14:40 - 16:00</span><span>€ 13,00</span><span>Uitverkocht</span></div></div>"""
+    # Trimmed copy of two real Forum agenda rows.
+    html = """<div class="ticket-row open-in-preview overview is-link space-b">
+      <a data-title="Paper Tiger" href="https://forum.nl/nl/agenda/film/paper-tiger?date=05-12-2026" class="link-event"></a>
+      <div class="content"><h5 class="title">Paper Tiger</h5><div class="tag-wrapper"><span class="tag"> Film </span>
+        <span class="tag"> Drama </span><span class="extra-info"> English subtitles </span></div></div>
+      <div class="time item"><p> 11:15 <span class="space">-</span> 13:20 </p></div><div class="ticket item"><p>&#x20AC; 15,00</p></div>
+      <button data-href="https://tickets.forum.nl/mtTicket/performance/10393594?lang=nl&amp;format=&amp;stlt=gf?date=05-12-2026" class="btn btn-ticket "> Tickets </button></div>
+    <div class="ticket-row"><a href="https://forum.nl/nl/agenda/film/classics-amelie-25th-anniversary?date=06-12-2026" class="link-event"></a>
+      <h5 class="title">Classics: Amélie</h5><div class="tag-wrapper"><span class="tag"> Film </span><span class="extra-info"> Special </span></div>
+      <div class="time item"><p> 15:30 <span class="space">-</span> 17:40 </p></div>
+      <button data-href="https://forum.nl/nl/agenda/film/classics-amelie-25th-anniversary?date=06-12-2026" class="btn btn-ticket btn-sold-out "> Uitverkocht </button></div>"""
     a, b = parse_agenda(html)
-    assert a == {"d": "05-12-2026", "t": "21:20", "title": "Paper Tiger", "tag": "Film Laatste kaarten Drama",
-                 "st": "Laatste kaarten", "path": "film/paper-tiger"}, a
-    assert b["st"] == "Uitverkocht" and b["path"] == "docs-naza" and b["tag"] == "Doc", b
+    assert a == {"d": "05-12-2026", "t": "11:15", "title": "Paper Tiger", "tag": "Film Drama English subtitles", "st": "Tickets",
+                 "tk": "https://tickets.forum.nl/mtTicket/performance/10393594?lang=nl&format=&stlt=gf", "path": "film/paper-tiger"}, a
+    assert b["st"] == "Uitverkocht" and b["tk"] is None and b["tag"] == "Film Special", b
     assert clean_title("Classics: Rocky - 50th Anniversary") == "Rocky" and slug("Forêt ivre") == "foret-ivre"
     print("selftest ok")
 
