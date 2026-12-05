@@ -147,11 +147,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .alerts ul{margin:0;padding:0;list-style:none}.alerts li+li{border-top:1px solid var(--line)}
 .alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts .when{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-size:16px;color:var(--ink)}.alerts .when b{font-variant-numeric:tabular-nums}.alerts .when .zl{margin:0}
-.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;opacity:1!important}.trk svg{width:15px;height:15px;display:block}
+.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;opacity:1!important}
 .trk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 #list ol li.sold>.trkw{opacity:1}
 .selb,.gcal{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;font:700 17px/1 Barlow,sans-serif;text-decoration:none}
-.gcal svg{width:15px;height:15px;display:block}
+.emo{font-size:15px;line-height:1;display:block;transform:translateY(.5px)}
 .selb[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 #spanel .acts{display:flex;flex-wrap:wrap;gap:6px}#spanel .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #1b3a9e;border-radius:8px;text-decoration:none}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
@@ -331,7 +331,7 @@ function render(){
   shown.sort((a,b)=>sort==='lb'&&!lr(a)!==!lr(b)?(lr(a)?-1:1):dir*by[sort](a,b));
   const up=updated?new Date(updated).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'onbekend';
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
-  $('upd').textContent=`Bijgewerkt ${up}`;
+  $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   document.querySelector('.seg').hidden=mode==='shows';
   if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
@@ -356,7 +356,7 @@ function render(){
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?'✓':'+'}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
-const BELL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.6V6a4 4 0 0 0-4-4z"/><path d="M6.5 13a1.6 1.6 0 0 0 3 0"/></svg>';
+const BELL='<span class="emo" aria-hidden="true">🔔</span>';
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${BELL}</button>`};
 const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
@@ -388,9 +388,12 @@ function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offse
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Re-render without the page jumping: hold the list's height while it changes, glide to the top of the list, then let go.
 function softRender(){const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
-  const top=list.getBoundingClientRect().top+scrollY-10;
-  if(scrollY>top||mq.matches&&day)scrollTo({top,behavior:SMOOTH()});
-  clearTimeout(softRender.t);softRender.t=setTimeout(()=>{list.style.minHeight=''},900)}
+  const top=list.getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
+  if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
+  scrollTo({top,behavior:SMOOTH()});clearTimeout(softRender.t);softRender.t=setTimeout(release,600);
+  addEventListener('scrollend',()=>{clearTimeout(softRender.t);release()},{once:true})}
+// Scraper schedule in UTC hours; keep in step with the cron line in .github/workflows/scrape.yml
+const REFRESH_UTC=[4,10,16,22];
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">Films</button></div>`;
 
 function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
@@ -406,7 +409,7 @@ const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc
   ${checkRes.track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(t.d)} ${esc(t.t)} · ${esc(t.state)}</small></span></li>`).join('')}</ul>`;
 // "Selectie": screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening, or one .ics file for the whole selection.
-const CAL='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
+const CAL='<span class="emo" aria-hidden="true">📅</span>';
 const BASKET='https://tickets.forum.nl/mtTicket/shoppingbasket?lang=nl';
 const dt=(d,t)=>d.split('-').reverse().join('')+'T'+t.replace(':','')+'00';
 const endOf=x=>x.e||String((+x.t.slice(0,2)+2)%24).padStart(2,'0')+x.t.slice(2);

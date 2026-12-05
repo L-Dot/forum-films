@@ -3,8 +3,8 @@ main = "worker/worker.js"
 compatibility_date = "2026-11-01"
 
 [triggers]
-# every 5 min: sold-out tracker; hourly at :07: alerts for "Mijn lijst"
-crons = ["*/5 * * * *", "7 * * * *"]
+# every 5 min: sold-out tracker; hourly at :15 (after a scrape on the hour has been published): alerts for "Mijn lijst"
+crons = ["*/5 * * * *", "15 * * * *"]
 
 [[kv_namespaces]]
 binding = "LISTS"
