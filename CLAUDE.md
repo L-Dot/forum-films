@@ -50,6 +50,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Alle automatische scrolls lopen via `reveal(el)`: alleen als het element boven beeld/onder de schuif of onderaan het scherm staat, en altijd soepel (`SMOOTH()`, respecteert reduced motion).
 - Let op-blok is inklapbaar (`<details class="alerts">`; zoek de open film daarom altijd met `details[name=film][open]`), stand onthouden in localStorage `letop`.
 - Deeplink `?film=<titel>` opent de site in tabblad Films met die film open; de Worker gebruikt dit als klik-link bij "Speeltijden bekend" en bij één nieuwe film.
+- Geselecteerde film (`sel`) wordt in Voorstellingen en in het dagprogramma gemarkeerd (`.hl`); in Voorstellingen selecteer je een film door op een regel te tikken (niet op knoppen/links), de titel blijft naar Films springen. Labels staan in vaste kolommen: zaal 8.6em breed, labels erachter; in Films een labelkolom van vaste breedte.
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
