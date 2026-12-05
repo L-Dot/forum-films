@@ -1,0 +1,43 @@
+# Forum films: notities voor Claude
+
+Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op https://l-dot.github.io/forum-films/.
+
+## Over de gebruiker
+- Spreekt Nederlands: antwoord in het Nederlands. Werkt vaak vanaf de telefoon, dus houd antwoorden kort en zorg dat de site goed werkt op een smal scherm.
+- Wensen tot nu toe: films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms helemaal weglaten. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
+
+## Opbouw
+- `index.html`: de hele site (HTML, CSS en JS in één bestand), leest `films.json`. Geen build-stap, geen framework.
+- `scrape.py`: haalt de agenda op (`/nl/agenda?categorie=film&p=N`) en per film één keer de filmpagina plus Letterboxd. Schrijft `films.json`.
+- `info.json`: cache met filminfo per pad, zodat een nachtelijke run alleen nieuwe films ophaalt. Verwijder het bestand om alles opnieuw op te halen (duurt ~9 min).
+- `debug/`: ruwe HTML van agendapagina 1 en een filmpagina, opgeslagen door de scraper. Gebruik deze bestanden als Forum de opmaak verandert.
+- `.github/workflows/scrape.yml`: draait elke nacht (04:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
+
+## Datavorm (`films.json`)
+`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM", title, tag, st, tk, path}], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
+- `tag` = alle labels achter elkaar ("Film Drama Special, English subtitles"); de site haalt Special, Laatste voorstelling, Laatste kaarten enz. hier met regex uit.
+- `st` = "Tickets" of "Uitverkocht"; `tk` = directe bestellink op tickets.forum.nl (ontbreekt bij uitverkocht).
+- Films worden op `title` gegroepeerd; info hoort bij het pad van de eerste voorstelling.
+
+## Forum-opmaak (stand december 2026)
+- Agenda: één `.ticket-row` per voorstelling, met `a.link-event[href]` (bevat `?date=`), `.title`, `.tag-wrapper > *` (labels), `.time`, en `.btn-ticket` (`data-href` = ticketlink; class `btn-sold-out` = uitverkocht).
+- Filmpagina: intro in `.text.intro`, credits als `.credits-inside` met `.title`/`.content` (Regie, Jaar, Duur, Land), afbeelding in `og:image`, canonical link.
+- Sommige paden hebben `film/` ervoor, andere niet; gebruik altijd het pad uit de agenda.
+- Forum geeft HTTP 429 bij snel achter elkaar ophalen: `get()` wacht 1,5 s per verzoek en wacht langer bij 429. Houd dat zo.
+
+## Letterboxd
+Geen API. `letterboxd()` gokt de slug (`titel-jaar`, dan `titel`) en accepteert alleen als het jaar in `og:title` klopt; score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude). Reeksavonden en sommige titels (bijv. The French Dispatch) worden niet gevonden; de site toont dan een zoeklink.
+
+## Filters op de site
+- `THEMES` in `index.html`: tijdelijke thema's van Forum (Wes Anderson, Bergman, Kerst, ...). Voeg een regel toe als Forum een nieuw thema start.
+- Reeksen worden automatisch herkend: titelvoorvoegsel voor ":" (behalve Classics/Docs), of een avond met "Film: X" in de labels. Alleen reeksen met 2+ voorstellingen krijgen een knop.
+
+## Testen
+- `python scrape.py --selftest` test de parsers op ingekorte echte HTML (geen internet nodig). Draai dit na elke wijziging aan de scraper; de workflow draait het ook.
+- De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
+
+## Open punten
+- Uitverkocht-tracker: voorstellingen volgen en een melding sturen (Telegram/ntfy) als er weer tickets zijn. GitHub Actions is daarvoor traag (cron minimaal 5 min en vaak later); overweeg een aparte workflow of een kleine server.
+- Letterboxd-trefkans verbeteren (bijv. via de zoekpagina of de regisseur controleren).
+- Actions-versies bijwerken: GitHub waarschuwt dat Node 20 wordt uitgefaseerd.
+- De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.
