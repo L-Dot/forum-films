@@ -8,7 +8,7 @@ const MONTHS = "januari februari maart april mei juni juli augustus september ok
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {} });
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [] });
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
 // "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
 const stamp = (d, t) => d.split("-").reverse().join("") + t.replace(":", "");
@@ -45,6 +45,7 @@ export default {
         const old = Object.fromEntries(u.track.map((t) => [t.path + t.d + t.t, t]));
         u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
       }
+      if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t }));
       if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries };
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));

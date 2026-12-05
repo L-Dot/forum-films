@@ -47,6 +47,11 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. Filters staan in één balk met uitklapmenu's per groep (`openG`; sluit bij klik erbuiten of Escape), met de actieve filters als ✕-labels eronder (`#factive`); de dagknop staat er los boven. Bijwerktijd staat rechtsboven in de kop (`#upd`). Sorteren: A–Z, eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag) of Letterboxd-score; nog een keer op de actieve knop draait de volgorde om (films zonder score blijven onderaan). 
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
+## Selectie (tickets bij elkaar)
+- Knop "🎟 Selectie" opent `#spanel`; per voorstelling (niet uitverkocht, met ticketlink) een knop "＋ Selectie" en altijd een 📅-link naar Google Agenda (template-URL met ctz Europe/Amsterdam, eindtijd `e` of +2 uur). In het paneel per item Reserveer (directe ticketpagina) + Agenda, en "Naar winkelmand" (tickets.forum.nl shoppingbasket) en "Alles in agenda (.ics)". Reserveren zelf gebeurt op Forum's site (Cineville), Forum's winkelmand kan meerdere voorstellingen bevatten.
+- Opslag: localStorage `fsel` (variabele `picks`; `sel` is al de geselecteerde film), gesynct via de Worker als veld `sel`.
+- Kleuren: Laatste kaarten = rood (`--hot`), Laatste voorstelling = donkerrood (`--fin`), ook in de kalender.
+
 ## Meldingen (Worker)
 - Meldingenpaneel gebruikt kolommen die zich aanpassen aan de schermbreedte (`.ncols`, auto-fit minmax 320px): op pc naast elkaar, op mobiel onder elkaar. Let op: CSS voor voorstellingsregels is `#list ol li`, zodat het Let op-blok (ul) er niet onder valt.
 - 🔔 Meldingen-knop staat naast ♥ Mijn lijst en opent een paneel met: gevolgde voorstellingen (met status en Stop), Mijn lijst, en instellingen (ntfy-onderwerp, testmelding, koppellink). Koppellink = `?koppel=<code>`: opent op een ander apparaat en koppelt automatisch (lijsten worden samengevoegd). Zonder koppelen maakt elk apparaat een eigen code én eigen ntfy-onderwerp.
