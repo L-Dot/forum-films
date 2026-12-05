@@ -228,6 +228,8 @@ def main():
             r = s.get(tk, timeout=30); (DEBUG / "ticket.html").write_text(f"<!-- {r.status_code} {r.url} -->\n" + r.text)
         except requests.RequestException as e:
             print("ticket debug:", e)
+    x = next(s for s in shows if s["t"])  # fresh copy of one film page, for debugging the page layout
+    (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{x['path']}?date={x['d']}"))
     try:
         series, specials = load_series()
     except Exception as e:  # keep the last known series when the page fails
@@ -243,8 +245,6 @@ def main():
         try:
             if not info:
                 info = film_info(path)
-                if not cache:
-                    (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{path}"))
             if not info.get("lb") and info.get("lbv", 0) < LBV:  # retry misses once per matcher version, not every night
                 info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"]), LBV
                 print("info:", title, "| lb:", bool(info["lb"]))
