@@ -42,6 +42,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Bij een gekozen dag staat onder de kalender (alleen desktop) een dagprogramma: starttijd groot, eindtijd klein en grijs, titel klikbaar, zaal eronder. Zoekveld heeft een eigen ×-knop.
 - Met een film open blijven alle speeldagen klikbaar (puntje = andere films); kies je een dag waarop de geopende film niet draait, dan klapt die film dicht. Knop ↑ rechtsonder (na 500 px scrollen) brengt je terug naar boven; de kop is bewust niet vastgezet (te hoog op mobiel).
+- Tabbladen "Films | Voorstellingen" onder de filters (`mode`). Voorstellingen = één regel per voorstelling, per dag gegroepeerd, altijd op tijd gesorteerd (sorteerknoppen verborgen). Filters: Soort/Reeks/Letterboxd via de film (`FN`), Zaal en Status per voorstelling (`SFN`, derde element in de GROUPS-items); `passS()`/`showsOf()`. Klik op een titel = naar Films met die film open. Knoppen/labels per voorstelling komen uit `bits(x)`, gedeeld door beide weergaven.
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
@@ -74,7 +75,6 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
-- GEPARKEERD: filteren op voorstellingen i.p.v. films (bijv. alleen zaal 3), mogelijk via tabbladen "Films | Voorstellingen".
 - GEPARKEERD: stap 2 = de site als app op je telefoon (PWA: icoon, manifest, offline). Naam nog kiezen; moet herkenbaar Forum-specifiek zijn ("Doek" vond de gebruiker leuk maar te los van Forum).
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
