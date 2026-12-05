@@ -26,7 +26,8 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - Forum geeft HTTP 429 bij snel achter elkaar ophalen: `get()` wacht 1,5 s per verzoek en wacht langer bij 429. Houd dat zo.
 
 ## Letterboxd
-Geen API. `letterboxd()` gokt de slug (`titel-jaar`, dan `titel`) en accepteert alleen als het jaar in `og:title` klopt; score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude). Reeksavonden en sommige titels (bijv. The French Dispatch) worden niet gevonden; de site toont dan een zoeklink.
+Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidates()`): eerst de film uit de labels ("Film: X" bij reeksavonden, of "... / X"), dan de opgeschoonde titel (voorvoegsels als Classics:/Premièrefeest weg, "- 50th Anniversary", "[Double Bill]", "(NL)" weg), dan het stuk na de laatste dubbele punt. Per kandidaat eerst Wikidata (zoekt Nederlandse en Engelse titels en kent het Letterboxd-ID, P6127, dus vertaalde titels werken), daarna gegokte slugs. Jaar mag een jaar afwijken (`near()`). Score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude).
+- Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering. Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
 
 ## Filters op de site
 - `THEMES` in `index.html`: tijdelijke thema's van Forum (Wes Anderson, Bergman, Kerst, ...). Voeg een regel toe als Forum een nieuw thema start.
@@ -42,6 +43,6 @@ Geen API. `letterboxd()` gokt de slug (`titel-jaar`, dan `titel`) en accepteert 
 
 ## Open punten
 - Uitverkocht-tracker: voorstellingen volgen en een melding sturen (Telegram/ntfy) als er weer tickets zijn. GitHub Actions is daarvoor traag (cron minimaal 5 min en vaak later); overweeg een aparte workflow of een kleine server.
-- Letterboxd-trefkans verbeteren (bijv. via de zoekpagina of de regisseur controleren).
+- Letterboxd: matchen op regisseur zou foute treffers nog verder uitsluiten.
 - Actions-versies bijwerken: GitHub waarschuwt dat Node 20 wordt uitgefaseerd.
 - De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.

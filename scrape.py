@@ -16,6 +16,7 @@ AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*\d{1,2}:\d{2}")
 OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
+LBV = 2  # bump when the Letterboxd matcher improves, to retry earlier misses
 s = requests.Session(); s.headers.update(UA)
 
 
@@ -79,34 +80,84 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t.replace("'", "")).strip("-")
 
 
+PREFIX = re.compile(r"^(?:Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert"
+                    r"|National Theatre Live|Framed X Kaboom Anime|Premièrefeest|Concertfilm)\b:?\s*", re.I)
+
+
 def clean_title(t):
-    t = re.sub(r"^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*", "", t)
+    t = PREFIX.sub("", t)
     t = re.sub(r"\s*[-–]\s*\d+\w* anniversary.*$", "", t, flags=re.I)
     return re.sub(r"\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)", "", t).strip()
 
 
-def letterboxd(title, year):
-    """Guess the Letterboxd slug, accept it only if the year matches. Letterboxd may block CI servers; then skip."""
-    for sl in ([f"{slug(title)}-{year}"] if year else []) + [slug(title)]:
-        try:
-            r = s.get(f"https://letterboxd.com/film/{sl}/", timeout=20); time.sleep(1.5)
-        except requests.RequestException:
+def candidates(title, tags):
+    """Titles to look up, best first: the film named in the labels ("Film: X", "... / X"), the cleaned title, the part after the last colon."""
+    out = [m.strip() for m in re.findall(r"Film:\s*(.+?)(?:,|$)", tags)]
+    out += [m.strip() for m in re.findall(r"\s/\s*(.+?)(?:,|$)", tags)]
+    t = clean_title(title)
+    out += [t, clean_title(t.rsplit(": ", 1)[-1])]
+    return [c for i, c in enumerate(out) if c and c not in out[:i]]
+
+
+def near(year, years):
+    return not year or not years or any(abs(year - y) <= 1 for y in years)  # Forum and Letterboxd often differ by a year
+
+
+def wd_pick(ids, entities, year):
+    """First Wikidata hit that has a Letterboxd ID (P6127) and a release year (P577) within a year of Forum's."""
+    for i in ids:
+        c = entities.get(i, {}).get("claims", {})
+        lb = [x["mainsnak"]["datavalue"]["value"] for x in c.get("P6127", []) if "datavalue" in x["mainsnak"]]
+        years = {int(x["mainsnak"]["datavalue"]["value"]["time"][1:5]) for x in c.get("P577", []) if "datavalue" in x["mainsnak"]}
+        if lb and near(year, years):
+            return lb[0]
+
+
+def wikidata_slug(title, year):
+    """Wikidata searches Dutch and English titles and knows the Letterboxd slug, which solves translated titles."""
+    api = "https://www.wikidata.org/w/api.php"
+    try:
+        ids = [x["id"] for x in s.get(api, params={"action": "wbsearchentities", "search": title, "language": "nl", "uselang": "nl",
+                                                    "type": "item", "limit": 7, "format": "json"}, timeout=20).json().get("search", [])]
+        if not ids:
             return None
-        if r.status_code != 200:
-            continue
-        soup = BeautifulSoup(r.text, "html.parser")
-        og = meta(soup, "og:title") or ""
-        if year and str(year) not in og:
-            continue
-        rating = re.match(r"([\d.]+)", meta(soup, "twitter:data2") or "")
-        poster = None
-        ld = soup.find("script", type="application/ld+json")
-        if ld:
-            try:
-                poster = json.loads(re.sub(r"/\*.*?\*/", "", ld.string, flags=re.S)).get("image")
-            except (ValueError, AttributeError):
-                pass
-        return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster}
+        ents = s.get(api, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims", "format": "json"}, timeout=20).json()
+        return wd_pick(ids, ents.get("entities", {}), year)
+    except (requests.RequestException, ValueError, KeyError):
+        return None
+    finally:
+        time.sleep(1)
+
+
+def lb_page(sl, year):
+    try:
+        r = s.get(f"https://letterboxd.com/film/{sl}/", timeout=20); time.sleep(1.5)
+    except requests.RequestException:
+        return None
+    if r.status_code != 200:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    if not near(year, {int(y) for y in re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")}):
+        return None
+    rating = re.match(r"([\d.]+)", meta(soup, "twitter:data2") or "")
+    poster = None
+    ld = soup.find("script", type="application/ld+json")
+    if ld:
+        try:
+            poster = json.loads(re.sub(r"/\*.*?\*/", "", ld.string, flags=re.S)).get("image")
+        except (ValueError, AttributeError):
+            pass
+    return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster}
+
+
+def letterboxd(title, tags, year):
+    """Try each candidate title: Wikidata's Letterboxd slug first, then guessed slugs. Letterboxd may block CI servers; then skip."""
+    for i, t in enumerate(candidates(title, tags)):
+        y = None if i == 0 and "Film:" in tags else year  # a series night's own year says nothing about the film it shows
+        for sl in dict.fromkeys(filter(None, [wikidata_slug(t, y), y and f"{slug(t)}-{y}", slug(t)])):
+            hit = lb_page(sl, y)
+            if hit:
+                return hit
     return None
 
 
@@ -126,19 +177,20 @@ def main():
         sys.exit(f"Only {len(shows)} screenings parsed; see debug/agenda-p1.html")
 
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    first = {}
+    first, tags = {}, {}
     for x in shows:
-        first.setdefault(x["title"], x["path"])
+        first.setdefault(x["title"], x["path"]); tags.setdefault(x["title"], x["tag"])
     for title, path in first.items():
-        if path in cache:
-            continue
+        info = cache.get(path)
         try:
-            info = film_info(path)
-            if not cache:
-                (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{path}"))
-            info["lb"] = letterboxd(clean_title(title), info["year"])
+            if not info:
+                info = film_info(path)
+                if not cache:
+                    (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{path}"))
+            if not info.get("lb") and info.get("lbv", 0) < LBV:  # retry misses once per matcher version, not every night
+                info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"]), LBV
+                print("info:", title, "| lb:", bool(info["lb"]))
             cache[path] = info
-            print("info:", title, "| lb:", bool(info["lb"]))
         except Exception as e:  # one bad page must not stop the run
             print("skip info:", title, e)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
@@ -170,6 +222,15 @@ def selftest():
     i = film_info("film/hen", film)
     assert (i["dir"], i["min"], i["year"], i["desc"]) == ("György Pálfi", 97, 2025, "Wat als de heldin een kip is?"), i
     assert clean_title("Classics: Rocky - 50th Anniversary") == "Rocky" and slug("Forêt ivre") == "foret-ivre"
+    assert candidates("Het boek was beter! 2026", "Film Film: The Talented Mr. Ripley")[0] == "The Talented Mr. Ripley"
+    assert candidates("Koolhovens Keuze 2026", "Film Grote Vertellers Vrijheid / V for Vendetta")[0] == "V for Vendetta"
+    assert candidates("Premièrefeest La La Land - 10th Anniversary", "Film")[0] == "La La Land"
+    assert candidates("Framed X Kaboom Anime: 3x3 Eyes", "Film")[0] == "3x3 Eyes"
+    assert candidates("Film x Philosophy: Blade Runner: The Final Cut", "Film") == ["Blade Runner: The Final Cut", "The Final Cut"]
+    ents = {"Q1": {"claims": {"P577": [{"mainsnak": {"datavalue": {"value": {"time": "+2021-10-22T00:00:00Z"}}}}]}},
+            "Q2": {"claims": {"P6127": [{"mainsnak": {"datavalue": {"value": "the-french-dispatch"}}}],
+                              "P577": [{"mainsnak": {"datavalue": {"value": {"time": "+2021-10-22T00:00:00Z"}}}}]}}}
+    assert wd_pick(["Q1", "Q2"], ents, 2020) == "the-french-dispatch" and wd_pick(["Q2"], ents, 2010) is None
     print("selftest ok")
 
 
