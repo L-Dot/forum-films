@@ -108,7 +108,9 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:8px 12px 12px;align-self:start}
 #list.days{background:none;border:0;padding:0}
-.dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 14px}.dayblk .dhead{margin:6px 0 4px!important}.dayblk .srow:last-child{border-bottom:0}
+.dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
+#list.days .dhead{background:none!important;border:0!important;padding:0 4px!important;margin:26px 0 8px!important;color:var(--ink)!important;font:700 26px/1.1 "Barlow Condensed",sans-serif!important;text-transform:capitalize;letter-spacing:0}
+#list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child{border-bottom:0}
 #list.days .alerts{background:var(--bg)}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 :root{interpolate-size:allow-keywords}
@@ -373,7 +375,7 @@ function renderShows(q){
   const rows=showsOf(q,[...on]).sort((a,b)=>dt(a[1].d,a[1].t||'23:59').localeCompare(dt(b[1].d,b[1].t||'23:59')));
   $('count').textContent=`${rows.length} voorstellingen · ${new Set(rows.map(([f])=>f.title)).size} films${day?' op deze dag':''}`;
   let last='',out='';
-  for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<section class="dayblk"><h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3>`;last=dk}
+  for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3><section class="dayblk">`;last=dk}
     out+=`<div class="srow${isSold(x)?' sold':''}${f.title===sel?' hl':''}" data-film="${esc(f.title)}"><span class="dt"><span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       <span class="tm"><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button></span>
