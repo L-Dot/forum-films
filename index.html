@@ -92,7 +92,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
-    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button><button data-sort="lb" aria-pressed="false"><span class="str">★</span> Letterboxd</button></div>
+    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="true">A–Z</button><button data-sort="next" aria-pressed="false">Eerstvolgend</button><button data-sort="lb" aria-pressed="false"><span class="str">★</span> Letterboxd</button></div>
     <button class="mine" id="mine" aria-pressed="false">♥ Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Selectie</button>
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
@@ -246,7 +246,7 @@ const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
 const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 const today=new Date(),on=new Set(),neg=new Set();
-let films=[],GROUPS=[],FN={},SFN={},mode='shows',INFO={},updated='',sel=null,day=null,sort='next',dir=1,openG=null,shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
+let films=[],GROUPS=[],FN={},SFN={},mode='shows',INFO={},updated='',sel=null,day=null,sort='az',dir=1,openG=null,shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
 // "Mijn lijst": film titles saved in this browser only (per visitor, per device).
 let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getItem('mijnlijst')||'[]'))}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
