@@ -161,6 +161,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .stk{text-align:right}.stk a.tkt{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .gcal{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
 @media(max-width:760px){.srow{grid-template-columns:5.6em 36px minmax(0,1fr) 30px 30px 40px}.smid{grid-column:3/-1;grid-row:2}.stk{grid-column:1/3;grid-row:2;text-align:left}}
+#list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
+#list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font-size:14px;margin:0 8px 0 6px;white-space:nowrap}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
@@ -172,7 +174,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .links a{padding:8px 0}
 .links a:hover,#list ol li a.tkt:hover{text-decoration:underline}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
-#list ol li{display:grid;grid-template-columns:7.5em 3.4em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
+#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
 #list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 #list ol li.sold>:not(a){opacity:.5}
@@ -180,7 +182,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
-  #list ol li{grid-template-columns:6.6em 3.2em minmax(0,1fr)}#list ol li a.tkt{grid-column:3;justify-self:start}
+  #list ol li{grid-template-columns:6.6em 5.8em minmax(0,1fr)}#list ol li a.tkt{grid-column:3;justify-self:start}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
@@ -331,7 +333,7 @@ function render(){
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
-    </summary><div class="body">${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b>${bits(x)}</li>`).join('')}</ol></div></details>`}).join('')
+    </summary><div class="body">${infoHTML(f)}<ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b>${bits(x)}</li>`}).join('')}</ol></div></details>`}).join('')
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
   $('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;
@@ -346,7 +348,7 @@ const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel=
 const trkBtn=x=>API&&isSold(x)&&x.t?`<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${track.some(t=>tkey(t)===tkey(x))}">🔔 ${track.some(t=>tkey(t)===tkey(x))?'Gevolgd':'Volg'}</button>`:'';
 const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const tktLink=x=>`<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a>`;
-const bits=x=>`<span class="trkw">${selBtn(x)}${calBtn(x)}${trkBtn(x)}${labels(x)}</span>${tktLink(x)}`;
+const bits=x=>`<span class="trkw">${selBtn(x)}${calBtn(x)}${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${trkBtn(x)}${labels(x)}</span>${tktLink(x)}`;
 
 // Screenings view: one row per screening, grouped per day, always in time order.
 function renderShows(q){
@@ -515,7 +517,8 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day
   if(day&&mq.matches)list.scrollIntoView({behavior:'smooth',block:'start'})});
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
-list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===mode)return;mode=b.dataset.view;render()});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b||b.dataset.view===mode)return;mode=b.dataset.view;
+  const y=b.getBoundingClientRect().top;render();const nb=list.querySelector('.vtabs');if(nb)scrollBy(0,nb.getBoundingClientRect().top-y)});
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;render();list.querySelector('details[open]')?.scrollIntoView({block:'start'})});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
