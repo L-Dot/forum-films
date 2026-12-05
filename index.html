@@ -52,7 +52,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 </style>
 <header><div class="in">
   <h1>Forum Groningen: wat draait er, en hoe vaak nog?</h1>
-  <p>Alle films uit de agenda, zonder kinderfilms. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
+  <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film">
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="true">A–Z</button><button data-sort="next" aria-pressed="false">Eerstvolgend</button></div>
@@ -157,16 +157,16 @@ function start(data){
   INFO=data.info||{};updated=data.updated||'';
   const t0=ymd(today);
   const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number);return {...r,date:new Date(yy,mm-1,dd)}})
-    .filter(r=>!/Kinderfilm/.test(r.tag)&&ymd(r.date)>=t0);
+    .filter(r=>ymd(r.date)>=t0);
   films=Object.values(rows.reduce((m,r)=>{(m[r.title]??={title:r.title,shows:[]}).shows.push(r);return m},{}))
-    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.series=series(f),f.info=INFO[f.shows[0].path]||{},f))
+    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.series=/Kinderfilm/.test(f.tags)?null:series(f),f.info=INFO[f.shows[0].path]||{},f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
   const seriesCount={};films.forEach(f=>{if(f.series)seriesCount[f.series]=(seriesCount[f.series]||0)+f.shows.length});
   GROUPS=[
-    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)]]],
+    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]],
     ['Thema',[...THEMES.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)]),
       ...Object.keys(seriesCount).filter(k=>seriesCount[k]>1&&!/baby friendly/i.test(k)).sort((a,b)=>a.localeCompare(b,'nl')).map(k=>[k,f=>f.series===k])]],
-    ['Status',[['Special',f=>f.shows.some(isSpec)],['Laatste voorstelling',f=>f.shows.some(isFinal)],['Laatste kaarten',f=>f.shows.some(isLast)],['Uitverkocht',f=>f.shows.some(isSold)],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]]
+    ['Status',[['Laatste voorstelling',f=>f.shows.some(isFinal)],['Laatste kaarten',f=>f.shows.some(isLast)],['Uitverkocht',f=>f.shows.some(isSold)]]]
   ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky'&&clean('Groningse Nieuwe #152')==='Groningse Nieuwe','self-check');
