@@ -61,7 +61,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Selectie (tickets bij elkaar)
 - Knop "🎟 Selectie" opent `#spanel`; per voorstelling (niet uitverkocht, met ticketlink) een knop "＋ Selectie" en altijd een 📅-link naar Google Agenda (template-URL met ctz Europe/Amsterdam, eindtijd `e` of +2 uur). In het paneel per item Reserveer (directe ticketpagina) + Agenda, en "Naar winkelmand" (tickets.forum.nl shoppingbasket) en "Alles in agenda (.ics)". Reserveren zelf gebeurt op Forum's site (Cineville), Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Opslag: localStorage `fsel` (variabele `picks`; `sel` is al de geselecteerde film), gesynct via de Worker als veld `sel`.
-- Kleuren: Laatste voorstelling = rood (`--hot`), Laatste kaarten = oranje/geel (`--warn`), ook in de kalender. Selectie-knop is een rond + / ✓ (groen als gekozen, `--ok`); de ticketlink heeft class `tkt` zodat zijn opmaak de ronde knoppen niet raakt, agenda-knop een getekend kalendericoon (geen emoji).
+- Kleuren: Laatste voorstelling = rood (`--hot`), Laatste kaarten = oranje/geel (`--warn`), ook in de kalender. Volg-knop bij uitverkocht is een rond belletje op de plek van de + (`selBtn(x)||trkBtn(x)`). Selectie-knop is een rond + / ✓ (groen als gekozen, `--ok`); de ticketlink heeft class `tkt` zodat zijn opmaak de ronde knoppen niet raakt, agenda-knop een getekend kalendericoon (geen emoji).
 
 ## Meldingen (Worker)
 - Meldingenpaneel gebruikt kolommen die zich aanpassen aan de schermbreedte (`.ncols`, auto-fit minmax 320px): op pc naast elkaar, op mobiel onder elkaar. Let op: CSS voor voorstellingsregels is `#list ol li`, zodat het Let op-blok (ul) er niet onder valt.
