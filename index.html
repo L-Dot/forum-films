@@ -184,6 +184,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font-size:14px;margin:0 8px 0 6px;white-space:nowrap}
 #list ol li .zl{display:inline-block;min-width:8.6em;margin:0}.lmid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+#list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
 .olh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 6px 0;color:var(--mut);font-size:14px}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
@@ -195,7 +196,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .links a{padding:8px 0}
 .links a:hover,#list ol li a.tkt:hover{text-decoration:underline}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
-#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) auto 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
 #list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 #list ol li.sold>:not(a){opacity:.5}
@@ -203,8 +204,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){#list{padding:6px 8px 10px}main{grid-template-columns:minmax(0,1fr)}
-  #list ol li{grid-template-columns:4.4em 3.4em minmax(0,1fr) 30px 30px;gap:4px 8px}#list ol li a.tkt{grid-column:4/6;grid-row:2;justify-self:end;white-space:nowrap}
-  #list ol li .et{display:block;margin:2px 0 0}#list ol li .zl{min-width:0;white-space:normal}
+  #list ol li{grid-template-columns:4.4em minmax(0,1fr) 30px 30px;gap:4px 8px}#list ol li .lmid{grid-column:2;grid-row:2}#list ol li a.tkt{grid-column:3/5;grid-row:2;white-space:nowrap}#list ol li .zl{min-width:0;white-space:normal}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
