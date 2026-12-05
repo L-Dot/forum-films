@@ -418,7 +418,7 @@ function alerts(){
 }
 
 let checkRes=null;
-const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></span></li>`).join('')||'<li><span>Geen meldingen voor je lijst op dit moment.</span></li>'}
+const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></span>${x.key&&!x.fresh?`<button class="ghost" data-act="resend" data-k="${esc(x.key)}">Stuur opnieuw</button>`:''}</li>`).join('')||'<li><span>Geen meldingen voor je lijst op dit moment.</span></li>'}
   ${checkRes.track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(t.d)} ${esc(t.t)} · ${esc(t.state)}</small></span></li>`).join('')}</ul>`;
 // "Selectie": screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening, or one .ics file for the whole selection.
@@ -538,6 +538,7 @@ $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-a
     if(a==='copylink'){await navigator.clipboard.writeText(location.origin+location.pathname+'?koppel='+acct.code);nmsg='Koppellink gekopieerd. Open hem op je andere apparaat.'}
     if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
     if(a==='check'){nmsg='Bezig met controleren…';drawNotif();checkRes=await call('POST','/check');nmsg='Controle klaar.'}
+    if(a==='resend'){const r=await fetch(API+'/resend?code='+encodeURIComponent(acct.code)+'&k='+encodeURIComponent(e.target.closest('[data-k]').dataset.k),{method:'POST'}).then(r=>r.json());if(!r.ok)throw new Error(r.error||'ntfy weigerde het bericht ('+r.err+')');nmsg='Opnieuw verstuurd. Kijk in de ntfy-app.'}
     if(a==='test'){const r=await call('POST','/test');if(r.err)throw new Error('ntfy weigerde het bericht ('+r.err+')');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}

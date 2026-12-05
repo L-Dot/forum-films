@@ -72,6 +72,13 @@ export default {
       const list = await sendList(env, u, byTitle), track = await trackUser(env, u, {}, nowAms());
       return json({ list, track });
     }
+    if (url.pathname === "/resend" && req.method === "POST") {
+      // send one current list event again on request (e.g. the first push got lost); does not touch `sent`
+      const { byTitle } = await agenda(), ev = listEvents(u, byTitle).find((e) => e[0] === url.searchParams.get("k"));
+      if (!ev) return json({ error: "deze melding is niet meer actueel" }, 404);
+      const err = await notify(u.topic, ev[1], ev[2], ev[3] || SITE);
+      return json({ ok: !err, err });
+    }
     if (url.pathname === "/test" && req.method === "POST") {
       const err = await notify(u.topic, "Forum filmagenda plus", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
       return json({ ok: !err, err });
@@ -124,7 +131,7 @@ async function sendList(env, u, byTitle) {
   for (const [k, title, msg, click] of listEvents(u, byTitle)) {
     const err = sent.has(k) ? "" : await notify(u.topic, title, msg, click || SITE), fresh = !sent.has(k) && !err;
     if (fresh) sent.add(k);
-    out.push({ title, msg, fresh, err });
+    out.push({ key: k, title, msg, fresh, err });
   }
   if (out.some((x) => x.fresh)) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
   return out;

@@ -9,3 +9,7 @@ crons = ["*/5 * * * *", "15 * * * *"]
 [[kv_namespaces]]
 binding = "LISTS"
 id = "__KV_ID__"  # filled in by .github/workflows/worker.yml
+
+# keep Worker logs (console.log of failed ntfy pushes) in the Cloudflare dashboard
+[observability]
+enabled = true
