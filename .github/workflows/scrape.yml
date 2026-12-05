@@ -62,7 +62,7 @@ jobs:
         if: failure() || steps.scrape.outcome == 'failure' || inputs.test_alert
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          WHAT: ${{ inputs.test_alert && 'Test: de bewaking van de scraper werkt.' || steps.scrape.outcome == 'failure' && 'De scraper kon de agenda niet uitlezen; de site toont de vorige data.' || 'Het publiceren van de site is mislukt.' }}
+          WHAT: "${{ inputs.test_alert && 'Test: de bewaking van de scraper werkt.' || steps.scrape.outcome == 'failure' && 'De scraper kon de agenda niet uitlezen; de site toont de vorige data.' || 'Het publiceren van de site is mislukt.' }}"
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           [ -n "$NTFY_TOPIC" ] || exit 0
