@@ -32,6 +32,8 @@ Geen API. `letterboxd()` gokt de slug (`titel-jaar`, dan `titel`) en accepteert 
 - `THEMES` in `index.html`: tijdelijke thema's van Forum (Wes Anderson, Bergman, Kerst, ...). Voeg een regel toe als Forum een nieuw thema start.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
+- Filterrijen: Soort, Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
+- "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 - Reeksen worden automatisch herkend: titelvoorvoegsel voor ":" (behalve Classics/Docs), of een avond met "Film: X" in de labels. Alleen reeksen met 2+ voorstellingen krijgen een knop.
 
 ## Testen
