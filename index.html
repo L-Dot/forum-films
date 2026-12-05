@@ -97,6 +97,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list details[open]>summary{background:var(--tint)}
 .t{display:block;font-size:22px;line-height:1.1}
 .tm{flex:1 1 auto;min-width:0}
+.yr{font:500 15px Barlow,sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
 .bs{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:38%}.bs .b{margin:0}
 .dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
@@ -195,7 +196,7 @@ const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/v
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\w+|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
 // Series Forum runs but leaves off its series page (matched on title and labels). Add a line for a new one.
-const EXTRA_REEKSEN=[['Framed',/\bFramed\b/i]];
+const EXTRA_REEKSEN=[['Framed',/\bFramed\b/i],['IDFA',/\bIDFA\b/],['IFFR',/\bIFFR\b/]];
 const lbTitle=t=>t.replace(/^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*/,'').replace(/^Premièrefeest\s+/,'').replace(/\s*[-–]\s*\d+\w* anniversary.*$/i,'').replace(/\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)/g,'').trim();
 const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
@@ -249,6 +250,7 @@ function drawChips(q){
     +(on.size?'<div class="grp"><span></span><button class="clear" id="clr">Wis filters</button></div>':'');
 }
 
+const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
 const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=i.img||lb.poster;
@@ -269,7 +271,7 @@ function render(){
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
-      <span class="tm"><span class="t">${esc(f.title)}</span><span class="meta">${day&&ds.some(x=>x.zaal)?esc([...new Set(ds.map(x=>x.zaal).filter(Boolean))].join(', '))+' · ':''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}</span></span>
+      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${day&&ds.some(x=>x.zaal)?esc([...new Set(ds.map(x=>x.zaal).filter(Boolean))].join(', '))+' · ':''}${g?esc(g)+' · ':''}${f.info.min?dur(f.info.min)+' · ':''}${range}${r?' · '+stars(r):''}</span></span>
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
@@ -370,7 +372,8 @@ $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-a
   drawNotif()});
 let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
 list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
-  if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),80)}
+  if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{const y=d.getBoundingClientRect().top;
+    if(y<0||y>innerHeight*.35)scrollTo({top:scrollY+y-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},360)}
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
   place();drawCal()},true);
