@@ -31,7 +31,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 
 ## Letterboxd
 Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidates()`): eerst de film uit de labels ("Film: X" bij reeksavonden, of "... / X"), dan de opgeschoonde titel (voorvoegsels als Classics:/Premièrefeest weg, "- 50th Anniversary", "[Double Bill]", "(NL)" weg), dan het stuk na de laatste dubbele punt. Per kandidaat eerst Wikidata (zoekt Nederlandse en Engelse titels en kent het Letterboxd-ID, P6127, dus vertaalde titels werken), daarna gegokte slugs. Jaar mag een jaar afwijken (`near()`). Een kandidaat telt alleen als de regisseur (Letterboxd `twitter:data1`) overeenkomt met Forum's Regie (`same_director()`), anders pakt hij snel een andere film met dezelfde titel (er bestaat een obscure `rocky-1976`). Score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude).
-- Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering. Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
+- Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering (`LBV_ALL` verhogen controleert ook bestaande matches opnieuw). Wikidata wordt eerst in het Nederlands, dan in het Engels doorzocht; "Titel: Part One" probeert ook "Titel". Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
 
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.

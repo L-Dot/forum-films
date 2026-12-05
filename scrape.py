@@ -16,7 +16,8 @@ AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})")
 OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
-LBV = 3  # bump when the Letterboxd matcher improves: every film is matched again once
+LBV = 4  # bump when the Letterboxd matcher improves: films without a match are tried again once
+LBV_ALL = 3  # bump to re-check films that already have a match too
 s = requests.Session(); s.headers.update(UA)
 
 
@@ -98,7 +99,7 @@ def candidates(title, tags):
     out = [m.strip() for m in re.findall(r"Film:\s*(.+?)(?:,|$)", tags)]
     out += [m.strip() for m in re.findall(r"\s/\s*(.+?)(?:,|$)", tags)]
     t = clean_title(title)
-    out += [t, clean_title(t.rsplit(": ", 1)[-1])]
+    out += [t, re.sub(r":?\s*(Part|Deel|Chapter)\s+(One|1|I)$", "", t, flags=re.I).strip(), clean_title(t.rsplit(": ", 1)[-1])]  # "Dune: Part One" is plain "Dune" on Letterboxd
     return [c for i, c in enumerate(out) if c and c not in out[:i]]
 
 
@@ -117,19 +118,22 @@ def wd_pick(ids, entities, year):
 
 
 def wikidata_slug(title, year):
-    """Wikidata searches Dutch and English titles and knows the Letterboxd slug, which solves translated titles."""
+    """Wikidata searches Dutch, then English titles and knows the Letterboxd slug, which solves translated titles and aliases."""
     api = "https://www.wikidata.org/w/api.php"
-    try:
-        ids = [x["id"] for x in s.get(api, params={"action": "wbsearchentities", "search": title, "language": "nl", "uselang": "nl",
-                                                    "type": "item", "limit": 7, "format": "json"}, timeout=20).json().get("search", [])]
-        if not ids:
-            return None
-        ents = s.get(api, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims", "format": "json"}, timeout=20).json()
-        return wd_pick(ids, ents.get("entities", {}), year)
-    except (requests.RequestException, ValueError, KeyError):
-        return None
-    finally:
-        time.sleep(1)
+    for lang in ("nl", "en"):
+        try:
+            ids = [x["id"] for x in s.get(api, params={"action": "wbsearchentities", "search": title, "language": lang, "uselang": lang,
+                                                        "type": "item", "limit": 7, "format": "json"}, timeout=20).json().get("search", [])]
+            if ids:
+                ents = s.get(api, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims", "format": "json"}, timeout=20).json()
+                hit = wd_pick(ids, ents.get("entities", {}), year)
+                if hit:
+                    return hit
+        except (requests.RequestException, ValueError, KeyError):
+            pass
+        finally:
+            time.sleep(1)
+    return None
 
 
 def same_director(forum, lb):
@@ -300,7 +304,8 @@ def main():
                 info = film_info(path)
             elif "poster" not in info:  # added later: fetch once for films cached before posters existed
                 info["poster"] = film_info(path)["poster"]
-            if (info.get("lbv") or 0) < LBV:  # match again once per matcher version, not every night
+            lbv = info.get("lbv") or 0
+            if lbv < LBV and (not info.get("lb") or lbv < LBV_ALL):  # once per matcher version, not every night
                 info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"], info.get("dir")), LBV
                 print("info:", title, "| lb:", bool(info["lb"]))
             cache[path] = info
@@ -359,6 +364,7 @@ def selftest():
     assert candidates("Koolhovens Keuze 2026", "Film Grote Vertellers Vrijheid / V for Vendetta")[0] == "V for Vendetta"
     assert candidates("Premièrefeest La La Land - 10th Anniversary", "Film")[0] == "La La Land"
     assert candidates("Framed X Kaboom Anime: 3x3 Eyes", "Film")[0] == "3x3 Eyes"
+    assert "Dune" in candidates("Dune: Part One [Double Bill]", "Film")
     assert candidates("Film x Philosophy: Blade Runner: The Final Cut", "Film") == ["Blade Runner: The Final Cut", "The Final Cut"]
     ents = {"Q1": {"claims": {"P577": [{"mainsnak": {"datavalue": {"value": {"time": "+2021-10-22T00:00:00Z"}}}}]}},
             "Q2": {"claims": {"P6127": [{"mainsnak": {"datavalue": {"value": "the-french-dispatch"}}}],
