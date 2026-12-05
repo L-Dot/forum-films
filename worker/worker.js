@@ -143,7 +143,9 @@ function availability(html) {
     const dm = `${+m[1]}-${MONTHS.indexOf(m[2].toLowerCase()) + 1}`;
     for (const row of day.split(/class="ticket-row\b/).slice(1)) {
       const t = /(\d{1,2}:\d{2})\s*<span[^>]*>\s*-/.exec(row) || /(\d{1,2}:\d{2})\s*-/.exec(row);
-      if (t) out[`${dm} ${t[1].padStart(5, "0")}`] = /tickets\.forum\.nl\/mtTicket\/performance/.test(row);
+      // value = the direct booking link when tickets are on sale, false when sold out
+      const link = /href="(https:\/\/tickets\.forum\.nl\/mtTicket\/performance\/[^"]+)"/.exec(row);
+      if (t) out[`${dm} ${t[1].padStart(5, "0")}`] = link ? link[1].replace(/&amp;/g, "&") : false;
     }
   }
   return out;
@@ -156,11 +158,11 @@ async function trackUser(env, u, pages, now) {
   u.track = live;
   for (const t of live) {
     pages[t.path] ||= fetch(FORUM + t.path, { headers: UA }).then(async (r) => ({ ok: r.ok, map: r.ok ? availability(await r.text()) : {} })).catch(() => ({ ok: false, map: {} }));
-    const page = await pages[t.path], [dd, mm] = t.d.split("-"), avail = page.map[`${+dd}-${+mm} ${t.t}`];
+    const page = await pages[t.path], [dd, mm] = t.d.split("-"), found = page.map[`${+dd}-${+mm} ${t.t}`], avail = found === undefined ? undefined : !!found;
     out.push({ title: t.title, d: t.d, t: t.t, state: !page.ok ? "Forum niet bereikbaar" : avail === undefined ? "niet gevonden op de filmpagina" : avail ? "tickets beschikbaar" : "uitverkocht" });
     if (avail === undefined || avail === t.avail) continue;
     t.avail = avail; changed = true;
-    if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn!`, FORUM + t.path);
+    if (avail) await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn! Tik om direct te boeken.`, found || FORUM + t.path);
   }
   if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
   return out;
