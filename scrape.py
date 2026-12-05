@@ -161,18 +161,32 @@ def letterboxd(title, tags, year):
     return None
 
 
+def debug_pages():
+    html = get(BASE + "/nl/film/filmseries-specials")
+    (DEBUG / "series.html").write_text(html)
+    links = {urljoin(BASE, a["href"]).split("?")[0] for a in BeautifulSoup(html, "html.parser").select("a[href]")}
+    for u in sorted(l for l in links if l.startswith(BASE + "/nl/") and "/nl/agenda" not in l and l.count("/") == 4)[:25]:
+        try:
+            (DEBUG / f"series-{u.rsplit('/', 1)[1]}.html").write_text(get(u))
+        except Exception as e:
+            print("debug skip", u, e)
+
+
 def main():
     DEBUG.mkdir(exist_ok=True)
-    shows = []
+    shows, skipped = [], []
     for p in range(1, 40):
         html = get(AGENDA.format(p))
         if p == 1:
             (DEBUG / "agenda-p1.html").write_text(html)
         page = parse_agenda(html)
+        skipped.extend(str(r) for r in BeautifulSoup(html, "html.parser").select(".ticket-row") if not TIME.search(txt(r.select_one(".time"))))
         new = [x for x in page if x not in shows]
         if not new:
             break
         shows += new
+    (DEBUG / "agenda-no-time.html").write_text("\n<!-- row -->\n".join(skipped))
+    debug_pages()  # shortcut: temporary, saves raw HTML so the series parser can be written; remove once it exists
     if len(shows) < 20:  # parser broke on a site change: keep the old data instead of publishing an empty site
         sys.exit(f"Only {len(shows)} screenings parsed; see debug/agenda-p1.html")
 
