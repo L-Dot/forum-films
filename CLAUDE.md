@@ -35,6 +35,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
 - Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
+- "Mijn lijst": ☆/★ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
@@ -46,6 +47,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
+- Pushmeldingen voor Mijn lijst (ook als de site dicht is): lijst moet dan server-side staan. Plan: Cloudflare Worker + KV (gratis) bewaart per bezoeker een geheime code met lijst + ntfy-topic; na elke scrape vergelijkt de Worker films.json en stuurt ntfy-berichten (laatste voorstelling, nieuwe tijden voor een première, laatste kaarten). De code synchroniseert meteen de lijst tussen apparaten.
+- Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
 - Uitverkocht-tracker: voorstellingen volgen en een melding sturen (Telegram/ntfy) als er weer tickets zijn. GitHub Actions is daarvoor traag (cron minimaal 5 min en vaak later); overweeg een aparte workflow of een kleine server.
 - Letterboxd: matchen op regisseur zou foute treffers nog verder uitsluiten.

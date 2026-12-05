@@ -33,6 +33,8 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top input{flex:1 1 220px;max-width:340px;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
 #chips{display:grid;gap:8px;margin-top:12px}
+.mine{min-height:44px;padding:0 14px;border:1px solid #6f86d8;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
+.mine[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 .seg{display:flex;border:1px solid #6f86d8;border-radius:8px;overflow:hidden}
 .seg button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
@@ -56,6 +58,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   <div class="top">
     <input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film">
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
+    <button class="mine" id="mine" aria-pressed="false">★ Mijn lijst</button>
     <span class="count" id="count"></span>
   </div>
   <div id="daybar"></div>
@@ -82,6 +85,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,4
 .post{aspect-ratio:2/3;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.star{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;cursor:pointer;padding:0 8px 0 0;min-width:36px;min-height:36px;vertical-align:-2px}
+.alerts{background:var(--tint);border-radius:10px;padding:12px 14px;margin:0 0 14px}.alerts h2{margin:0 0 6px;font-size:22px}
+.alerts ul{margin:0;padding:0;list-style:none}.alerts li{padding:4px 0}.alerts button{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-align:left}
 .zl{color:var(--mut);font-size:14px;margin-right:8px;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--acc)}.lbr small{color:var(--mut);font-weight:400}
 .who{margin:0;font-weight:600}
@@ -148,7 +154,10 @@ const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px
 const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 const today=new Date(),on=new Set();
 let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
-const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
+// "Mijn lijst": film titles saved in this browser only (per visitor, per device).
+let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getItem('mijnlijst')||'[]'))}catch(e){}
+const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){}};
+const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';
@@ -201,13 +210,22 @@ function render(){
   list.innerHTML=shown.length?shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating;
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
-      <span class="t">${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
+      <span class="t"><button class="star" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'★':'☆'}</button>${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>(x.t||x.pre)+(x.zaal?` (${x.zaal})`:'')).map(esc).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
     </summary>${infoHTML(f)}<ol>${s.map(x=>`<li class="${isSold(x)?'sold':''}"><time>${fmtD(x.date)}</time><b>${esc(x.t||x.pre)}</b><span>${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b">${n}</span>`).join('')}</span><a href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a></li>`).join('')}</ol></details>`}).join('')
-    :'<p class="empty">Geen films gevonden met deze filters.</p>';
+    :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ☆ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
+  list.insertAdjacentHTML('afterbegin',alerts());
+  $('mine').textContent=`★ Mijn lijst${mine.size?` (${mine.size})`:''}`;
   const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
   list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   drawChips(q);place();drawCal();
+}
+
+// Heads-up for films on my list: last screening or last tickets.
+function alerts(){
+  const out=films.filter(f=>mine.has(f.title)).flatMap(f=>{const fin=f.shows.find(isFinal),last=f.shows.find(isLast);
+    return fin?[[f,`laatste voorstelling ${fmtD(fin.date)} ${fin.t}`]]:last?[[f,`laatste kaarten voor ${fmtD(last.date)} ${last.t}`]]:[]});
+  return out.length?`<div class="alerts" role="status"><h2>Let op</h2><ul>${out.map(([f,m])=>`<li><button data-go="${esc(f.title)}">${esc(f.title)}</button>: ${esc(m)}</li>`).join('')}</ul></div>`:'';
 }
 
 function place(){const d=sel&&mq.matches&&list.querySelector('details[open]');(d||side).append(cal)}
@@ -230,6 +248,10 @@ function drawCal(){
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='clr')on.clear();else{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k)}
   render();const nb=document.querySelector(`[data-k="${CSS.escape(b.dataset.k||'')}"]`);(nb||$('q')).focus()});
+list.addEventListener('click',e=>{const st=e.target.closest('.star'),go=e.target.closest('[data-go]');
+  if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
+  if(go){sel=go.dataset.go;render();list.querySelector('details[open]')?.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
 list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[open]'))sel=null;
