@@ -41,6 +41,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Bij een gekozen dag staat onder de kalender (alleen desktop) een dagprogramma: starttijd groot, eindtijd klein en grijs, titel klikbaar, zaal eronder. Zoekveld heeft een eigen ×-knop.
+- Met een film open blijven alle speeldagen klikbaar (puntje = andere films); kies je een dag waarop de geopende film niet draait, dan klapt die film dicht. Knop ↑ rechtsonder (na 500 px scrollen) brengt je terug naar boven; de kop is bewust niet vastgezet (te hoog op mobiel).
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
@@ -50,7 +51,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Selectie (tickets bij elkaar)
 - Knop "🎟 Selectie" opent `#spanel`; per voorstelling (niet uitverkocht, met ticketlink) een knop "＋ Selectie" en altijd een 📅-link naar Google Agenda (template-URL met ctz Europe/Amsterdam, eindtijd `e` of +2 uur). In het paneel per item Reserveer (directe ticketpagina) + Agenda, en "Naar winkelmand" (tickets.forum.nl shoppingbasket) en "Alles in agenda (.ics)". Reserveren zelf gebeurt op Forum's site (Cineville), Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Opslag: localStorage `fsel` (variabele `picks`; `sel` is al de geselecteerde film), gesynct via de Worker als veld `sel`.
-- Kleuren: Laatste voorstelling = rood (`--hot`), Laatste kaarten = oranje/geel (`--warn`), ook in de kalender. Selectie-knop is een rond + / ✓, agenda-knop een getekend kalendericoon (geen emoji).
+- Kleuren: Laatste voorstelling = rood (`--hot`), Laatste kaarten = oranje/geel (`--warn`), ook in de kalender. Selectie-knop is een rond + / ✓ (groen als gekozen, `--ok`); de ticketlink heeft class `tkt` zodat zijn opmaak de ronde knoppen niet raakt, agenda-knop een getekend kalendericoon (geen emoji).
 
 ## Meldingen (Worker)
 - Meldingenpaneel gebruikt kolommen die zich aanpassen aan de schermbreedte (`.ncols`, auto-fit minmax 320px): op pc naast elkaar, op mobiel onder elkaar. Let op: CSS voor voorstellingsregels is `#list ol li`, zodat het Let op-blok (ul) er niet onder valt.
