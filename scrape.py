@@ -16,7 +16,7 @@ AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*\d{1,2}:\d{2}")
 OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
-LBV = 2  # bump when the Letterboxd matcher improves, to retry earlier misses
+LBV = 3  # bump when the Letterboxd matcher improves: every film is matched again once
 s = requests.Session(); s.headers.update(UA)
 
 
@@ -132,7 +132,14 @@ def wikidata_slug(title, year):
         time.sleep(1)
 
 
-def lb_page(sl, year):
+def same_director(forum, lb):
+    """True if any Forum director's surname appears in Letterboxd's director line (accents and case ignored)."""
+    norm = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    names = [n.split()[-1] for n in re.split(r",|\ben\b|&|\band\b", norm(forum)) if n.split()]
+    return any(n in norm(lb) for n in names)
+
+
+def lb_page(sl, year, director=None):
     try:
         r = s.get(f"https://letterboxd.com/film/{sl}/", timeout=20); time.sleep(1.5)
     except requests.RequestException:
@@ -141,6 +148,9 @@ def lb_page(sl, year):
         return None
     soup = BeautifulSoup(r.text, "html.parser")
     if not near(year, {int(y) for y in re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")}):
+        return None
+    lb_dir = meta(soup, "twitter:data1") or ""  # "Directed by" line; rules out same-title films (e.g. a 1976 "Rocky" that is not Rocky)
+    if director and lb_dir and not same_director(director, lb_dir):
         return None
     rating = re.match(r"([\d.]+)", meta(soup, "twitter:data2") or "")
     poster = None
@@ -153,12 +163,13 @@ def lb_page(sl, year):
     return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster}
 
 
-def letterboxd(title, tags, year):
+def letterboxd(title, tags, year, director=None):
     """Try each candidate title: Wikidata's Letterboxd slug first, then guessed slugs. Letterboxd may block CI servers; then skip."""
     for i, t in enumerate(candidates(title, tags)):
-        y = None if i == 0 and "Film:" in tags else year  # a series night's own year says nothing about the film it shows
+        series_night = i == 0 and "Film:" in tags
+        y, dr = (None, None) if series_night else (year, director)  # a series night's own year/director say nothing about the film it shows
         for sl in dict.fromkeys(filter(None, [wikidata_slug(t, y), y and f"{slug(t)}-{y}", slug(t)])):
-            hit = lb_page(sl, y)
+            hit = lb_page(sl, y, dr)
             if hit:
                 return hit
     return None
@@ -284,8 +295,8 @@ def main():
         try:
             if not info:
                 info = film_info(path)
-            if not info.get("lb") and info.get("lbv", 0) < LBV:  # retry misses once per matcher version, not every night
-                info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"]), LBV
+            if (info.get("lbv") or 0) < LBV:  # match again once per matcher version, not every night
+                info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"], info.get("dir")), LBV
                 print("info:", title, "| lb:", bool(info["lb"]))
             cache[path] = info
         except Exception as e:  # one bad page must not stop the run
@@ -335,6 +346,8 @@ def selftest():
     i = film_info("film/hen", film)
     assert (i["dir"], i["min"], i["year"], i["desc"]) == ("György Pálfi", 97, 2025, "Wat als de heldin een kip is?"), i
     assert clean_title("Classics: Rocky - 50th Anniversary") == "Rocky" and slug("Forêt ivre") == "foret-ivre"
+    assert same_director("John G. Avildsen", "John G. Avildsen") and not same_director("John G. Avildsen", "Some Body")
+    assert same_director("Rachel Szor en Yuval Abraham", "Yuval Abraham, Rachel Szor") and same_director("Paweł Pawlikowski", "Pawel Pawlikowski")
     assert candidates("Het boek was beter! 2026", "Film Film: The Talented Mr. Ripley")[0] == "The Talented Mr. Ripley"
     assert candidates("Koolhovens Keuze 2026", "Film Grote Vertellers Vrijheid / V for Vendetta")[0] == "V for Vendetta"
     assert candidates("Premièrefeest La La Land - 10th Anniversary", "Film")[0] == "La La Land"

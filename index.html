@@ -26,7 +26,7 @@ button,input{font:inherit;color:inherit}
 
 <style>
 header{background:#1b3a9e;color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) clamp(16px,2.5vw,26px)}
-header .in{max-width:1240px;margin:0 auto}
+header .in{max-width:1600px;margin:0 auto}
 header h1{margin:0;font-size:clamp(32px,5vw,50px);text-wrap:balance}
 header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
@@ -66,7 +66,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 </div></header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,44px);max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:1600px;margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list details{border-bottom:1px solid var(--line)}
 #list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
@@ -81,8 +81,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,4
 .b.lk{background:var(--hot);color:#fff;border-color:var(--hot)}
 .b.pr{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .b.uv{text-decoration:line-through}
-.info{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 6px 6px}
-.post{aspect-ratio:2/3;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
+.info{display:grid;grid-template-columns:clamp(150px,22vw,300px) minmax(0,1fr);gap:14px;padding:14px 6px 6px}
+.post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .star{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;cursor:pointer;padding:0 8px 0 0;min-width:36px;min-height:36px;vertical-align:-2px}
@@ -107,7 +107,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,4
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}
   #list li{grid-template-columns:6.6em 3.2em minmax(0,1fr)}#list li a{grid-column:3;justify-self:start}
-  details>#cal{margin:4px 6px 18px}.info{grid-template-columns:76px minmax(0,1fr)}}
+  details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
 aside{position:sticky;top:16px;align-self:start}
@@ -194,7 +194,7 @@ function drawChips(q){
 
 const stars=r=>r?`★ ${r.toFixed(1).replace('.',',')}`:'';
 function infoHTML(f){
-  const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=lb.poster||i.img;
+  const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=i.img||lb.poster;
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div><div>
     ${who?`<p class="who">${esc(who)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
     <p class="sum${i.desc?'':' none'}">${i.desc?esc(i.desc):'Nog geen beschrijving; die komt mee met de volgende scraper-run.'}</p>

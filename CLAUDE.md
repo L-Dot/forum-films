@@ -4,7 +4,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 
 ## Over de gebruiker
 - Spreekt Nederlands: antwoord in het Nederlands. Werkt vaak vanaf de telefoon, dus houd antwoorden kort en zorg dat de site goed werkt op een smal scherm.
-- Wensen tot nu toe: sitenaam "Forum: filmagenda", standaard sorteren op eerstvolgend, "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
+- Wensen tot nu toe: Forum's eigen afbeelding gaat voor de Letterboxd-poster; op desktop breed (max 1600px). sitenaam "Forum: filmagenda", standaard sorteren op eerstvolgend, "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
 
 ## Opbouw
 - `index.html`: de hele site (HTML, CSS en JS in één bestand), leest `films.json`. Geen build-stap, geen framework.
@@ -29,7 +29,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - Forum geeft HTTP 429 bij snel achter elkaar ophalen: `get()` wacht 1,5 s per verzoek en wacht langer bij 429. Houd dat zo.
 
 ## Letterboxd
-Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidates()`): eerst de film uit de labels ("Film: X" bij reeksavonden, of "... / X"), dan de opgeschoonde titel (voorvoegsels als Classics:/Premièrefeest weg, "- 50th Anniversary", "[Double Bill]", "(NL)" weg), dan het stuk na de laatste dubbele punt. Per kandidaat eerst Wikidata (zoekt Nederlandse en Engelse titels en kent het Letterboxd-ID, P6127, dus vertaalde titels werken), daarna gegokte slugs. Jaar mag een jaar afwijken (`near()`). Score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude).
+Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidates()`): eerst de film uit de labels ("Film: X" bij reeksavonden, of "... / X"), dan de opgeschoonde titel (voorvoegsels als Classics:/Premièrefeest weg, "- 50th Anniversary", "[Double Bill]", "(NL)" weg), dan het stuk na de laatste dubbele punt. Per kandidaat eerst Wikidata (zoekt Nederlandse en Engelse titels en kent het Letterboxd-ID, P6127, dus vertaalde titels werken), daarna gegokte slugs. Jaar mag een jaar afwijken (`near()`). Een kandidaat telt alleen als de regisseur (Letterboxd `twitter:data1`) overeenkomt met Forum's Regie (`same_director()`), anders pakt hij snel een andere film met dezelfde titel (er bestaat een obscure `rocky-1976`). Score uit `twitter:data2`, poster uit JSON-LD. Werkt vanaf GitHub Actions (niet vanuit de sandbox van Claude).
 - Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering. Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
 
 ## Filters op de site
