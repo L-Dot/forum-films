@@ -8,7 +8,7 @@ const MONTHS = "januari februari maart april mei juni juli augustus september ok
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track });
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {} });
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
 // "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
 const stamp = (d, t) => d.split("-").reverse().join("") + t.replace(":", "");
@@ -45,6 +45,7 @@ export default {
         const old = Object.fromEntries(u.track.map((t) => [t.path + t.d + t.t, t]));
         u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
       }
+      if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries };
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));
     }
@@ -76,7 +77,19 @@ async function listAlerts(env) {
   const data = await (await fetch(SITE + "films.json?" + Date.now())).json();
   const now = nowAms(), byTitle = {};
   for (const s of data.shows) if (stamp(s.d, s.t || "23:59") > now) (byTitle[s.title] ||= []).push(s);
+  // New films and series: compare with everything seen before (only grows, so a film that drops out and returns is not "new").
+  const seen = JSON.parse((await env.LISTS.get("state:seen")) || "null");
+  const titles = Object.keys(byTitle), series = (data.series || []).map((x) => x.name);
+  const newFilms = seen ? titles.filter((t) => !seen.titles.includes(t)) : [];
+  const newSeries = seen ? series.filter((n) => !seen.series.includes(n)) : [];
+  if (!seen || newFilms.length || newSeries.length)  // first run only records a baseline
+    await env.LISTS.put("state:seen", JSON.stringify({ titles: [...new Set([...(seen?.titles || []), ...titles])].slice(-5000), series: [...new Set([...(seen?.series || []), ...series])].slice(-500) }));
+  const first = (t) => byTitle[t][0], when = (s) => (s.t ? `${s.d} ${s.t}` : `${s.pre || "vanaf"} ${s.d}`);
   for (const u of await users(env)) {
+    if (u.prefs?.newFilms && newFilms.length)
+      await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
+        newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), SITE);
+    if (u.prefs?.newSeries) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE);
     const sent = new Set(u.sent), msgs = [];
     for (const title of u.films) {
       const shows = byTitle[title] || [], real = shows.filter((s) => s.t);

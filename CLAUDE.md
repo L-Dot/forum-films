@@ -52,6 +52,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV-sleutel `u:<code>` = {code, topic, films, track, sent}. Endpoints: POST /list (nieuw), GET/PUT /list?code=, POST /test?code=.
 - Cron `7 * * * *`: leest films.json van de site en stuurt per film op de lijst eenmalig (sleutels in `sent`): laatste voorstelling, laatste kaarten, speeltijden bekend voor een première.
 - Cron `*/5 * * * *`: tracker. Haalt de filmpagina op voor gevolgde voorstellingen (`availability()`: rij met een tickets.forum.nl/mtTicket/performance-link = beschikbaar) en meldt de overgang uitverkocht → beschikbaar. Verlopen voorstellingen worden opgeruimd.
+- Opt-in (`prefs` per bezoeker, vinkjes onder "Ook melden"): `newFilms` = gebundeld bericht met nieuwe titels, `newSeries` = één bericht per nieuwe reeks. Vergelijking tegen KV-sleutel `state:seen` (alle ooit geziene titels/reeksen, groeit alleen); de eerste run legt alleen een nulmeting vast.
 - Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 

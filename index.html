@@ -49,6 +49,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #npanel p,#npanel li,#npanel h3{color:#111522}#npanel a{color:#1f45c9;font-weight:600}#npanel h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
 #npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
+#npanel input[type=checkbox]{width:20px;height:20px;vertical-align:-4px;margin:6px 8px 6px 0;accent-color:#1b3a9e}#npanel label{cursor:pointer}
 #npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
 #npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
 #npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
@@ -194,12 +195,12 @@ let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',sh
 let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getItem('mijnlijst')||'[]'))}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
 // Notifications (Cloudflare Worker from api.json): a random code per visitor syncs the list and the sold-out tracker; pushes go via ntfy.
-let API=null,acct=null,track=[],nmsg='';
-try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]')}catch(e){}
-const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track))}catch(e){}};
+let API=null,acct=null,track=[],prefs={},nmsg='';
+try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}')}catch(e){}
+const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs))}catch(e){}};
 const call=(m,path,body)=>fetch(API+path+(acct?.code?'?code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)})
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
-let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
+let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
 const pass=(f,q,keys,useDay=true)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
@@ -286,6 +287,9 @@ function drawNotif(){
     ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}
     <h3>Mijn lijst (${mine.size})</h3>
     ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Je krijgt een melding bij een laatste voorstelling, laatste kaarten of nieuwe speeltijden.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
+    <h3>Ook melden</h3>
+    <p><label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}> Nieuwe films in de agenda <small>(gebundeld per update)</small></label><br>
+      <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}> Nieuwe reeksen en retrospectieven</label></p>
     <hr><h3>Instellingen</h3>
     <p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button></p>
     <p>3. <button data-act="test">Stuur testmelding</button></p>
@@ -328,16 +332,17 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   if(i>=0)track.splice(i,1);else{const x=films.flatMap(f=>f.shows).find(s=>tkey(s)===k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
 // The server copy is the truth once a device is linked: deletions on one device then reach the others too.
-function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
+$('npanel').addEventListener('change',e=>{const k=e.target.dataset?.pref;if(!k)return;prefs[k]=e.target.checked;saveN();sync()});
 function openPanel(o){$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif()}
 $('nbtn').addEventListener('click',()=>openPanel($('npanel').hidden));
-async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;
+async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;prefs={...r.prefs,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>v))};
   r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
 $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
   try{
-    if(a==='on'){acct=null;const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track});nmsg='Meldingen staan aan. Volg nu stap 1 en 2.'}
+    if(a==='on'){acct=null;const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track,prefs});nmsg='Meldingen staan aan. Volg nu stap 1 en 2.'}
     if(a==='link')await linkCode($('ncode').value.trim().toLowerCase());
     if(a==='copylink'){await navigator.clipboard.writeText(location.origin+location.pathname+'?koppel='+acct.code);nmsg='Koppellink gekopieerd. Open hem op je andere apparaat.'}
     if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
