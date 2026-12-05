@@ -48,6 +48,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De schuif plakt bovenaan tijdens het scrollen (sticky). Wisselen van tab houdt hem op dezelfde plek (scrollBy na render).
 - Kalenderdag kiezen gebruikt `softRender()`: lijsthoogte even vasthouden, soepel naar de bovenkant van de lijst, dan loslaten (geen harde sprong als de lijst korter wordt).
 - Alle automatische scrolls lopen via `reveal(el)`: alleen als het element boven beeld/onder de schuif of onderaan het scherm staat, en altijd soepel (`SMOOTH()`, respecteert reduced motion).
+- Let op-blok is inklapbaar (`<details class="alerts">`), stand onthouden in localStorage `letop`.
+- Deeplink `?film=<titel>` opent de site in tabblad Films met die film open; de Worker gebruikt dit als klik-link bij "Speeltijden bekend" en bij één nieuwe film.
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
@@ -82,6 +84,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
+- Mobiele weergave nog eens goed nalopen (samen met stap 2, de app).
+- Agenda-abonnement voor de selectie (Worker-ICS-feed, "Via URL" in Google Agenda) — voorgesteld, nog niet gebouwd.
 - GEPARKEERD: stap 2 = de site als app op je telefoon (PWA: icoon, manifest, offline). Naam nog kiezen; moet herkenbaar Forum-specifiek zijn ("Doek" vond de gebruiker leuk maar te los van Forum).
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).

@@ -1,6 +1,7 @@
 // Forum filmagenda plus — per-visitor list storage, ntfy notifications and a sold-out tracker (Cloudflare Worker + KV).
 // A visitor is identified only by a random code that the site keeps in localStorage; the ntfy topic is random too.
 const SITE = "https://l-dot.github.io/forum-films/";
+const filmLink = (title) => SITE + "?film=" + encodeURIComponent(title);  // opens the site with that film expanded
 const FORUM = "https://forum.nl/nl/agenda/";
 const UA = { "User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)" };
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type" };
@@ -96,7 +97,7 @@ function listEvents(u, byTitle) {
     for (const s of real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)))
       msgs.push([`last|${title}|${s.d} ${s.t}`, `Laatste kaarten: ${title}`, `${s.d} om ${s.t}`, s.tk]);
     // only for films that are still awaiting their première: the moment real times appear
-    if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, SITE]);
+    if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, filmLink(title)]);
   }
   return msgs;
 }
@@ -127,7 +128,7 @@ async function listAlerts(env) {
   for (const u of await users(env)) {
     if (u.prefs?.newFilms && newFilms.length)
       await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
-        newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), SITE);
+        newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), newFilms.length === 1 ? filmLink(newFilms[0]) : SITE);
     if (u.prefs?.newSeries) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE);
     await sendList(env, u, byTitle);
   }

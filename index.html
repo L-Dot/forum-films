@@ -139,6 +139,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post{position:relative}.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .alerts{border:1px solid var(--line);border-left:4px solid var(--hot);background:var(--soft);border-radius:10px;padding:10px 14px 4px;margin:0 0 14px}
+.alerts>summary{list-style:none;cursor:pointer}.alerts>summary::-webkit-details-marker{display:none}
+.alerts>summary h2::after{content:"▾";margin-left:auto;color:var(--mut);font-size:16px}.alerts[open]>summary h2::after{content:"▴"}
+.alerts:not([open]){padding-bottom:10px}.alerts:not([open]) h2{margin:0}
 .alerts h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:20px}.alerts h2 small{font:400 13px Barlow,sans-serif;color:var(--mut)}
 .alerts ul{margin:0;padding:0;list-style:none}.alerts li+li{border-top:1px solid var(--line)}
 .alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
@@ -269,6 +272,7 @@ const pass=(f,q,keys,useDay=true)=>f.title.toLowerCase().includes(q)&&(!onlyMine
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';
+  const deep=new URLSearchParams(location.search).get('film');
   picks=picks.filter(t=>{const [d,m,y]=t.d.split('-').map(Number),[hh,mi]=t.t.split(':').map(Number);return new Date(y,m-1,d,hh,mi)>Date.now()});
   const norm=p=>p.replace(/^film\//,''),SPEC=new Set((data.specials||[]).map(norm));
   // Hide screenings that have started, by the viewer's clock, so the list stays current between scrapes.
@@ -289,6 +293,8 @@ function start(data){
   ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
   SFN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.filter(x=>x[2]).map(([n,,sf])=>[g+'|'+n,sf])));
+  if(deep&&films.some(f=>f.title===deep)){mode='films';sel=deep;history.replaceState(null,'',location.pathname);
+    setTimeout(()=>reveal(list.querySelector('details[open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
   render();
 }
@@ -386,9 +392,10 @@ const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mod
 
 function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
 
+let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch(e){}
 function alerts(){
   const out=films.filter(f=>mine.has(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
-  return out.length?`<section class="alerts" aria-label="Let op"><h2><span aria-hidden="true">🔔</span>Let op<small>films op je lijst</small></h2><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></section>`:'';
+  return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
 }
 
 let checkRes=null;
@@ -509,6 +516,7 @@ $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-a
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
   drawNotif()});
+list.addEventListener('toggle',e=>{if(e.target.classList?.contains('alerts')){alertsOpen=e.target.open;try{localStorage.setItem('letop',alertsOpen?'open':'dicht')}catch(_){}}},true);
 let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
 list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
