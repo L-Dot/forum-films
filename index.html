@@ -107,6 +107,9 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:8px 12px 12px;align-self:start}
+#list.days{background:none;border:0;padding:0}
+.dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 14px}.dayblk .dhead{margin:6px 0 4px!important}.dayblk .srow:last-child{border-bottom:0}
+#list.days .alerts{background:var(--bg)}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 :root{interpolate-size:allow-keywords}
 #list details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
@@ -127,8 +130,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
 @media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:62px}.pst{width:42px;height:56px}.t{font-size:20px}}
 .meta{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
-.n{flex:none;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
-.n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500}
+.n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
+.n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
 .b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
 .b.sp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .b.lk{background:var(--warn);color:#2b1d00;border-color:var(--warn)}
@@ -335,7 +338,7 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
-  document.querySelector('.seg').hidden=mode==='shows';
+  document.querySelector('.seg').hidden=mode==='shows';list.classList.toggle('days',mode==='shows');
   if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
   list.innerHTML=shown.length?shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,ds=day?s.filter(x=>ymd(x.date)===day):[];
@@ -370,14 +373,14 @@ function renderShows(q){
   const rows=showsOf(q,[...on]).sort((a,b)=>dt(a[1].d,a[1].t||'23:59').localeCompare(dt(b[1].d,b[1].t||'23:59')));
   $('count').textContent=`${rows.length} voorstellingen · ${new Set(rows.map(([f])=>f.title)).size} films${day?' op deze dag':''}`;
   let last='',out='';
-  for(const [f,x] of rows){const dk=x.d;if(dk!==last){last=dk;out+=`<h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3>`}
+  for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<section class="dayblk"><h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3>`;last=dk}
     out+=`<div class="srow${isSold(x)?' sold':''}${f.title===sel?' hl':''}" data-film="${esc(f.title)}"><span class="dt"><span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       <span class="tm"><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button></span>
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
       <span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button></div>`}
-  list.innerHTML=out||'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
+  list.innerHTML=out?out+'</section>':'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
   list.insertAdjacentHTML('beforeend','<p class="note">Bron: de filmagenda van Forum Groningen.</p>');
 }
 
