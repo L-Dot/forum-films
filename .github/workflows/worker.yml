@@ -38,6 +38,7 @@ jobs:
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           [ -n "$URL" ] || { echo "::error::Geen workers.dev-adres gevonden. Open in Cloudflare eenmalig Workers & Pages om een subdomein te kiezen."; exit 1; }
           echo "{\"api\": \"$URL\"}" > api.json
+          git checkout -- wrangler.toml && rm -f deploy.log   # keep the KV id and log out of the repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add api.json
