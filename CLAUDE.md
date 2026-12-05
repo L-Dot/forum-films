@@ -83,6 +83,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Indeling tabbladen (dec 2026)
 - Beide tabbladen hebben dezelfde opbouw: schuif op de pagina, kop (`.dhead`), lijst in panelen (`.dayblk`). Voorstellingen: één paneel per dag; Films: één paneel met kop "Films A–Z" / "op eerstvolgende voorstelling" / "op Letterboxd-score". `#list` heeft altijd class `days`. Poster in beide 36×48, titel 20px.
 - Hartjes alleen in Films (niet in Voorstellingen).
+- Filmregel heeft geen telkolom meer; het aantal staat in de opengeklapte film rechts boven de voorstellingen (`.olh`, "Voorstellingen … 9×" of "nog geen tijden").
+- Voorstellingen binnen een film (`#list ol li`) volgen de Voorstellingen-regel: datum | tijd (eind) | zaal + labels (`.lmid`) | Tickets | + | 📅. Mobiel: eindtijd onder de starttijd, + en 📅 rechts, Tickets rechts eronder (`bits()` is weg).
 - Let op-blok staat in beide tabbladen boven de schuif, op de pagina (niet in het lijstpaneel). De toggle-handler voor films negeert het (alleen `details[name=film]`).
 - Mobiel voorstellingsregel: regel 1 tijd | poster | titel | + | 📅; regel 2 zaal + labels | Tickets rechts onder de twee knoppen. Hartje in de Mijn lijst-knop is rood (`.rh`).
 - Swipen over de lijst wisselt van tabblad (links = Films, rechts = Voorstellingen; >70px en duidelijk horizontaal). Tabknoppen en swipe gaan via `setMode(m)`.

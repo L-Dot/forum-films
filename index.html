@@ -135,7 +135,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
-@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:56px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#list .n{width:auto;font-size:20px}#list .n small{display:inline-block;max-width:4.5em;white-space:normal;line-height:1.1;font-size:13px}#upd{white-space:normal}header .in>p{display:none}}
+@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:56px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
 .meta{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
@@ -159,7 +159,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts .when{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-size:16px;color:var(--ink)}.alerts .when b{font-variant-numeric:tabular-nums}.alerts .when .zl{margin:0}
 .trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;opacity:1!important}
 .trk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-#list ol li.sold>.trkw{opacity:1}
+#list ol li.sold>.sbt{opacity:1}
 .selb,.gcal{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;font:700 17px/1 Barlow,sans-serif;text-decoration:none}
 .emo{font-size:15px;line-height:1;display:block;transform:translateY(.5px)}
 .selb[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -183,7 +183,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font-size:14px;margin:0 8px 0 6px;white-space:nowrap}
-#list ol li .zl{display:inline-block;min-width:8.6em}
+#list ol li .zl{display:inline-block;min-width:8.6em;margin:0}.lmid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+.olh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 6px 0;color:var(--mut);font-size:14px}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
 .who{margin:0;font-weight:600}
@@ -194,7 +195,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .links a{padding:8px 0}
 .links a:hover,#list ol li a.tkt:hover{text-decoration:underline}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
-#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line)}
+#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) auto 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
 #list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 #list ol li.sold>:not(a){opacity:.5}
@@ -202,7 +203,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){#list{padding:6px 8px 10px}main{grid-template-columns:minmax(0,1fr)}
-  #list ol li{grid-template-columns:6.6em 5.8em minmax(0,1fr)}#list ol li a.tkt{grid-column:3;justify-self:start}
+  #list ol li{grid-template-columns:4.4em 3.4em minmax(0,1fr) 30px 30px;gap:4px 8px}#list ol li a.tkt{grid-column:4/6;grid-row:2;justify-self:end;white-space:nowrap}
+  #list ol li .et{display:block;margin:2px 0 0}#list ol li .zl{min-width:0;white-space:normal}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
 </style>
 <style>
@@ -356,9 +358,8 @@ function render(){
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
       <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${g?esc(g)+' · ':''}${f.info.min?dur(f.info.min)+' · ':''}${range}${r?' · '+stars(r):''}</span></span>
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
-      <span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
-    </summary><div class="body">${infoHTML(f)}<ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b>${bits(x)}</li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
+    </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="lmid">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${labels(x)}</span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
   $('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;
@@ -375,7 +376,6 @@ const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${BELL}</button>`};
 const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const tktLink=x=>`<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a>`;
-const bits=x=>`<span class="trkw">${selBtn(x)||trkBtn(x)}${calBtn(x)}${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${labels(x)}</span>${tktLink(x)}`;
 
 // Screenings view: one row per screening, grouped per day, always in time order.
 function renderShows(q){
