@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forum zeldzame films</title>
+<title>Forum: filmagenda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
    PICTURE: the working list + month calendar; cobalt fills mark the playing days.
    COLOUR and TYPE: white paper, black ink, one cobalt blue; Barlow Condensed titles + Barlow text.
    LAYOUT: blue header band with filter chips, then list (left) and sticky calendar (right); under 760px the calendar folds into the open film. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#252a38);--acc:light-dark(#1f45c9,#7f9dff);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f5f7fb,#161a25)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1117);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#252a38);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f5f7fb,#161a25)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -51,11 +51,11 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 @media(max-width:600px){.grp>span{width:100%}}
 </style>
 <header><div class="in">
-  <h1>Forum Groningen: wat draait er, en hoe vaak nog?</h1>
+  <h1>Forum: filmagenda</h1>
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film">
-    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="true">A–Z</button><button data-sort="next" aria-pressed="false">Eerstvolgend</button></div>
+    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
     <span class="count" id="count"></span>
   </div>
   <div id="daybar"></div>
@@ -75,7 +75,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,4
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500}
 .b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
 .b.sp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.b.lk{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.b.lk{background:var(--hot);color:#fff;border-color:var(--hot)}
+.b.pr{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .b.uv{text-decoration:line-through}
 .info{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 6px 6px}
 .post{aspect-ratio:2/3;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
@@ -146,7 +147,7 @@ const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
 const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 const today=new Date(),on=new Set();
-let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='az',shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
+let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
 const pass=(f,q,keys)=>f.title.toLowerCase().includes(q)&&(!day||f.shows.some(s=>ymd(s.date)===day))&&keys.every(k=>FN[k](f));
 
 function start(data){
@@ -185,7 +186,7 @@ function drawChips(q){
 const stars=r=>r?`★ ${r.toFixed(1).replace('.',',')}`:'';
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=lb.poster||i.img;
-  return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span><small>${esc(i.year)}</small></div><div>
+  return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div><div>
     ${who?`<p class="who">${esc(who)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
     <p class="sum${i.desc?'':' none'}">${i.desc?esc(i.desc):'Nog geen beschrijving; die komt mee met de volgende scraper-run.'}</p>
     <p class="links"><a href="${esc(i.url||'https://forum.nl/nl/agenda/'+f.shows[0].path)}" target="_blank" rel="noopener">Filmpagina op Forum ↗</a><a href="${esc(lb.url||'https://letterboxd.com/search/films/'+encodeURIComponent(lbTitle(f.title))+'/')}" target="_blank" rel="noopener">Letterboxd ↗</a></p></div></div>`;
@@ -198,7 +199,7 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.innerHTML=shown.length?shown.map(f=>{
-    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b lk">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating;
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating;
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       <span class="t">${esc(f.title)}</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span>
       <span class="meta">${day?`<b>${s.filter(x=>ymd(x.date)===day).map(x=>(x.t||x.pre)+(x.zaal?` (${x.zaal})`:'')).map(esc).join(', ')}</b> · `:''}${g?esc(g)+' · ':''}${range}${r?' · '+stars(r):''}<br>${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
