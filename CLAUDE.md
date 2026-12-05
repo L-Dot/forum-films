@@ -83,6 +83,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Indeling tabbladen (dec 2026)
 - Beide tabbladen hebben dezelfde opbouw: schuif op de pagina, kop (`.dhead`), lijst in panelen (`.dayblk`). Voorstellingen: één paneel per dag; Films: één paneel met kop "Films A–Z" / "op eerstvolgende voorstelling" / "op Letterboxd-score". `#list` heeft altijd class `days`. Poster in beide 36×48, titel 20px.
 - Hartjes alleen in Films (niet in Voorstellingen).
+- Filmregel is rustig: titel + jaar, daaronder alleen woorden die zeggen wélke film het is (`listTag`: Doc, Kinderfilm, Wes Anderson, Film: X, IDFA …) en wanneer hij draait. Gewone genres (`GENRE`-regex: Drama, Thriller, …) en de duur staan in de opengeklapte film (`.who`, `genreOnly`); geen sterren in de lijst (wel in het detail, sorteren op score blijft). Nieuw genrewoord dat in de lijst blijft staan? Voeg het toe aan `GENRE`.
 - Filmregel heeft geen telkolom meer; het aantal staat in de opengeklapte film rechts boven de voorstellingen (`.olh`, "Voorstellingen … 9×" of "nog geen tijden").
 - Voorstellingen binnen een film (`#list ol li`) volgen de Voorstellingen-regel: datum | tijd (eind) | leeg 1fr | zaal + labels (`.lmid`, zelfde clamp-kolom als `.smid`) | Tickets 5.6em | + | 📅. Mobiel: regel 1 datum | start + eind | + | 📅, regel 2 zaal + labels onder de tijd | Tickets rechts (`bits()` is weg).
 - Let op-blok staat in beide tabbladen boven de schuif, op de pagina (niet in het lijstpaneel). De toggle-handler voor films negeert het (alleen `details[name=film]`).

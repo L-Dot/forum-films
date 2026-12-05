@@ -259,6 +259,10 @@ const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
 const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\w+|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
+// Plain genre words go to the film detail; words that say which film it is (Doc, Kinderfilm, Wes Anderson, Film: X, IDFA …) stay in the list.
+const GENRE=/^(Drama|Thriller|Muziek|Komedie|Misdaad|Avontuur|Kostuumdrama|Actie|Animatie|Sci-fi|Mysterie|Biografisch|Horror|Theater|Musical|Fantasy|Boekverfilming)$/i;
+const genreOnly=g=>g.split(' ').filter(w=>GENRE.test(w)).join(' ');
+const listTag=g=>g.split(' ').filter(w=>!GENRE.test(w)).join(' ').replace(/\b(.+) \1\b/,'$1');
 // Series Forum runs but leaves off its series page (matched on title and labels). Add a line for a new one.
 const EXTRA_REEKSEN=[['Framed',/\bFramed\b/i],['IDFA',/\bIDFA\b/],['IFFR',/\bIFFR\b/]];
 const lbTitle=t=>t.replace(/^(Classics|Docs|Kinderfilmspecial|Film x Philosophy|IFFR Special|Knit-along|Cinekid Presenteert):\s*/,'').replace(/^Premièrefeest\s+/,'').replace(/\s*[-–]\s*\d+\w* anniversary.*$/i,'').replace(/\s*\[[^\]]*\]|\s*\((NL|\d+\+|Extended Edition)\)/g,'').trim();
@@ -331,7 +335,7 @@ function drawChips(q){
 const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
 const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
-  const i=f.info,lb=i.lb||{},who=[i.dir,i.year,i.land,i.min&&i.min+' min'].filter(Boolean).join(' · '),pic=i.img||lb.poster;
+  const i=f.info,lb=i.lb||{},who=[genreOnly(genre(f.shows[0].tag)),i.dir,i.year,i.land,i.min&&dur(i.min)].filter(Boolean).join(' · '),pic=i.img||lb.poster;
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div><div>
     ${who?`<p class="who">${esc(who)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
     <p class="sum${i.desc?'':' none'}">${i.desc?esc(i.desc):'Nog geen beschrijving; die komt mee met de volgende scraper-run.'}</p>
@@ -352,11 +356,11 @@ function render(){
   document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
   if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
   list.innerHTML=shown.length?`<h3 class="dhead">${{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
-    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,ds=day?s.filter(x=>ymd(x.date)===day):[];
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
-      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${g?esc(g)+' · ':''}${f.info.min?dur(f.info.min)+' · ':''}${range}${r?' · '+stars(r):''}</span></span>
+      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${listTag(g)?esc(listTag(g))+' · ':''}${range}</span></span>
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="lmid">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${labels(x)}</span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
