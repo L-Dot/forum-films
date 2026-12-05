@@ -79,6 +79,12 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Pushberichten via ntfy.sh (JSON-publish, topic `forum-<random>`). Risico: Forum kan verzoeken vanaf Cloudflare blokkeren; check dan de Worker-logs.
 - `debug/film-page-soldout.html`: verse filmpagina met een uitverkochte voorstelling, om `availability()` te controleren.
 
+## App en agenda-abonnement
+- PWA: `manifest.webmanifest`, `sw.js` (network-first, laatste kopie offline), `icon-192/512.png`, `apple-touch-icon.png`. Iconen gemaakt met PIL (Inter Display Black, "F+" op #1f45c9).
+- Agenda-abonnement: Worker `GET /cal/<token>.ics` (iCalendar van `u.sel`; eindtijd/zaal/ticketlink uit films.json, na middernacht = volgende dag). Token `u.cal` is apart van de lijstcode (die geeft schrijfrechten) en wordt bij `GET /list` aangemaakt; KV `c:<token>` → code. Selectiepaneel toont Google Agenda (`calendar.google.com/calendar/render?cid=webcal://…`), webcal-link (iPhone/Mac) en Kopieer link; alleen met Meldingen aan.
+- Tabwissel met een geselecteerde film scrollt naar die film (Films: open kaart, Voorstellingen: eerste `.srow.hl`).
+- Mobiel (≤760px) voorstellingsregel: regel 1 tijd (eindtijd eronder) | poster | titel over de hele breedte; regel 2 Tickets | zaal + labels | + | 📅 | ♥. Films (≤600px): titel krimpt (`.tm{flex:1 1 0}`), intro-tekst in de kop verborgen. Getest met Playwright + /usr/bin/google-chrome op 390px (zonder Barlow-font en zonder afbeeldingen).
+
 ## Bewaking
 - Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaat (scraper kan de agenda niet uitlezen, publiceren mislukt, Worker-deploy mislukt). Test: Actions → Scrape en publiceer → Run workflow met "Stuur een testmelding" aangevinkt.
 
@@ -87,11 +93,9 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - De sandbox van Claude kan forum.nl en letterboxd.com niet bereiken. Test tegen `debug/*.html`, push, en volg de run met `gh run list/view -R L-Dot/forum-films`.
 
 ## Open punten
-- Mobiele weergave nog eens goed nalopen (samen met stap 2, de app).
+- Icoon "F+" (blauw vlak) is een tijdelijke placeholder tot er een logo is; appnaam op het beginscherm "Filmagenda+".
 - Optioneel: zelf "✓ Geboekt" aanvinken per voorstelling (gebruiker wil géén mail- of Forum-koppeling).
-- Agenda-abonnement voor de selectie (Worker-ICS-feed, "Via URL" in Google Agenda) — voorgesteld, nog niet gebouwd.
 - GEPARKEERD: logo (drie gestileerde torens afgewezen; liever opnieuw met een referentie of als woordmerk).
-- GEPARKEERD: stap 2 = de site als app op je telefoon (PWA: icoon, manifest, offline). Naam nog kiezen; moet herkenbaar Forum-specifiek zijn ("Doek" vond de gebruiker leuk maar te los van Forum).
 - Mijn selectie / winkelmand: Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Melding bij een nieuwe reeks: `films.json` bevat `series`; vergelijk met de vorige versie in de workflow en stuur een pushbericht (ntfy).
 - De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.
