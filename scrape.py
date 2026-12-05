@@ -228,7 +228,7 @@ def main():
             r = s.get(tk, timeout=30); (DEBUG / "ticket.html").write_text(f"<!-- {r.status_code} {r.url} -->\n" + r.text)
         except requests.RequestException as e:
             print("ticket debug:", e)
-    x = next(s for s in shows if s["t"])  # fresh copy of one film page, for debugging the page layout
+    x = [s for s in shows if s["t"]][len(shows) // 3]  # fresh copy of a film page with upcoming screenings, for debugging the layout
     (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{x['path']}?date={x['d']}"))
     try:
         series, specials = load_series()
