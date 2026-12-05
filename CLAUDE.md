@@ -14,7 +14,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `.github/workflows/scrape.yml`: draait 4x per dag (04:17, 10:17, 16:17, 22:17 UTC), bij elke push naar main, en handmatig. Doet zelftest, scrape, commit van de data, en deploy naar GitHub Pages (Source: GitHub Actions).
 
 ## Datavorm (`films.json`)
-`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM" of "", pre, title, tag, st, tk, path}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
+`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM" of "", pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], info:{path:{url, desc, img, dir, year, min, land, lb:{url, rating, poster}}}}`
 - `tag` = alle labels achter elkaar ("Film Drama Special, English subtitles"); de site haalt Special, Laatste voorstelling, Laatste kaarten enz. hier met regex uit.
 - `st` = "Tickets" of "Uitverkocht"; `tk` = directe bestellink op tickets.forum.nl (ontbreekt bij uitverkocht).
 - `t:""` + `pre` (bijv. "Première") = agenda-item zonder speeltijd. De site toont zo'n film met label "Première do 17 dec" en "nog geen tijden"; zo'n item verdwijnt aan het eind van die dag.
@@ -23,6 +23,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 ## Forum-opmaak (stand december 2026)
 - Agenda: één `.ticket-row` per voorstelling, met `a.link-event[href]` (bevat `?date=`), `.title`, `.tag-wrapper > *` (labels), `.time`, en `.btn-ticket` (`data-href` = ticketlink; class `btn-sold-out` = uitverkocht).
 - Reeksenpagina (`/nl/film/filmseries-specials`, `parse_series()`): h2.content-title-secties "Filmspecials" en "Filmseries" met h3-kaarten in een link; retrospectieven zijn h2.title-blokken met een "Naar films"-knop. Bij elke reeks/retro haalt `load_series()` de landingspagina op en verzamelt de /nl/agenda/-links (= de films). Linkt een reeks direct naar een agendapagina, dan is dat pad het lid.
+- Zalen: de filmpagina (zonder ?date) heeft een agendablok `.calendar-day` (h5.date-title "Dinsdag 8 december") met `.ticket-row[data-location]` per voorstelling. `add_halls()` haalt een filmpagina alleen op als een voorstelling nog geen zaal heeft; cache in `halls.json` (sleutel "8-12 18:45").
 - Filmpagina: intro in `.text.intro`, credits als `.credits-inside` met `.title`/`.content` (Regie, Jaar, Duur, Land), afbeelding in `og:image`, canonical link.
 - Sommige paden hebben `film/` ervoor, andere niet; gebruik altijd het pad uit de agenda.
 - Forum geeft HTTP 429 bij snel achter elkaar ophalen: `get()` wacht 1,5 s per verzoek en wacht langer bij 429. Houd dat zo.
@@ -32,7 +33,8 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Missers worden één keer per matcherversie opnieuw geprobeerd: verhoog `LBV` in `scrape.py` na een verbetering. Gevonden matches worden niet opnieuw opgezocht; verwijder `lb` uit `info.json` om een foute match te herstellen.
 
 ## Filters op de site
-- Thema-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
+- Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
+- Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. "Special" = Forum's specials-lijst of het label Special.
 - Voorstellingen waarvan de begintijd voorbij is, verbergt de site zelf (klok van de bezoeker), dus de lijst klopt ook tussen scrapes door.
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.

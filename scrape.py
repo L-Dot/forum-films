@@ -164,6 +164,44 @@ def letterboxd(title, tags, year):
     return None
 
 
+MONTHS = {m: i + 1 for i, m in enumerate("januari februari maart april mei juni juli augustus september oktober november december".split())}
+HALLS = Path("halls.json")
+
+
+def hall_key(d, t):
+    dd, mm, _ = d.split("-")
+    return f"{int(dd)}-{int(mm)} {t}"
+
+
+def parse_halls(html):
+    """Film page agenda: .calendar-day ("Dinsdag 8 december") > .ticket-row[data-location] with a .time. Returns {"8-12 18:45": hall}."""
+    out = {}
+    for day in BeautifulSoup(html, "html.parser").select(".calendar-day"):
+        m = re.search(r"(\d{1,2})\s+([a-z]+)", txt(day.select_one(".date-title")).lower())
+        if not m or m.group(2) not in MONTHS:
+            continue
+        for row in day.select(".ticket-row[data-location]"):
+            t = TIME.search(txt(row.select_one(".time")))
+            if t:
+                out[f"{int(m.group(1))}-{MONTHS[m.group(2)]} {t.group(1).zfill(5)}"] = row["data-location"].strip()
+    return out
+
+
+def add_halls(shows):
+    """Each film page lists its screenings with the hall; fetch a page only when one of its screenings has no known hall yet."""
+    # shortcut: a hall change for an already-known screening is not picked up; clear halls.json if Forum moves screenings around
+    halls = json.loads(HALLS.read_text()) if HALLS.exists() else {}
+    for path in dict.fromkeys(x["path"] for x in shows if x["t"] and hall_key(x["d"], x["t"]) not in halls.get(x["path"], {})):
+        try:
+            halls.setdefault(path, {}).update(parse_halls(get(f"{BASE}/nl/agenda/{path}")))
+        except Exception as e:  # a missing hall is cosmetic; keep going
+            print("skip halls:", path, e)
+    live = {x["path"] for x in shows}
+    HALLS.write_text(json.dumps({p: v for p, v in halls.items() if p in live}, ensure_ascii=False, indent=1))
+    for x in shows:
+        x["zaal"] = halls.get(x["path"], {}).get(hall_key(x["d"], x["t"])) if x["t"] else None
+
+
 def agenda_path(url):
     u = urljoin(BASE, url).split("?")[0]
     return u.split("/nl/agenda/", 1)[1].strip("/") if "/nl/agenda/" in u else None
@@ -230,6 +268,7 @@ def main():
             print("ticket debug:", e)
     x = [s for s in shows if s["t"]][len(shows) // 3]  # fresh copy of a film page with upcoming screenings, for debugging the layout
     (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{x['path']}?date={x['d']}"))
+    add_halls(shows)
     try:
         series, specials = load_series()
     except Exception as e:  # keep the last known series when the page fails
@@ -284,6 +323,10 @@ def selftest():
     page = f"<main><div><div><div>{page}</div></div></div></main>"  # outer blocks hold every link, including "Naar films"
     ser, spec = parse_series(page)
     assert spec == ["film/classics-persona"] and [(x["name"], x["kind"]) for x in ser] == [("The Films of Wes Anderson", "retro"), ("Sneak Preview 2026", "reeks")], (ser, spec)
+    halls = parse_halls("""<div class="calendar-day"><h5 class="date-title"> Dinsdag 8 december </h5>
+      <div class="ticket-row" data-location="Camera 3 Deluxe"><div class="time item"><p> 18:45 <span>-</span> 20:28 </p></div></div></div>
+      <div class="calendar-day"><h5 class="date-title"> Woensdag 9 december </h5><div class="ticket-row" data-location="Camera 1"><div class="time item"><p> 12:00 - 13:43 </p></div></div></div>""")
+    assert halls == {"8-12 18:45": "Camera 3 Deluxe", "9-12 12:00": "Camera 1"} and hall_key("08-12-2026", "18:45") == "8-12 18:45", halls
     assert series_members('<a href="https://forum.nl/nl/agenda/film/minotaur?date=1">x</a><a href="/nl/agenda">y</a>') == ["film/minotaur"]
     film = """<link rel="canonical" href="https://forum.nl/nl/agenda/film/hen" /><div class="text intro"><p>Wat als de heldin een kip is?</p></div>
       <div class="credits-inside"><p class="title">Regie</p><p class="content">Gy&#xF6;rgy P&#xE1;lfi</p></div>
