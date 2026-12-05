@@ -33,6 +33,12 @@ jobs:
       - name: Deploy
         shell: bash   # pipefail: a failed deploy must fail the step despite tee
         run: npx --yes wrangler@4 deploy 2>&1 | tee deploy.log
+      - name: GitHub-token voor het starten van de scraper
+        env:
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_DISPATCH_TOKEN" ]; then echo "::warning::Secret GH_DISPATCH_TOKEN ontbreekt: de Worker kan de scraper niet starten"; exit 0; fi
+          printf %s "$GH_DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_TOKEN
       - name: Adres van de Worker doorgeven aan de site
         run: |
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)

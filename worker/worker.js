@@ -87,7 +87,7 @@ export default {
   },
 
   async scheduled(evt, env, ctx) {
-    ctx.waitUntil(evt.cron === "*/5 * * * *" ? tracker(env) : listAlerts(env));
+    ctx.waitUntil(evt.cron === "*/5 * * * *" ? tracker(env) : evt.cron === SCRAPE_CRON ? startScrape(env) : listAlerts(env));
   },
 };
 
@@ -215,4 +215,16 @@ async function calendar(u) {
   });
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//forum-films//NL", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Forum selectie", "X-WR-TIMEZONE:Europe/Amsterdam",
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+
+// GitHub's own schedule for scrape.yml turned out unreliable (it never fired), so the Worker cron starts the scrape.
+// Needs Worker secret GH_TOKEN (fine-grained token, this repo, Actions: read and write); without it nothing happens.
+const SCRAPE_CRON = "0 4,10,16,22 * * *";
+async function startScrape(env) {
+  if (!env.GH_TOKEN) return console.log("startScrape: geen GH_TOKEN");
+  const r = await fetch("https://api.github.com/repos/L-Dot/forum-films/actions/workflows/scrape.yml/dispatches", {
+    method: "POST", body: JSON.stringify({ ref: "main" }),
+    headers: { authorization: "Bearer " + env.GH_TOKEN, accept: "application/vnd.github+json", "user-agent": "forum-films-worker" },
+  });
+  if (!r.ok) console.log("startScrape", r.status, await r.text());
 }

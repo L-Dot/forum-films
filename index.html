@@ -135,9 +135,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
-@media(max-width:600px){#list summary{flex-wrap:wrap}#list summary::after{content:"";order:7;flex-basis:100%}#list summary .sc{order:8;width:auto;margin-left:50px;text-align:left}#list summary .sc:empty{display:none}#list summary .sc:empty+.bs{margin-left:50px}.bs{order:9;flex:1 1 0;width:auto;max-width:none;justify-content:flex-start;padding-left:0}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
+@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:56px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
 .meta{display:block;color:var(--mut);font-size:14px;line-height:1.3;margin-top:2px}
-.sc{flex:none;width:3.6em;text-align:center;white-space:nowrap}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
 .b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
@@ -180,7 +179,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .stk{text-align:right}.stk a.tkt{color:var(--acc);font-weight:600;text-decoration:none;white-space:nowrap}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .gcal,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
 @media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px 30px;gap:6px 8px}.srow .dt{grid-area:1/1}.srow .pst{grid-area:1/2}.srow .tm{grid-column:3;grid-row:1}
-  .smid{grid-column:3/4;grid-row:2;display:flex;flex-wrap:wrap}.stk{grid-column:4/6;grid-row:2;justify-self:end;text-align:right;white-space:nowrap}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.smid{min-width:0}.smid .zl{white-space:normal}}
+  .smid{grid-column:3/4;grid-row:2;display:flex;flex-wrap:wrap}.stk{grid-column:4/6;grid-row:2;justify-self:end;text-align:right;white-space:nowrap}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:14px;hyphens:auto}.smid{min-width:0}.smid .zl{white-space:normal}}
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font-size:14px;margin:0 8px 0 6px;white-space:nowrap}
@@ -189,7 +188,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .olh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 6px 0;color:var(--mut);font-size:14px}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .lbr{margin:2px 0 0;font-weight:600;color:var(--ink)}.lbr small{color:var(--mut);font-weight:400}
-.who{margin:0;font-weight:600}
+.who{margin:0;font-weight:600}.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0 0}.facts dt{color:var(--mut)}.facts dd{margin:0}
 .sum{margin:4px 0 8px;max-width:62ch}
 .sum.none{color:var(--mut);font-size:14px}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -336,9 +335,11 @@ function drawChips(q){
 const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
 const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
-  const i=f.info,lb=i.lb||{},who=[genreOnly(genre(f.shows[0].tag)),i.dir,i.year,i.land,i.min&&dur(i.min)].filter(Boolean).join(' · '),pic=i.img||lb.poster;
+  const i=f.info,lb=i.lb||{},g=genreOnly(genre(f.shows[0].tag)),pic=i.img||lb.poster,
+    facts=[['Regie',i.dir],['Jaar',i.year],['Duur',i.min&&dur(i.min)],['Land',i.land]].filter(x=>x[1]);
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div><div>
-    ${who?`<p class="who">${esc(who)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
+    ${g?`<p class="who">${esc(g)}</p>`:''}${lb.rating?`<p class="lbr">Letterboxd ${stars(lb.rating)} <small>van 5</small></p>`:''}
+    ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
     <p class="sum${i.desc?'':' none'}">${i.desc?esc(i.desc):'Nog geen beschrijving; die komt mee met de volgende scraper-run.'}</p>
     <p class="links"><a href="${esc(i.url||'https://forum.nl/nl/agenda/'+f.shows[0].path)}" target="_blank" rel="noopener">Filmpagina op Forum ↗</a><a href="${esc(lb.url||'https://letterboxd.com/search/films/'+encodeURIComponent(lbTitle(f.title))+'/')}" target="_blank" rel="noopener">Letterboxd ↗</a></p></div></div>`;
 }
@@ -357,12 +358,11 @@ function render(){
   document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
   if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
   list.innerHTML=shown.length?`<h3 class="dhead">${{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
-    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,lt=listTag(g),ds=day?s.filter(x=>ymd(x.date)===day):[];
+    const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),lt=listTag(g),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
       <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?esc(lt)+' · ':''}${range}</span></span>
-      <span class="sc">${stars(r)}</span>
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="lmid">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${labels(x)}</span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
@@ -389,7 +389,7 @@ function renderShows(q){
   $('count').textContent=`${rows.length} voorstellingen · ${new Set(rows.map(([f])=>f.title)).size} films${day?' op deze dag':''}`;
   let last='',out='';
   for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3><section class="dayblk">`;last=dk}
-    out+=`<div class="srow${isSold(x)?' sold':''}${f.title===sel?' hl':''}" data-film="${esc(f.title)}"><span class="dt"><span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
+    out+=`<div class="srow${isSold(x)?' sold':''}${f.title===sel?' hl':''}" data-film="${esc(f.title)}"><span class="dt"><span><b${x.t?'':' class="pre"'}>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       <span class="tm"><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button></span>
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
