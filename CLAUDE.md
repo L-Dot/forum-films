@@ -44,7 +44,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Kalendermarkeringen negeren de dagfilter zelf, zodat je na een dag direct een andere dag kunt kiezen. Letterboxd-sterren zijn geel (`.str`).
 - Tik op een kalenderdag = dagfilter (`day`, telt mee in `pass()`); de lijst toont dan per film de tijden van die dag. Op mobiel staat de kalender boven de lijst.
 - Bewust weggelaten: filter "max. 3×" (gold voor bijna alles) en de reeks "Grownup movies, baby friendly". Letterboxd-filter is ★4+.
-- Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z of eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag).
+- Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. De filters staan in een inklapbaar blok (`#fbox`, standaard open op desktop, dicht op mobiel); de dagknop staat er los boven. Sorteren: A–Z, eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag) of Letterboxd-score; nog een keer op de actieve knop draait de volgorde om (films zonder score blijven onderaan). Bijwerktijd staat bovenin naast het aantal films.
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
 ## Meldingen (Worker)

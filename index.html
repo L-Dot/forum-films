@@ -74,7 +74,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
-    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button></div>
+    <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="false">A–Z</button><button data-sort="next" aria-pressed="true">Eerstvolgend</button><button data-sort="lb" aria-pressed="false">Letterboxd</button></div>
     <button class="mine" id="mine" aria-pressed="false">♥ Mijn lijst</button>
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
     <span class="count" id="count"></span>
@@ -97,7 +97,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list details[open]>summary{background:var(--tint)}
 .t{display:block;font-size:22px;line-height:1.1}
 .tm{flex:1 1 auto;min-width:0}
-.yr{font:500 15px Barlow,sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
+.yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
 .bs{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;max-width:38%}.bs .b{margin:0}
 .dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
@@ -202,7 +202,7 @@ const $=id=>document.getElementById(id);
 const list=$('list'),side=$('side'),cal=$('cal'),mq=matchMedia('(max-width:760px)');
 const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 const today=new Date(),on=new Set();
-let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
+let films=[],GROUPS=[],FN={},INFO={},updated='',sel=null,day=null,sort='next',dir=1,shown=[],view=new Date(today.getFullYear(),today.getMonth(),1);
 // "Mijn lijst": film titles saved in this browser only (per visitor, per device).
 let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getItem('mijnlijst')||'[]'))}catch(e){}
 const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
@@ -263,8 +263,12 @@ function infoHTML(f){
 function render(){
   const q=$('q').value.trim().toLowerCase();
   shown=films.filter(f=>pass(f,q,[...on]));
-  if(sort==='next'){const k=f=>{const s=f.shows.find(s=>!day||ymd(s.date)===day);return ymd(s.date)*1e4+ +s.t.replace(':','')};shown.sort((a,b)=>k(a)-k(b))}
-  $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
+  // Sorting: click the active button again to reverse. Films without a Letterboxd score stay at the bottom either way.
+  const k=f=>{const s=f.shows.find(s=>!day||ymd(s.date)===day);return ymd(s.date)*1e4+ +(s.t||'2359').replace(':','')},lr=f=>f.info.lb?.rating;
+  const by={az:(a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}),next:(a,b)=>k(a)-k(b),lb:(a,b)=>lr(b)-lr(a)};
+  shown.sort((a,b)=>sort==='lb'&&!lr(a)!==!lr(b)?(lr(a)?-1:1):dir*by[sort](a,b));
+  const up=updated?new Date(updated).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'onbekend';
+  $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''} · bijgewerkt ${up}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.innerHTML=shown.length?shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),r=f.info.lb?.rating,ds=day?s.filter(x=>ymd(x.date)===day):[];
@@ -279,8 +283,7 @@ function render(){
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts());
   $('mine').textContent=`♥ Mijn lijst${mine.size?` (${mine.size})`:''}`;
-  const up=updated?new Date(updated).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'onbekend';
-  list.insertAdjacentHTML('beforeend',`<p class="note">Bijgewerkt: ${esc(up)}. Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
+  list.insertAdjacentHTML('beforeend',`<p class="note">Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();
 }
 
@@ -379,7 +382,9 @@ list.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')ret
   place();drawCal()},true);
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;
-  sort=b.dataset.sort;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+  dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();render()});
+function drawSort(){const L={az:dir>0?'A–Z':'Z–A',next:'Eerstvolgend'+(dir>0?'':' ↑'),lb:'Letterboxd '+(dir>0?'↓':'↑')};
+  document.querySelectorAll('.seg button').forEach(x=>{const on=x.dataset.sort===sort;x.setAttribute('aria-pressed',on);x.textContent=on?L[sort]:{az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd'}[x.dataset.sort]})}
 if(!mq.matches)$('fbox').open=true;
 $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day;day=day===k?null:k;render();
