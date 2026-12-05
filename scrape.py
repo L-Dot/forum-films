@@ -222,6 +222,12 @@ def main():
     if len(shows) < 20:  # parser broke on a site change: keep the old data instead of publishing an empty site
         sys.exit(f"Only {len(shows)} screenings parsed; see debug/agenda-p1.html")
 
+    tk = next((x["tk"] for x in shows if x.get("tk")), None)
+    if tk:  # shortcut: temporary, saves a ticket page to find where the hall (zaal) is shown; remove once parsed
+        try:
+            r = s.get(tk, timeout=30); (DEBUG / "ticket.html").write_text(f"<!-- {r.status_code} {r.url} -->\n" + r.text)
+        except requests.RequestException as e:
+            print("ticket debug:", e)
     try:
         series, specials = load_series()
     except Exception as e:  # keep the last known series when the page fails
