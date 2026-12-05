@@ -1,4 +1,4 @@
-// Forum: filmagenda — per-visitor list storage, ntfy notifications and a sold-out tracker (Cloudflare Worker + KV).
+// Forum filmagenda plus — per-visitor list storage, ntfy notifications and a sold-out tracker (Cloudflare Worker + KV).
 // A visitor is identified only by a random code that the site keeps in localStorage; the ntfy topic is random too.
 const SITE = "https://l-dot.github.io/forum-films/";
 const FORUM = "https://forum.nl/nl/agenda/";
@@ -55,7 +55,7 @@ export default {
       return json({ list, track });
     }
     if (url.pathname === "/test" && req.method === "POST") {
-      await notify(u.topic, "Forum: filmagenda", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
+      await notify(u.topic, "Forum filmagenda plus", "Meldingen werken! Je krijgt hier berichten over films op je lijst.", SITE);
       return json({ ok: true });
     }
     return json({ error: "niet gevonden" }, 404);

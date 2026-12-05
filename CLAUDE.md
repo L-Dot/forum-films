@@ -4,7 +4,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 
 ## Over de gebruiker
 - Spreekt Nederlands: antwoord in het Nederlands. Werkt vaak vanaf de telefoon, dus houd antwoorden kort en zorg dat de site goed werkt op een smal scherm.
-- Wensen tot nu toe: Forum's eigen afbeelding gaat voor de Letterboxd-poster; op desktop breed (max 1600px). sitenaam "Forum: filmagenda", standaard sorteren op eerstvolgend, "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
+- Wensen tot nu toe: Forum's eigen afbeelding gaat voor de Letterboxd-poster; op desktop breed (max 1600px). sitenaam "Forum filmagenda plus", standaard sorteren op eerstvolgend, "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
 
 ## Opbouw
 - `index.html`: de hele site (HTML, CSS en JS in één bestand), leest `films.json`. Geen build-stap, geen framework.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forum: filmagenda</title>
+<title>Forum filmagenda plus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 @media(max-width:600px){.grp>span{width:100%}}
 </style>
 <header><div class="in">
-  <div class="hrow"><h1>Forum: filmagenda</h1><span id="upd"></span></div>
+  <div class="hrow"><h1>Forum filmagenda plus</h1><span id="upd"></span></div>
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
@@ -170,6 +170,7 @@ aside{position:sticky;top:16px;align-self:start}
 .grid :where(button.d){border:0;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0}
 .grid .pick{outline:3px solid var(--acc);outline-offset:1px;font-weight:700}
 .grid .on{background:var(--acc);color:var(--bg);font-weight:700}
+.grid .on.fin{background:var(--hot);color:#fff}
 .grid .on.sold{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);color:var(--ink)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .grid .today{box-shadow:inset 0 0 0 2px var(--ink)}
@@ -340,15 +341,15 @@ function drawPlan(){
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   const f=sel&&films.find(x=>x.title===sel),q=$('q').value.trim().toLowerCase(),src=f?f.shows:films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),days={};
-  src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++}});
+  src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++;if(isFinal(s))o.fin=1}});
   $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
   let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
   for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
-    const c=['d',o&&(f?'on':'dot'),o&&f&&!o.open&&'sold',t&&'today'].filter(Boolean).join(' ');
+    const c=['d',o&&(f?'on':'dot'),o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawPlan();
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht · omlijnd = vandaag<br>Tik op een dag voor alle films van die dag.`
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--hot)"></span>laatste voorstelling':''} · omlijnd = vandaag<br>Tik op een dag voor alle films van die dag.`
     :'Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.';
 }
 

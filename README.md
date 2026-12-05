@@ -1,6 +1,6 @@
 # Forum films
 
-Forum: filmagenda — overzicht van de filmagenda van Forum Groningen: welke films maar een paar keer draaien, specials, reeksen en thema's, met info van de filmpagina en Letterboxd.
+Forum filmagenda plus — overzicht van de filmagenda van Forum Groningen: welke films maar een paar keer draaien, specials, reeksen en thema's, met info van de filmpagina en Letterboxd.
 
 - `index.html`: de website (leest `films.json`)
 - `scrape.py`: haalt de agenda en filminfo op en schrijft `films.json` (`python scrape.py --selftest` test de parser zonder internet)
