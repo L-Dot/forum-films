@@ -220,11 +220,11 @@ aside{position:sticky;top:16px;align-self:start}
 .grid :where(button.d){border:0;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0}
 .grid .pick{background:var(--ink)!important;color:var(--bg)!important;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.grid .pick::after{background:var(--bg)!important}
 .grid .on{background:var(--acc);color:var(--bg);font-weight:700}
-.grid .on.fin{background:var(--hot);color:#fff}.grid .on.lk{background:var(--warn);color:#2b1d00}
+.grid .on.fin{background:transparent;color:var(--hot);box-shadow:inset 0 0 0 2.5px var(--hot)}.grid .on.lk{background:var(--warn);color:#2b1d00}
 .grid .on.sold{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);color:var(--ink)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .grid .today{font-weight:700;color:var(--acc)}.grid .today::before{content:"";position:absolute;top:12%;width:14px;height:3px;border-radius:2px;background:var(--acc)}
-.grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .pick.today::before{background:var(--bg)}
+.grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .pick.today::before{background:var(--bg)}.grid .on.fin.today{color:var(--hot)}.grid .on.fin.today::before{background:var(--hot)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}
 #dayplan{list-style:none;margin:12px 0 0;padding:0;max-height:min(55vh,560px);overflow:auto}#dayplan:empty{display:none}
 #dayplan li.hl,.srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}#dayplan li.hl{padding-left:8px}
@@ -495,7 +495,7 @@ function drawCal(){
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawPlan();
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--acc)">blauw met streepje</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--acc)">blauw met streepje</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
     :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}Blauw met streepje = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
