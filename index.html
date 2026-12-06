@@ -131,14 +131,14 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:600px){.grp>span{width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{align-self:start}
-.dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
+.dayblk{content-visibility:auto;contain-intrinsic-size:auto 640px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list .dhead{padding:0 4px;margin:26px 0 8px;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}
 #list .vtabs+.dhead{margin-top:6px}.dayblk .srow:last-child,#list .dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{display:block;font:600 17px/1.25 Barlow,sans-serif}
 #list .alerts{background:var(--bg)}
-#list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
+#list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}#list details:not([open]){content-visibility:auto;contain-intrinsic-size:auto 96px}
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
-#list summary:hover{background:var(--soft);border-radius:10px}
+@media(hover:hover){#list summary:hover{background:var(--soft);border-radius:10px}}#list summary{-webkit-tap-highlight-color:transparent}
 #list details[name=film][open]{border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;overflow:clip;margin:6px 0;background:color-mix(in srgb,var(--tint) 45%,var(--bg))}#list details[open]>summary{background:linear-gradient(var(--tint) 55%,color-mix(in srgb,var(--tint) 45%,var(--bg)));border-radius:0}#list details[name=film][open]>.body{padding-left:10px;padding-right:10px}
 .tm{flex:1 1 auto}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
@@ -478,6 +478,9 @@ function infoHTML(f){
     <p class="links"><a href="${esc(i.url||'https://forum.nl/nl/agenda/'+f.shows[0].path)}" target="_blank" rel="noopener">Filmpagina op Forum ↗</a><a href="${esc(lb.url||'https://letterboxd.com/search/films/'+encodeURIComponent(lbTitle(f.title))+'/')}" target="_blank" rel="noopener">Letterboxd ↗</a></p></div></div>`;
 }
 
+// a film's open part is only built when it opens: building it for every film made switching views slow on phones
+const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
 function render(){
   const q=qv();
   shown=films.filter(f=>pass(f,q,[...on]));
@@ -497,7 +500,7 @@ function render(){
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
       <span class="tm"><span class="t">${esc(f.title)}${f.info.year&&!feats(f).length?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}</span><span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       ${friends.length?`<span class="frc">${fdots([...new Map(s.flatMap(going).map(fr=>[fr.fid,fr])).values()])}</span>`:''}<button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?HEARTF:HEART}</button>
-    </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
+    </summary><div class="body">${f.title===sel?filmBody(f):''}</div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();
   hdrBtns();
@@ -855,7 +858,7 @@ list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>
   const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     a.onfinish=()=>{end?.();d.style.overflow='';a.cancel()}};  // fill + cancel after closing: no frame at full height (that flashed)
   if(d.open){fold(d.offsetHeight,su.offsetHeight,()=>{d.open=false});return}
-  const y=su.getBoundingClientRect().top,h0=d.offsetHeight,prev=list.querySelector('details[name=film][open]');
+  fillBody(d);const y=su.getBoundingClientRect().top,h0=d.offsetHeight,prev=list.querySelector('details[name=film][open]');
   if(prev&&prev!==d){const ps=prev.querySelector('summary'),ph=prev.offsetHeight;prev.removeAttribute('name');prev.style.overflow='hidden';
     const a=prev.animate([{height:ph+'px'},{height:ps.offsetHeight+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     // keep the tapped title where the finger is while the film above shrinks
@@ -864,7 +867,7 @@ list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>
     const hold=()=>{scrollBy(0,su.getBoundingClientRect().top-y);if(a.playState==='running')requestAnimationFrame(hold)};requestAnimationFrame(hold);
     a.onfinish=()=>{prev.open=false;prev.setAttribute('name','film');prev.style.overflow='';a.cancel();scrollBy(0,su.getBoundingClientRect().top-y);R.style.overflowAnchor=''}}
   d.open=true;wantScroll=false;sel=d.dataset.t;place();drawCal();scrollBy(0,su.getBoundingClientRect().top-y);fold(h0,d.offsetHeight)});
-list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[name=film]'))return;
+list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[name=film]'))return;if(d.open)fillBody(d);
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
     reveal(d)},180)}
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}

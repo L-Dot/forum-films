@@ -130,3 +130,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - `hdrBtns()`/`fabs()` schrijven knoppen alleen bij verandering (`put(el,html)` onthoudt de laatste string in `el._h`, `att()` voor attributen); eerder herschreven ze bij elke render alle iconen, waardoor onderbalk en ronde knoppen knipperden (vooral bij vegen). Niet ergens anders `innerHTML` van die knoppen zetten, anders klopt `_h` niet meer.
 - Naar-boven-knop `#totop`: zelfde stijl als de ronde filterknop (achtergrond `--bg`, rand, blauw pijl-icoon).
 - Filterscherm mobiel: schakelaars Kinderfilms/Sterren klein (30×18) en dicht op elkaar.
+- Snelheid wisselen (gemeten met 4× tragere cpu): Films 230–370 → ~110–160 ms, Voorstellingen 250–320 → ~140–210 ms. Hoe: het uitklapdeel van een film wordt pas gebouwd bij openen (`filmBody(f)`, `fillBody(d)` in de klik- en toggle-handler; `render()` bouwt alleen het deel van `sel`), en dagblokken en dichte films buiten beeld slaan layout over (`content-visibility:auto` met `contain-intrinsic-size`).
+- Hover-tint op filmrijen alleen bij een echte muis (`@media(hover:hover)`), anders bleef hij op telefoons hangen na tikken.
