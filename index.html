@@ -431,7 +431,7 @@ function start(data){
   if(!lastData)$('news').open=!mq.matches;lastData=data;lastStart=Date.now();
   INFO=data.info||{};updated=data.updated||'';NEWS=data.news||[];
   const deep=new URLSearchParams(location.search).get('film');
-  picks=picks.filter(upcoming);
+  const np=picks.length;picks=picks.filter(upcoming);if(picks.length<np){saveN();sync()}  // started screenings leave Tickets (also on the server)
   const norm=p=>p.replace(/^film\//,''),SPEC=new Set((data.specials||[]).map(norm));
   // Hide screenings that have started, by the viewer's clock, so the list stays current between scrapes.
   const rows=data.shows.map(r=>({...r,date:toDate(r.d)})).filter(r=>toDate(r.d,r.t||'23:59')>Date.now());
@@ -805,8 +805,8 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   if(i>=0)track.splice(i,1);else{const x=showBy(k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
 // The server copy is the truth once a device is linked: deletions on one device then reach the others too.
-function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};picks=r.sel||[];
-  try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};const s=r.sel||[];picks=s.filter(upcoming);
+  try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();if(picks.length<s.length)sync();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 let lastRemind='60';
 const prefChange=e=>{const k=e.target.dataset?.pref;if(!k)return;
