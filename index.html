@@ -59,8 +59,8 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px}#daybar:empty{display:none}
 #nbtn[hidden]{display:none}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
-#npanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
-#npanel p,#npanel li,#npanel h3{color:#111522}#npanel a{color:#1f45c9;font-weight:600}#npanel h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+#npanel,#spanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
+:is(#npanel,#spanel) :is(p,li,h3){color:#111522}:is(#npanel,#spanel) a{color:#1f45c9;font-weight:600}:is(#npanel,#spanel) h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
 #npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
 #npanel input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#1b3a9e}#npanel label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
@@ -68,7 +68,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #npanel .ncols>section{min-width:0}
 #npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
 #npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
-#npanel button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
+:is(#npanel,#spanel) button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
 #npanel button.ghost{background:#fff;color:#1b3a9e}#npanel input{min-height:40px;padding:6px 10px;border:1px solid #b9c3e6;border-radius:8px;font-size:16px;width:12em}
 #npanel .msg{color:#1f45c9;font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -165,13 +165,39 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 #spanel .acts{display:flex;flex-wrap:wrap;gap:6px}#spanel .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #1b3a9e;border-radius:8px;text-decoration:none}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.strip,.calmore{display:none}
+.news{margin-top:16px;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.news summary{cursor:pointer;font:700 20px/1.2 "Barlow Condensed",sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}.news summary::-webkit-details-marker{display:none}
+.news summary::after{content:"▾";margin-left:auto;color:var(--mut);font-size:16px}.news[open] summary::after{content:"▴"}
+.news .cnt{background:var(--acc);color:var(--bg)}.news .cnt:empty{display:none}
+.nkinds{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.nkinds button{border:1px solid var(--edge);background:none;color:var(--mut);border-radius:999px;padding:3px 11px;font:500 13px Barlow,sans-serif;cursor:pointer}
+.nkinds button[aria-pressed=true]{background:var(--tint);border-color:transparent;color:var(--acc)}
+.nday{margin:10px 0 2px;font-size:12px;color:var(--mut);text-transform:lowercase}
+.nit{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 0;text-align:left;color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
+.nit svg{flex:none;color:var(--mut);width:18px;height:18px}.nit.film svg{color:var(--acc)}.nit span{flex:1;min-width:0}.nit small{color:var(--mut);font-size:13px;white-space:nowrap}.nit:hover span{color:var(--acc);text-decoration:underline}
+@media(min-width:761px){#nlist{max-height:46vh;overflow:auto}}
+.nempty{color:var(--mut);font-size:14px;margin:8px 0 0}
+.mlbar{display:flex;align-items:center;gap:8px;margin:0 2px 10px;color:var(--ink);font-weight:600}.mlbar .rh{color:var(--hot)}.mlbar button{margin-left:auto;border:1px solid var(--edge);background:var(--bg);color:var(--acc);border-radius:8px;padding:6px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+@media(max-width:760px){
+  #side>#cal:not(.full) .ch,#side>#cal:not(.full) #days,#side>#cal:not(.full) #leg{display:none}
+  #side>#cal .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -4px}#side>#cal.full .strip{display:none}
+  #side>#cal .calmore{display:block;margin:6px auto 0;border:0;background:none;color:var(--acc);font:600 14px Barlow,sans-serif;cursor:pointer}
+  #side>#cal{padding:10px 12px}
+  .strip button{flex:none;width:48px;padding:6px 0 7px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;font:600 17px/1 Barlow,sans-serif}
+  .strip small{font:500 11px Barlow,sans-serif;color:var(--mut)}
+  .strip .on{background:var(--acc);color:var(--bg);border-color:var(--acc)}.strip .on small{color:inherit}
+  .strip .fin{box-shadow:inset 0 0 0 3px var(--hot),inset 0 0 0 5px var(--bg)}.strip .lk{box-shadow:inset 0 0 0 3px var(--warn),inset 0 0 0 5px var(--bg)}
+  .strip .today{color:var(--acc)}.strip .today.on{color:var(--bg)}
+  .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
+  .news{margin:12px 0 0}}
+.srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}
 #totop[hidden]{display:none}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn{display:none!important}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#totop{bottom:calc(76px + env(safe-area-inset-bottom))}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
-  #tabbar button[aria-current=true]{color:var(--acc)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
-  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 6px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
+  #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
+  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
@@ -231,15 +257,6 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .today{font-weight:700;color:var(--acc)}.grid .today::before{content:"";position:absolute;top:12%;width:14px;height:3px;border-radius:2px;background:var(--acc)}
 .grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .pick.today::before{background:var(--bg)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}
-#dayplan{list-style:none;margin:12px 0 0;padding:0;max-height:min(55vh,560px);overflow:auto}#dayplan:empty{display:none}
-#dayplan li.hl,.srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}#dayplan li.hl{padding-left:8px}
-#dayplan li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
-#dayplan .st{font:700 21px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-#dayplan .et{display:block;font-size:13px;color:var(--mut);padding-left:.7em;margin-top:3px;font-variant-numeric:tabular-nums}
-#dayplan button{border:0;background:none;padding:0;text-align:left;font:600 15px/1.25 Barlow,sans-serif;color:var(--ink);cursor:pointer}
-#dayplan button:hover{color:var(--acc);text-decoration:underline}#dayplan small{display:block;color:var(--mut);font-size:13px}
-#dayplan li.sold button{text-decoration:line-through;color:var(--mut)}
-@media(max-width:760px){#dayplan{display:none}}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 </style>
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
@@ -249,10 +266,11 @@ aside{position:sticky;top:16px;align-self:start}
   <aside id="side">
     <div id="cal" aria-live="polite">
       <div class="ch"><button id="prev" aria-label="Vorige maand">‹</button><h2 id="mon"></h2><button id="next" aria-label="Volgende maand">›</button></div>
+      <div class="strip" id="strip" aria-label="Kies een dag"></div><button class="calmore" id="calmore" aria-expanded="false">Hele maand</button>
       <div class="grid" id="days"></div>
       <p class="leg" id="leg"></p>
-      <ol id="dayplan" aria-label="Voorstellingen op de gekozen dag"></ol>
     </div>
+    <details class="news" id="news"><summary>Nieuw op de agenda <span class="cnt" id="ncnt"></span></summary><div class="nkinds" id="nkinds"></div><div id="nlist"></div></details>
   </aside>
 </main>
 
@@ -298,7 +316,7 @@ const showsOf=(q,keys)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys)).ma
 const pass=(f,q,keys,useDay=true)=>f.title.toLowerCase().includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
 
 function start(data){
-  INFO=data.info||{};updated=data.updated||'';
+  INFO=data.info||{};updated=data.updated||'';NEWS=data.news||[];$('news').open=!mq.matches;
   const deep=new URLSearchParams(location.search).get('film');
   picks=picks.filter(t=>{const [d,m,y]=t.d.split('-').map(Number),[hh,mi]=t.t.split(':').map(Number);return new Date(y,m-1,d,hh,mi)>Date.now()});
   const norm=p=>p.replace(/^film\//,''),SPEC=new Set((data.specials||[]).map(norm));
@@ -323,7 +341,7 @@ function start(data){
   if(deep&&films.some(f=>f.title===deep)){mode='films';sel=deep;history.replaceState(null,'',location.pathname);
     setTimeout(()=>reveal(list.querySelector('details[name=film][open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
-  render();
+  render();drawNews();
 }
 
 // All active chips must match (AND); each chip shows how many films remain if you add it.
@@ -362,8 +380,8 @@ function render(){
   $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
-  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
-  list.innerHTML=shown.length?`<h3 class="dhead">${{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
+  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs()+mlBar());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
+  list.innerHTML=shown.length?`<h3 class="dhead">${onlyMine?'Mijn lijst':{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),lt=listTag(g),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
@@ -373,7 +391,7 @@ function render(){
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
-  list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
+  list.insertAdjacentHTML('afterbegin',alerts()+tabs()+mlBar());slideTabs();
   hdrBtns();
   list.insertAdjacentHTML('beforeend',`<p class="note">Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();
@@ -386,6 +404,7 @@ const PLUS=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/>'),CHECK
 const HEART=ic('<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>'),
   TICKET=ic('<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"/>'),
   AGENDA=ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M8 15h2v2h-2z"/>');
+const mlBar=()=>onlyMine?`<p class="mlbar"><span class="rh">${HEART}</span>Je bekijkt Mijn lijst (${mine.size})<button data-unmine>Alle films</button></p>`:'';
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
@@ -494,13 +513,32 @@ function drawNotif(){
     <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p></section></div>`;
 }
 
-function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film][open]');(d||side).append(cal)}
+function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film][open]');d?d.append(cal):side.prepend(cal)}
 
-function drawPlan(){
-  const rows=day?shown.flatMap(f=>f.shows.filter(s=>s.t&&ymd(s.date)===day)).sort((a,b)=>a.t.localeCompare(b.t)):[];
-  $('dayplan').innerHTML=rows.map(s=>`<li class="${isSold(s)?'sold':''}${s.title===sel?' hl':''}"><span><span class="st">${esc(s.t)}</span>${s.e?`<span class="et">${esc(s.e)}</span>`:''}</span><span><button data-go="${esc(s.title)}">${esc(s.title)}</button><small>${[s.zaal,isSold(s)&&'uitverkocht',isLast(s)&&'laatste kaarten'].filter(Boolean).map(esc).join(' · ')}</small></span></li>`).join('');
-}
 
+// "Nieuw op de agenda": scraper's news (first-seen films, screenings, series) from the last 14 days.
+let NEWS=[],nkind='';
+const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5l-6.5 -2.5l6.5 -2.5z"/>'),tijden:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),reeks:ic('<path d="M12 4l8 4l-8 4l-8 -4z"/><path d="M4 12l8 4l8 -4M4 16l8 4l8 -4"/>')};
+function drawNews(){
+  const live=new Set(films.map(f=>f.title)),items=NEWS.filter(n=>n.kind==='reeks'||live.has(n.title)),show=items.filter(n=>!nkind||n.kind===nkind);
+  $('ncnt').textContent=items.length||'';
+  $('nkinds').innerHTML=items.length?[['','Alles'],['film','Films'],['tijden','Tijden'],['reeks','Reeksen']].map(([k,l])=>`<button data-nk="${k}" aria-pressed="${nkind===k}">${l}</button>`).join(''):'';
+  const dl=d=>{const k=ymd(d),t=ymd(today),y=ymd(new Date(today.getTime()-864e5));return k===t?'vandaag':k===y?'gisteren':fmtD(d)};
+  let last='';$('nlist').innerHTML=show.length?show.map(n=>{const d=new Date(n.at),l=dl(d),head=l!==last?`<p class="nday">${l}</p>`:'';last=l;
+    const what=n.kind==='film'?'nieuwe film':n.kind==='reeks'?'nieuwe reeks':`+${n.n} ${n.n>1?'tijden':'tijd'}`;
+    return head+`<button class="nit ${n.kind}" data-nt="${esc(n.title)}" data-nkind="${n.kind}">${NICON[n.kind]}<span>${esc(n.kind==='reeks'?n.title.split(': ')[0]:n.title)}</span><small>${what}</small></button>`}).join('')
+    :`<p class="nempty">${items.length?'Niets in deze soort.':'Nog niets nieuw. Nieuwe films, speeltijden en reeksen verschijnen hier na de volgende updates.'}</p>`}
+$('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(k){nkind=k.dataset.nk;drawNews();return}
+  const it=e.target.closest('[data-nt]');if(!it)return;
+  if(it.dataset.nkind!=='reeks')return goFilm(it.dataset.nt);
+  const key='Reeks|'+it.dataset.nt.split(': ')[0];if(!FN[key])return;on.clear();neg.clear();day=null;on.add(key);mode='films';render();scrollTo({top:list.getBoundingClientRect().top+scrollY-12,behavior:SMOOTH()})});
+// Phone: a scrollable strip of coming days instead of the whole month (button "Hele maand" opens the grid).
+function drawStrip(base,f){
+  const src=f?f.shows:base,by={};src.forEach(s=>{const k=ymd(s.date),o=by[k]??={date:s.date,open:0,fin:0,lk:0};if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1});
+  const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(0,60),t=ymd(today);
+  $('strip').innerHTML=ks.map(k=>{const o=by[k],c=[f?'on':'',f&&o.fin?'fin':'',f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',k===day?'pick':''].filter(Boolean).join(' ');
+    return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}"><small>${o.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${o.date.getDate()}<small>${o.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
+  const p=$('strip').querySelector('.pick');if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   const f=sel&&films.find(x=>x.title===sel),q=$('q').value.trim().toLowerCase(),base=films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};
@@ -512,7 +550,7 @@ function drawCal(){
     const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'dot',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
-  $('days').innerHTML=h;drawPlan();
+  $('days').innerHTML=h;drawStrip(base,f);
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--acc)">blauw met streepje</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
     :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}Blauw met streepje = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
@@ -526,8 +564,10 @@ document.addEventListener('click',e=>{if(openG&&!e.target.closest('.fdd')){openG
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=openG;openG=null;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(g)}"]`)?.focus()}});
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
-  if(go){on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=go.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}});
-$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);render()});
+  if(go)goFilm(go.dataset.go)});
+function goFilm(t){on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
+$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null}render();if(onlyMine)scrollTo({top:list.getBoundingClientRect().top+scrollY-12,behavior:SMOOTH()})});
+list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
   if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
   const k=b.dataset.trk,i=track.findIndex(t=>tkey(t)===k);
@@ -581,10 +621,14 @@ document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.clo
   dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();render()});
 function drawSort(){const star='<span class="str">★</span> ',L={az:dir>0?'A–Z':'Z–A',next:'Eerstvolgend'+(dir>0?'':' ↑'),lb:star+'Letterboxd '+(dir>0?'↓':'↑')};
   document.querySelectorAll('.seg button').forEach(x=>{const on=x.dataset.sort===sort;x.setAttribute('aria-pressed',on);x.innerHTML=on?L[sort]:{az:'A–Z',next:'Eerstvolgend',lb:star+'Letterboxd'}[x.dataset.sort]})}
-$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(!b)return;
+const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day;day=day===k?null:k;
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
-  softRender()});
+  softRender()};
+$('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
+let calFull=false;try{calFull=localStorage.getItem('calfull')==='1'}catch(e){}
+const setFull=v=>{calFull=v;cal.classList.toggle('full',v);$('calmore').textContent=v?'Alleen komende dagen':'Hele maand';$('calmore').setAttribute('aria-expanded',v);try{localStorage.setItem('calfull',v?'1':'0')}catch(e){}};
+setFull(calFull);$('calmore').addEventListener('click',()=>setFull(!calFull));
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;
@@ -609,7 +653,6 @@ list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.tar
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 $('q').addEventListener('input',render);
-$('dayplan').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;sel=g.dataset.go;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))});
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';

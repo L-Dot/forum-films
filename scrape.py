@@ -4,7 +4,7 @@ Usage: python scrape.py            (writes films.json, info cache, debug HTML)
        python scrape.py --selftest  (parser check on a synthetic card, no network)
 """
 import json, re, sys, time, unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, parse_qs
 
@@ -15,7 +15,7 @@ BASE = "https://forum.nl"
 AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})")
-OUT, CACHE, DEBUG = Path("films.json"), Path("info.json"), Path("debug")
+OUT, CACHE, DEBUG, SEEN = Path("films.json"), Path("info.json"), Path("debug"), Path("seen.json")
 LBV = 4  # bump when the Letterboxd matcher improves: films without a match are tried again once
 LBV_ALL = 3  # bump to re-check films that already have a match too
 s = requests.Session(); s.headers.update(UA)
@@ -260,6 +260,38 @@ def load_series():
     return series, specials
 
 
+def update_news(shows, series, now, path=SEEN, days=14):
+    """Remember when each film, screening and series first appeared (seen.json) and list what is new in the last `days`.
+    The first run only records a baseline: whatever is already on the agenda then is not "new"."""
+    seen = json.loads(path.read_text()) if path.exists() else None
+    stamp = "" if seen is None else now
+    seen = seen or {"films": {}, "shows": {}, "series": {}}
+    key = lambda x: f'{x["path"]}|{x["d"]}|{x["t"]}'
+    for x in shows:
+        seen["films"].setdefault(x["title"], stamp)  # films keep their date, so one that comes back later isn't new again
+        if x["t"]:
+            seen["shows"].setdefault(key(x), stamp)
+    for x in series:
+        seen["series"].setdefault(x["name"], stamp)
+    live = {key(x) for x in shows if x["t"]}
+    seen["shows"] = {k: v for k, v in seen["shows"].items() if k in live}
+    path.write_text(json.dumps(seen, ensure_ascii=False, indent=1))
+    cut = (datetime.fromisoformat(now) - timedelta(days=days)).isoformat(timespec="minutes")
+    recent = lambda v: bool(v) and v >= cut
+    titles, path_title = {x["title"] for x in shows}, {x["path"]: x["title"] for x in shows}
+    news = [{"at": v, "kind": "film", "title": t} for t, v in seen["films"].items() if t in titles and recent(v)]
+    newfilm = {(n["title"], n["at"][:10]) for n in news}
+    times = {}
+    for k, v in seen["shows"].items():
+        t = path_title.get(k.split("|")[0])
+        if t and recent(v) and (t, v[:10]) not in newfilm:  # new screenings of a film that wasn't new that same day
+            n = times.setdefault((t, v[:10]), {"at": v, "kind": "tijden", "title": t, "n": 0}); n["n"] += 1; n["at"] = max(n["at"], v)
+    news += times.values()
+    names = {x["name"] for x in series}
+    news += [{"at": v, "kind": "reeks", "title": n} for n, v in seen["series"].items() if n in names and recent(v)]
+    return sorted(news, key=lambda n: n["at"], reverse=True)[:40]
+
+
 def main():
     DEBUG.mkdir(exist_ok=True)
     shows = []
@@ -312,8 +344,10 @@ def main():
         except Exception as e:  # one bad page must not stop the run
             print("skip info:", title, e)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
-    OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "shows": shows,
-                               "series": series, "specials": specials, "info": {p: cache[p] for p in first.values() if p in cache}}, ensure_ascii=False))
+    now = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    OUT.write_text(json.dumps({"updated": now, "shows": shows, "series": series, "specials": specials,
+                               "news": update_news(shows, series, now),
+                               "info": {p: cache[p] for p in first.values() if p in cache}}, ensure_ascii=False))
     print(f"{len(shows)} screenings, {len(first)} films")
 
 
@@ -370,6 +404,14 @@ def selftest():
             "Q2": {"claims": {"P6127": [{"mainsnak": {"datavalue": {"value": "the-french-dispatch"}}}],
                               "P577": [{"mainsnak": {"datavalue": {"value": {"time": "+2021-10-22T00:00:00Z"}}}}]}}}
     assert wd_pick(["Q1", "Q2"], ents, 2020) == "the-french-dispatch" and wd_pick(["Q2"], ents, 2010) is None
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        sp, a = Path(d) / "seen.json", {"title": "A", "path": "a", "d": "10-12-2026", "t": "20:00"}
+        assert update_news([a], [], "2026-12-06T10:00+00:00", sp) == []  # first run = baseline
+        b, a2 = {"title": "B", "path": "b", "d": "11-12-2026", "t": ""}, dict(a, d="12-12-2026")
+        n = update_news([a, a2, b], [{"name": "IDFA"}], "2026-12-06T16:00+00:00", sp)
+        assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
+        assert update_news([a2], [], "2026-12-30T16:00+00:00", sp) == []  # older than 14 days
     print("selftest ok")
 
 
