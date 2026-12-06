@@ -34,6 +34,13 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #q::-webkit-search-cancel-button{display:none}
 .top input{flex:1 1 auto;padding-right:44px!important;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
+/* pc (concept A): search as wide as the title, buttons spread up to the right edge of the list; an open panel's button becomes its tab */
+.hbtns{display:contents}
+@media(min-width:761px){.top[style*="--bw"] .qw{flex:none;width:var(--tw);max-width:none}.top[style*="--bw"] .hbtns{display:flex;width:var(--bw);gap:4px}.top[style*="--bw"] .hbtns .mine{flex:1 1 0;min-width:0}
+  :is(#npanel,#spanel,#fpanel){margin-top:0!important}.top{margin-bottom:12px}header:has(.mine[aria-expanded=true]) .top{margin-bottom:0}
+  .hbtns .mine[aria-expanded=true]{background:var(--bg);color:var(--ink);border-radius:10px 10px 0 0;margin-bottom:-1px;position:relative;z-index:1;align-self:stretch}
+  .hbtns .mine[aria-expanded=true]:hover{background:var(--bg);color:var(--ink)}
+  #sbtn[aria-expanded=true] svg{color:var(--acc)}#vbtn[aria-expanded=true] svg{color:light-dark(#c2307a,#ffa6d2)}#nbtn[aria-expanded=true] svg{color:light-dark(#b77900,#ffd27a)}}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 16px}
 .hside{flex:none;display:flex;align-items:flex-start;gap:10px}#gear{display:none;place-items:center;width:44px;height:44px;padding:0;margin-top:2px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#gear[aria-expanded=true]{background:#fff;color:#1b3a9e}#gear svg{width:26px;height:26px;color:#ffd27a}#gear[aria-expanded=true] svg{color:#c98a00}
 #upd{font-size:12px;line-height:1.5;color:#c3cfff;text-align:right;padding-top:8px}#upd span{display:block;white-space:nowrap}#upd span+span{opacity:.75}
@@ -292,10 +299,10 @@ aside{position:sticky;top:16px;align-self:start}
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
-    <button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
+    <span class="hbtns"><button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Tickets</button>
     <button class="mine" id="vbtn" aria-expanded="false" aria-controls="fpanel" hidden>Vrienden</button>
-    <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
+    <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button></span>
     <span class="count" id="count"></span>
   </div>
   <div id="fwrap"><div id="daybar"></div><div id="chips"></div></div>
@@ -947,6 +954,9 @@ const room=()=>{const f=document.querySelector('.foot'),r=parseFloat(f.style.get
   const h=l&&list.offsetHeight?l.getBoundingClientRect().bottom-list.getBoundingClientRect().top+parseFloat(getComputedStyle(list).paddingBottom)+1:0;
   f.style.setProperty('--room',mq.matches&&h?Math.max(0,innerHeight-60-h-24-(f.offsetHeight-r))+'px':'0px')};
 new ResizeObserver(room).observe(list);addEventListener('resize',room);
+const topSize=()=>{const t=document.querySelector('.top'),tw=document.querySelector('header h1').getBoundingClientRect().width,bw=$('lcol').getBoundingClientRect().right-t.getBoundingClientRect().left-tw-14;
+  if(mq.matches||bw<4*68){t.style.removeProperty('--tw');t.style.removeProperty('--bw');return}t.style.setProperty('--tw',Math.round(tw)+'px');t.style.setProperty('--bw',Math.floor(bw)+'px')};
+topSize();addEventListener('resize',topSize);document.fonts?.ready.then(topSize);
 list.innerHTML='<p class="empty">Films laden…</p>';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;hdrBtns();
