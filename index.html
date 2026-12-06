@@ -143,11 +143,12 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:600px){.grp>span{width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{align-self:start}
+.dayblk.fl{content-visibility:visible}  /* the Films list is one block: skipping it collapsed the page and broke jumping to a film */
 .dayblk{content-visibility:auto;contain-intrinsic-size:auto 640px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list .dhead{padding:0 4px;margin:26px 0 8px;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}
 #list .vtabs+.dhead{margin-top:6px}.dayblk .srow:last-child,#list .dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{display:block;font:600 17px/1.25 Barlow,sans-serif}
 #list .alerts{background:var(--bg)}
-#list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}#list details:not([open]){content-visibility:auto;contain-intrinsic-size:auto 96px}
+#list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 @media(hover:hover){#list summary:hover{background:var(--soft);border-radius:10px}}#list summary{-webkit-tap-highlight-color:transparent}
@@ -520,7 +521,7 @@ function render(){
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.classList.toggle('hasfr',friends.length>0);
   if(mode==='shows')renderShows(q);
-  else list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
+  else list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk fl">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
