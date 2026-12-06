@@ -9,7 +9,8 @@ const MONTHS = "januari februari maart april mei juni juli augustus september ok
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [] });
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], name: u.name || "", fid: u.fid });
+const save = (env, u) => env.LISTS.put("u:" + u.code, JSON.stringify(u));
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
 // "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
 const stamp = (d, t) => d.split("-").reverse().join("") + t.replace(":", "");
@@ -33,8 +34,48 @@ async function getUser(env, code) {
   return /^[a-z0-9]{16}$/.test(code || "") ? JSON.parse((await env.LISTS.get("u:" + code)) || "null") : null;
 }
 
+// Friends. Each visitor gets a public friend id (fid, KV "f:<fid>" -> code) for the share link ?vriend=<fid>; the private code is never shown to friends.
+// Friendship is mutual and stored as codes in u.friends. Friends see only each other's name and upcoming booked screenings.
+async function ensureFid(env, u) {
+  if (u.fid) return;
+  u.fid = rand(12);
+  await env.LISTS.put("f:" + u.fid, u.code);
+  await save(env, u);
+}
+const bookedOf = (u, now) => (u.sel || []).filter((t) => t.b && stamp(t.d, t.t) > now).map(({ title, path, d, t }) => ({ title, path, d, t }));
+async function friendsOf(env, u) {
+  const now = nowAms(), out = [];
+  for (const c of u.friends || []) {
+    const f = await getUser(env, c);
+    if (f) out.push({ name: f.name || "Vriend", fid: f.fid, booked: bookedOf(f, now) });
+  }
+  return out;
+}
+async function befriend(env, u, fid, on) {
+  const code = /^[a-z0-9]{12}$/.test(fid || "") ? await env.LISTS.get("f:" + fid) : null;
+  const f = code && code !== u.code ? await getUser(env, code) : null;
+  if (!f) return json({ error: code === u.code ? "dit is je eigen vriendlink" : "onbekende vriendlink" }, 404);
+  for (const [a, b] of [[u, f], [f, u]]) {
+    const s = new Set(a.friends || []);
+    on ? s.add(b.code) : s.delete(b.code);
+    a.friends = [...s].slice(0, 100);
+    await save(env, a);
+  }
+  return json({ ok: true, name: f.name || "Vriend" });
+}
+// Tell friends who opted in (prefs.friendBooked) about screenings that were just marked as booked.
+async function tellFriends(env, u, before) {
+  const fresh = bookedOf(u, nowAms()).filter((t) => !before.has(`${t.path}|${t.d}|${t.t}`));
+  if (!fresh.length) return;
+  for (const c of u.friends || []) {
+    const f = await getUser(env, c);
+    if (!f?.prefs?.friendBooked) continue;
+    for (const t of fresh) await notify(f.topic, `${u.name || "Een vriend"} gaat naar ${t.title}`, `${t.d} om ${t.t}`, filmLink(t.title));
+  }
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     const url = new URL(req.url);
     if (url.pathname === "/list" && req.method === "POST") {
@@ -44,17 +85,22 @@ export default {
     }
     const u = await getUser(env, url.searchParams.get("code"));
     if (!u) return json({ error: "onbekende code" }, 404);
-    if (url.pathname === "/list" && req.method === "GET") return json(pub(u));
+    if (url.pathname === "/list" && req.method === "GET") { await ensureFid(env, u); return json(pub(u)); }
+    if (url.pathname === "/friends" && req.method === "GET") return json(await friendsOf(env, u));
+    if (url.pathname === "/friend" && req.method === "POST") return befriend(env, u, url.searchParams.get("f"), true);
+    if (url.pathname === "/unfriend" && req.method === "POST") return befriend(env, u, url.searchParams.get("f"), false);
     if (url.pathname === "/list" && req.method === "PUT") {
-      const b = await req.json().catch(() => ({}));
+      const b = await req.json().catch(() => ({})), before = new Set(bookedOf(u, nowAms()).map((t) => `${t.path}|${t.d}|${t.t}`));
       if (Array.isArray(b.films)) u.films = b.films.slice(0, 500).map((x) => String(x).slice(0, 200));
       if (Array.isArray(b.track)) {
         const old = Object.fromEntries(u.track.map((t) => [t.path + t.d + t.t, t]));
         u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
       }
       if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, ...(t.b ? { b: 1 } : {}) }));  // b = booked
-      if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries };
-      await env.LISTS.put("u:" + u.code, JSON.stringify(u));
+      if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries, friendBooked: !!b.prefs.friendBooked };
+      if (typeof b.name === "string") u.name = b.name.trim().slice(0, 30);
+      await save(env, u);
+      if (u.friends?.length) ctx.waitUntil(tellFriends(env, u, before));
       return json(pub(u));
     }
     if (url.pathname === "/check" && req.method === "POST") {
@@ -131,6 +177,7 @@ async function sendList(env, u, byTitle) {
 // Hourly: list events per visitor, plus opt-in alerts for new films and new series.
 async function listAlerts(env) {
   const { data, byTitle } = await agenda();
+  await staleCheck(env, data);
   // New films and series: compare with everything seen before (only grows, so a film that drops out and returns is not "new").
   const seen = JSON.parse((await env.LISTS.get("state:seen")) || "null");
   const titles = Object.keys(byTitle), series = (data.series || []).map((x) => x.name);
@@ -146,6 +193,15 @@ async function listAlerts(env) {
     if (u.prefs?.newSeries) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE);
     await sendList(env, u, byTitle);
   }
+}
+
+// films.json is refreshed every 6 hours; older than 8 means the scraper stopped. One push per stale version to ALERT_TOPIC
+// (Worker secret, copied from the NTFY_TOPIC repo secret by worker.yml).
+async function staleCheck(env, data) {
+  const hours = (Date.now() - Date.parse(data.updated)) / 36e5;
+  if (!env.ALERT_TOPIC || !(hours > 8) || (await env.LISTS.get("state:stale")) === data.updated) return;
+  const err = await notify(env.ALERT_TOPIC, "Filmagenda niet bijgewerkt", `De laatste update is ${Math.round(hours)} uur oud. Kijk bij GitHub Actions of de scraper draait.`, "https://github.com/L-Dot/forum-films/actions");
+  if (!err) await env.LISTS.put("state:stale", data.updated);
 }
 
 // Every 5 minutes: for tracked sold-out screenings, check the film page; a row with a ticket link means tickets are back.

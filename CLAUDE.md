@@ -36,7 +36,7 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 
 ## De site
 ### Indeling
-- Kop (blauw): titel "Forum Filmagenda +" (+ lichtblauw), rechts "bijgewerkt … / volgende sync rond …" (`drawUpd()`), introtekst, zoekveld (Enter = toetsenbord dicht en naar de resultaten glijden), op pc knoppen Mijn lijst / Selectie / Meldingen (`hdrBtns()`), op mobiel één knop "Filters (n)".
+- Kop (blauw): titel "Forum Filmagenda +" (+ lichtblauw), rechts "bijgewerkt … / volgende sync rond …" (`drawUpd()`), introtekst, zoekveld (zoekt in titel, regisseur, land en reeksfilm, zonder accenten: `hay()`/`fold()`; Enter = toetsenbord dicht en naar de resultaten glijden), op pc knoppen Mijn lijst / Selectie / Meldingen (`hdrBtns()`), op mobiel één knop "Filters (n)".
 - Hoofdkolom `#lcol` met `#list`; zijkolom `#side` met kalender en blok "Nieuw op de agenda". Voet (blauw): bron + in 12px "Gemaakt door L-Dot, met hulp van Claude (Anthropic) · broncode op GitHub".
 - Bovenaan de lijst een plakkende schuif Voorstellingen | Films (`tabs()`, `setMode()`, ook swipen). Standaard Voorstellingen.
 - Kleuren via `light-dark()`-tokens op `:root` (`--bg` paneel, `--page` pagina, `--acc`, `--hot` rood, `--warn` geel, `--ok` groen, `--today` lichtblauw). Labels (`.b`): getint, Laatste voorstelling rood, Laatste kaarten geel, Special paars, Première blauw, rest grijs.
@@ -85,12 +85,14 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 - Deeplink `?film=<titel>` opent Films met die film open (gebruikt door de Worker).
 
 ## Meldingen (Worker)
-- Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV `u:<code>` = {code, topic, films, track, sel, prefs, sent}. Endpoints: POST /list, GET/PUT /list?code=, POST /check, /resend, /test.
+- Bezoeker = willekeurige code (localStorage `fmeld` = {code, topic}); KV `u:<code>` = {code, topic, films, track, sel, prefs, sent, name, fid, friends}. Endpoints: POST /list, GET/PUT /list?code=, GET /friends, POST /friend, /unfriend, /check, /resend, /test.
 - Sync: na koppelen is de Worker-kopie de waarheid (`pull()` bij laden en bij terugkeren naar het tabblad); alleen bij koppelen wordt samengevoegd. Wijzigingen gaan na 500 ms met PUT.
 - Cron `15 * * * *`: per film op de lijst eenmalig laatste voorstelling, laatste kaarten, speeltijden bekend (alleen voor films met een première-item); opt-in nieuwe films (gebundeld) en nieuwe reeksen (tegen `state:seen`).
 - Cron `*/5 * * * *`: tracker voor gevolgde uitverkochte voorstellingen (`availability()` op de filmpagina); meldt uitverkocht → beschikbaar met de directe boeklink.
 - Ook in de 5-minutencron: `remind()` stuurt één herinnering ~1 uur voor elke geboekte voorstelling (`sel` met `b`), met zaal uit films.json (alleen opgehaald als er iets te herinneren is); sleutel `rem|pad|datum|tijd` in `sent`.
-- Vrienden (elkaars geboekte voorstellingen zien, met eigen vriendlink los van de koppellink) is besproken en uitgesteld naar later.
+- Vrienden: elk account krijgt een openbare vriend-id (`fid`, KV `f:<fid>` → code, `ensureFid()` bij GET /list) en een naam (`name`, PUT /list). Deellink `?vriend=<fid>` → POST /friend?f= maakt de vriendschap wederzijds (`u.friends` = codes, nooit naar de site). GET /friends geeft per vriend alleen naam, fid en komende geboekte voorstellingen. POST /unfriend haalt het aan beide kanten weg. Bij een PUT met nieuw geboekte voorstellingen krijgen vrienden met `prefs.friendBooked` een push ("Sanne gaat naar Dune", `tellFriends`, via ctx.waitUntil). Keuzes gebruiker: alleen geboekte voorstellingen delen, wederzijds via één link, melding optioneel.
+- Site: `friends`/`fmap`/`going(x)`; roze label "Sanne gaat" / "Sanne en Tom gaan" / "Sanne +2 gaan" (`.b.fr`) bij voorstellingen; Status-filter "Vrienden gaan"; in Tickets een blok "Vrienden gaan" met + (ik ga ook); in Meldingen naam, "Deel je vriendlink" (navigator.share of klembord), vriendenlijst met ✕, vinkje voor de melding. `?vriend=` maakt zo nodig eerst een account. Filteropties Geboekt en Vrienden gaan (`DYN`) staan er alleen als ze iets opleveren, ook als dat pas na het laden zo is.
+- Bewaking in de Worker: `staleCheck()` in de uurcron stuurt één push naar Worker-secret `ALERT_TOPIC` (door worker.yml gezet uit repo-secret `NTFY_TOPIC`) als films.json ouder is dan 8 uur; per verouderde versie één keer (`state:stale`).
 - ntfy.sh: `notify()` geeft "" bij succes, anders een reden; pas bij succes telt een melding als verstuurd. Logs: Cloudflare-dashboard → Workers → forum-films → Logs.
 
 ## Bewaking
