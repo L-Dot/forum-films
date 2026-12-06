@@ -24,7 +24,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/time-and-water-2026/",
    "rating": 3.73,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/8/3/4/1464834-time-and-water-2026-0-600-0-900-crop.jpg?v=876ef8c627"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/8/3/4/1464834-time-and-water-2026-0-600-0-900-crop.jpg?v=876ef8c627",
+   "dirs": [
+    [
+     "Sara Dosa",
+     "https://letterboxd.com/director/sara-dosa/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28691/-s240x320.jpg"
@@ -40,7 +46,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/queen-at-sea/",
    "rating": 3.84,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/2/1/0/8/0/921080-queen-at-sea-0-600-0-900-crop.jpg?v=0cd1782b5a"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/2/1/0/8/0/921080-queen-at-sea-0-600-0-900-crop.jpg?v=0cd1782b5a",
+   "dirs": [
+    [
+     "Lance Hammer",
+     "https://letterboxd.com/director/lance-hammer/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27956/-s240x320.jpg"
@@ -67,7 +79,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/nagi-notes/",
    "rating": 3.22,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/5/7/5/2/1325752-nagi-notes-0-600-0-900-crop.jpg?v=a881521ebb"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/5/7/5/2/1325752-nagi-notes-0-600-0-900-crop.jpg?v=a881521ebb",
+   "dirs": [
+    [
+     "Koji Fukada",
+     "https://letterboxd.com/director/koji-fukada/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29222/-s240x320.jpg"
@@ -83,7 +101,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/paper-tiger-2026/",
    "rating": 3.4,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/7/0/5/0/1267050-paper-tiger-2026-0-600-0-900-crop.jpg?v=f384179489"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/7/0/5/0/1267050-paper-tiger-2026-0-600-0-900-crop.jpg?v=f384179489",
+   "dirs": [
+    [
+     "James Gray",
+     "https://letterboxd.com/director/james-gray/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29425/-s240x320.jpg"
@@ -127,7 +151,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/fatherland-2026/",
    "rating": 3.66,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/1/5/3/1/8/1315318-fatherland-2026-0-600-0-900-crop.jpg?v=6995cce652"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/1/5/3/1/8/1315318-fatherland-2026-0-600-0-900-crop.jpg?v=6995cce652",
+   "dirs": [
+    [
+     "Paweł Pawlikowski",
+     "https://letterboxd.com/director/pawel-pawlikowski-1/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28218/-s240x320.jpg"
@@ -145,7 +175,13 @@
    "rating": 3.5,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/9/5/3/4/1329534-behemoth-2026-0-600-0-900-crop.jpg?v=52065abd13",
    "year": 2026,
-   "min": 127
+   "min": 127,
+   "dirs": [
+    [
+     "Tony Gilroy",
+     "https://letterboxd.com/director/tony-gilroy/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28944/-s240x320.png"
@@ -177,7 +213,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/hexed-2026/",
    "rating": 3.03,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/1/3/2/3/5/1413235-hexed-2026-0-600-0-900-crop.jpg?v=89ca8f7bf6"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/1/3/2/3/5/1413235-hexed-2026-0-600-0-900-crop.jpg?v=89ca8f7bf6",
+   "dirs": [
+    [
+     "Jason Hand",
+     "https://letterboxd.com/director/jason-hand-1/"
+    ],
+    [
+     "Fawn Veerasunthorn",
+     "https://letterboxd.com/director/fawn-veerasunthorn/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28901/-s240x320.jpg"
@@ -193,7 +239,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-only-living-pickpocket-in-new-york/",
    "rating": 3.44,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/0e/eb/nv/t8/pick-0-600-0-900-crop.jpg?v=e4ffe8cc42"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/0e/eb/nv/t8/pick-0-600-0-900-crop.jpg?v=e4ffe8cc42",
+   "dirs": [
+    [
+     "Noah Segan",
+     "https://letterboxd.com/director/noah-segan/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28679/-s240x320.jpg"
@@ -225,7 +277,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/minotaur-2026/",
    "rating": 3.7,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/7/6/3/3/3/9/763339-minotaur-2026-0-600-0-900-crop.jpg?v=e55e5e7945"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/7/6/3/3/3/9/763339-minotaur-2026-0-600-0-900-crop.jpg?v=e55e5e7945",
+   "dirs": [
+    [
+     "Andrey Zvyagintsev",
+     "https://letterboxd.com/director/andrey-zvyagintsev-1/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28422/-s240x320.jpg"
@@ -241,7 +299,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/club-kid/",
    "rating": 4.43,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d",
+   "dirs": [
+    [
+     "Jordan Firstman",
+     "https://letterboxd.com/director/jordan-firstman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28217/-s240x320.jpg"
@@ -257,7 +321,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/spinoza-2026/",
    "rating": null,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/8/2/0/9/5/1582095-spinoza-2026-0-600-0-900-crop.jpg?v=0998fd09c2"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/8/2/0/9/5/1582095-spinoza-2026-0-600-0-900-crop.jpg?v=0998fd09c2",
+   "dirs": [
+    [
+     "Rudolf van den Berg",
+     "https://letterboxd.com/director/rudolf-van-den-berg/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29145/-s240x320.jpg"
@@ -273,7 +343,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/wild-horse-nine/",
    "rating": 4.14,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-600-0-900-crop.jpg?v=eade7a541c"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-600-0-900-crop.jpg?v=eade7a541c",
+   "dirs": [
+    [
+     "Martin McDonagh",
+     "https://letterboxd.com/director/martin-mcdonagh/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28132/-s240x320.jpg"
@@ -289,7 +365,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/fjord-2026/",
    "rating": 3.71,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/5/1/6/8/1285168-fjord-2026-0-600-0-900-crop.jpg?v=12a10d5226"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/8/5/1/6/8/1285168-fjord-2026-0-600-0-900-crop.jpg?v=12a10d5226",
+   "dirs": [
+    [
+     "Cristian Mungiu",
+     "https://letterboxd.com/director/cristian-mungiu/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28326/-s240x320.jpg"
@@ -305,7 +387,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/a-little-gray-wolf-will-come/",
    "rating": null,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/5/7/2/7/1/1357271-a-little-gray-wolf-will-come-0-600-0-900-crop.jpg?v=3588e2e1fa"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/5/7/2/7/1/1357271-a-little-gray-wolf-will-come-0-600-0-900-crop.jpg?v=3588e2e1fa",
+   "dirs": [
+    [
+     "Zhanna Agalakova",
+     "https://letterboxd.com/director/zhanna-agalakova/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28948/-s240x320.jpg"
@@ -321,7 +409,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/forest-high/",
    "rating": 3.32,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/9/5/7/7/8/1295778-forest-high-0-600-0-900-crop.jpg?v=f3d3c53e14"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/9/5/7/7/8/1295778-forest-high-0-600-0-900-crop.jpg?v=f3d3c53e14",
+   "dirs": [
+    [
+     "Manon Coubia",
+     "https://letterboxd.com/director/manon-coubia/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28404/-s240x320.jpg"
@@ -337,7 +431,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/donnie-darko/",
    "rating": 3.97,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/ye/jq/f3/22/nmb4QhCRmdfNP6rgb81yUFgI83l-0-600-0-900-crop.jpg?v=caa3999c6f"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/ye/jq/f3/22/nmb4QhCRmdfNP6rgb81yUFgI83l-0-600-0-900-crop.jpg?v=caa3999c6f",
+   "dirs": [
+    [
+     "Richard Kelly",
+     "https://letterboxd.com/director/richard-kelly/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27387/-s240x320.jpg"
@@ -355,7 +455,8 @@
    "rating": null,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/7/6/2/5/1277625-kareltje-kat-0-600-0-900-crop.jpg?v=5a8d22044a",
    "year": null,
-   "min": null
+   "min": null,
+   "dirs": []
   },
   "lbv": 3,
   "poster": null
@@ -383,7 +484,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-cycle-of-love/",
    "rating": 3.89,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/1/2/2/2/7/1412227-the-cycle-of-love-0-600-0-900-crop.jpg?v=50ca220815"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/1/2/2/2/7/1412227-the-cycle-of-love-0-600-0-900-crop.jpg?v=50ca220815",
+   "dirs": [
+    [
+     "Orlando von Einsiedel",
+     "https://letterboxd.com/director/orlando-von-einsiedel/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27818/-s240x320.jpg"
@@ -415,7 +522,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/amelie/",
    "rating": 4.2,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/ly/0v/ey/u7/pM20xF4WFyX7G3ie0YBXFp75aEC-0-600-0-900-crop.jpg?v=bc8a28c252"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/ly/0v/ey/u7/pM20xF4WFyX7G3ie0YBXFp75aEC-0-600-0-900-crop.jpg?v=bc8a28c252",
+   "dirs": [
+    [
+     "Jean-Pierre Jeunet",
+     "https://letterboxd.com/director/jean-pierre-jeunet/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28967/-s240x320.jpg"
@@ -531,7 +644,13 @@
    "rating": 4.43,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d",
    "year": 2026,
-   "min": 122
+   "min": 122,
+   "dirs": [
+    [
+     "Jordan Firstman",
+     "https://letterboxd.com/director/jordan-firstman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.25879/-s240x320.png"
@@ -547,7 +666,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/youri/",
    "rating": 3.58,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/2/9/3/6/1462936-youri-0-600-0-900-crop.jpg?v=3b917457d8"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/2/9/3/6/1462936-youri-0-600-0-900-crop.jpg?v=3b917457d8",
+   "dirs": [
+    [
+     "Sander Burger",
+     "https://letterboxd.com/director/sander-burger/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27955/-s240x320.jpg"
@@ -563,7 +688,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/bitter-christmas/",
    "rating": 3.14,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/8/1/4/3/7/981437-bitter-christmas-0-600-0-900-crop.jpg?v=e53e0d2801"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/8/1/4/3/7/981437-bitter-christmas-0-600-0-900-crop.jpg?v=e53e0d2801",
+   "dirs": [
+    [
+     "Pedro Almodóvar",
+     "https://letterboxd.com/director/pedro-almodovar/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28149/-s240x320.jpg"
@@ -579,7 +710,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/four-minus-three/",
    "rating": 3.73,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/3/1/9/2/1133192-four-minus-three-0-600-0-900-crop.jpg?v=ddd131a5db"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/3/1/9/2/1133192-four-minus-three-0-600-0-900-crop.jpg?v=ddd131a5db",
+   "dirs": [
+    [
+     "Adrian Goiginger",
+     "https://letterboxd.com/director/adrian-goiginger/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28325/-s240x320.jpg"
@@ -595,7 +732,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/naza/",
    "rating": 4.54,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/0/2/0/6/1620206-naza-0-600-0-900-crop.jpg?v=c34667d5c5"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/0/2/0/6/1620206-naza-0-600-0-900-crop.jpg?v=c34667d5c5",
+   "dirs": [
+    [
+     "Yuval Abraham",
+     "https://letterboxd.com/director/yuval-abraham/"
+    ],
+    [
+     "Rachel Szor",
+     "https://letterboxd.com/director/rachel-szor/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28346/-s240x320.jpg"
@@ -611,7 +758,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/digger-2026/",
    "rating": 3.91,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/6/8/8/1132688-digger-2026-0-600-0-900-crop.jpg?v=81ec883a95"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/3/2/6/8/8/1132688-digger-2026-0-600-0-900-crop.jpg?v=81ec883a95",
+   "dirs": [
+    [
+     "Alejandro G. Iñárritu",
+     "https://letterboxd.com/director/alejandro-g-inarritu/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28220/-s240x320.jpg"
@@ -627,7 +780,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-devils/",
    "rating": 4.28,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/3/0/8/9/9/30899-the-devils-0-600-0-900-crop.jpg?v=368cfcdfad"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/3/0/8/9/9/30899-the-devils-0-600-0-900-crop.jpg?v=368cfcdfad",
+   "dirs": [
+    [
+     "Ken Russell",
+     "https://letterboxd.com/director/ken-russell/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28556/-s240x320.jpg"
@@ -643,7 +802,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
    "rating": 4.23,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/5/3/4/0/3/1353403-all-of-a-sudden-2026-0-600-0-900-crop.jpg?v=193035b8b9"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/5/3/4/0/3/1353403-all-of-a-sudden-2026-0-600-0-900-crop.jpg?v=193035b8b9",
+   "dirs": [
+    [
+     "Ryusuke Hamaguchi",
+     "https://letterboxd.com/director/ryusuke-hamaguchi/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28214/-s240x320.jpg"
@@ -659,7 +824,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/i-love-boosters/",
    "rating": 3.78,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/1/0/8/1/0/1110810-i-love-boosters-0-600-0-900-crop.jpg?v=a760551168"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/1/0/8/1/0/1110810-i-love-boosters-0-600-0-900-crop.jpg?v=a760551168",
+   "dirs": [
+    [
+     "Boots Riley",
+     "https://letterboxd.com/director/boots-riley/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28677/-s240x320.jpg"
@@ -687,7 +858,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/loveless-2017/",
    "rating": 3.93,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/3/6/2/3/6/0/362360-loveless-0-600-0-900-crop.jpg?v=e4d75f8fd0"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/3/6/2/3/6/0/362360-loveless-0-600-0-900-crop.jpg?v=e4d75f8fd0",
+   "dirs": [
+    [
+     "Andrey Zvyagintsev",
+     "https://letterboxd.com/director/andrey-zvyagintsev-1/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28563/-s240x320.jpg"
@@ -703,7 +880,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/heysel-85/",
    "rating": 3.56,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/5/0/1/9/1325019-heysel-85-0-600-0-900-crop.jpg?v=0d8e6d79bc"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/2/5/0/1/9/1325019-heysel-85-0-600-0-900-crop.jpg?v=0d8e6d79bc",
+   "dirs": [
+    [
+     "Teodora Ana Mihai",
+     "https://letterboxd.com/director/teodora-ana-mihai/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29307/-s240x320.jpg"
@@ -719,7 +902,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-year-of-the-ghost/",
    "rating": 3.56,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/2/9/7/9/1652979-the-year-of-the-ghost-0-600-0-900-crop.jpg?v=73b862d72f"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/2/9/7/9/1652979-the-year-of-the-ghost-0-600-0-900-crop.jpg?v=73b862d72f",
+   "dirs": [
+    [
+     "Louis Hothothot",
+     "https://letterboxd.com/director/louis-hothothot/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28924/-s240x320.jpg"
@@ -735,7 +924,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/you-can-see-everything/",
    "rating": 4.61,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-600-0-900-crop.jpg?v=84f6724d74",
+   "dirs": [
+    [
+     "Nathan Fielder",
+     "https://letterboxd.com/director/nathan-fielder/"
+    ],
+    [
+     "Lance Oppenheim",
+     "https://letterboxd.com/director/lance-oppenheim/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28731/-s240x320.jpg"
@@ -751,7 +950,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/primetime-2026/",
    "rating": 3.61,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=41640d6988",
+   "dirs": [
+    [
+     "Lance Oppenheim",
+     "https://letterboxd.com/director/lance-oppenheim/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28676/-s240x320.jpg"
@@ -767,7 +972,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/stand-up-2026/",
    "rating": 3.48,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/6/9/9/1541699-stand-up-2026-0-600-0-900-crop.jpg?v=41b27ee602"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/6/9/9/1541699-stand-up-2026-0-600-0-900-crop.jpg?v=41b27ee602",
+   "dirs": [
+    [
+     "Mari Sanders",
+     "https://letterboxd.com/director/mari-sanders/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28450/-s240x320.jpg"
@@ -783,7 +994,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/persona/",
    "rating": 4.37,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/5/5/51355-persona-0-600-0-900-crop.jpg?v=aca1e0fd3d"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/5/5/51355-persona-0-600-0-900-crop.jpg?v=aca1e0fd3d",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29327/-s240x320.jpg"
@@ -811,7 +1028,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/moonrise-kingdom/",
    "rating": 4.03,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/v5/7f/mn/y8/ysTohGF7NY9Z6MYz9vLNYiyzh0r-0-600-0-900-crop.jpg?v=689b2b9ee8"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/v5/7f/mn/y8/ysTohGF7NY9Z6MYz9vLNYiyzh0r-0-600-0-900-crop.jpg?v=689b2b9ee8",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29245/-s240x320.jpg"
@@ -839,7 +1062,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/dune-2021/",
    "rating": 3.9,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751",
+   "dirs": [
+    [
+     "Denis Villeneuve",
+     "https://letterboxd.com/director/denis-villeneuve/"
+    ]
+   ]
   },
   "lbv": 4,
   "poster": "https://static.forum.nl/cache/.17093/-s240x320.jpg"
@@ -867,7 +1096,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/dune-part-two/",
    "rating": 4.38,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8",
+   "dirs": [
+    [
+     "Denis Villeneuve",
+     "https://letterboxd.com/director/denis-villeneuve/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.17095/-s240x320.jpg"
@@ -895,7 +1130,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-grand-budapest-hotel/",
    "rating": 4.23,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/5/1/1/3/95113-the-grand-budapest-hotel-0-600-0-900-crop.jpg?v=6ac71cf4ba"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/5/1/1/3/95113-the-grand-budapest-hotel-0-600-0-900-crop.jpg?v=6ac71cf4ba",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29239/-s240x320.png"
@@ -911,7 +1152,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/dune-part-three/",
    "rating": null,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7",
+   "dirs": [
+    [
+     "Denis Villeneuve",
+     "https://letterboxd.com/director/denis-villeneuve/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29213/-s240x320.jpg"
@@ -939,7 +1186,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/fanny-and-alexander/",
    "rating": 4.4,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/5/3/6/48536-fanny-alexander-0-600-0-900-crop.jpg?v=7a54d11e04"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/5/3/6/48536-fanny-alexander-0-600-0-900-crop.jpg?v=7a54d11e04",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29317/-s240x320.jpg"
@@ -955,7 +1208,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/la-la-land/",
    "rating": 4.13,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84",
+   "dirs": [
+    [
+     "Damien Chazelle",
+     "https://letterboxd.com/director/damien-chazelle/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29304/-s240x320.jpg"
@@ -971,7 +1230,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-muppet-christmas-carol/",
    "rating": 4.05,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/2/3/1/46231-the-muppet-christmas-carol-0-600-0-900-crop.jpg?v=f16d842c57"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/2/3/1/46231-the-muppet-christmas-carol-0-600-0-900-crop.jpg?v=f16d842c57",
+   "dirs": [
+    [
+     "Brian Henson",
+     "https://letterboxd.com/director/brian-henson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.20328/-s240x320.jpg"
@@ -987,7 +1252,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/its-a-wonderful-life/",
    "rating": 4.45,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/9/4/9/50949-it-s-a-wonderful-life-0-600-0-900-crop.jpg?v=64b72dd083"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/9/4/9/50949-it-s-a-wonderful-life-0-600-0-900-crop.jpg?v=64b72dd083",
+   "dirs": [
+    [
+     "Frank Capra",
+     "https://letterboxd.com/director/frank-capra/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28415/-s240x320.jpg"
@@ -1003,7 +1274,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/home-alone/",
    "rating": 3.87,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/e6/mn/oi/ky/8IWPBT1rkAaI8Kpk5V3WfQRklJ7-0-600-0-900-crop.jpg?v=cb22d36a0e"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/e6/mn/oi/ky/8IWPBT1rkAaI8Kpk5V3WfQRklJ7-0-600-0-900-crop.jpg?v=cb22d36a0e",
+   "dirs": [
+    [
+     "Chris Columbus",
+     "https://letterboxd.com/director/chris-columbus/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.13119/-s240x320.jpg"
@@ -1021,7 +1298,13 @@
    "rating": 3.91,
    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/4/0/0/51400-v-for-vendetta-0-600-0-900-crop.jpg?v=c962ca4bec",
    "year": 2005,
-   "min": 132
+   "min": 132,
+   "dirs": [
+    [
+     "James McTeigue",
+     "https://letterboxd.com/director/james-mcteigue/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.3898/-s240x320.jpg"
@@ -1037,7 +1320,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/eyes-wide-shut/",
    "rating": 3.98,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-600-0-900-crop.jpg?v=7010402aeb"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-600-0-900-crop.jpg?v=7010402aeb",
+   "dirs": [
+    [
+     "Stanley Kubrick",
+     "https://letterboxd.com/director/stanley-kubrick/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.13112/-s240x320.jpg"
@@ -1053,7 +1342,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/love-actually/",
    "rating": 3.52,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/0/2/51602-love-actually-0-600-0-900-crop.jpg?v=02e0f1f133"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/0/2/51602-love-actually-0-600-0-900-crop.jpg?v=02e0f1f133",
+   "dirs": [
+    [
+     "Richard Curtis",
+     "https://letterboxd.com/director/richard-curtis/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.13110/-s240x320.jpg"
@@ -1071,7 +1366,13 @@
    "rating": 4.27,
    "poster": "https://a.ltrbxd.com/resized/film-poster/7/5/5/5/6/4/755564-the-holdovers-0-600-0-900-crop.jpg?v=99bbdd8955",
    "year": 2023,
-   "min": 133
+   "min": 133,
+   "dirs": [
+    [
+     "Alexander Payne",
+     "https://letterboxd.com/director/alexander-payne/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.20326/-s240x320.jpg"
@@ -1087,7 +1388,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-good-the-bad-and-the-ugly/",
    "rating": 4.51,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/6/6/51666-the-good-the-bad-and-the-ugly-0-600-0-900-crop.jpg?v=9474a84e63"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/6/6/51666-the-good-the-bad-and-the-ugly-0-600-0-900-crop.jpg?v=9474a84e63",
+   "dirs": [
+    [
+     "Sergio Leone",
+     "https://letterboxd.com/director/sergio-leone/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29207/-s240x320.jpg"
@@ -1105,7 +1412,13 @@
    "rating": 3.88,
    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/1/3/8/51138-the-talented-mr-ripley-0-600-0-900-crop.jpg?v=70e0a57506",
    "year": 1999,
-   "min": 140
+   "min": 140,
+   "dirs": [
+    [
+     "Anthony Minghella",
+     "https://letterboxd.com/director/anthony-minghella/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27961/-s240x320.png"
@@ -1121,7 +1434,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-lord-of-the-rings-the-fellowship-of-the-ring/",
    "rating": 4.39,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/3t/vq/0u/m6/1tX9ZlgVvWjAQhMs1vAfsYpi7VK-0-600-0-900-crop.jpg?v=30bbb824e1"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/3t/vq/0u/m6/1tX9ZlgVvWjAQhMs1vAfsYpi7VK-0-600-0-900-crop.jpg?v=30bbb824e1",
+   "dirs": [
+    [
+     "Peter Jackson",
+     "https://letterboxd.com/director/peter-jackson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.24794/-s240x320.jpg"
@@ -1137,7 +1456,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/la-la-land/",
    "rating": 4.13,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84",
+   "dirs": [
+    [
+     "Damien Chazelle",
+     "https://letterboxd.com/director/damien-chazelle/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29304/-s240x320.jpg"
@@ -1153,7 +1478,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-lord-of-the-rings-the-two-towers/",
    "rating": 4.44,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783",
+   "dirs": [
+    [
+     "Peter Jackson",
+     "https://letterboxd.com/director/peter-jackson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.24794/-s240x320.jpg"
@@ -1169,7 +1500,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/george-michael-the-faith-tour/",
    "rating": 4.17,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/4/9/0/1513490-george-michael-the-faith-tour-0-600-0-900-crop.jpg?v=83e07e23c1"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/4/9/0/1513490-george-michael-the-faith-tour-0-600-0-900-crop.jpg?v=83e07e23c1",
+   "dirs": [
+    [
+     "David Austin",
+     "https://letterboxd.com/director/david-austin-1/"
+    ],
+    [
+     "Andrew Morahan",
+     "https://letterboxd.com/director/andrew-morahan/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29391/-s240x320.jpg"
@@ -1197,7 +1538,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-lord-of-the-rings-the-return-of-the-king/",
    "rating": 4.56,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/zs/nt/u4/uz/xieWkPAgQrrk5wOyncayPd65hrp-0-600-0-900-crop.jpg?v=4c89d05285"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/zs/nt/u4/uz/xieWkPAgQrrk5wOyncayPd65hrp-0-600-0-900-crop.jpg?v=4c89d05285",
+   "dirs": [
+    [
+     "Peter Jackson",
+     "https://letterboxd.com/director/peter-jackson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.24837/-s240x320.jpg"
@@ -1213,7 +1560,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/wonka/",
    "rating": 3.15,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/6/0/8/3/706083-wonka-0-600-0-900-crop.jpg?v=d4bd6afd7f"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/6/0/8/3/706083-wonka-0-600-0-900-crop.jpg?v=d4bd6afd7f",
+   "dirs": [
+    [
+     "Paul King",
+     "https://letterboxd.com/director/paul-king/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29069/-s240x320.jpg"
@@ -1253,7 +1606,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/matilda/",
    "rating": 3.79,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/g7/4y/u4/fr/matilda-0-600-0-900-crop.jpg?v=e8e7c0c177"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/g7/4y/u4/fr/matilda-0-600-0-900-crop.jpg?v=e8e7c0c177",
+   "dirs": [
+    [
+     "Danny DeVito",
+     "https://letterboxd.com/director/danny-devito/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.24475/-s240x320.jpg"
@@ -1269,7 +1628,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/george-michael-the-faith-tour/",
    "rating": 4.17,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/4/9/0/1513490-george-michael-the-faith-tour-0-600-0-900-crop.jpg?v=83e07e23c1"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/4/9/0/1513490-george-michael-the-faith-tour-0-600-0-900-crop.jpg?v=83e07e23c1",
+   "dirs": [
+    [
+     "David Austin",
+     "https://letterboxd.com/director/david-austin-1/"
+    ],
+    [
+     "Andrew Morahan",
+     "https://letterboxd.com/director/andrew-morahan/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29391/-s240x320.jpg"
@@ -1285,7 +1654,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/fantastic-mr-fox/",
    "rating": 4.3,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-600-0-900-crop.jpg?v=3a2a858065"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-600-0-900-crop.jpg?v=3a2a858065",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29058/-s240x320.jpg"
@@ -1303,7 +1678,13 @@
    "rating": 4.37,
    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/5/5/51355-persona-0-600-0-900-crop.jpg?v=aca1e0fd3d",
    "year": 1966,
-   "min": 85
+   "min": 85,
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.21700/-s240x320.jpg"
@@ -1319,7 +1700,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/billy-preston-thats-the-way-god-planned-it/",
    "rating": 3.58,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/2/5/0/8/7/1125087-billy-preston-thats-the-way-god-planned-it-0-600-0-900-crop.jpg?v=fb2e6e3d0b"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/2/5/0/8/7/1125087-billy-preston-thats-the-way-god-planned-it-0-600-0-900-crop.jpg?v=fb2e6e3d0b",
+   "dirs": [
+    [
+     "Paris Barclay",
+     "https://letterboxd.com/director/paris-barclay/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29438/-s240x320.jpg"
@@ -1335,7 +1722,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/werwulf/",
    "rating": null,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/1/6/2/2/1301622-werwulf-0-600-0-900-crop.jpg?v=4e6ed23ff0"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/1/6/2/2/1301622-werwulf-0-600-0-900-crop.jpg?v=4e6ed23ff0",
+   "dirs": [
+    [
+     "Robert Eggers",
+     "https://letterboxd.com/director/robert-eggers/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29235/-s240x320.jpg"
@@ -1351,7 +1744,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/bottle-rocket-1996/",
    "rating": 3.53,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/3/6/8/0/43680-bottle-rocket-0-600-0-900-crop.jpg?v=a2644ae3c2"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/3/6/8/0/43680-bottle-rocket-0-600-0-900-crop.jpg?v=a2644ae3c2",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.21947/-s240x320.jpg"
@@ -1379,7 +1778,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/la-bola-negra/",
    "rating": 4.46,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/0/3/0/1302030-la-bola-negra-0-600-0-900-crop.jpg?v=d8dd544a16"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/2/0/3/0/1302030-la-bola-negra-0-600-0-900-crop.jpg?v=d8dd544a16",
+   "dirs": [
+    [
+     "Javier Ambrossi",
+     "https://letterboxd.com/director/javier-ambrossi/"
+    ],
+    [
+     "Javier Calvo",
+     "https://letterboxd.com/director/javier-calvo-2/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28455/-s240x320.jpg"
@@ -1395,7 +1804,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/summer-with-monika/",
    "rating": 3.85,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/7/6/8/0/17680-summer-with-monika-0-600-0-900-crop.jpg?v=08faf28169"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/7/6/8/0/17680-summer-with-monika-0-600-0-900-crop.jpg?v=08faf28169",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29319/-s240x320.jpg"
@@ -1411,7 +1826,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/rushmore/",
    "rating": 3.89,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/vx/bi/ni/1k/921qm0FJwDvi6ptaxNCp7xvqNGA-0-600-0-900-crop.jpg?v=e356b53de6"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/vx/bi/ni/1k/921qm0FJwDvi6ptaxNCp7xvqNGA-0-600-0-900-crop.jpg?v=e356b53de6",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29272/-s240x320.png"
@@ -1427,7 +1848,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/wild-strawberries/",
    "rating": 4.32,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/7y/dg/6m/fs/je9lvVfSihc4L4yMNmw0rg6oks0-0-600-0-900-crop.jpg?v=670240b18f"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/7y/dg/6m/fs/je9lvVfSihc4L4yMNmw0rg6oks0-0-600-0-900-crop.jpg?v=670240b18f",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29321/-s240x320.jpg"
@@ -1443,7 +1870,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/how-to-catch-a-butterfly/",
    "rating": 3.72,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/3/2/6/1513326-how-to-catch-a-butterfly-0-600-0-900-crop.jpg?v=996342e08a"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/1/3/3/2/6/1513326-how-to-catch-a-butterfly-0-600-0-900-crop.jpg?v=996342e08a",
+   "dirs": [
+    [
+     "Kiriko Mechanicus",
+     "https://letterboxd.com/director/kiriko-mechanicus/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29384/-s240x320.jpg"
@@ -1459,7 +1892,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-royal-tenenbaums/",
    "rating": 4.11,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/sf/k0/qu/5o/5xw30y0pSaMtTcuZW5VaQPiR8qb-0-600-0-900-crop.jpg?v=b945b566a6"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/sf/k0/qu/5o/5xw30y0pSaMtTcuZW5VaQPiR8qb-0-600-0-900-crop.jpg?v=b945b566a6",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29262/-s240x320.jpg"
@@ -1475,7 +1914,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-seventh-seal/",
    "rating": 4.31,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/2/0/51620-the-seventh-seal-0-600-0-900-crop.jpg?v=fa1963f0b2"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/2/0/51620-the-seventh-seal-0-600-0-900-crop.jpg?v=fa1963f0b2",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29323/-s240x320.jpg"
@@ -1491,7 +1936,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/blade-runner/",
    "rating": 4.09,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/85/io/38/dz/vfzE3pjE5G7G7kcZWrA3fnbZo7V-0-600-0-900-crop.jpg?v=0d5de70f0d"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/85/io/38/dz/vfzE3pjE5G7G7kcZWrA3fnbZo7V-0-600-0-900-crop.jpg?v=0d5de70f0d",
+   "dirs": [
+    [
+     "Ridley Scott",
+     "https://letterboxd.com/director/ridley-scott/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28771/-s240x320.jpg"
@@ -1519,7 +1970,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-life-aquatic-with-steve-zissou/",
    "rating": 3.81,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/lj/js/4a/zc/the-life-aquatic-with-steve-zissou-original-0-600-0-900-crop.jpg?v=c206023bc2"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/lj/js/4a/zc/the-life-aquatic-with-steve-zissou-original-0-600-0-900-crop.jpg?v=c206023bc2",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29264/-s240x320.jpg"
@@ -1535,7 +1992,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/scenes-from-a-marriage/",
    "rating": 4.36,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/3/3/0/2/103302-scenes-from-a-marriage-0-600-0-900-crop.jpg?v=896f33ee8b"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/3/3/0/2/103302-scenes-from-a-marriage-0-600-0-900-crop.jpg?v=896f33ee8b",
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29325/-s240x320.jpg"
@@ -1551,7 +2014,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-darjeeling-limited/",
    "rating": 3.86,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/9/2/6/8/49268-the-darjeeling-limited-0-600-0-900-crop.jpg?v=3e69deba27"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/9/2/6/8/49268-the-darjeeling-limited-0-600-0-900-crop.jpg?v=3e69deba27",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29247/-s240x320.jpg"
@@ -1569,7 +2038,13 @@
    "rating": 4.44,
    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783",
    "year": 2002,
-   "min": 179
+   "min": 179,
+   "dirs": [
+    [
+     "Peter Jackson",
+     "https://letterboxd.com/director/peter-jackson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.27961/-s240x320.png"
@@ -1585,7 +2060,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/fantastic-mr-fox/",
    "rating": 4.3,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-600-0-900-crop.jpg?v=3a2a858065"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-600-0-900-crop.jpg?v=3a2a858065",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.10984/-s240x320.jpg"
@@ -1601,7 +2082,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/blade-runner-2049/",
    "rating": 4.1,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/2/6/5/4/3/9/265439-blade-runner-2049-0-600-0-900-crop.jpg?v=86735e0bb8"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/6/5/4/3/9/265439-blade-runner-2049-0-600-0-900-crop.jpg?v=86735e0bb8",
+   "dirs": [
+    [
+     "Denis Villeneuve",
+     "https://letterboxd.com/director/denis-villeneuve/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28776/-s240x320.jpg"
@@ -1617,7 +2104,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/isle-of-dogs-2018/",
    "rating": 4.09,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/z2/5l/zn/to/uMcbu3qVseJGH24xUAyIVzmcQV4-0-600-0-900-crop.jpg?v=8bc488a9ff"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/z2/5l/zn/to/uMcbu3qVseJGH24xUAyIVzmcQV4-0-600-0-900-crop.jpg?v=8bc488a9ff",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29242/-s240x320.jpg"
@@ -1633,7 +2126,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-french-dispatch-of-the-liberty-kansas/",
    "rating": 3.66,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/1/2/0/7/471207-the-french-dispatch-of-the-liberty-kansas-0-600-0-900-crop.jpg?v=e344a82574"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/1/2/0/7/471207-the-french-dispatch-of-the-liberty-kansas-0-600-0-900-crop.jpg?v=e344a82574",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29241/-s240x320.jpg"
@@ -1649,7 +2148,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/asteroid-city/",
    "rating": 3.47,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/6/6/8/5/5/5/668555-asteroid-city-0-600-0-900-crop.jpg?v=700bea7fd5"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/6/6/8/5/5/5/668555-asteroid-city-0-600-0-900-crop.jpg?v=700bea7fd5",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.15271/-s240x320.jpg"
@@ -1665,7 +2170,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-phoenician-scheme/",
    "rating": 3.54,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/2/5/0/4/7/1025047-the-phoenician-scheme-0-600-0-900-crop.jpg?v=606059b69f"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/2/5/0/4/7/1025047-the-phoenician-scheme-0-600-0-900-crop.jpg?v=606059b69f",
+   "dirs": [
+    [
+     "Wes Anderson",
+     "https://letterboxd.com/director/wes-anderson/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.22744/-s240x320.jpg"
@@ -1681,7 +2192,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/victorian-psycho/",
    "rating": 2.93,
-   "poster": "https://a.ltrbxd.com/resized/sm/upload/ib/lf/xo/vv/VictorianPsycho_2000x3000-0-600-0-900-crop.jpg?v=22d85ce827"
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/ib/lf/xo/vv/VictorianPsycho_2000x3000-0-600-0-900-crop.jpg?v=22d85ce827",
+   "dirs": [
+    [
+     "Zachary Wigon",
+     "https://letterboxd.com/director/zachary-wigon/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28333/-s240x320.jpg"
@@ -1697,7 +2214,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/violette-2026/",
    "rating": 3.43,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/1/9/9/6/1301996-violette-2026-0-600-0-900-crop.jpg?v=fa464a02f1"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/0/1/9/9/6/1301996-violette-2026-0-600-0-900-crop.jpg?v=fa464a02f1",
+   "dirs": [
+    [
+     "Jean-Pierre Jeunet",
+     "https://letterboxd.com/director/jean-pierre-jeunet/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29373/-s240x320.jpg"
@@ -1713,7 +2236,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-diary-of-a-chambermaid-2026/",
    "rating": 3.69,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/4/9/9/2/4/1349924-the-diary-of-a-chambermaid-2026-0-600-0-900-crop.jpg?v=d72580befb"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/4/9/9/2/4/1349924-the-diary-of-a-chambermaid-2026-0-600-0-900-crop.jpg?v=d72580befb",
+   "dirs": [
+    [
+     "Radu Jude",
+     "https://letterboxd.com/director/radu-jude/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28943/-s240x320.jpg"
@@ -1731,7 +2260,13 @@
    "rating": 4.06,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/4/9/7/1275497-the-debut-2026-0-600-0-900-crop.jpg?v=76be53a57f",
    "year": 2026,
-   "min": 105
+   "min": 105,
+   "dirs": [
+    [
+     "Jesse Eisenberg",
+     "https://letterboxd.com/director/jesse-eisenberg/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28452/-s240x320.jpg"
@@ -1747,7 +2282,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/la-la-land/",
    "rating": 4.13,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-600-0-900-crop.jpg?v=053670ff84",
+   "dirs": [
+    [
+     "Damien Chazelle",
+     "https://letterboxd.com/director/damien-chazelle/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29304/-s240x320.jpg"
@@ -1765,7 +2306,13 @@
    "rating": 3.69,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/2/5/6/1529256-tin-castle-0-600-0-900-crop.jpg?v=ba176c3fab",
    "year": 2026,
-   "min": 95
+   "min": 95,
+   "dirs": [
+    [
+     "Alexander Murphy",
+     "https://letterboxd.com/director/alexander-murphy/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28951/-s240x320.jpg"
@@ -1793,7 +2340,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/a-womans-life-2026/",
    "rating": 3.23,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/4/2/3/0/0/1142300-a-womans-life-1-0-600-0-900-crop.jpg?v=238dd18bbd"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/4/2/3/0/0/1142300-a-womans-life-1-0-600-0-900-crop.jpg?v=238dd18bbd",
+   "dirs": [
+    [
+     "Charline Bourgeois-Tacquet",
+     "https://letterboxd.com/director/charline-bourgeois-tacquet/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28453/-s240x320.jpg"
@@ -1821,7 +2374,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/everybody-to-kenmure-street/",
    "rating": 4.06,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/6/1/4/3/7/1361437-everybody-to-kenmure-street-0-600-0-900-crop.jpg?v=c8cae82e95"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/6/1/4/3/7/1361437-everybody-to-kenmure-street-0-600-0-900-crop.jpg?v=c8cae82e95",
+   "dirs": [
+    [
+     "Felipe Bustos Sierra",
+     "https://letterboxd.com/director/felipe-bustos-sierra/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28962/-s240x320.jpg"
@@ -1837,7 +2396,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/everybody-digs-bill-evans/",
    "rating": 3.36,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/4/9/4/7/1264947-everybody-digs-bill-evans-0-600-0-900-crop.jpg?v=0f2fe6eb36"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/6/4/9/4/7/1264947-everybody-digs-bill-evans-0-600-0-900-crop.jpg?v=0f2fe6eb36",
+   "dirs": [
+    [
+     "Grant Gee",
+     "https://letterboxd.com/director/grant-gee/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29375/-s240x320.jpg"
@@ -1865,7 +2430,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/tristan-forever/",
    "rating": 3.51,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/5/7/9/8/1485798-tristan-forever-0-600-0-900-crop.jpg?v=e4db654454"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/5/7/9/8/1485798-tristan-forever-0-600-0-900-crop.jpg?v=e4db654454",
+   "dirs": [
+    [
+     "Tobias Nölle",
+     "https://letterboxd.com/director/tobias-nolle/"
+    ],
+    [
+     "Loran Bonnardot",
+     "https://letterboxd.com/director/loran-bonnardot-1/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28706/-s240x320.jpg"
@@ -1881,7 +2456,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/a-talent-for-murder-2026/",
    "rating": 3.13,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/6/0/2/977602-a-talent-for-murder-2026-0-600-0-900-crop.jpg?v=43addda2b4"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/6/0/2/977602-a-talent-for-murder-2026-0-600-0-900-crop.jpg?v=43addda2b4",
+   "dirs": [
+    [
+     "Anton Corbijn",
+     "https://letterboxd.com/director/anton-corbijn/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28375/-s240x320.jpg"
@@ -1899,7 +2480,13 @@
    "rating": 3.42,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/0/7/5/9/2/1407592-ink-2026-0-600-0-900-crop.jpg?v=39004eea0a",
    "year": 2026,
-   "min": 116
+   "min": 116,
+   "dirs": [
+    [
+     "Danny Boyle",
+     "https://letterboxd.com/director/danny-boyle/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28377/-s240x320.jpg"
@@ -1915,7 +2502,17 @@
   "lb": {
    "url": "https://letterboxd.com/film/to-hold-a-mountain/",
    "rating": 3.84,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/9/1/3/1464913-to-hold-a-mountain-0-600-0-900-crop.jpg?v=a690729c19"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/4/9/1/3/1464913-to-hold-a-mountain-0-600-0-900-crop.jpg?v=a690729c19",
+   "dirs": [
+    [
+     "Biljana Tutorov",
+     "https://letterboxd.com/director/biljana-tutorov/"
+    ],
+    [
+     "Petar Glomazić",
+     "https://letterboxd.com/director/petar-glomazic/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28716/-s240x320.jpg"
@@ -1931,7 +2528,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/flesh-fuel/",
    "rating": 3.79,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/8/0/1/0/978010-flesh-fuel-0-600-0-900-crop.jpg?v=2b4bd81078"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/8/0/1/0/978010-flesh-fuel-0-600-0-900-crop.jpg?v=2b4bd81078",
+   "dirs": [
+    [
+     "Pierre le Gall",
+     "https://letterboxd.com/director/pierre-le-gall/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28932/-s240x320.jpg"
@@ -1947,7 +2550,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/rose-2026/",
    "rating": 3.86,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/6/3/5/0/7/1063507-rose-2026-0-600-0-900-crop.jpg?v=b2291a7e52"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/6/3/5/0/7/1063507-rose-2026-0-600-0-900-crop.jpg?v=b2291a7e52",
+   "dirs": [
+    [
+     "Markus Schleinzer",
+     "https://letterboxd.com/director/markus-schleinzer-1/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29309/-s240x320.jpg"
@@ -1963,7 +2572,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/rehearsals-for-a-revolution/",
    "rating": 3.89,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/4/6/9/1529469-rehearsals-for-a-revolution-0-600-0-900-crop.jpg?v=ef7b4c2805"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/4/6/9/1529469-rehearsals-for-a-revolution-0-600-0-900-crop.jpg?v=ef7b4c2805",
+   "dirs": [
+    [
+     "Pegah Ahangarani",
+     "https://letterboxd.com/director/pegah-ahangarani/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28693/-s240x320.jpg"
@@ -1979,7 +2594,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-clearing-2026/",
    "rating": null,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/7/7/0/0/7/1577007-the-clearing-2026-0-600-0-900-crop.jpg?v=4dd6e5eff7"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/7/7/0/0/7/1577007-the-clearing-2026-0-600-0-900-crop.jpg?v=4dd6e5eff7",
+   "dirs": [
+    [
+     "Sabine Groenewegen",
+     "https://letterboxd.com/director/sabine-groenewegen/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28736/-s240x320.jpg"
@@ -1995,7 +2616,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/gabin/",
    "rating": 3.6,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/3/5/6/2/1193562-gabin-0-600-0-900-crop.jpg?v=e0c6447981"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/3/5/6/2/1193562-gabin-0-600-0-900-crop.jpg?v=e0c6447981",
+   "dirs": [
+    [
+     "Maxence Voiseux",
+     "https://letterboxd.com/director/maxence-voiseux/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28726/-s240x320.png"
@@ -2011,7 +2638,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-siege-of-paradise/",
    "rating": 3.57,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/8/2/3/1541823-the-siege-of-paradise-0-600-0-900-crop.jpg?v=dfb2982659"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/4/1/8/2/3/1541823-the-siege-of-paradise-0-600-0-900-crop.jpg?v=dfb2982659",
+   "dirs": [
+    [
+     "Gar O'Rourke",
+     "https://letterboxd.com/director/gar-orourke/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28700/-s240x320.jpg"
@@ -2027,7 +2660,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-illusion-of-an-everlasting-summer/",
    "rating": 4.12,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/9/5/9/1/4/1595914-la-ilusion-de-un-verano-sin-fin-0-600-0-900-crop.jpg?v=6f2ca3a4ee"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/9/5/9/1/4/1595914-la-ilusion-de-un-verano-sin-fin-0-600-0-900-crop.jpg?v=6f2ca3a4ee",
+   "dirs": [
+    [
+     "Alessandra Sanguinetti",
+     "https://letterboxd.com/director/alessandra-sanguinetti/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28703/-s240x320.jpg"
