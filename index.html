@@ -14,7 +14,7 @@
 <style>
 /* One stylesheet for the whole site. Colours are light-dark() tokens on :root; the blue (#1b3a9e) header/footer bands are fixed.
    Order matters in a few places: phone rules (max-width:760px) and the 1150px rule for screenings inside a film come after their base rules. */
-:root{--xr:light-dark(#d9474f,#ff8f95);--cday:light-dark(color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc) 32%,transparent));--cdayt:light-dark(#1f45c9,#b3c4ff);--csold:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,transparent) 0 3px,color-mix(in srgb,var(--acc) 7%,transparent) 3px 7px);--barlk:linear-gradient(var(--warn),var(--warn)) bottom/100% 5px no-repeat;--barfin:linear-gradient(var(--hot),var(--hot)) bottom/100% 5px no-repeat;color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
+:root{--xr:light-dark(#d9474f,#ff8f95);--clk:color-mix(in srgb,var(--warn) 24%,transparent);--clkt:light-dark(#8a5a00,#ffd27a);--cfn:color-mix(in srgb,var(--hot) 24%,transparent);--cfnt:light-dark(#b4232c,#ff9a9e);--cfnsold:repeating-linear-gradient(135deg,color-mix(in srgb,var(--hot) 32%,transparent) 0 3px,color-mix(in srgb,var(--hot) 8%,transparent) 3px 7px);--cday:light-dark(color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc) 32%,transparent));--cdayt:light-dark(#1f45c9,#b3c4ff);--csold:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,transparent) 0 3px,color-mix(in srgb,var(--acc) 7%,transparent) 3px 7px);color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -162,7 +162,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;align-self:center}
-@media(max-width:600px){#list summary .sub{font-size:13px}#list summary{gap:6px 10px}#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;padding-left:66px;margin-top:-2px}.bs:empty{display:none}.tm{flex:1 1 0}header .in>p{font-size:14px;margin:6px 0 0}}
+@media(max-width:600px){#list summary .sub{font-size:13px}#list summary{gap:6px 10px}#list summary{flex-wrap:wrap}#list summary{display:grid;grid-template-columns:54px minmax(0,1fr) auto auto;grid-template-rows:auto 1fr;align-items:start}#list summary>.pst{grid-row:1/3}#list summary>.tm{grid-column:2;grid-row:1}#list summary>.bs{grid-column:2;grid-row:2;width:auto;padding:0;margin:0;align-self:start}#list summary>.frc{grid-column:3;grid-row:1/3;align-self:center}#list summary>.heart{grid-column:4;grid-row:1/3;align-self:center}.bs:empty{display:none}header .in>p{font-size:14px;margin:6px 0 0}}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
 .b{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:5px;margin:3px 4px 0 0;white-space:nowrap;border:0;background:color-mix(in srgb,var(--mut) 16%,transparent);color:light-dark(#4b5163,#c3c9d8)}
@@ -218,8 +218,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip>:is(button,span){flex:none;width:48px;padding:6px 0 7px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;font:600 17px/1 Barlow,sans-serif}
   .strip small{font:500 11px Barlow,sans-serif;color:var(--mut)}
   .strip .on{background:var(--cday);color:var(--cdayt);border-color:transparent}.strip .on small{color:inherit}
-  .strip .on.fin{background:var(--barfin),var(--cday)}.strip .on.lk{background:var(--barlk),var(--cday)}
-  .strip .oth{color:var(--mut);opacity:.5}.strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--barfin),var(--csold)}.strip .on.sold.lk{background:var(--barlk),var(--csold)}
+  .strip .on.fin{background:var(--cfn);color:var(--cfnt)}.strip .on.lk{background:var(--clk);color:var(--clkt)}
+  .strip .oth{color:var(--mut);opacity:.5}.strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
   .strip .today{border-color:var(--today);box-shadow:inset 0 0 0 1px var(--today);color:var(--today)}.strip .today.on{color:var(--today)}
   .strip .pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .news{margin:12px 0 0;display:none}
@@ -295,8 +295,8 @@ aside{position:sticky;top:16px;align-self:start}
 .grid :where(button.d){border:0;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0}
 .grid .pick{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
 .grid .on{background:var(--cday);color:var(--cdayt);font-weight:700}
-.grid .on.fin{background:var(--barfin),var(--cday)}.grid .on.lk{background:var(--barlk),var(--cday)}
-.grid .on.sold{background:var(--csold);color:var(--cdayt);font-weight:600}.grid .on.sold:is(.fin){background:var(--barfin),var(--csold)}.grid .on.sold.lk{background:var(--barlk),var(--csold)}
+.grid .on.fin{background:var(--cfn);color:var(--cfnt)}.grid .on.lk{background:var(--clk);color:var(--clkt)}
+.grid .on.sold{background:var(--csold);color:var(--cdayt);font-weight:600}.grid .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}.grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
 .grid .today{font-weight:700;color:var(--today);box-shadow:0 0 0 2px var(--today)}.grid .today.dot::after{background:var(--today);opacity:1}
 .grid .on.today{color:var(--today)}
@@ -505,10 +505,10 @@ function infoHTML(f){
 }
 
 // a film's open part is only built when it opens: building it for every film made switching views slow on phones
-const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}${hlT===f.title&&hl===ymd(x.date)?' hlr':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}${!day&&hlT===f.title&&hl===ymd(x.date)?' hlr':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
 let hl=null,hlT=null;  // highlighted day of the open film (Films view), and for which film
-const pk=k=>k===day||(mode==='films'&&sel&&hlT===sel&&k===hl);
+const pk=k=>k===day||(!day&&mode==='films'&&sel&&hlT===sel&&k===hl);
 function render(){
   const q=qv();
   shown=films.filter(f=>pass(f,q,[...on]));
