@@ -86,7 +86,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
 .nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;margin-top:14px}.ncol{display:grid;gap:16px}
-#list ol li.flash{border-radius:10px;transition:background-color .8s,box-shadow .8s;background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 65%,transparent)}#list ol li.flash.fade{background:transparent;box-shadow:inset 0 0 0 2px transparent}#list .srow.flash{border-radius:10px;transition:background-color .8s,box-shadow .8s;background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 65%,transparent)}#list .srow.flash.fade{background:transparent;box-shadow:inset 0 0 0 2px transparent}
+#list :is(ol li,.srow).flash{position:relative;isolation:isolate}#list :is(ol li,.srow).flash::before{content:"";position:absolute;inset:-1px -6px;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:opacity .8s}#list :is(ol li,.srow).flash.fade::before{opacity:0}
 .ncards+.ncard,.ncard+.ncards{margin-top:16px}:is(#npanel,#spanel,#fpanel) .ncard+.ncard{margin-top:0;padding-top:14px;border-top:1px solid var(--edge)}.ncards:first-child{margin-top:0}.ncard{border:1px solid var(--edge);border-radius:12px;padding:14px 16px 6px;background:color-mix(in srgb,var(--soft) 60%,var(--bg))}.ncard>h3{margin-bottom:8px}
 :is(#npanel,#spanel,#fpanel) p{max-width:none}
 .nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
@@ -256,7 +256,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 .zl{color:var(--mut);font:400 14px Barlow,sans-serif;margin:0 8px 0 6px;white-space:nowrap}
 
 #list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
-.olh{display:flex;justify-content:space-between;align-items:baseline;margin:2px 6px 0;color:var(--mut);font-size:14px}
+.olh{display:flex;align-items:center;gap:8px;margin:6px 0 4px;color:var(--ink);font:600 16px/1.3 Barlow,sans-serif}.olh .n{width:auto;min-width:24px;height:22px;padding:0 8px;border-radius:11px;display:inline-grid;place-items:center;font:600 13px/1 Barlow,sans-serif;color:light-dark(#1f45c9,#b3c4ff);background:color-mix(in srgb,var(--acc) 18%,transparent)}.olh .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}.olh .n:has(small){background:none;padding:0}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:0;align-content:start}.facts dt{color:var(--mut)}.facts dd{margin:0}.facts small{color:var(--mut)}
 .sum{margin:0 0 4px;max-width:62ch}
@@ -489,7 +489,7 @@ function infoHTML(f){
 }
 
 // a film's open part is only built when it opens: building it for every film made switching views slow on phones
-const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
 function render(){
   const q=qv();
