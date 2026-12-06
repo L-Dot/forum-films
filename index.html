@@ -58,7 +58,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg .str{color:#f5c518}.seg button[aria-pressed=true] .str{color:#b07800}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px}#daybar:empty{display:none}
-#nbtn[hidden]{display:none}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
+#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{color:var(--warn)}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #npanel,#spanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
 :is(#npanel,#spanel) :is(p,li,h3){color:#111522}:is(#npanel,#spanel) a{color:#1f45c9;font-weight:600}:is(#npanel,#spanel) h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
@@ -190,15 +190,18 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}
   .strip .today{color:var(--acc)}.strip .today.on{color:var(--bg)}
   .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
-  .news{margin:12px 0 0;display:none}body.shownews .news{display:block}#list:not(.mlview) .alerts{display:none}#list{min-height:calc(100vh - 60px)}
-  #tabbar .dot{position:absolute;top:2px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
+  .news{margin:12px 0 0;display:none}
+  body:is([data-view=nieuw],[data-view=sel],[data-view=meld]) header .in>:is(p,.top,#daybar,#chips){display:none}
+  body:is([data-view=sel],[data-view=meld]) main{display:none}
+  body[data-view=nieuw] :is(#list,#side>#cal){display:none}body[data-view=nieuw] .news{display:block;margin:0}body[data-view=nieuw] .news summary{pointer-events:none}body[data-view=nieuw] .news summary::after{content:none}#list:not(.mlview) .alerts{display:none}#list{min-height:calc(100vh - 60px)}
+  #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}
 #totop[hidden]{display:none}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn{display:none!important}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#totop{bottom:calc(76px + env(safe-area-inset-bottom))}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
-  #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
+  #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true]{color:var(--warn)}#tabbar [data-bar=meld][aria-current=true] svg{background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
   #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -411,15 +414,16 @@ const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${BELL}Meldingen`;
-  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':document.body.classList.contains('shownews')?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${BELL}Meldingen`;
-  b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel))}
+  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen`;
+  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen`;
+  b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.view=panel}
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
-const BELL=ic('<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>');
+const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
+const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
-  return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${BELL}</button>`};
+  return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLF:BELL}</button>`};
 const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const tktLink=x=>`<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener">${isSold(x)||!x.t?'Info':'Tickets'} ↗</a>`;
 
@@ -487,14 +491,13 @@ function drawSel(){
 
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'',link=location.origin+location.pathname+'?koppel='+(acct?.code||'');
-  if(!acct){p.innerHTML=`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (🔔 Volg).</p>
+  if(!acct){p.innerHTML=`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel).</p>
       <p><button data-act="on">Meldingen aanzetten</button></p><p><b>Al ingesteld op een ander apparaat?</b> Open daar de koppellink uit dit menu, of vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`;return}
   const all=films.flatMap(f=>f.shows),state=t=>{const x=all.find(s=>tkey(s)===tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
-  const listFilms=[...mine].sort((a,b)=>a.localeCompare(b,'nl'));
   p.innerHTML=`${m}<div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
-    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op 🔔 Volg.</p>'}</section>
+    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</p>'}</section>
     <section><h3>Mijn lijst (${mine.size})</h3>
-    ${mine.size?`<ul>${listFilms.map(t=>`<li><span>${esc(t)}${films.some(f=>f.title===t)?'':' <small>(niet meer in de agenda)</small>'}</span></li>`).join('')}</ul><p><small>Voor deze films krijg je een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en, alleen bij films die nog in première moeten gaan, zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
+    ${mine.size?`<p><small>Voor de films op je lijst krijg je een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en, alleen bij films die nog in première moeten gaan, zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
     <h3>Ook melden <small>(alle films, niet alleen je lijst)</small></h3>
     <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
     <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>
@@ -511,7 +514,7 @@ function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film]
 
 
 // "Nieuw op de agenda": scraper's news (first-seen films, screenings, series) from the last 14 days.
-let NEWS=[],nkind='';
+let NEWS=[],nkind='',showNews=false;
 const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5l-6.5 -2.5l6.5 -2.5z"/>'),tijden:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),reeks:ic('<path d="M12 4l8 4l-8 4l-8 -4z"/><path d="M4 12l8 4l8 -4M4 16l8 4l8 -4"/>')};
 const newsItems=()=>{const live=new Set(films.map(f=>f.title));return NEWS.filter(n=>n.kind==='reeks'||live.has(n.title))};
 function drawNews(){
@@ -560,7 +563,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=open
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go)goFilm(go.dataset.go)});
-function goFilm(t){document.body.classList.remove('shownews');on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
+function goFilm(t){showNews=false;on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null}render();if(onlyMine){const hd=list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');if(hd)scrollTo({top:hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12),behavior:SMOOTH()})}});
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
@@ -624,7 +627,7 @@ setFull(calFull);$('calmore').addEventListener('click',()=>setFull(!calFull));
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;
-  const nw=k==='nieuw'&&!document.body.classList.contains('shownews');document.body.classList.toggle('shownews',nw);if(nw){openSel(false);openPanel(false);$('news').open=true}
+  showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);$('news').open=true}
   if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
   if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
