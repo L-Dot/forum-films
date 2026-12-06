@@ -304,7 +304,7 @@ aside{position:sticky;top:16px;align-self:start}
 
 <header><div class="in">
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><div class="hside"><span id="upd"></span><button id="gear" aria-label="Meldingen" title="Meldingen" aria-controls="npanel" hidden></button></div></div>
-  <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
+  <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal en bewaar films in Mijn lijst. Krijg een seintje als er weer kaarten zijn, bij laatste kansen en bij nieuwe films, en zie welke voorstellingen je vrienden hebben geboekt.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <span class="hbtns"><button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
@@ -781,13 +781,15 @@ let fy=0;const setFilters=v=>{if(v&&!showFilters)fy=scrollY;showFilters=v;if(v)o
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
 // sort menu: opened from the sort button under the search field or the floating one
+let sortFab=false;
 function sortMenu(btn){const m=$('sortmenu'),r=btn.getBoundingClientRect();
   m.innerHTML=Object.entries(SORTL).map(([k,l])=>`<button data-fsort="${k}" aria-pressed="${sort===k}">${l}${sort===k?(dir<0?' ↑':' ↓'):''}</button>`).join('')+'<p>Nog een keer tikken draait de volgorde om.</p>';
   m.hidden=false;m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
   const below=r.bottom+6+m.offsetHeight<innerHeight;m.style.top=below?r.bottom+6+'px':'';m.style.bottom=below?'':innerHeight-r.top+6+'px'}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'),s=e.target.closest('#sortmenu [data-fsort]');
-  if(s){const k=s.dataset.fsort;dir=sort===k?-dir:1;sort=k;$('sortmenu').hidden=true;glideRender(()=>list.getBoundingClientRect().top+scrollY-10);return}
-  if(o){$('sortmenu').hidden?sortMenu(o):$('sortmenu').hidden=true;return}
+  // only from the floating button, and only upwards: back to the top of the list when you were further down
+  if(s){const k=s.dataset.fsort;dir=sort===k?-dir:1;sort=k;$('sortmenu').hidden=true;glideRender(()=>{const t=list.getBoundingClientRect().top+scrollY-10;return sortFab&&scrollY>t?t:null});return}
+  if(o){sortFab=o.id==='fabs';$('sortmenu').hidden?sortMenu(o):$('sortmenu').hidden=true;return}
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
