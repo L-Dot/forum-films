@@ -147,7 +147,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list details[open]>summary{background:var(--tint)}
 .t{display:block;font-size:22px;line-height:1.1}
 .tm{flex:1 1 auto;min-width:0}
-.yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
+.yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
 .sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.sub .str{font-weight:600}
 .bs{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:min(300px,34%);align-self:center}.bs .b{margin:0}
@@ -433,7 +433,7 @@ function render(){
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
-      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}</span><span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}</span><span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?HEARTF:HEART}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
