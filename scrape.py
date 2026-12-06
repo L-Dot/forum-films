@@ -164,7 +164,10 @@ def lb_page(sl, year, director=None):
             poster = json.loads(re.sub(r"/\*.*?\*/", "", ld.string, flags=re.S)).get("image")
         except (ValueError, AttributeError):
             pass
-    return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster}
+    years = re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")
+    mins = re.search(r"(\d+)(?:\s|&nbsp;|\xa0)*mins", r.text)  # footer line "106 mins"
+    return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster,
+            "year": int(years[0]) if years else None, "min": int(mins.group(1)) if mins else None}
 
 
 def letterboxd(title, tags, year, director=None):
@@ -340,6 +343,10 @@ def main():
             if lbv < LBV and (not info.get("lb") or lbv < LBV_ALL):  # once per matcher version, not every night
                 info["lb"], info["lbv"] = letterboxd(title, tags[title], info["year"], info.get("dir")), LBV
                 print("info:", title, "| lb:", bool(info["lb"]))
+            lb = info.get("lb")
+            if lb and "min" not in lb and (not info.get("min") or not info.get("year")):  # matched before year/duration were read
+                more = lb_page(lb["url"].rstrip("/").rsplit("/", 1)[-1], None) or {}
+                lb["year"], lb["min"] = more.get("year"), more.get("min")
             cache[path] = info
         except Exception as e:  # one bad page must not stop the run
             print("skip info:", title, e)
@@ -412,6 +419,8 @@ def selftest():
         n = update_news([a, a2, b], [{"name": "IDFA"}], "2026-12-06T16:00+00:00", sp)
         assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
         assert update_news([a2], [], "2026-12-30T16:00+00:00", sp) == []  # older than 14 days
+    lbhtml = '<meta property="og:title" content="Behemoth! (2026)" /><p class="text-link text-footer">106&nbsp;mins &nbsp;More at</p>'
+    assert re.search(r"(\d+)(?:\s|&nbsp;|\xa0)*mins", lbhtml).group(1) == "106"
     print("selftest ok")
 
 

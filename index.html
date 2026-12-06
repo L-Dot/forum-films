@@ -17,7 +17,7 @@
    PICTURE: the working list + month calendar; cobalt fills mark the playing days.
    COLOUR and TYPE: white paper, black ink, one cobalt blue; Barlow Condensed titles + Barlow text.
    LAYOUT: blue header band with filter chips, then list (left) and sticky calendar (right); under 760px the calendar folds into the open film. */
-:root{color-scheme:light dark;--today:light-dark(#7048e8,#b197fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
+:root{color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -133,10 +133,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child,.dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{font:600 17px/1.25 Barlow,sans-serif}
 #list.days .alerts{background:var(--bg)}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
-:root{interpolate-size:allow-keywords}
-#list details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
-#list details[open]::details-content{height:auto}
-#list details[open]>.body{animation:fold .3s ease-out}@keyframes fold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft)}
@@ -211,6 +207,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
+::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px}#fab[hidden],#fab [hidden]{display:none}
 #fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}
@@ -354,7 +351,7 @@ function start(data){
   const rows=data.shows.map(r=>{const [dd,mm,yy]=r.d.split('-').map(Number),[hh,mi]=r.t?r.t.split(':').map(Number):[23,59];return {...r,date:new Date(yy,mm-1,dd),start:new Date(yy,mm-1,dd,hh,mi)}})
     .filter(r=>r.start>now);
   films=Object.values(rows.reduce((m,r)=>{(m[r.title]??={title:r.title,shows:[]}).shows.push(r);return m},{}))
-    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.paths=new Set(f.shows.map(s=>norm(s.path))),f.real=f.shows.filter(s=>s.t),f.pre=f.shows.filter(s=>!s.t),f.info=INFO[f.shows[0].path]||{},f))
+    .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.paths=new Set(f.shows.map(s=>norm(s.path))),f.real=f.shows.filter(s=>s.t),f.pre=f.shows.filter(s=>!s.t),f.info=INFO[f.shows[0].path]||{},f.info.year||=f.info.lb?.year,f.info.min||=f.info.lb?.min,f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
   GROUPS=[
     ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4]]],
@@ -399,7 +396,7 @@ const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},g0=genre(f.shows[0].tag),lt=listTag(g0),g=[...genreOnly(g0).split(' '),...(lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?[lt]:[])].filter(Boolean).join(', '),pic=i.img||lb.poster,s=f.shows,
     range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),
-    facts=[['Speelt',esc(range)],['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g)]].filter(x=>x[1]);
+    facts=[['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g)],['Speelt',esc(range)]].filter(x=>x[1]);
   // poster | facts | description + links side by side (stacked on phones), so nothing leaves an empty block under the poster
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div>
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
@@ -490,23 +487,17 @@ const SMOOTH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'s
 function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Re-render without the page jumping: hold the list's height while it changes, glide to the top of the list, then let go.
-// Film filter in Voorstellingen: other rows fold away (or unfold again) quickly, the tapped row keeps its place on screen.
+// Film filter in Voorstellingen via the View Transitions API: rows that stay glide to their new place, the rest fade;
+// the tapped row keeps its place on screen. Browsers without the API just switch.
 function filmFilter(row){
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,k=row?.dataset.k,y=row?.getBoundingClientRect().top,T=320;
-  const fold=(e,open)=>{const hgt=e.offsetHeight,a={opacity:0,height:'0px',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderWidth:0},b={opacity:1,height:hgt+'px'};
-    return e.animate(open?[a,b]:[b,a],{duration:T,easing:'cubic-bezier(.4,0,.2,1)',fill:open?'none':'forwards'})};
-  const keep=r=>()=>{const t0=performance.now(),f=()=>{const x=r();if(x&&y!=null)scrollBy(0,x.getBoundingClientRect().top-y);if(performance.now()-t0<T+20)requestAnimationFrame(f)};f()};
-  const find=()=>k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);
-  if(still){render();const r=find();if(r)scrollBy(0,r.getBoundingClientRect().top-y);return}
-  if(!sel){ // filter off: draw everything, then unfold what was hidden
-    const was=new Set([...list.querySelectorAll('.srow')].map(r=>r.dataset.k));render();
-    list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')],nw=rows.filter(r=>!was.has(r.dataset.k));
-      if(nw.length===rows.length){fold(b,true);if(b.previousElementSibling?.classList.contains('dhead'))fold(b.previousElementSibling,true)}else nw.forEach(r=>fold(r,true))});
-    keep(find)();return}
-  list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')];
-    if(!rows.some(r=>r.dataset.film===sel)){fold(b,false);if(b.previousElementSibling?.classList.contains('dhead'))fold(b.previousElementSibling,false)}else rows.filter(r=>r.dataset.film!==sel).forEach(r=>fold(r,false))});
-  keep(()=>row)();
-  setTimeout(()=>{render();const r=find();if(r)scrollBy(0,r.getBoundingClientRect().top-y)},T+10)}
+  const k=row?.dataset.k,y=row?.getBoundingClientRect().top;
+  const apply=()=>{render();const r=k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(r&&y!=null)scrollBy(0,r.getBoundingClientRect().top-y)};
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return apply();
+  const names=new Map(),nm=x=>names.get(x)||(names.set(x,'r'+names.size),names.get(x));
+  // name only rows near the screen: few snapshots, and the rest is off-screen anyway
+  const tag=()=>list.querySelectorAll('.srow').forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom>-300&&b.top<innerHeight+300)r.style.viewTransitionName=nm(r.dataset.k)});
+  tag();const t=document.startViewTransition(()=>{apply();tag()});
+  t.finished.finally(()=>list.querySelectorAll('.srow').forEach(r=>r.style.viewTransitionName=''))}
 function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
   const top=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
   if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
@@ -607,8 +598,8 @@ function drawCal(){
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--today)">paars omrand</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
-    :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}<b style="color:var(--today)">Paars omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--today)">lichtblauw omrand</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
+    :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}<b style="color:var(--today)">Lichtblauw omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.id==='clr'))return;
@@ -682,6 +673,13 @@ $('npanel').addEventListener('click',async e=>{const a=e.target.closest('[data-a
   drawNotif()});
 list.addEventListener('toggle',e=>{if(e.target.classList?.contains('alerts')){alertsOpen=e.target.open;try{localStorage.setItem('letop',alertsOpen?'open':'dicht')}catch(_){}}},true);
 let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
+// Open/close a film by folding the whole card (summary stays, body and calendar slide open/closed); same in every browser
+list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>summary');if(!su||e.target.closest('button'))return;
+  const d=su.parentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();
+  const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+    a.onfinish=()=>{d.style.overflow='';end?.()}};
+  if(d.open){fold(d.offsetHeight,su.offsetHeight,()=>{d.open=false});return}
+  const h0=d.offsetHeight;d.open=true;sel=d.dataset.t;place();drawCal();fold(h0,d.offsetHeight)});
 list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[name=film]'))return;
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
     reveal(d)},180)}
