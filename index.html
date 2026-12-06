@@ -139,7 +139,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft);border-radius:10px}
-#list details[open]>summary{background:var(--tint);border-radius:10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+#list details[name=film][open]{border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;overflow:clip;margin:6px 0}#list details[open]>summary{background:var(--tint);border-radius:0}#list details[name=film][open]>.body{padding-left:10px;padding-right:10px}
 .tm{flex:1 1 auto}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
@@ -219,7 +219,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px}#fab[hidden],#fab [hidden]{display:none}
 #fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}
+#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{width:auto;height:36px;max-width:42vw;padding:0 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
@@ -282,7 +282,7 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .today{font-weight:700;color:var(--today);box-shadow:0 0 0 2px var(--today)}.grid .today.dot::after{background:var(--today);opacity:1}
 .grid .on.today{color:var(--today)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}.lgb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.lgb .b{margin:0}.b.uvl{background:var(--csold);color:var(--cdayt)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.sw.rg{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--r);vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -306,7 +306,7 @@ aside{position:sticky;top:16px;align-self:start}
 </div></header>
 
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
-<div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button></div>
+<div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button><span id="fabd"></span></div>
 <div id="sortmenu" hidden role="menu" aria-label="Sorteren"></div>
 <nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Tickets</button><button data-bar="vriend" hidden>Vrienden</button></nav>
 <main>
@@ -622,7 +622,7 @@ function drawSel(){
   const meta=x=>`${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)&&!x.b?' · uitverkocht':''}`;
   const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b><button class="itl" data-film="${esc(x.title)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small>${meta(x)}</small></div><div class="ib">
       ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
-      <button class="ibtn${x.b?' ok':''}" data-act="${x.b?'unbook':'book'}" data-k="${k}" aria-pressed="${!!x.b}" title="${x.b?'Geboekt (tik om terug te zetten)':'Markeer als geboekt'}" aria-label="${x.b?'Geboekt, terugzetten':'Markeer als geboekt'}">${OK}</button>
+      ${x.b?'':`<button class="ibtn" data-act="book" data-k="${k}" aria-pressed="false" title="Markeer als geboekt" aria-label="Markeer als geboekt">${OK}</button>`}
       <a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>
       <button class="ibtn xr" data-act="unsel" data-k="${k}" title="Weghalen" aria-label="Weghalen">${X}</button></div>
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
@@ -734,9 +734,8 @@ function drawCal(){
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
-  const pk=matchMedia('(prefers-color-scheme:dark)').matches?'wit':'zwart';
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span><b style="color:var(--today)">Lichtblauw omrand</b> = vandaag · <b>${pk} omrand</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
-    :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (${pk} omrand) · `:''}<b style="color:var(--today)">Lichtblauw omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span><span class="sw rg" style="--r:var(--today)"></span>vandaag · <span class="sw rg" style="--r:var(--ink)"></span>gekozen dag<br>Tik op een dag voor alle films van die dag.`
+    :`${day?`<span class="sw rg" style="--r:var(--ink)"></span><b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> · `:''}<span class="sw rg" style="--r:var(--today)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.dataset.x||b.id==='clr'))return;
@@ -765,8 +764,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;$('fab').hidden=!out;$('fabs').hidden=mode!=='films';
-  const n=on.size+neg.size;$('fabf').innerHTML=FILTER+(n?`<span class="cnt">${n}</span>`:'')};
-$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters)});
+  const n=on.size+neg.size;$('fabf').innerHTML=FILTER+(n?`<span class="cnt">${n}</span>`:'');
+  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(mode==='shows'&&sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'');
+  if($('fabd').innerHTML!==h)$('fabd').innerHTML=h};
+$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}});
 // PC: the filter panel closes on a click elsewhere or Escape
 document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showFilters&&!mq.matches)setFilters(false)});
@@ -852,7 +853,15 @@ list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>
   const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
     a.onfinish=()=>{d.style.overflow='';end?.()}};
   if(d.open){fold(d.offsetHeight,su.offsetHeight,()=>{d.open=false});return}
-  const y=su.getBoundingClientRect().top,h0=d.offsetHeight;d.open=true;wantScroll=false;sel=d.dataset.t;place();drawCal();scrollBy(0,su.getBoundingClientRect().top-y);fold(h0,d.offsetHeight)});
+  const y=su.getBoundingClientRect().top,h0=d.offsetHeight,prev=list.querySelector('details[name=film][open]');
+  if(prev&&prev!==d){const ps=prev.querySelector('summary'),ph=prev.offsetHeight;prev.removeAttribute('name');prev.style.overflow='hidden';
+    const a=prev.animate([{height:ph+'px'},{height:ps.offsetHeight+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+    // keep the tapped title where the finger is while the film above shrinks
+    // (browser scroll anchoring off meanwhile, or it corrects twice)
+    const R=document.documentElement;R.style.overflowAnchor='none';
+    const hold=()=>{scrollBy(0,su.getBoundingClientRect().top-y);if(a.playState==='running')requestAnimationFrame(hold)};requestAnimationFrame(hold);
+    a.onfinish=()=>{prev.style.overflow='';prev.open=false;prev.setAttribute('name','film');scrollBy(0,su.getBoundingClientRect().top-y);R.style.overflowAnchor=''}}
+  d.open=true;wantScroll=false;sel=d.dataset.t;place();drawCal();scrollBy(0,su.getBoundingClientRect().top-y);fold(h0,d.offsetHeight)});
 list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[name=film]'))return;
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
     reveal(d)},180)}
@@ -888,17 +897,18 @@ list.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]')
 let sx=null,sy=0;
 list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});
 // the page follows the finger (all but the sticky tabs), then slides out and the other view slides in
-let swp=false;
-const slide=(x,tr)=>{for(const c of list.children)if(!c.classList.contains('vtabs')){c.style.transition=tr||'none';c.style.transform=x?`translateX(${x}px)`:'';c.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/innerWidth)):''}};
+let swp=false,raf=0,sxNow=0;
+const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';
+  if(tb){tb.style.transition=t;tb.style.transform=x?`translate3d(${-x}px,0,0)`:''}};
 list.addEventListener('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(!swp){if(Math.abs(dx)>12&&Math.abs(dx)>1.5*Math.abs(dy))swp=true;else{if(Math.abs(dy)>12)sx=null;return}}
-  const to=dx<0?'films':'shows';slide(to===mode?dx/4:dx)},{passive:true});
-list.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx;sx=null;if(!swp)return;swp=false;
+  if(!swp){if(Math.abs(dx)>10&&Math.abs(dx)>1.3*Math.abs(dy)){swp=true;sx=t.clientX-(dx>0?1:-1)}else{if(Math.abs(dy)>12)sx=null;return}}
+  sxNow=t.clientX-sx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!swp)return;const to=sxNow<0?'films':'shows';slide(to===mode?sxNow/4:sxNow)})},{passive:true});
+list.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(!swp)return;swp=false;
   const to=dx<0?'films':'shows',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(Math.abs(dx)<70||to===mode){slide(0,'transform .2s ease-out,opacity .2s');return}
+  if(Math.abs(dx)<60||to===mode){slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');return}
   if(still){slide(0);setMode(to);return}
-  const w=innerWidth*(dx<0?-1:1);slide(w*.7,'transform .15s ease-in,opacity .15s');
-  setTimeout(()=>{setMode(to);slide(-w*.35);requestAnimationFrame(()=>requestAnimationFrame(()=>slide(0,'transform .22s ease-out,opacity .22s')))},150)},{passive:true});
+  const w=innerWidth*(dx<0?-1:1);slide(w,'transform .16s cubic-bezier(.4,0,1,1)');
+  setTimeout(()=>{slide(0);setMode(to);slide(-w*.5);requestAnimationFrame(()=>requestAnimationFrame(()=>slide(0,'transform .26s cubic-bezier(.2,.8,.2,1)')))},160)},{passive:true});
 list.addEventListener('touchcancel',()=>{if(swp){swp=false;slide(0,'transform .2s ease-out')}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;back={y:scrollY,sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
