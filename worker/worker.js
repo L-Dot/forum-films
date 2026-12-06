@@ -182,9 +182,26 @@ async function trackUser(env, u, pages, now) {
   return out;
 }
 
+// Also every 5 minutes: one push about an hour before each screening the visitor marked as booked (sel item with b).
+const toMin = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 6e4;
+async function remind(env, u, now, site) {
+  const key = (t) => `rem|${t.path}|${t.d}|${t.t}`, sent = new Set(u.sent || []);
+  const due = (u.sel || []).filter((t) => t.b && !sent.has(key(t))).map((t) => [t, toMin(stamp(t.d, t.t)) - toMin(now)]).filter(([, m]) => m > 0 && m <= 60);
+  if (!due.length) return;
+  const shows = (await site()).data.shows;
+  for (const [t, m] of due) {
+    const zaal = shows.find((s) => s.path === t.path && s.d === t.d && s.t === t.t)?.zaal;
+    const err = await notify(u.topic, m >= 55 ? `Over een uur: ${t.title}` : `Over ${m} min: ${t.title}`, `Vandaag om ${t.t}${zaal ? " · " + zaal : ""}`, filmLink(t.title));
+    if (!err) sent.add(key(t));
+  }
+  if (sent.size !== (u.sent || []).length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
+}
+
 async function tracker(env) {
   const now = nowAms(), pages = {};
-  for (const u of await users(env)) await trackUser(env, u, pages, now);
+  let data = null;
+  const site = () => (data ||= agenda());  // films.json, fetched only when a reminder is due
+  for (const u of await users(env)) { await trackUser(env, u, pages, now); await remind(env, u, now, site); }
 }
 
 // GitHub's own schedule for scrape.yml turned out unreliable (it never fired), so the Worker cron starts the scrape.

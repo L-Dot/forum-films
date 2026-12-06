@@ -553,7 +553,7 @@ function drawSel(){
 
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
-  if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel).</p>
+  if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel), of een uur voor een voorstelling die je geboekt hebt.</p>
       <div class="row"><button class="btn" data-act="on">Meldingen aanzetten</button></div>
       <section><h3 class="sep">Al ingesteld op een ander apparaat?</h3><p><small>Open daar de koppellink uit dit menu, of vul de code in.</small></p><div class="row"><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"><button class="btn ghost" data-act="link">Koppelen</button></div></section>`;return}
   const state=t=>{const x=showBy(tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
@@ -561,6 +561,8 @@ function drawNotif(){
     ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(toDate(t.d)))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</small></p>'}
     <h3 class="sep">Mijn lijst (${mine.size})</h3>
     <p><small>${mine.size?'Je krijgt een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en bij films die nog in première moeten gaan zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.':'Nog leeg. Tik op het hartje bij een film.'}</small></p>
+    <h3 class="sep">Geboekt</h3>
+    <p><small>Een uur voor elke voorstelling die je in Tickets als geboekt hebt gemarkeerd, krijg je een herinnering met de zaal.</small></p>
     <h3 class="sep">Ook melden <small>(alle films)</small></h3>
     <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
     <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>

@@ -85,6 +85,8 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 - Sync: na koppelen is de Worker-kopie de waarheid (`pull()` bij laden en bij terugkeren naar het tabblad); alleen bij koppelen wordt samengevoegd. Wijzigingen gaan na 500 ms met PUT.
 - Cron `15 * * * *`: per film op de lijst eenmalig laatste voorstelling, laatste kaarten, speeltijden bekend (alleen voor films met een première-item); opt-in nieuwe films (gebundeld) en nieuwe reeksen (tegen `state:seen`).
 - Cron `*/5 * * * *`: tracker voor gevolgde uitverkochte voorstellingen (`availability()` op de filmpagina); meldt uitverkocht → beschikbaar met de directe boeklink.
+- Ook in de 5-minutencron: `remind()` stuurt één herinnering ~1 uur voor elke geboekte voorstelling (`sel` met `b`), met zaal uit films.json (alleen opgehaald als er iets te herinneren is); sleutel `rem|pad|datum|tijd` in `sent`.
+- Vrienden (elkaars geboekte voorstellingen zien, met eigen vriendlink los van de koppellink) is besproken en uitgesteld naar later.
 - ntfy.sh: `notify()` geeft "" bij succes, anders een reden; pas bij succes telt een melding als verstuurd. Logs: Cloudflare-dashboard → Workers → forum-films → Logs.
 
 ## Bewaking
