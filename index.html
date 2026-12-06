@@ -317,7 +317,7 @@ aside{position:sticky;top:16px;align-self:start}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
-const isIntro=s=>/inleiding|introduction/i.test(s.tag||'');
+const isIntro=s=>/inleiding|introduction|nagesprek|Q&A/i.test(s.tag||'');  // same words as the Inleiding and Nagesprek labels
 const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const genre=t=>t.replace(/laatste kaarten|laatste voorstelling|landelijke premièrekorting|voorpremi\S*|preview|met pauze|english.*$|,.*$|\bspecial\b.*$/gi,'').replace(/^Film\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
@@ -366,7 +366,7 @@ function start(data){
     .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.paths=new Set(f.shows.map(s=>norm(s.path))),f.real=f.shows.filter(s=>s.t),f.pre=f.shows.filter(s=>!s.t),f.info=INFO[f.shows[0].path]||{},f.info.year||=f.info.lb?.year,f.info.min||=f.info.lb?.min,f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
   GROUPS=[
-    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4],['Inleiding',f=>f.shows.some(isIntro),isIntro]]],
+    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4],['Inleiding/nagesprek',f=>f.shows.some(isIntro),isIntro]]],
     // Series and retrospectives as listed on forum.nl/nl/film/filmseries-specials; names as Forum writes them.
     ['Reeks',[...(data.series||[]).filter(x=>!/baby friendly/i.test(x.name)).map(x=>{const P=new Set((x.paths||[]).map(norm)),base=x.name.split(': ')[0].replace(/\s+\d{4}$/,'');
       return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]}),
