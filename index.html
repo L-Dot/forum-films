@@ -90,6 +90,19 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .chip.neg{border-color:#ffb3b8;background:#ffe5e7!important;color:#a3141f!important}
 #factive{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#factive:empty{display:none}
 @media(max-width:600px){.fdd{position:static}.fmenu{left:0;right:0;min-width:0}}
+#fsheet:empty{display:none}
+.lcol{min-width:0}.lcol>#fwrap{margin:0 0 14px}
+.lcol #daybar,.lcol #chips{margin-top:0}.lcol #daybar{margin-bottom:8px}.lcol .grp>span{color:var(--mut)}
+.lcol :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
+.lcol :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.lcol .clear{color:var(--acc)}
+@media(max-width:760px){.seg{display:none!important}
+  #fsheet{margin-top:4px;background:#fff;color:#111522;border-radius:10px;padding:14px 12px}#fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+  #fsheet h4{margin:14px 0 4px;font:700 17px Barlow,sans-serif;color:#1b3a9e}#fsheet .fhint{margin:12px 4px}
+  .fsort{display:flex;gap:6px;flex-wrap:wrap}.fsort button{min-height:40px;padding:0 14px;border:1px solid #c9d2ec;border-radius:20px;background:#fff;color:#111522;font:500 15px Barlow,sans-serif;cursor:pointer}.fsort button[aria-pressed=true]{background:#1b3a9e;border-color:#1b3a9e;color:#fff;font-weight:600}
+  .fdone{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end;padding-top:10px;background:#fff}
+  .fdone button{min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}.fdone .ghost{background:#fff;color:#1b3a9e}
+  body[data-view=filters] header .in>:is(p,.top,#fwrap){display:none}body[data-view=filters] main{display:none}}
 .clear{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:36px;font-size:15px}
 @media(max-width:600px){.grp>span{width:100%}}
 </style>
@@ -104,8 +117,8 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
     <span class="count" id="count"></span>
   </div>
-  <div id="daybar"></div>
-  <div id="chips"></div>
+  <div id="fwrap"><div id="daybar"></div><div id="chips"></div></div>
+  <div id="fsheet"></div>
   <div id="npanel" hidden></div>
   <div id="spanel" hidden></div>
 </div></header>
@@ -267,7 +280,7 @@ aside{position:sticky;top:16px;align-self:start}
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
 <nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Selectie</button><button data-bar="meld" hidden>Meldingen</button></nav>
 <main>
-  <section id="list" aria-label="Films"></section>
+  <div class="lcol" id="lcol"><section id="list" aria-label="Films"></section></div>
   <aside id="side">
     <div id="cal" aria-live="polite">
       <div class="ch"><button id="prev" aria-label="Vorige maand">‹</button><h2 id="mon"></h2><button id="next" aria-label="Volgende maand">›</button></div>
@@ -355,10 +368,19 @@ function drawChips(q){
   $('daybar').innerHTML=dd?`<div class="grp"><span>Dag</span><button class="chip" id="dayx" aria-pressed="true">${fmtD(dd)} ✕</button></div>`:'';
   // One bar of drop-down menus; active filters as removable chips underneath. openG = the open menu.
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
-  $('chips').innerHTML=`<div class="fbar">${GROUPS.filter(([g])=>mode==='shows'||g!=='Zaal').map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;
-    return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
-      return `<button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)?'true':'false'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${c}</small></button>`}).join('')}<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p></div>`:''}</div>`}).join('')}${on.size||neg.size?'<button class="clear" id="clr">Wis alles</button>':''}</div>
-    <div id="factive">${[...on].filter(k=>mode==='shows'||!k.startsWith('Zaal|')).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(k=>mode==='shows'||!k.startsWith('Zaal|')).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
+    return `<button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)?'true':'false'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${c}</small></button>`};
+  const groups=GROUPS.filter(([g])=>mode==='shows'||g!=='Zaal'),nact=[...on,...neg].filter(k=>mode==='shows'||!k.startsWith('Zaal|')).length;
+  const active=`<div id="factive">${[...on].filter(k=>mode==='shows'||!k.startsWith('Zaal|')).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(k=>mode==='shows'||!k.startsWith('Zaal|')).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  if(mq.matches){
+    $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">Filters${nact?` (${nact})`:''}${mode==='films'?' · sorteren':''}</button>${nact?'<button class="clear" id="clr">Wis alles</button>':''}</div>${active}`;
+    $('fsheet').innerHTML=showFilters?`<h3>Filters</h3>${mode==='films'?`<section><h4>Sorteren</h4><div class="fsort">${[['az','A–Z'],['next','Eerstvolgend'],['lb','Letterboxd']].map(([k,l])=>`<button data-fsort="${k}" aria-pressed="${sort===k}">${l}${sort===k?(dir<0?' ↑':' ↓'):''}</button>`).join('')}</div></section>`:''}
+      ${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p>
+      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent)}</button></div>`:'';
+    return}
+  $('fsheet').innerHTML='';
+  $('chips').innerHTML=`<div class="fbar">${groups.map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;
+    return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>opt(g,n)).join('')}<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p></div>`:''}</div>`}).join('')}${nact?'<button class="clear" id="clr">Wis alles</button>':''}</div>${active}`;
 }
 
 const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
@@ -415,7 +437,7 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen`;
-  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
+  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
   b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen`;
   b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.view=panel}
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
@@ -510,11 +532,12 @@ function drawNotif(){
     <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p></section></div>`;
 }
 
+function placeF(){mq.matches?$('fsheet').before($('fwrap')):$('lcol').prepend($('fwrap'))}
 function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film][open]');d?d.append(cal):side.prepend(cal)}
 
 
 // "Nieuw op de agenda": scraper's news (first-seen films, screenings, series) from the last 14 days.
-let NEWS=[],nkind='',showNews=false;
+let NEWS=[],nkind='',showNews=false,showFilters=false;
 const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5l-6.5 -2.5l6.5 -2.5z"/>'),tijden:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),reeks:ic('<path d="M12 4l8 4l-8 4l-8 -4z"/><path d="M4 12l8 4l8 -4M4 16l8 4l8 -4"/>')};
 const newsItems=()=>{const live=new Set(films.map(f=>f.title));return NEWS.filter(n=>n.kind==='reeks'||live.has(n.title))};
 function drawNews(){
@@ -553,11 +576,16 @@ function drawCal(){
     :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}Blauw met streepje = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.id==='clr'))return;
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
   if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k)){on.delete(k);neg.add(k)}else if(neg.has(k))neg.delete(k);else on.add(k)}
-  render();const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus()});
+  render();const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
+$('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
+// phones: Filters opens its own screen; "Toon …" closes it
+const setFilters=v=>{showFilters=v;drawChips($('q').value.trim().toLowerCase());hdrBtns();scrollTo({top:0})};
+$('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
+$('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))return setFilters(false);const s=e.target.closest('[data-fsort]');if(s)document.querySelector(`.seg [data-sort="${s.dataset.fsort}"]`).click()});
 document.addEventListener('click',e=>{if(openG&&!e.target.closest('.fdd')){openG=null;drawChips($('q').value.trim().toLowerCase())}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=openG;openG=null;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(g)}"]`)?.focus()}});
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
@@ -626,7 +654,7 @@ const setFull=v=>{calFull=v;cal.classList.toggle('full',v);$('calmore').textCont
 setFull(calFull);$('calmore').addEventListener('click',()=>setFull(!calFull));
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
-$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;
+$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;showFilters=false;
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);$('news').open=true}
   if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
   if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
@@ -650,7 +678,7 @@ $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);dra
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 $('q').addEventListener('input',render);
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
-mq.addEventListener('change',place);
+mq.addEventListener('change',()=>{place();placeF();render()});placeF();
 list.innerHTML='<p class="empty">Films laden…</p>';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;hdrBtns();
