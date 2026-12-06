@@ -58,6 +58,9 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
+#toasts{position:fixed;right:16px;bottom:76px;z-index:60;display:grid;gap:8px;width:min(360px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-left:4px solid var(--warn);border-radius:10px;padding:10px 34px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:400 14px/1.35 Barlow,sans-serif;cursor:pointer;animation:tin .25s ease-out;transition:opacity .3s,transform .3s}.toast b{display:block;font-weight:600;margin-bottom:2px}.toast.out{opacity:0;transform:translateY(8px)}.toast .tx{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:14px;cursor:pointer;padding:4px}@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:760px){#toasts{left:16px;right:16px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}}
 .intro{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 15px/1.45 Barlow,sans-serif}.intro h3{margin:0 0 6px;font:600 17px/1.3 Barlow,sans-serif}.intro ul{margin:0 0 10px;padding-left:20px}.intro h4{margin:8px 0 4px;font:600 15px Barlow,sans-serif;color:var(--acc)}.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 24px}.helpb{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:8px;padding:5px 12px;font:500 14px Barlow,sans-serif;cursor:pointer}.helpb:hover{background:rgba(255,255,255,.12)}.intro li{margin:3px 0}.intro b{font-weight:600}
 :is(#npanel,#spanel,#fpanel){margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:16px;font:400 15px/1.5 Barlow,sans-serif}
 :is(#npanel,#spanel,#fpanel) :is(p,li,h3){color:var(--ink)}:is(#npanel,#spanel,#fpanel) p{margin:0 0 12px}:is(#npanel,#spanel,#fpanel) small{color:var(--mut);font-size:13px}
@@ -321,6 +324,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div id="fpanel" hidden></div>
 </div></header>
 
+<div id="toasts" aria-live="polite"></div>
 <button id="totop" aria-label="Terug naar boven" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6l6 6"/></svg></button>
 <div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button><span id="fabd"></span></div>
 <div id="sortmenu" hidden role="menu" aria-label="Sorteren"></div>
@@ -714,6 +718,8 @@ function drawNotif(){
     <section class="ncard"><h3>Zo krijg je ze</h3>
       <ol class="steps"><li>Installeer de gratis app <b>ntfy</b> (App Store of Google Play).</li><li>Abonneer in ntfy op <code>${esc(acct.topic||'…')}</code></li><li>Stuur een testmelding.</li></ol>
       <div class="row"><button class="btn" data-act="test">Stuur testmelding</button><button class="btn ghost" data-act="copy">Kopieer onderwerp</button></div>
+      <p><small><b>Pop-ups in de browser:</b> zolang deze site open is, verschijnt elke melding ook hier rechtsonder. ${typeof Notification==='undefined'?'':Notification.permission==='granted'?'Staat dit tabblad op de achtergrond, dan krijg je een melding van je browser.':Notification.permission==='denied'?'Browsermeldingen staan voor deze site uit in je browserinstellingen.':''}</small></p>
+      ${typeof Notification!=='undefined'&&Notification.permission==='default'?'<div class="row"><button class="btn ghost" data-act="bgpop">Ook als dit tabblad op de achtergrond staat</button></div>':''}
       <div class="row"><button class="btn ghost" data-act="check">Controleer nu</button><small>Kijkt meteen wat er voor je lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></div>${checkHTML()}</section>
     <section class="ncard"><h3>Je lijst op meer apparaten</h3><p><small>Zelfde Mijn lijst, Tickets, vrienden en meldingen op bijvoorbeeld je telefoon én je computer. Je code is <code>${esc(acct.code)}</code> (iets anders dan het ntfy-onderwerp).</small></p>
       <div class="row"><button class="btn" data-act="sharelink">Deel koppellink</button><button class="btn ghost" data-act="off">Ontkoppel dit apparaat</button></div>
@@ -820,7 +826,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   if(i>=0)track.splice(i,1);else{const x=showBy(k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
 // The server copy is the truth once a device is linked: deletions on one device then reach the others too.
-function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};const s=r.sel||[];picks=s.filter(upcoming);
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;listen();myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};const s=r.sel||[];picks=s.filter(upcoming);
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();if(picks.length<s.length)sync();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 let lastRemind='60';
@@ -867,6 +873,7 @@ const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){pre
       if(friends.length&&!confirm('Dit apparaat neemt de lijst, vrienden en meldingen van de andere code over. Je huidige vrienden horen bij de oude code. Doorgaan?'))return;
       try{await linkCode(c)}catch(err){acct=old;saveN();throw err}
       await call('PUT','/list',{films:[...mine],track,prefs,sel:picks});await pull()}  // keep what this device had, merged into the other code
+    if(a==='bgpop'){const r=await Notification.requestPermission();nmsg=r==='granted'?'Browsermeldingen staan aan.':'Geen toestemming gekregen; de pop-ups in de site blijven werken.'}
     if(a==='sharelink')await shareLink(location.origin+location.pathname+'?koppel='+acct.code,'Forum Filmagenda + koppelen','','Koppellink gekopieerd. Open hem op je andere apparaat.');
         if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
     if(a==='check'){nmsg='Bezig met controleren…';drawNotif();checkRes=await call('POST','/check');nmsg='Controle klaar.'}
@@ -878,7 +885,7 @@ const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){pre
     if(a==='unfriend'){const f=e.target.closest('[data-f]').dataset.f,n=friends.find(x=>x.fid===f)?.name;if(!confirm(`${n} weghalen als vriend? Jullie zien elkaars voorstellingen dan niet meer.`))return;await call('POST','/unfriend?f='+encodeURIComponent(f));setFriends(friends.filter(x=>x.fid!==f));render();nmsg=`${n} is weggehaald.`}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on'||a==='fstart')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
-  drawNotif();drawFriends();hdrBtns()};
+  drawNotif();drawFriends();hdrBtns();listen()};
 $('npanel').addEventListener('click',panelClick);$('fpanel').addEventListener('click',panelClick);
 list.addEventListener('toggle',e=>{if(e.target.classList?.contains('alerts')){alertsOpen=e.target.open;try{localStorage.setItem('letop',alertsOpen?'open':'dicht')}catch(_){}}},true);
 let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
@@ -1003,6 +1010,17 @@ function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
 $('intro').addEventListener('click',e=>{if(e.target.closest('[data-intro]')){$('intro').hidden=true;try{localStorage.setItem('uitleg','1')}catch(_){}}});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-help]'))return;showHelp();scrollTo({top:0,behavior:SMOOTH()})});
 try{if(!localStorage.getItem('uitleg'))showHelp()}catch(e){}
+// pop-ups: while the site is open, listen to your ntfy topic and show each message bottom right (and as a browser notification when the tab is in the background)
+let es=null,esTopic='';
+function listen(){const t=acct?.topic;if(!t||t===esTopic||!window.EventSource)return;es?.close();esTopic=t;
+  es=new window.EventSource('https://ntfy.sh/'+encodeURIComponent(t)+'/sse');
+  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.event&&m.event!=='message')return;toast(m)}}
+function toast(m){const box=$('toasts'),el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+  el.innerHTML=`<b>${esc(m.title||'Forum Filmagenda +')}</b><span>${esc(m.message||'')}</span><button class="tx" aria-label="Sluiten">✕</button>`;
+  const go=()=>{if(m.click)location.href=m.click},bye=()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)};
+  el.addEventListener('click',e=>{if(!e.target.closest('.tx'))go();bye()});box.append(el);setTimeout(bye,15000);
+  if(document.visibilityState==='hidden'&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
+    const n=new Notification(m.title||'Forum Filmagenda +',{body:m.message||'',tag:m.id});n.onclick=()=>{window.focus();go();n.close()}}}
 function topSize(){const t=document.querySelector('.top'),n=t.querySelectorAll('.hbtns .mine:not([hidden])').length,bw=n*70+(n-1)*4,tw=$('lcol').getBoundingClientRect().right-t.getBoundingClientRect().left-bw-14;
   if(mq.matches||tw<document.querySelector('header h1').getBoundingClientRect().width){t.style.removeProperty('--tw');t.style.removeProperty('--bw');return}t.style.setProperty('--tw',Math.round(tw)+'px');t.style.setProperty('--bw',Math.floor(bw)+'px')}
 topSize();addEventListener('resize',topSize);document.fonts?.ready.then(topSize);
@@ -1021,7 +1039,7 @@ fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?
     if(!acct?.code){const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track,prefs,sel:picks})}
     await pull();const r=await call('POST','/friend?f='+encodeURIComponent(vf));nmsg=`Je bent nu vrienden met ${r.name}.`+(myName?'':` Kies hieronder je naam, dan ziet ${r.name} ook wanneer jij gaat.`)})()
     .catch(e=>{nmsg='Vriend toevoegen lukte niet: '+e.message}).finally(()=>{loadFriends();openFriends(true)});return}
-  if(acct?.code)pull()}).catch(()=>{});
+  if(acct?.code){listen();pull()}}).catch(()=>{});
 const refresh=(redraw)=>fetch('films.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.updated!==updated)start(d);else if(redraw&&lastData)start(lastData)}).catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&lastData&&Date.now()-lastStart>5*6e4)refresh(true)});
 setInterval(()=>{if(document.visibilityState==='visible')refresh(false)},30*6e4);
