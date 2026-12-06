@@ -64,6 +64,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
 - Kalender: vandaag = eigen kleur paars (`--today`; groen paste niet), paarse ring + streepje (maand) en paarse rand + "vandaag" (strook); gekozen dag = wit vlak met blauwe ring; legenda noemt de gekozen dag.
+- Tickets/Info is een blauw icoon (`tktLink`: ticket, of i-cirkel bij uitverkocht/zonder tijd) in een 30px-kolom naast + en 📅 (pc); op mobiel in Voorstellingen rechts op de tweede regel. Gemarkeerde voorstelling = zelfde getinte achtergrond als een open film (`.srow.hl`, geen streep). Zaalnaam overal 15px/500.
 - Een in Voorstellingen gemarkeerde film (`sel`) staat als chip "Gemarkeerd: titel ✕" in `#daybar`.
 - Sorteren op mobiel: eigen knop naast Filters (`[data-sortmenu]`, menu `#sortmenu`, `sortMenu()`), niet in het filterscherm. Zwevende knoppen `#fab` (filter + sorteren, linksonder) verschijnen zodra de filterbediening uit beeld is (`fabs()`); filterknop opent op mobiel het filterscherm, op pc scrolt hij naar de filterbalk.
 - LET OP: body-attribuut heet `data-screen` (niet data-view): `[data-view]` is van de tabknoppen; een klik-handler met `closest('[data-view]')` matchte eerst de body.
