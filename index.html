@@ -130,14 +130,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list.days{background:none;border:0;padding:0}
 .dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list.days .dhead{background:none!important;border:0!important;padding:0 4px!important;margin:26px 0 8px!important;color:var(--ink)!important;font:700 26px/1.1 "Barlow Condensed",sans-serif!important;text-transform:capitalize;letter-spacing:0}
-#list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child,.dayblk details:last-child{border-bottom:0}#list summary .pst{width:36px;height:48px}#list summary .t{font-size:20px;font-weight:600}
+#list.days .vtabs+.dhead{margin-top:6px!important}.dayblk .srow:last-child,.dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{font:600 17px/1.25 Barlow,sans-serif}
 #list.days .alerts{background:var(--bg)}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 :root{interpolate-size:allow-keywords}
 #list details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
 #list details[open]::details-content{height:auto}
 #list details[open]>.body{animation:fold .3s ease-out}@keyframes fold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 14px;padding:8px 6px;min-height:44px}
+#list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft)}
 #list details[open]>summary{background:var(--tint)}
@@ -145,20 +145,21 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tm{flex:1 1 auto;min-width:0}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);margin-left:8px;white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
-.bs{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:4px;flex:none;width:min(300px,34%)}.bs .b{margin:0}
+.sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.sub .str{font-weight:600}
+.bs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bs:empty{display:none}.bs .b{margin:0}
 .dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
-.heart{flex:none;border:0;background:none;color:var(--hot);font-size:26px;line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0}
-@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;max-width:none;justify-content:flex-start;padding-left:56px}.pst{width:42px;height:56px}.t{font-size:20px}.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
+.heart{flex:none;border:0;background:none;color:var(--hot);line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;align-self:center}
+@media(max-width:600px){.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
-.b{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:4px;margin:3px 4px 0 0;white-space:nowrap;border:1px solid var(--line);color:var(--mut)}
-.b.sp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.b.lk{background:var(--warn);color:#2b1d00;border-color:var(--warn)}
-.b.fn{background:var(--hot);color:#fff;border-color:var(--hot)}
-.b.pr{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-.b.uv{text-decoration:line-through}
+.b{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:5px;margin:3px 4px 0 0;white-space:nowrap;border:0;background:color-mix(in srgb,var(--mut) 16%,transparent);color:light-dark(#4b5163,#c3c9d8)}
+.b.sp{background:color-mix(in srgb,#a78bfa 20%,transparent);color:light-dark(#5b3cc4,#c9b8ff)}
+.b.lk{background:color-mix(in srgb,var(--warn) 20%,transparent);color:light-dark(#8a5a00,#ffd27a)}
+.b.fn{background:color-mix(in srgb,var(--hot) 20%,transparent);color:light-dark(#b4232c,#ff9a9e)}
+.b.pr{background:color-mix(in srgb,var(--acc) 20%,transparent);color:light-dark(#1f45c9,#b3c4ff)}
+.b.uv{text-decoration:line-through;color:var(--mut)}
 .info{display:grid;grid-template-columns:clamp(150px,20vw,260px) max-content minmax(0,1fr);gap:14px 24px;align-items:start;padding:14px 6px 6px}
 @media(max-width:1150px){.info{grid-template-columns:clamp(150px,24vw,260px) minmax(0,1fr)}.info>div:last-child{grid-column:1/-1}}
 .post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere}
@@ -226,12 +227,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 30px 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
-.stitle{border:0;background:none;padding:0;color:var(--ink);font:700 20px/1.1 "Barlow Condensed",sans-serif;text-align:left;cursor:pointer}
+.stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
 .stitle:hover{color:var(--acc)}
 .smid{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:4px 8px}.lbls{display:flex;flex-wrap:wrap;gap:4px 6px}.smid .zl{margin:0 4px 0 0;color:var(--mut);font-weight:500;font-size:15px}.smid .b{margin:0}
 /* Voorstellingen: one strong element per row (the title); time in the accent colour, hall quiet, day headers as a band */
 .srow .dt b{color:var(--ink);font-weight:600}
-.stitle{font-weight:600!important}
+
 .dhead{padding:7px 10px;margin:22px 0 2px!important;border-radius:6px;background:var(--tint);border-left:4px solid var(--acc);color:var(--ink);font:700 17px Barlow,sans-serif!important;letter-spacing:.01em}
 a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--acc)!important;text-decoration:none!important;padding:0!important;margin:0!important}a.tkt:hover{background:var(--tint)}.stk{display:grid;place-items:center}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .gcal,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
@@ -424,9 +425,8 @@ function render(){
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
-      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span></span>
-      <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
-      <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
+      <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}<span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span></span>
+      <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?HEARTF:HEART}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();
@@ -446,6 +446,11 @@ const mlBar=()=>onlyMine&&mode==='shows'?`<p class="mlbar"><span class="rh">${HE
 const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine?HEARTF:HEART;
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
   SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd'};
+// Film row sub lines: until when it plays (and how often), then Letterboxd score and duration.
+const sub=f=>{const r=f.real,last=r.at(-1),one=r.length&&ymd(r[0].date)===ymd(last.date);
+  const l1=!r.length?'nog geen tijden':one?`alleen ${fmtD(last.date)}${r.length>1?` · ${r.length} voorstellingen`:''}`:`t/m ${fmtD(last.date)} · ${r.length} voorstellingen`;
+  const l2=[f.info.lb?.rating?stars(f.info.lb.rating):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · ');
+  return `<span class="sub">${l1}</span>${l2?`<span class="sub">${l2}</span>`:''}`};
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
@@ -487,18 +492,23 @@ const SMOOTH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'s
 function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Re-render without the page jumping: hold the list's height while it changes, glide to the top of the list, then let go.
-// Film filter in Voorstellingen: rows of other films collapse (or fade in again), and the tapped row keeps its place on screen.
+// Film filter in Voorstellingen: other rows fold away (or unfold again) quickly, the tapped row keeps its place on screen.
 function filmFilter(row){
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,k=row?.dataset.k,y=row?.getBoundingClientRect().top;
-  const done=()=>{render();const r=k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(r)scrollBy(0,r.getBoundingClientRect().top-y);
-    if(!sel&&!still)list.querySelectorAll('.srow,.dhead,.dayblk').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'}))};
-  if(!sel||still)return done();
-  const gone=e=>e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:'0px',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderWidth:0}],{duration:160,easing:'ease-out',fill:'forwards'});
-  list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')],keep=rows.some(r=>r.dataset.film===sel);
-    if(!keep){gone(b);if(b.previousElementSibling?.classList.contains('dhead'))gone(b.previousElementSibling)}else rows.filter(r=>r.dataset.film!==sel).forEach(gone)});
-  // keep the tapped row in place while the rows above it shrink
-  const t0=performance.now(),hold=()=>{if(row.isConnected){scrollBy(0,row.getBoundingClientRect().top-y)}if(performance.now()-t0<170)requestAnimationFrame(hold)};requestAnimationFrame(hold);
-  setTimeout(done,170)}
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,k=row?.dataset.k,y=row?.getBoundingClientRect().top,T=120;
+  const fold=(e,open)=>{const hgt=e.offsetHeight,a={opacity:0,height:'0px',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderWidth:0},b={opacity:1,height:hgt+'px'};
+    return e.animate(open?[a,b]:[b,a],{duration:T,easing:'ease-out',fill:open?'none':'forwards'})};
+  const keep=r=>()=>{const t0=performance.now(),f=()=>{const x=r();if(x&&y!=null)scrollBy(0,x.getBoundingClientRect().top-y);if(performance.now()-t0<T+20)requestAnimationFrame(f)};f()};
+  const find=()=>k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);
+  if(still){render();const r=find();if(r)scrollBy(0,r.getBoundingClientRect().top-y);return}
+  if(!sel){ // filter off: draw everything, then unfold what was hidden
+    const was=new Set([...list.querySelectorAll('.srow')].map(r=>r.dataset.k));render();
+    list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')],nw=rows.filter(r=>!was.has(r.dataset.k));
+      if(nw.length===rows.length){fold(b,true);if(b.previousElementSibling?.classList.contains('dhead'))fold(b.previousElementSibling,true)}else nw.forEach(r=>fold(r,true))});
+    keep(find)();return}
+  list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')];
+    if(!rows.some(r=>r.dataset.film===sel)){fold(b,false);if(b.previousElementSibling?.classList.contains('dhead'))fold(b.previousElementSibling,false)}else rows.filter(r=>r.dataset.film!==sel).forEach(r=>fold(r,false))});
+  keep(()=>row)();
+  setTimeout(()=>{render();const r=find();if(r)scrollBy(0,r.getBoundingClientRect().top-y)},T+10)}
 function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
   const top=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
   if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
