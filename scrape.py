@@ -167,8 +167,10 @@ def lb_page(sl, year, director=None):
         except (ValueError, AttributeError):
             pass
     mins = MINS.search(r.text)
+    dirs = {a["href"]: txt(a) for a in soup.select('a[href^="/director/"]') if txt(a)}  # the director's own Letterboxd page
     return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster,
-            "year": years[0] if years else None, "min": int(mins.group(1)) if mins else None}
+            "year": years[0] if years else None, "min": int(mins.group(1)) if mins else None,
+            "dirs": [[n, "https://letterboxd.com" + h] for h, n in list(dirs.items())[:4]]}
 
 
 def letterboxd(title, tags, year, director=None):
@@ -342,6 +344,10 @@ def main():
             if lb and "min" not in lb and (not info.get("min") or not info.get("year")):  # matched before year/duration were read
                 more = lb_page(lb["url"].rstrip("/").rsplit("/", 1)[-1], None) or {}
                 lb["year"], lb["min"] = more.get("year"), more.get("min")
+            if lb and "dirs" not in lb:  # added later: read once for films matched before director links existed
+                more = lb_page(lb["url"].rstrip("/").rsplit("/", 1)[-1], None)
+                if more:
+                    lb["dirs"] = more["dirs"]
             cache[path] = info
         except Exception as e:  # one bad page must not stop the run
             print("skip info:", title, e)
