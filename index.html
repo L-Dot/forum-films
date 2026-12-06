@@ -452,7 +452,7 @@ function hdrBtns(){
   fabs();$('fabs').innerHTML=SORTI;
   $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
   b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
@@ -491,15 +491,15 @@ function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offse
 function filmFilter(row){
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,k=row?.dataset.k,y=row?.getBoundingClientRect().top;
   const done=()=>{render();const r=k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(r)scrollBy(0,r.getBoundingClientRect().top-y);
-    if(!sel&&!still)list.querySelectorAll('.srow,.dhead,.dayblk').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'}))};
+    if(!sel&&!still)list.querySelectorAll('.srow,.dhead,.dayblk').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'}))};
   if(!sel||still)return done();
-  const gone=e=>e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:'0px',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderWidth:0}],{duration:260,easing:'ease-in-out',fill:'forwards'});
+  const gone=e=>e.animate([{opacity:1,height:e.offsetHeight+'px'},{opacity:0,height:'0px',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderWidth:0}],{duration:160,easing:'ease-out',fill:'forwards'});
   list.querySelectorAll('.dayblk').forEach(b=>{const rows=[...b.querySelectorAll('.srow')],keep=rows.some(r=>r.dataset.film===sel);
     if(!keep){gone(b);if(b.previousElementSibling?.classList.contains('dhead'))gone(b.previousElementSibling)}else rows.filter(r=>r.dataset.film!==sel).forEach(gone)});
   // keep the tapped row in place while the rows above it shrink
-  const t0=performance.now(),hold=()=>{if(row.isConnected){scrollBy(0,row.getBoundingClientRect().top-y)}if(performance.now()-t0<270)requestAnimationFrame(hold)};requestAnimationFrame(hold);
-  setTimeout(done,270)}
-function softRender(){const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
+  const t0=performance.now(),hold=()=>{if(row.isConnected){scrollBy(0,row.getBoundingClientRect().top-y)}if(performance.now()-t0<170)requestAnimationFrame(hold)};requestAnimationFrame(hold);
+  setTimeout(done,170)}
+function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
   const top=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
   if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
   scrollTo({top,behavior:SMOOTH()});clearTimeout(softRender.t);softRender.t=setTimeout(release,600);
@@ -564,7 +564,7 @@ function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film]
 
 
 // "Nieuw op de agenda": scraper's news (first-seen films, screenings, series) from the last 14 days.
-let NEWS=[],nkind='',showNews=false,showFilters=false;
+let NEWS=[],nkind='',showNews=false,showFilters=false,newsSeen='';try{newsSeen=localStorage.getItem('nieuwgezien')||''}catch(e){}
 const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5l-6.5 -2.5l6.5 -2.5z"/>'),tijden:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),reeks:ic('<path d="M12 4l8 4l-8 4l-8 -4z"/><path d="M4 12l8 4l8 -4M4 16l8 4l8 -4"/>')};
 const newsItems=()=>{const live=new Set(films.map(f=>f.title));return NEWS.filter(n=>n.kind==='reeks'||live.has(n.title))};
 function drawNews(){
@@ -607,10 +607,11 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
   if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k)){on.delete(k);neg.add(k)}else if(neg.has(k))neg.delete(k);else on.add(k)}
-  render();const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
+  render();const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true});if(!showFilters)toAgenda()};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 // phones: Filters opens its own screen; "Toon …" closes it
-const setFilters=v=>{showFilters=v;drawChips($('q').value.trim().toLowerCase());hdrBtns();scrollTo({top:0})};
+const toAgenda=()=>scrollTo({top:(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8,behavior:SMOOTH()});
+const setFilters=v=>{showFilters=v;drawChips($('q').value.trim().toLowerCase());hdrBtns();if(v)scrollTo({top:0});else toAgenda()};
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
 // sort menu: opened from the sort button under the search field or the floating one
@@ -695,7 +696,7 @@ setFull(calFull);$('calmore').addEventListener('click',()=>setFull(!calFull));
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;showFilters=false;
-  showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);$('news').open=true}
+  showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);$('news').open=true;newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
   if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
   if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
