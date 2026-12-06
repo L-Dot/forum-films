@@ -413,7 +413,7 @@ const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,f.info.year,...feats(f)].filter(Boolean).join(' | '));
 // "Kinderfilms verbergen": a setting (localStorage geenkids), not a filter; applies everywhere until switched off
 let noKids=false;try{noKids=localStorage.getItem('geenkids')==='1'}catch(e){}
-let noStars=false;try{noStars=localStorage.getItem('geensterren')==='1'}catch(e){}
+let noStars=true;try{noStars=localStorage.getItem('geensterren')!=='0'}catch(e){}  // newcomers: stars off until switched on (then remembered)
 const isKid=f=>f._kid??=/\(\d+\+\)|baby friendly/i.test(f.title)||f.shows.some(s=>/\bkinderfilm/i.test(s.tag));
 const kidOk=f=>!noKids||!isKid(f);
 const setStars=v=>{noStars=v;try{localStorage.setItem('geensterren',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
