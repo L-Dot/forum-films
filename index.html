@@ -380,7 +380,8 @@ const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
 // each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
 const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
 const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
-const cfr=k=>{const n=fday.get(k);return n?`<span class="cfr">${fdots(n.slice(0,3))}</span>`:''};
+const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going))]:fday.get(k)||[];
+const cfr=(k,f)=>{const n=dfr(k,f);return n.length?`<span class="cfr">${fdots(n.slice(0,3))}</span>`:''};
 const fdots=n=>n.length?`<span class="fdots" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}">${n.map(f=>`<i style="--fc:${fcol(f)}">${esc((f.name.trim()[0]||'?').toUpperCase())}</i>`).join('')}</span>`:'';
 const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
 // "Test gaat", "Test en Arno gaan", "Test, Arno en Peter gaan" (from five friends on: "… en 2 anderen gaan"); returns HTML
@@ -738,7 +739,7 @@ function drawStrip(base,f){
   const src=f?f.shows:base,by={};src.forEach(s=>{const k=ymd(s.date),o=by[k]??={date:s.date,open:0,fin:0,lk:0};if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1});
   const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(0,60),t=ymd(today);
   $('strip').innerHTML=ks.map(k=>{const o=by[k],c=[f?'on':'',!o.open?'sold':'',f&&o.fin?'fin':'',f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',k===day?'pick':''].filter(Boolean).join(' ');
-    return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}">${cfr(k)}<small>${o.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${o.date.getDate()}<small>${o.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
+    return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}">${cfr(k,f)}<small>${o.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${o.date.getDate()}<small>${o.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
   const p=$('strip').querySelector('.pick');if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
@@ -750,7 +751,7 @@ function drawCal(){
   for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
     const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'dot oth',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
-    h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${fday.has(k)?' · '+esc(goingTxt(fday.get(k)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k)}</button>`:`<span class="${c}">${d}</span>`}
+    h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span><span class="sw rg" style="--r:var(--today)"></span>vandaag · <span class="sw rg" style="--r:var(--ink)"></span>gekozen dag<br>Tik op een blauwe dag voor die voorstellingen, op een andere dag voor alles wat er dan draait.`
     :`${day?`<span class="sw rg" style="--r:var(--ink)"></span><b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> · `:''}<span class="sw rg" style="--r:var(--today)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
