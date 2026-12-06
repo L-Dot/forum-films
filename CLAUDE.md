@@ -56,8 +56,8 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 - Sorteren alleen in Films: knop naast de filters + menu `#sortmenu` (nog een keer = omgekeerd).
 
 ### Filters
-- Groepen (`GROUPS` in `start()`): Soort (Classics, Docs, Special, Letterboxd ★4+, Inleiding/nagesprek), Reeks (van Forum's reeksenpagina + `EXTRA_REEKSEN`), Zaal (alleen Voorstellingen), Status (Première, Laatste voorstelling, Laatste kaarten, Uitverkocht). Filmfilters `FN`, voorstellingsfilters `SFN`.
-- 1× = alleen dit (`on`), 2× = alles behalve dit (`neg`), 3× = uit. Binnen Zaal en Reeks OF, anders EN.
+- Groepen (`GROUPS` in `start()`): Soort (Classics, Docs, Special), Kenmerk (Letterboxd ★4+, Inleiding/nagesprek), Reeks (van Forum's reeksenpagina + `EXTRA_REEKSEN`), Zaal (alleen Voorstellingen), Status (Première, Laatste voorstelling, Laatste kaarten, Uitverkocht). Filmfilters `FN`, voorstellingsfilters `SFN`.
+- Eén regel (dec 2026): binnen een groep OF, tussen groepen EN; alleen groep Kenmerk (Letterboxd ★4+, Inleiding/nagesprek) is ook binnen de groep EN (`AND`). Tik op een optie = aan/uit (`on`); het ⊘-knopje ernaast = uitsluiten (`neg`, `data-x`), en uitsluiten gaat altijd voor. Soort is nu alleen Classics, Docs, Special.
 - Pc: filterbalk met uitklapmenu's boven de lijst (`placeF()`); de zwevende filterknop opent op pc hetzelfde filterpaneel als op mobiel (`#fsheet`, `setFilters()`), als paneel boven de knop, zonder te scrollen; sluit bij klik erbuiten (composedPath) of Escape. Mobiel: `#fsheet` als vaste overlay met afvinklijst en "Toon …". De sheet-stijlen (`.fcard`, `.fdone` …) zijn gedeeld; alleen de plaatsing verschilt per media-query. Zwevende knoppen `#fab` (filter, sorteren) zodra de filterbalk uit beeld is.
 
 ### Kalender

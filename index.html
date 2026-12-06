@@ -83,7 +83,9 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .fbtn[aria-expanded=true],.fbtn.act{background:#fff;color:#1b3a9e;font-weight:600}
 .fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:260px;max-height:min(60vh,460px);overflow:auto;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px}
 .fopt{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:6px;background:none;color:#111522;text-align:left;font:inherit;cursor:pointer}
-.fopt:hover{background:#eef2fc}.fopt:disabled{opacity:.4;cursor:default}.fopt small{margin-left:auto;color:#5d6372}
+.fopt:hover{background:#eef2fc}
+.frow{display:flex;align-items:center;gap:4px}.frow .fopt{flex:1}
+.fx{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#9aa2b5;font-size:20px;line-height:1;cursor:pointer}.fx:hover{color:var(--xr);background:#fdeced}.fx[aria-pressed=true]{background:var(--xr);color:#fff}.fopt:disabled{opacity:.4;cursor:default}.fopt small{margin-left:auto;color:#5d6372}
 .fopt .ck{flex:none;width:20px;height:20px;border:2px solid #1b3a9e;border-radius:4px;display:grid;place-items:center;font-size:14px;line-height:1;color:#fff}
 .fopt.in .ck{background:#1b3a9e}.fopt.out .ck{background:var(--xr);border-color:var(--xr)}.fopt.in,.fopt.out{font-weight:600}.fopt.out{color:#a3141f}
 .fhint{margin:4px 10px 6px;font-size:13px;color:#5d6372}
@@ -366,8 +368,8 @@ const showBy=k=>films.flatMap(f=>f.shows).find(s=>tkey(s)===k);
 const qv=()=>fold($('q').value.trim());
 // Screenings view: film-level filters (Soort, Reeks, ...) via the film, Zaal and Status per screening.
 // Filters: on = include, neg = exclude. Within Zaal and Reeks any choice matches (OR); other groups must all match.
-const OR=new Set(['Zaal','Reeks']);
-const ok=(keys,test)=>{const by={};keys.forEach(k=>(by[k.split('|')[0]]||=[]).push(k));return Object.entries(by).every(([g,ks])=>OR.has(g)?ks.some(test):ks.every(test))};
+const AND=new Set(['Kenmerk']);  // every other group: any of its choices (or); groups combine with and; exclusions (neg) always win
+const ok=(keys,test)=>{const by={};keys.forEach(k=>(by[k.split('|')[0]]||=[]).push(k));return Object.entries(by).every(([g,ks])=>AND.has(g)?ks.every(test):ks.some(test))};
 const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't apply
 // search: title, director, country and the film of a series night, without accents ("almodovar" finds Almodóvar)
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
@@ -392,7 +394,8 @@ function start(data){
     .map(f=>(f.shows.sort((a,b)=>ymd(a.date)-ymd(b.date)||a.t.localeCompare(b.t)),f.tags=f.shows.map(s=>s.tag).join(' '),f.paths=new Set(f.shows.map(s=>norm(s.path))),f.real=f.shows.filter(s=>s.t),f.pre=f.shows.filter(s=>!s.t),f.info=INFO[f.shows[0].path]||{},f.info.year||=f.info.lb?.year,f.info.min||=f.info.lb?.min,f))
     .sort((a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}));
   GROUPS=[
-    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))],['Letterboxd ★4+',f=>f.info.lb?.rating>=4],['Inleiding/nagesprek',f=>f.shows.some(isIntro),isIntro]]],
+    ['Soort',[['Classics',f=>/^Classics:/.test(f.title)],['Docs',f=>/^Docs?\b/.test(f.title)||/(^| )Doc( |$)/.test(f.tags)],['Special',f=>f.shows.some(isSpec)||[...f.paths].some(p=>SPEC.has(p))]]],
+    ['Kenmerk',[['Letterboxd ★4+',f=>f.info.lb?.rating>=4],['Inleiding/nagesprek',f=>f.shows.some(isIntro),isIntro]]],
     // Series and retrospectives as listed on forum.nl/nl/film/filmseries-specials; names as Forum writes them.
     ['Reeks',[...(data.series||[]).filter(x=>!/baby friendly/i.test(x.name)).map(x=>{const P=new Set((x.paths||[]).map(norm)),base=x.name.split(': ')[0].replace(/\s+\d{4}$/,'');
       return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]}),
@@ -416,14 +419,14 @@ function drawChips(q){
   // One bar of drop-down menus; active filters as removable chips underneath. openG = the open menu.
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
-    return `<button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)?'true':'false'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${c}</small></button>`};
+    return `<div class="frow"><button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)==='in'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${st(k)==='out'?'niet':c}</small></button><button class="fx" data-x="${esc(k)}" aria-pressed="${st(k)==='out'}" aria-label="${esc(n)} uitsluiten" title="Uitsluiten: alles behalve ${esc(n)}">⊘</button></div>`};
   const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length;
-  const hint='<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
+  const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). ⊘ = uitsluiten, dat gaat altijd voor.</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
   const active=`<div id="factive">${noKids&&mq.matches?'<button class="chip" data-kids aria-pressed="true" aria-label="Kinderfilms weer tonen">Zonder kinderfilms ✕</button>':''}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`;
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
-      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent)}</button></div></div>`:'';
+      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
   if(mq.matches){
     $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">${FILTER}Filters${nact?` (${nact})`:''}</button>${sortB}${clr}</div>${active}`;
     return}
@@ -690,12 +693,13 @@ function drawCal(){
     :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}<b style="color:var(--today)">Lichtblauw omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
-const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.id==='clr'))return;
+const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.dataset.x||b.id==='clr'))return;
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips(qv());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
-  if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
-    if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k)){on.delete(k);neg.add(k)}else if(neg.has(k))neg.delete(k);else on.add(k)}
+  if(b.dataset.x){const k=b.dataset.x;on.delete(k);neg.has(k)?neg.delete(k):neg.add(k)}
+  else if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
+    if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k))on.delete(k);else{neg.delete(k);on.add(k)}}
   if(on.size||neg.size)mineOff(false);
-  back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
+  back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
