@@ -120,9 +120,9 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .fdone{position:sticky;bottom:0;padding-bottom:12px;display:flex;gap:8px;justify-content:flex-end;padding-top:10px;background:#fff}
 .fdone button{min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
 .fdone .ghost{background:#fff;color:#1b3a9e}
-.kidt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:6px 0 2px;padding:0 4px;border:0;background:none;color:#111522;font:500 16px Barlow,sans-serif;cursor:pointer;text-align:left}.kidt small{color:#5d6372;font-size:13px}
-.kidt .sw{flex:none;width:38px;height:22px;border-radius:11px;background:#c9d2ec;position:relative;transition:background .15s}.kidt .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
-.kidt[aria-pressed=true] .sw{background:#1b3a9e}.kidt[aria-pressed=true] .sw::after{left:19px}
+.kidt{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;margin:0;padding:0 4px;border:0;background:none;color:#111522;font:500 15px Barlow,sans-serif;cursor:pointer;text-align:left}.kidt small{color:#5d6372;font-size:12px}.kidt+.kidt{margin-top:-2px}.fcard>h3+.kidt{margin-top:4px}
+.kidt .sw{flex:none;width:30px;height:18px;border-radius:9px;background:#c9d2ec;position:relative;transition:background .15s}.kidt .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.kidt[aria-pressed=true] .sw{background:#1b3a9e}.kidt[aria-pressed=true] .sw::after{left:14px}
 .kidpc.kp2{margin-left:4px}.kidpc{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 4px;border:0;background:none;color:var(--mut);font:500 13px Barlow,sans-serif;cursor:pointer}.kidpc:hover{color:var(--ink)}.kidpc[aria-pressed=true]{color:var(--ink)}
 .kidpc .sw{width:30px;height:18px;border-radius:9px;background:var(--edge);position:relative;transition:background .15s}.kidpc .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.kidpc[aria-pressed=true] .sw{background:var(--acc)}.kidpc[aria-pressed=true] .sw::after{left:14px}
 @media(max-width:760px){#fsheet{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;overflow-y:auto;overscroll-behavior:contain;background:#1b3a9e;padding:16px max(5vw,16px) 0}body[data-screen=filters] :is(#totop,#fab){display:none!important}body[data-screen=filters]{overflow:hidden}}
@@ -183,7 +183,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true],.trk[aria-pressed=true]:hover{color:var(--warn)}
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 .bkd{display:inline-grid;place-items:center;width:30px;height:30px;color:var(--ok)}
-#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .strip,.calmore{display:none}
 .news{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:16px;background:var(--bg);font:400 15px/1.5 Barlow,sans-serif}
 .news summary{cursor:pointer;font:600 17px/1.3 Barlow,sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}.news summary::-webkit-details-marker{display:none}
@@ -230,7 +230,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [data-bar=agenda]:not([aria-current=true]) svg{color:light-dark(#7a8091,#dfe4ee)}#tabbar [data-bar=sel] svg{color:var(--acc)}#tabbar [data-bar=nieuw] svg{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=vriend] svg{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=nieuw][aria-current=true]{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=nieuw][aria-current=true] svg{background:color-mix(in srgb,#5fb0f0 24%,transparent)}#tabbar [data-bar=vriend][aria-current=true]{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=vriend][aria-current=true] svg{background:color-mix(in srgb,#ff7ab8 24%,transparent)}#tabbar [hidden]{display:none}
-  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
+  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:var(--tint)}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .acts{display:contents}.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
@@ -305,7 +305,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div id="fpanel" hidden></div>
 </div></header>
 
-<button id="totop" aria-label="Terug naar boven" hidden>↑</button>
+<button id="totop" aria-label="Terug naar boven" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6l6 6"/></svg></button>
 <div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button><span id="fabd"></span></div>
 <div id="sortmenu" hidden role="menu" aria-label="Sorteren"></div>
 <nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Tickets</button><button data-bar="vriend" hidden>Vrienden</button></nav>
@@ -524,12 +524,14 @@ const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>
   return `${l0}${l1?`<span class="sub">${l1}</span>`:''}${r&&!noStars?`<span class="sub">${stars(r)}</span>`:''}`};
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
+// write only on change: rewriting the same icons on every render made the bottom bar and round buttons flicker
+const put=(el,s)=>{if(el._h!==s){el._h=s;el.innerHTML=s}},att=(el,k,v)=>{v=String(v);if(el.getAttribute(k)!==v)el.setAttribute(k,v)};
 function hdrBtns(){
-  fabs();$('fabs').innerHTML=SORTI;
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${tkCnt()}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;$('vbtn').innerHTML=`${USERS}Vrienden${cnt(fnew())}`;$('gear').innerHTML=$('npanel').hidden?BELL:BELLF;$('gear').setAttribute('aria-expanded',!$('npanel').hidden);
+  fabs();put($('fabs'),SORTI);
+  put($('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`);put($('sbtn'),`${TICKET}Tickets${tkCnt()}`);put($('nbtn'),`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`);put($('vbtn'),`${USERS}Vrienden${cnt(fnew())}`);put($('gear'),$('npanel').hidden?BELL:BELLF);att($('gear'),'aria-expanded',!$('npanel').hidden);
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':!$('fpanel').hidden?'vriend':showNews?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Tickets${tkCnt()}`;b('vriend').innerHTML=`${USERS}Vrienden${cnt(fnew())}`;
-  b('vriend').hidden=$('vbtn').hidden=$('gear').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
+  put(b('agenda'),`${AGENDA}Agenda`);put(b('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`);put(b('nieuw'),`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`);put(b('sel'),`${TICKET}Tickets${tkCnt()}`);put(b('vriend'),`${USERS}Vrienden${cnt(fnew())}`);
+  const vh=$('nbtn').hidden;for(const el of [b('vriend'),$('vbtn'),$('gear')])if(el.hidden!==vh)el.hidden=vh;$('tabbar').querySelectorAll('button').forEach(x=>att(x,'aria-current',x.dataset.bar===panel));if(document.body.dataset.screen!==panel)document.body.dataset.screen=panel}
 const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
@@ -763,10 +765,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(o){$('sortmenu').hidden?sortMenu(o):$('sortmenu').hidden=true;return}
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
-const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;$('fab').hidden=!out;$('fabs').hidden=mode!=='films';
-  const n=on.size+neg.size;$('fabf').innerHTML=FILTER+(n?`<span class="cnt">${n}</span>`:'');
+const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
+  const n=on.size+neg.size;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));
   const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(mode==='shows'&&sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'');
-  if($('fabd').innerHTML!==h)$('fabd').innerHTML=h};
+  put($('fabd'),h)};
 $('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}});
 // PC: the filter panel closes on a click elsewhere or Escape
 document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
