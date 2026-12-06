@@ -55,6 +55,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{
 .it{flex:1}.it b{display:block;font-weight:600}.it small{display:block}
 .ib{display:flex;gap:6px;flex:none}
 .ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.itl{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.itl:hover{color:var(--acc);text-decoration:underline}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+:is(#npanel,#spanel) h3.bkh{display:flex;align-items:center;gap:8px}.bkh svg{width:20px;height:20px;color:var(--ok)}#spanel .bkh.sep{margin-top:26px;padding-top:20px;border-top-color:var(--edge)}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
@@ -293,6 +294,7 @@ aside{position:sticky;top:16px;align-self:start}
 // Data comes from films.json, written by scrape.py (GitHub Actions); its shape is described in CLAUDE.md.
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl=(n,one,many)=>`${n} ${n===1?one:many}`;
 const ymd=d=>d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate();
 const toDate=(d,t='')=>{const [dd,mm,yy]=d.split('-').map(Number),[hh,mi]=t?t.split(':').map(Number):[0,0];return new Date(yy,mm-1,dd,hh,mi)};
 const upcoming=x=>toDate(x.d,x.t)>Date.now();  // saved picks and followed screenings that haven't started
@@ -351,7 +353,7 @@ function start(data){
       return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]}),
       ...EXTRA_REEKSEN.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)])]],
     ['Zaal',[...new Set(rows.map(s=>s.zaal).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})).map(z=>[z,f=>f.shows.some(s=>s.zaal===z&&(!day||ymd(s.date)===day)),s=>s.zaal===z])],
-    ['Status',[['Première',f=>f.pre.length>0,s=>!s.t],['Laatste voorstelling',f=>f.shows.some(isFinal),isFinal],['Laatste kaarten',f=>f.shows.some(isLast),isLast],['Uitverkocht',f=>f.shows.some(isSold),isSold]]]
+    ['Status',[['Première',f=>f.pre.length>0,s=>!s.t],['Laatste voorstelling',f=>f.shows.some(isFinal),isFinal],['Laatste kaarten',f=>f.shows.some(isLast),isLast],['Uitverkocht',f=>f.shows.some(isSold),isSold],['Geboekt',f=>f.shows.some(isBooked),isBooked]]]
   ].map(([g,items])=>[g,items.filter(([,fn])=>films.some(fn))]).filter(([,items])=>items.length);
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
   SFN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.filter(x=>x[2]).map(([n,,sf])=>[g+'|'+n,sf])));
@@ -404,7 +406,7 @@ function render(){
   const k=f=>{const s=f.shows.find(s=>!day||ymd(s.date)===day);return ymd(s.date)*1e4+ +(s.t||'2359').replace(':','')},lr=f=>f.info.lb?.rating;
   const by={az:(a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}),next:(a,b)=>k(a)-k(b),lb:(a,b)=>lr(b)-lr(a)};
   shown.sort((a,b)=>sort==='lb'&&!lr(a)!==!lr(b)?(lr(a)?-1:1):dir*by[sort](a,b));
-  $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
+  $('count').textContent=`${pl(shown.length,'film','films')} · ${pl(shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0),'voorstelling','voorstellingen')}${day?' op deze dag':''}`;
   drawUpd();
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   if(mode==='shows')renderShows(q);
@@ -458,7 +460,7 @@ const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(
 // Screenings view: one row per screening, grouped per day, always in time order.
 function renderShows(q){
   const rows=showsOf(q,[...on]).filter(([f])=>!sel||f.title===sel).sort((a,b)=>dt(a[1].d,a[1].t||'23:59').localeCompare(dt(b[1].d,b[1].t||'23:59')));
-  $('count').textContent=`${rows.length} voorstellingen · ${new Set(rows.map(([f])=>f.title)).size} films${day?' op deze dag':''}`;
+  $('count').textContent=`${pl(rows.length,'voorstelling','voorstellingen')} · ${pl(new Set(rows.map(([f])=>f.title)).size,'film','films')}${day?' op deze dag':''}`;
   let last='',out='';
   for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3><section class="dayblk">`;last=dk}
     out+=`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f.title)}" data-k="${esc(tkey(x))}"><span class="dt"><span><b${x.t?'':' class="pre"'}>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
@@ -546,7 +548,7 @@ function drawSel(){
     <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af. Geboekt? Tik op het vinkje.</small></p>
     ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
     <div class="row"><a class="btn" data-basket href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`:''}
-    ${done.length?`<h3${todo.length?' class="sep"':''}>Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
+    ${done.length?`<h3 class="bkh${todo.length?' sep':''}">${BOOKED}Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
 }
 
 function drawNotif(){
