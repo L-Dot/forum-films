@@ -68,17 +68,18 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
 :is(#npanel,#spanel,#fpanel) input:not([type=checkbox]){min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink);font:400 16px Barlow,sans-serif;flex:1 1 8em}
 :is(#npanel,#fpanel) input[type=checkbox]:not(.swi){width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}:is(#npanel,#fpanel) label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
-#npanel .ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
-#npanel .ncols>section+section{border-top:0;padding-top:0}@media(max-width:700px){#npanel .ncols>section+section{border-top:1px solid var(--line);padding-top:14px}}
 #npanel code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .steps{margin:0 0 12px;padding-left:20px}.steps li{display:list-item!important;border:0!important;padding:3px 0!important}
-#npanel .nset .g{margin:20px 0 2px;font:600 12px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#npanel .nset .g{margin:18px 0 2px;font:600 12px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
 .nrow{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}.nset .g+.nrow{border-top:0}
 .nrow .t{flex:1;font:400 15px/1.35 Barlow,sans-serif;color:var(--ink)}.nrow .t small{display:block;font-size:13px;color:var(--mut)}
 .swi{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:24px;margin:0;border-radius:12px;background:var(--edge);position:relative;cursor:pointer;transition:background .15s}
 .swi::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
 .swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
 .nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
+.ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;margin-top:14px}.ncol{display:grid;gap:16px}
+.ncard{border:1px solid var(--edge);border-radius:12px;padding:14px 16px 6px;background:color-mix(in srgb,var(--soft) 60%,var(--bg))}.ncard>h3{margin-bottom:8px}
+:is(#npanel,#spanel,#fpanel) p{max-width:none}
 .nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
@@ -527,9 +528,10 @@ function hdrBtns(){
   b('vriend').hidden=$('vbtn').hidden=$('gear').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
 const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
-const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
+const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"'),
+  BELLI=ic(`<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><g transform="translate(12 12.4) scale(.6) translate(-12 -12)" stroke="var(--bg)" stroke-width="2.6">${BELLD}</g>`);  // followed: like the booked check
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
-  return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLF:BELL}</button>`};
+  return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLI:BELL}</button>`};
 const labels=x=>`${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const INFOI=ic('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>');
 const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener" aria-label="${info?'Info op forum.nl':'Tickets bestellen'}" title="${info?'Info op forum.nl':'Tickets bestellen'}">${info?INFOI:TICKET}</a>`};
@@ -657,7 +659,7 @@ const REMIND=[['30','30 min'],['60','1 uur'],['120','2 uur'],['morning','ochtend
 function nsettings(){
   const sw=(k,t,s='')=>`<label class="nrow"><span class="t">${t}${s?`<small>${s}</small>`:''}</span><input type="checkbox" class="swi" data-pref="${k}"${pv(k)?' checked':''}></label>`;
   const rem=pv('remind'),on=rem!=='off';
-  return `<div class="nset"><h3 class="sep">Wat wil je horen?</h3>
+  return `<div class="nset"><h3>Wat wil je horen?</h3>
     <p class="g">Mijn lijst</p>${sw('lastChance','Laatste voorstelling of laatste kaarten')}${sw('premiere','Speeltijden bekend voor een première')}${sw('extraShow','Extra voorstelling ingepland')}
     <p class="g">Tickets</p><label class="nrow"><span class="t">Herinnering vóór een geboekte voorstelling</span><input type="checkbox" class="swi" data-pref="remind"${on?' checked':''}></label>
     ${on?`<div class="nchips">${REMIND.map(([v,l])=>`<button data-remind="${v}" aria-pressed="${rem===v}">${l}</button>`).join('')}</div>`:''}
@@ -671,19 +673,22 @@ function drawNotif(){
       <div class="row"><button class="btn" data-act="on">Meldingen aanzetten</button></div>
       <section><h3 class="sep">Al ingesteld op een ander apparaat?</h3><p><small>Open daar de koppellink uit dit menu, of vul de code in.</small></p><div class="row"><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"><button class="btn ghost" data-act="link">Koppelen</button></div></section>`;return}
   const state=t=>{const x=showBy(tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
-  p.innerHTML=`${m}<p class="nintro"><b>Meldingen</b> zijn pushberichten op je telefoon, via de gratis app ntfy. Hieronder zie je waarover je ze krijgt en zet je extra's aan of uit.</p><div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
-    ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(toDate(t.d)))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</small></p>'}
-    ${nsettings()}
-    </section><section><h3>Testen</h3>
-    <div class="row"><button class="btn" data-act="check">Controleer nu</button><small>Kijkt meteen wat er voor je lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></div>${checkHTML()}
-    <h3 class="sep">Instellingen</h3>
-    <ol class="steps"><li>Installeer de gratis app <b>ntfy</b> (App Store of Google Play).</li><li>Abonneer in ntfy op <code>${esc(acct.topic||'…')}</code></li><li>Stuur een testmelding.</li></ol>
-    <div class="row"><button class="btn ghost" data-act="copy">Kopieer onderwerp</button><button class="btn" data-act="test">Stuur testmelding</button></div>
-    <h3 class="sep">Je lijst op meer apparaten</h3><p><small>Zelfde Mijn lijst, Tickets, vrienden en meldingen op bijvoorbeeld je telefoon én je computer. Je code is <code>${esc(acct.code)}</code> (iets anders dan het ntfy-onderwerp hierboven).</small></p>
-    <div class="row"><button class="btn" data-act="sharelink">Deel koppellink</button><button class="btn ghost" data-act="off">Ontkoppel dit apparaat</button></div>
-    ${devices.length?`<p><small>Gekoppelde apparaten:</small></p><ul class="devs">${devices.map(d=>`<li><div class="it"><b>${esc(d.name)}${d.id===devId?' <small>(dit apparaat)</small>':''}</b><small>laatst gezien ${esc(fmtSeen(d.last))}</small></div></li>`).join('')}</ul>`:''}
-    <p><small>iPhone: de app op je beginscherm heeft een eigen geheugen en een link opent in Safari, niet in de app. Typ daar dan de code van je andere apparaat in:</small></p>
-    <div class="row"><input id="ncode2" placeholder="code van je andere apparaat" autocomplete="off" autocapitalize="off" aria-label="Code van je andere apparaat"><button class="btn ghost" data-act="link2">Koppel</button></div></section></div>`;
+  const ios=/^(iPhone|iPad)/.test(devName);
+  // four framed cards: what you hear (left), and how you get them, followed screenings and devices (right); stacked on phones
+  p.innerHTML=`${m}<p class="nintro"><b>Meldingen</b> zijn pushberichten op je telefoon, via de gratis app ntfy. Kies waarover je bericht wilt, stel ntfy in en zie wat je volgt.</p>
+  <div class="ncards"><div class="ncol"><section class="ncard">${nsettings()}</section></div><div class="ncol">
+    <section class="ncard"><h3>Zo krijg je ze</h3>
+      <ol class="steps"><li>Installeer de gratis app <b>ntfy</b> (App Store of Google Play).</li><li>Abonneer in ntfy op <code>${esc(acct.topic||'…')}</code></li><li>Stuur een testmelding.</li></ol>
+      <div class="row"><button class="btn" data-act="test">Stuur testmelding</button><button class="btn ghost" data-act="copy">Kopieer onderwerp</button></div>
+      <div class="row"><button class="btn ghost" data-act="check">Controleer nu</button><small>Kijkt meteen wat er voor je lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></div>${checkHTML()}</section>
+    <section class="ncard"><h3>Gevolgde voorstellingen (${track.length})</h3>
+      ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(toDate(t.d)))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op het belletje; je krijgt bericht zodra er weer kaarten zijn.</small></p>'}</section>
+    <section class="ncard"><h3>Je lijst op meer apparaten</h3><p><small>Zelfde Mijn lijst, Tickets, vrienden en meldingen op bijvoorbeeld je telefoon én je computer. Je code is <code>${esc(acct.code)}</code> (iets anders dan het ntfy-onderwerp).</small></p>
+      <div class="row"><button class="btn" data-act="sharelink">Deel koppellink</button><button class="btn ghost" data-act="off">Ontkoppel dit apparaat</button></div>
+      ${devices.length?`<p><small>Gekoppelde apparaten:</small></p><ul class="devs">${devices.map(d=>`<li><div class="it"><b>${esc(d.name)}${d.id===devId?' <small>(dit apparaat)</small>':''}</b><small>laatst gezien ${esc(fmtSeen(d.last))}</small></div></li>`).join('')}</ul>`:''}
+      <p><small>${ios?'iPhone: de app op je beginscherm heeft een eigen geheugen en een link opent in Safari, niet in de app. Typ daar dan de code van je andere apparaat in:':'Of typ hier de code van je andere apparaat:'}</small></p>
+      <div class="row"><input id="ncode2" placeholder="code van je andere apparaat" autocomplete="off" autocapitalize="off" aria-label="Code van je andere apparaat"><button class="btn ghost" data-act="link2">Koppel</button></div></section>
+  </div></div>`;
 }
 
 function placeF(){mq.matches?$('fsheet').before($('fwrap')):$('lcol').prepend($('fwrap'))}
