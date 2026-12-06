@@ -44,8 +44,9 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 20px;flex-wrap:wrap}
 #upd{font-size:14px;color:#c3cfff;white-space:nowrap;padding-top:6px}
 #chips{margin-top:12px}
-.mine{min-height:44px;padding:0 14px;border:1px solid #6f86d8;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
-.mine[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}.mine .rh{color:#ff5a63}.mine[aria-pressed=true] .rh{color:var(--hot)}
+.mine{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.12)}
+.cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}.mine[aria-pressed=true] .cnt,.mine[aria-expanded=true] .cnt{background:#1b3a9e;color:#fff}
+.mine[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}.rh{display:inline-flex}.mine .rh{color:#ff5a63}.mine[aria-pressed=true] .rh{color:var(--hot)}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 .vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--acc);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}
@@ -164,7 +165,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 #spanel .acts{display:flex;flex-wrap:wrap;gap:6px}#spanel .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #1b3a9e;border-radius:8px;text-decoration:none}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-#totop[hidden]{display:none}#totop:hover{background:#1f45c9}
+#totop[hidden]{display:none}
+#tabbar{display:none}
+@media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn{display:none!important}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#totop{bottom:calc(76px + env(safe-area-inset-bottom))}
+  #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
+  #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
+  #tabbar button[aria-current=true]{color:var(--acc)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
+  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 6px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
@@ -236,6 +243,7 @@ aside{position:sticky;top:16px;align-self:start}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 </style>
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
+<nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Selectie</button><button data-bar="meld" hidden>Meldingen</button></nav>
 <main>
   <section id="list" aria-label="Films"></section>
   <aside id="side">
@@ -354,7 +362,7 @@ function render(){
   $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
-  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();$('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
+  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
   list.innerHTML=shown.length?`<h3 class="dhead">${{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),lt=listTag(g),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
@@ -366,7 +374,7 @@ function render(){
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
-  $('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;
+  hdrBtns();
   list.insertAdjacentHTML('beforeend',`<p class="note">Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();
 }
@@ -375,6 +383,16 @@ function render(){
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
 const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PLUS=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/>'),CHECK=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/>');
+const HEART=ic('<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>'),
+  TICKET=ic('<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"/>'),
+  AGENDA=ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M8 15h2v2h-2z"/>');
+const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
+// header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
+function hdrBtns(){
+  $('mine').innerHTML=`<span class="rh">${HEART}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${BELL}Meldingen`;
+  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':onlyMine?'mine':'agenda';
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${HEART}</span>Mijn lijst${cnt(mine.size)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${BELL}Meldingen`;
+  b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel))}
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
 const BELL=ic('<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>');
@@ -439,7 +457,7 @@ function ics(items){const e=s=>s.replace(/[\;,]/g,m=>'\\'+m);
     'DTSTART;TZID=Europe/Amsterdam:'+dt(x.d,x.t),'DTEND;TZID=Europe/Amsterdam:'+dt(x.d,endOf(x)),'SUMMARY:'+e(x.title),'LOCATION:'+e('Forum Groningen'+(x.zaal?', '+x.zaal:'')),'URL:'+(x.tk||'https://forum.nl/nl/agenda/'+x.path),'END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
 function drawSel(){
   const all=films.flatMap(f=>f.shows),items=picks.map(t=>all.find(s=>tkey(s)===tkey(t))||t).sort((a,b)=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
-  $('sbtn').textContent='🎟 Selectie'+(picks.length?` (${picks.length})`:'');
+  hdrBtns();
   $('spanel').innerHTML=!items.length?'<p>Nog leeg. Open een film en tik bij een voorstelling op <b>+</b>. Daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas, en zet je ze in je agenda.</p>'
     :`<h3>Je selectie (${items.length})</h3><ul>${items.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(fmtD(new Date(x.d.split('-').reverse().join('-')+'T12:00')))} ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)?' · uitverkocht':''}</small></span>
       <span class="acts"><a href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener">Reserveer ↗</a><a href="${esc(gcal(x))}" target="_blank" rel="noopener">📅 Agenda</a><button class="ghost" data-act="unsel" data-k="${esc(tkey(x))}">✕</button></span></li>`).join('')}</ul>
@@ -520,7 +538,7 @@ function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;acct.cal=
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 $('npanel').addEventListener('change',e=>{const k=e.target.dataset?.pref;if(!k)return;prefs[k]=e.target.checked;saveN();sync()});
-function openSel(o){$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}}
+function openSel(o){$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}hdrBtns()}
 $('sbtn').addEventListener('click',()=>openSel($('spanel').hidden));
 $('spanel').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
   if(a==='unsel'){const k=e.target.closest('[data-k]').dataset.k;picks=picks.filter(t=>tkey(t)!==k)}
@@ -533,7 +551,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('.selb');if(!b)return
   const k=b.dataset.pick,i=picks.findIndex(t=>tkey(t)===k);
   if(i>=0)picks.splice(i,1);else{const x=films.flatMap(f=>f.shows).find(s=>tkey(s)===k);if(x)picks.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
-function openPanel(o){if(o&&!$('spanel').hidden)openSel(false);$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif()}
+function openPanel(o){if(o&&!$('spanel').hidden)openSel(false);$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif();hdrBtns()}
 $('nbtn').addEventListener('click',()=>openPanel($('npanel').hidden));
 async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;acct.cal=r.cal;prefs={...r.prefs,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>v))};
   r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});(r.sel||[]).forEach(t=>{if(!picks.some(x=>tkey(x)===tkey(t)))picks.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
@@ -569,6 +587,12 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button[data-day
   softRender()});
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
+$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;
+  if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
+  if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
+  if(k==='sel')openSel($('spanel').hidden);
+  if(k==='meld')openPanel($('npanel').hidden);
+  hdrBtns();scrollTo({top:0,behavior:SMOOTH()})});
 function setMode(m){if(m===mode)return;const y=list.querySelector('.vtabs')?.getBoundingClientRect().top;mode=m;render();
   const nb=list.querySelector('.vtabs');if(nb&&y!=null)scrollBy(0,nb.getBoundingClientRect().top-y);
   // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
@@ -590,7 +614,7 @@ $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',place);
 list.innerHTML='<p class="empty">Films laden…</p>';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;
+fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;hdrBtns();
   const now=Date.now();track=track.filter(t=>{const [d,m,y]=t.d.split('-').map(Number),[hh,mi]=t.t.split(':').map(Number);return new Date(y,m-1,d,hh,mi)>now});
   drawNotif();if(films.length)render();
   // ?koppel=<code> from the "Kopieer koppellink" button links this device to the same list and notifications

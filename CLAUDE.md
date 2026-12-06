@@ -62,6 +62,10 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. Filters staan in één balk met uitklapmenu's per groep (`openG`; sluit bij klik erbuiten of Escape), met de actieve filters als ✕-labels eronder (`#factive`); de dagknop staat er los boven. Bijwerktijd staat rechtsboven in de kop (`#upd`). Sorteren: A–Z, eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag) of Letterboxd-score; nog een keer op de actieve knop draait de volgorde om (films zonder score blijven onderaan). 
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
+## Kopknoppen en mobiele balk
+- Pc: Mijn lijst / Selectie / Meldingen zijn knoppen zonder rand met lijn-icoon (hart rood, ticket, bel) en een tellertje (`.cnt`), gevuld via `hdrBtns()`.
+- Mobiel (≤760px): die knoppen zijn verborgen; onderaan staat een vaste balk `#tabbar` (Agenda, Mijn lijst, Selectie, Meldingen; optie D). De balk stuurt alleen door naar de kopknoppen/`openSel`/`openPanel`; Agenda sluit panelen en zet Mijn lijst uit. Actieve knop via `aria-current`, bijgewerkt in `hdrBtns()` (aangeroepen in render, openSel, openPanel). ↑-knop staat op mobiel boven de balk.
+
 ## Selectie (tickets bij elkaar)
 - Knop "🎟 Selectie" opent `#spanel`; per voorstelling (niet uitverkocht, met ticketlink) een knop "＋ Selectie" en altijd een 📅-link naar Google Agenda (template-URL met ctz Europe/Amsterdam, eindtijd `e` of +2 uur). In het paneel per item Reserveer (directe ticketpagina) + Agenda, en "Naar winkelmand" (tickets.forum.nl shoppingbasket) en "Alles in agenda (.ics)". Reserveren zelf gebeurt op Forum's site (Cineville), Forum's winkelmand kan meerdere voorstellingen bevatten.
 - Opslag: localStorage `fsel` (variabele `picks`; `sel` is al de geselecteerde film), gesynct via de Worker als veld `sel`.
