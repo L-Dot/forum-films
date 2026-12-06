@@ -94,14 +94,19 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}
 .lcol :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
 .lcol :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .lcol .clear{color:var(--acc)}
-@media(max-width:760px){
-  #fsheet{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;overflow-y:auto;overscroll-behavior:contain;background:#1b3a9e;padding:16px max(5vw,16px) 0}body[data-screen=filters] :is(#totop,#fab){display:none!important}
-  .fcard{background:#fff;color:#111522;border-radius:10px;padding:14px 12px;margin-bottom:16px}body[data-screen=filters]{overflow:hidden}#fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
-  #fsheet h4{margin:14px 0 4px;font:700 17px Barlow,sans-serif;color:#1b3a9e}#fsheet .fhint{margin:12px 4px}
-  .fsort{display:flex;gap:6px;flex-wrap:wrap}.fsort button{min-height:40px;padding:0 14px;border:1px solid #c9d2ec;border-radius:20px;background:#fff;color:#111522;font:500 15px Barlow,sans-serif;cursor:pointer}.fsort button[aria-pressed=true]{background:#1b3a9e;border-color:#1b3a9e;color:#fff;font-weight:600}
-  .fdone{position:sticky;bottom:0;padding-bottom:12px;display:flex;gap:8px;justify-content:flex-end;padding-top:10px;background:#fff}
-  .fdone button{min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}.fdone .ghost{background:#fff;color:#1b3a9e}
-}
+/* all-filters sheet: a full overlay on phones, a panel above the floating filter button on PC */
+.fcard{background:#fff;color:#111522;border-radius:10px;padding:14px 12px;margin-bottom:16px}
+#fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+#fsheet h4{margin:14px 0 4px;font:700 17px Barlow,sans-serif;color:#1b3a9e}
+#fsheet .fhint{margin:12px 4px}
+.fsort{display:flex;gap:6px;flex-wrap:wrap}
+.fsort button{min-height:40px;padding:0 14px;border:1px solid #c9d2ec;border-radius:20px;background:#fff;color:#111522;font:500 15px Barlow,sans-serif;cursor:pointer}
+.fsort button[aria-pressed=true]{background:#1b3a9e;border-color:#1b3a9e;color:#fff;font-weight:600}
+.fdone{position:sticky;bottom:0;padding-bottom:12px;display:flex;gap:8px;justify-content:flex-end;padding-top:10px;background:#fff}
+.fdone button{min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+.fdone .ghost{background:#fff;color:#1b3a9e}
+@media(max-width:760px){#fsheet{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;overflow-y:auto;overscroll-behavior:contain;background:#1b3a9e;padding:16px max(5vw,16px) 0}body[data-screen=filters] :is(#totop,#fab){display:none!important}body[data-screen=filters]{overflow:hidden}}
+@media(min-width:761px){#fsheet:not(:empty){position:fixed;left:max(16px,calc(50vw - 800px + 16px));bottom:84px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#fsheet .fcard{margin:0}#fsheet .fdone{bottom:0}}
 .clear{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:36px;font-size:15px}
 @media(max-width:600px){.grp>span{width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
@@ -118,7 +123,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tm{flex:1 1 auto}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
-.sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.ftl{display:block;font:400 14px/1.3 Barlow,sans-serif;color:var(--mut);margin-top:1px}.ftl b{font-weight:600;color:var(--ink)}.it .ftl b{display:inline}.sub .str{font-weight:600}
+.sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.ftl{display:block;font:400 14px/1.3 Barlow,sans-serif;color:var(--mut);margin-top:1px}.ftl b{font-weight:600;color:var(--ink)}.ftl .yr{font-size:12px}.it .ftl b{display:inline}.sub .str{font-weight:600}
 .bs{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:min(300px,34%);align-self:center}.bs .b{margin:0}
 .dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -396,12 +401,11 @@ function drawChips(q){
   const hint='<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
   const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
+      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent)}</button></div></div>`:'';
   if(mq.matches){
     $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">${FILTER}Filters${nact?` (${nact})`:''}</button>${sortB}${clr}</div>${active}`;
-    $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
-      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent)}</button></div></div>`:'';
     return}
-  $('fsheet').innerHTML='';
   $('chips').innerHTML=`<div class="fbar">${groups.map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;
     return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>opt(g,n)).join('')}${hint}</div>`:''}</div>`}).join('')}${sortB}${clr}</div>${active}`;
 }
@@ -623,7 +627,7 @@ function drawNews(){
   let last='';$('nlist').innerHTML=show.length?show.map(n=>{const d=new Date(n.at),l=dl(d),head=l!==last?`<p class="nday">${l}</p>`:'';last=l;
     const what=n.kind==='film'?'nieuwe film':n.kind==='reeks'?'nieuwe reeks':`+${n.n} ${n.n>1?'tijden':'tijd'}`;
     return head+`<button class="nit ${n.kind}" data-nt="${esc(n.title)}" data-nkind="${n.kind}">${NICON[n.kind]}<span>${esc(n.kind==='reeks'?n.title.split(': ')[0]:n.title)}</span><small>${what}</small></button>`}).join('')
-    :`<p class="nempty">${items.length?'Niets in deze soort.':'Nog niets nieuw. Nieuwe films, speeltijden en reeksen verschijnen hier na de volgende updates.'}</p>`}
+    :`<p class="nempty">${items.length?'Niets in deze soort.':'Nog niets nieuw. Zodra Forum nieuwe films, speeltijden of reeksen toevoegt, staan ze hier twee weken lang.'}</p>`}
 $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(k){nkind=k.dataset.nk;drawNews();return}
   const it=e.target.closest('[data-nt]');if(!it)return;
   if(it.dataset.nkind!=='reeks')return goFilm(it.dataset.nt);
@@ -661,7 +665,7 @@ $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('cli
 // phones: Filters opens its own screen; "Toon …" closes it
 const agendaTop=()=>(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8;
 // closing: stay where you were, unless you were down in the (now changed) list: then jump, no glide, to the top of the agenda
-const setFilters=v=>{showFilters=v;drawChips(qv());hdrBtns();if(!v&&scrollY>agendaTop())scrollTo(0,agendaTop())};
+const setFilters=v=>{showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches&&scrollY>agendaTop())scrollTo(0,agendaTop())};
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
 // sort menu: opened from the sort button under the search field or the floating one
@@ -676,7 +680,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;$('fab').hidden=!out;$('fabs').hidden=mode!=='films';
   const n=on.size+neg.size;$('fabf').innerHTML=FILTER+(n?`<span class="cnt">${n}</span>`:'')};
-$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf')){if(mq.matches)setFilters(true);else scrollTo({top:$('fwrap').getBoundingClientRect().top+scrollY-16,behavior:SMOOTH()})}});
+$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters)});
+// PC: the filter panel closes on a click elsewhere or Escape
+document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showFilters&&!mq.matches)setFilters(false)});
 document.addEventListener('click',e=>{if(openG&&!e.target.closest('.fdd')){openG=null;drawChips(qv())}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=openG;openG=null;drawChips(qv());document.querySelector(`[data-g="${CSS.escape(g)}"]`)?.focus()}});
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
