@@ -101,11 +101,29 @@ async function tellFriends(env, u, before) {
   }
 }
 
+async function allowed(rl, req) {
+  if (!rl) return true;  // binding missing (local tests): no brake
+  const r = await rl.limit({ key: req.headers.get("cf-connecting-ip") || "?" }).catch(() => null);
+  return !r || r.success;
+}
+// at most NEW_PER_DAY new codes a day, counted in KV (one extra write per new code)
+const NEW_PER_DAY = 200;
+async function newToday(env) {
+  const k = "stat:new:" + new Date().toISOString().slice(0, 10), n = +((await env.LISTS.get(k)) || 0);
+  if (n >= NEW_PER_DAY) return false;
+  await env.LISTS.put(k, String(n + 1), { expirationTtl: 3 * 86400 });
+  return true;
+}
+
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     const url = new URL(req.url);
+    // Brake on writes, so nobody can use up the daily KV write quota for everyone.
+    // shortcut: per IP per minute and per Cloudflare location (rate limit binding); with many users the real fix is Workers Paid
+    if (req.method !== "GET" && !(await allowed(env.RL, req))) return json({ error: "even te veel tegelijk, probeer het zo opnieuw" }, 429);
     if (url.pathname === "/list" && req.method === "POST") {
+      if (!(await allowed(env.RL_NEW, req)) || !(await newToday(env))) return json({ error: "er worden nu te veel nieuwe lijsten gemaakt, probeer het later opnieuw" }, 429);
       const u = { code: rand(16), topic: "forum-" + rand(16), films: [], track: [], sent: [] };
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));

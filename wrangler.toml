@@ -11,6 +11,21 @@ crons = ["*/5 * * * *", "15 * * * *", "0 4,10,16,22 * * *"]
 binding = "LISTS"
 id = "__KV_ID__"  # filled in by .github/workflows/worker.yml
 
+# brakes on writes (worker.js `allowed`): any write 30/min per IP, new codes 3/min per IP
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 30
+  period = 60
+
+[[ratelimits]]
+name = "RL_NEW"
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
 # keep Worker logs (console.log of failed ntfy pushes) in the Cloudflare dashboard
 [observability]
 enabled = true
