@@ -230,7 +230,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
 .dhead{margin:18px 6px 4px;font-size:22px;text-transform:capitalize}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
-.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
+.srow .acts{display:contents}.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
 .stitle:hover{color:var(--acc)}
 .smid{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:4px 8px}.lbls{display:flex;flex-wrap:wrap;gap:4px 6px}.smid .zl{margin:0 4px 0 0;color:var(--mut);font:400 14px Barlow,sans-serif}.smid .b{margin:0}
@@ -240,8 +240,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dhead{padding:7px 10px;margin:22px 0 2px!important;border-radius:6px;background:var(--tint);border-left:4px solid var(--acc);color:var(--ink);font:700 17px Barlow,sans-serif!important;letter-spacing:.01em}
 a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--acc)!important;text-decoration:none!important;padding:0!important;margin:0!important}a.tkt:hover{background:var(--tint)}.stk{display:grid;place-items:center}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
-@media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px;grid-template-rows:1fr auto auto 1fr;gap:0 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/5/2;align-self:center}.srow .pst{grid-area:1/2/5/3;align-self:center}.srow .tm{grid-column:3;grid-row:2}.srow>.sbt{grid-column:4;grid-row:1/3;align-self:end}.srow .smid{align-self:start;margin-top:2px}.srow:has(.zl:empty):not(:has(.lbls .b)) .stk{grid-row:1/5;align-self:center}
-  .smid{grid-column:3/4;grid-row:3;display:flex;flex-wrap:wrap}.stk{grid-column:4;grid-row:3/5;align-self:start;justify-items:end}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:15px}.smid{min-width:0}.smid .zl{white-space:normal}}
+@media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px;grid-template-rows:1fr auto auto 1fr;gap:0 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/5/2;align-self:center}.srow .pst{grid-area:1/2/5/3;align-self:center}.srow .tm{grid-column:3;grid-row:2}.srow .smid{align-self:start;margin-top:2px}
+  .smid{grid-column:3/4;grid-row:3;display:flex;flex-wrap:wrap}.srow .acts{grid-column:4;grid-row:1/5;align-self:center;display:flex;flex-direction:column-reverse;gap:4px}.srow .sbt:empty{display:none}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:15px}.smid{min-width:0}.smid .zl{white-space:normal}}
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font:400 14px Barlow,sans-serif;margin:0 8px 0 6px;white-space:nowrap}
@@ -483,7 +483,7 @@ function renderShows(q){
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       <span class="tm"><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button></span>
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
-      <span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></div>`}
+      <span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>`}
   list.innerHTML=out?out+'</section>':'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
 }
 
