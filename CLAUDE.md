@@ -4,7 +4,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 
 ## Over de gebruiker
 - Spreekt Nederlands: antwoord in het Nederlands. Werkt vaak vanaf de telefoon, dus houd antwoorden kort en zorg dat de site goed werkt op een smal scherm.
-- Wensen tot nu toe: lijst in één verhoogd paneel (`--bg`) op een donkerdere pagina (`--page`), kalender ook als paneel. Forum's eigen afbeelding gaat voor de Letterboxd-poster; op desktop breed (max 1600px). sitenaam "Forum filmagenda plus", standaard sorteren op A–Z (tabblad Films), "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
+- Wensen tot nu toe: lijst in één verhoogd paneel (`--bg`) op een donkerdere pagina (`--page`), kalender ook als paneel. Forum's eigen afbeelding gaat voor de Letterboxd-poster; op desktop breed (max 1600px). sitenaam "Forum Filmagenda +" (de + in lichtblauw, `h1 .plus`), standaard sorteren op A–Z (tabblad Films), "Laatste kaarten" in rood (premièrelabel blijft blauw). films op alfabet, uitklapbaar met alle voorstellingen, maandkalender rechts (op mobiel in de opengeklapte film) die de speeldagen markeert. Blauwe kleuren, geen rood. Kinderfilms staan gewoon in de lijst (niet wegfilteren), maar krijgen geen eigen filterknop. Filterknoppen werken samen als EN (elke filter maakt de lijst kleiner). Geen dropdown voor het aantal voorstellingen.
 
 ## Opbouw
 - `index.html`: de hele site (HTML, CSS en JS in één bestand), leest `films.json`. Geen build-stap, geen framework.
@@ -55,6 +55,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Filters: 1× tikken = alleen dit (`on`), 2× = alles behalve dit (`neg`, label "niet …"), 3× = uit. Binnen Zaal en Reeks combineren keuzes met OF (`OR`), andere groepen met EN.
 - Scheiding: tabblad Films toont in de filmregel alleen filmeigenschappen (jaar, genre, duur, score; geen zaal; in de uitgeklapte voorstellingslijst wel zaal + grijze eindtijd, datum alleen op de eerste regel van een dag met een lichtere lijn ertussen; Zaal-filter verborgen en genegeerd via `filmKey`), tabblad Voorstellingen alleen voorstellingseigenschappen (tijd, zaal, labels; geen jaar/genre/duur/score).
 - De schuif plakt bovenaan tijdens het scrollen (sticky). Wisselen van tab houdt hem op dezelfde plek (scrollBy na render).
+- Sorteren scrolt naar het begin van de lijst. Op mobiel scrolt een gekozen dag naar de zijbalk (strook blijft in beeld), op pc naar de lijst.
 - Kalenderdag kiezen gebruikt `softRender()`: past het paneel direct aan, behalve als er naar boven gescrold moet worden; dan wordt de oude hoogte alleen vastgehouden tot `scrollend` (geen harde sprong als de lijst korter wordt).
 - Alle automatische scrolls lopen via `reveal(el)`: alleen als het element boven beeld/onder de schuif of onderaan het scherm staat, en altijd soepel (`SMOOTH()`, respecteert reduced motion).
 - Let op-blok is inklapbaar (`<details class="alerts">`; zoek de open film daarom altijd met `details[name=film][open]`), stand onthouden in localStorage `letop`.
@@ -62,7 +63,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Geselecteerde film (`sel`) wordt in Voorstellingen en in het dagprogramma gemarkeerd (`.hl`); in Voorstellingen selecteer je een film door op een regel te tikken (niet op knoppen/links), de titel blijft naar Films springen. Labels staan in vaste kolommen: zaal 8.6em breed, labels erachter; in Films een labelkolom van vaste breedte.
 - Klik in het Let op-blok wist alle filters, zoekterm en dag, en opent die film in het tabblad Films.
 - Tijden links van de titel in het tabblad Films staan uit (`FILM_DAY_TIMES=false`), op verzoek bewaard.
-- Kalender: vandaag = eigen kleur groen (`--today`), groene ring + streepje (maand) en groene rand + "vandaag" (strook); gekozen dag = wit vlak met blauwe ring; legenda noemt de gekozen dag.
+- Kalender: vandaag = eigen kleur paars (`--today`; groen paste niet), paarse ring + streepje (maand) en paarse rand + "vandaag" (strook); gekozen dag = wit vlak met blauwe ring; legenda noemt de gekozen dag.
 - Een in Voorstellingen gemarkeerde film (`sel`) staat als chip "Gemarkeerd: titel ✕" in `#daybar`.
 - Sorteren op mobiel: eigen knop naast Filters (`[data-sortmenu]`, menu `#sortmenu`, `sortMenu()`), niet in het filterscherm. Zwevende knoppen `#fab` (filter + sorteren, linksonder) verschijnen zodra de filterbediening uit beeld is (`fabs()`); filterknop opent op mobiel het filterscherm, op pc scrolt hij naar de filterbalk.
 - LET OP: body-attribuut heet `data-screen` (niet data-view): `[data-view]` is van de tabknoppen; een klik-handler met `closest('[data-view]')` matchte eerst de body.

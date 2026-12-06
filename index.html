@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forum filmagenda plus</title>
+<title>Forum Filmagenda +</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -17,7 +17,7 @@
    PICTURE: the working list + month calendar; cobalt fills mark the playing days.
    COLOUR and TYPE: white paper, black ink, one cobalt blue; Barlow Condensed titles + Barlow text.
    LAYOUT: blue header band with filter chips, then list (left) and sticky calendar (right); under 760px the calendar folds into the open film. */
-:root{color-scheme:light dark;--today:light-dark(#0b8f6b,#3ddc97);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
+:root{color-scheme:light dark;--today:light-dark(#7048e8,#b197fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -50,7 +50,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 .vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--acc);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}
-.vtabs button{position:relative;min-height:46px;transition:color .3s ease;border:0;background:none;color:var(--ink);font:700 19px "Barlow Condensed",sans-serif;cursor:pointer}
+.vtabs button{position:relative;min-height:40px;transition:color .3s ease;border:0;background:none;color:var(--ink);font:700 18px "Barlow Condensed",sans-serif;cursor:pointer}
 .vtabs button[aria-selected=true]{color:#fff}
 .seg[hidden]{display:none}
 .seg{display:flex;border:1px solid #6f86d8;border-radius:8px;overflow:hidden}
@@ -58,7 +58,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg .str{color:#f5c518}.seg button[aria-pressed=true] .str{color:#b07800}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{color:var(--warn)}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
+h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{color:var(--warn)}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #npanel,#spanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
 :is(#npanel,#spanel) :is(p,li,h3){color:#111522}:is(#npanel,#spanel) a{color:#1f45c9;font-weight:600}:is(#npanel,#spanel) h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 #npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
@@ -107,7 +107,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 @media(max-width:600px){.grp>span{width:100%}}
 </style>
 <header><div class="in">
-  <div class="hrow"><h1>Forum filmagenda plus</h1><span id="upd"></span></div>
+  <div class="hrow"><h1>Forum Filmagenda <span class="plus">+</span></h1><span id="upd"></span></div>
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
@@ -254,7 +254,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
 #list ol li{display:grid;grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) 5.6em 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
-#list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#list ol li b{font:600 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 #list ol li.sold>:not(a){opacity:.5}
 #list ol li a.tkt{padding:10px 2px;margin:-10px 0}
 .empty{padding:40px 6px;color:var(--mut)}
@@ -485,7 +485,7 @@ function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offse
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Re-render without the page jumping: hold the list's height while it changes, glide to the top of the list, then let go.
 function softRender(){const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
-  const top=list.getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
+  const top=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
   if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
   scrollTo({top,behavior:SMOOTH()});clearTimeout(softRender.t);softRender.t=setTimeout(release,600);
   addEventListener('scrollend',()=>{clearTimeout(softRender.t);release()},{once:true})}
@@ -584,8 +584,8 @@ function drawCal(){
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--today)">groen omrand</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
-    :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}<b style="color:var(--today)">Groen omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--today)">paars omrand</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
+    :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}<b style="color:var(--today)">Paars omrand</b> = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.id==='clr'))return;
@@ -666,7 +666,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
   place();drawCal()},true);
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;render()}});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;
-  dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();render()});
+  dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();render();scrollTo({top:list.getBoundingClientRect().top+scrollY-10,behavior:SMOOTH()})});
 function drawSort(){const star='<span class="str">★</span> ',L={az:dir>0?'A–Z':'Z–A',next:'Eerstvolgend'+(dir>0?'':' ↑'),lb:star+'Letterboxd '+(dir>0?'↓':'↑')};
   document.querySelectorAll('.seg button').forEach(x=>{const on=x.dataset.sort===sort;x.setAttribute('aria-pressed',on);x.innerHTML=on?L[sort]:{az:'A–Z',next:'Eerstvolgend',lb:star+'Letterboxd'}[x.dataset.sort]})}
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
