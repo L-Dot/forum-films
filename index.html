@@ -55,7 +55,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{
 .it{flex:1}.it b{display:block;font-weight:600}.it small{display:block}
 .ib{display:flex;gap:6px;flex:none}
 .ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.itl{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.itl:hover{color:var(--acc);text-decoration:underline}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-:is(#npanel,#spanel) h3.bkh{display:flex;align-items:center;gap:8px}.bkh svg{width:20px;height:20px;color:var(--ok)}#spanel .bkh.sep{margin-top:26px;padding-top:20px;border-top-color:var(--edge)}
+#spanel .bkh.sep{margin-top:26px;padding-top:20px;border-top-color:var(--edge)}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
@@ -548,7 +548,7 @@ function drawSel(){
     <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af. Geboekt? Tik op het vinkje.</small></p>
     ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
     <div class="row"><a class="btn" data-basket href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`:''}
-    ${done.length?`<h3 class="bkh${todo.length?' sep':''}">${BOOKED}Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
+    ${done.length?`<h3 class="bkh${todo.length?' sep':''}">Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
 }
 
 function drawNotif(){
