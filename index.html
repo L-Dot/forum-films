@@ -35,7 +35,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top input{flex:1 1 auto;padding-right:44px!important;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 16px}
-.hside{flex:none;display:flex;align-items:flex-start;gap:10px}#gear{display:none;place-items:center;gap:1px;min-width:52px;padding:4px 6px 3px;margin-top:2px;font:500 10px/1.1 Barlow,sans-serif;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#gear[aria-expanded=true]{background:#fff;color:#1b3a9e}#gear svg{width:20px;height:20px;color:#ffd27a}#gear[aria-expanded=true] svg{color:#c98a00}
+.hside{flex:none;display:flex;align-items:flex-start;gap:10px}#gear{display:none;place-items:center;width:44px;height:44px;padding:0;margin-top:2px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}#gear[aria-expanded=true]{background:#fff;color:#1b3a9e}#gear svg{width:26px;height:26px;color:#ffd27a}#gear[aria-expanded=true] svg{color:#c98a00}
 #upd{font-size:12px;line-height:1.5;color:#c3cfff;text-align:right;padding-top:8px}#upd span{display:block;white-space:nowrap}#upd span+span{opacity:.75}
 #chips{margin-top:12px}
 .mine{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.24)}#sbtn svg{color:#9fd0ff}#nbtn svg{color:#ffd27a}
@@ -70,7 +70,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 #npanel .ncols>section+section{border-top:0;padding-top:0}@media(max-width:700px){#npanel .ncols>section+section{border-top:1px solid var(--line);padding-top:14px}}
 #npanel code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .steps{margin:0 0 12px;padding-left:20px}.steps li{display:list-item!important;border:0!important;padding:3px 0!important}
-:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
+.nintro{padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
 .chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
@@ -214,7 +214,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
 .fbtn svg{width:18px;height:18px}
 #tabbar{display:none}
-@media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}.hside{flex-direction:column-reverse;align-items:flex-end;gap:6px}#upd{padding-top:0}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
+@media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
@@ -266,7 +266,7 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .on{background:var(--acc);color:var(--bg);font-weight:700}
 .grid .on.fin{box-shadow:inset 0 0 0 3px var(--hot),inset 0 0 0 5px var(--bg)}.grid .on.lk{box-shadow:inset 0 0 0 3px var(--warn),inset 0 0 0 5px var(--bg)}
 .grid .on.sold{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);color:var(--ink)}
-.grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}.grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
 .grid .today{font-weight:700;color:var(--today);box-shadow:0 0 0 2px var(--today)}.grid .today::before{content:"";position:absolute;top:12%;width:14px;height:3px;border-radius:2px;background:var(--today)}
 .grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .today:is(.fin,.lk){outline:2px solid var(--today);outline-offset:1px}.grid .pick.today::before{background:var(--bg)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}
@@ -276,7 +276,7 @@ aside{position:sticky;top:16px;align-self:start}
 <body>
 
 <header><div class="in">
-  <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><div class="hside"><span id="upd"></span><button id="gear" aria-controls="npanel" hidden></button></div></div>
+  <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><div class="hside"><span id="upd"></span><button id="gear" aria-label="Meldingen" title="Meldingen" aria-controls="npanel" hidden></button></div></div>
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
@@ -365,7 +365,12 @@ function setFriends(r){friends=r||[];fmap=new Map();for(const f of friends)for(c
 const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
-const call=(m,path,body)=>fetch(API+path+(acct?.code?(path.includes('?')?'&':'?')+'code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)})
+// this device, for "Gekoppelde apparaten": a random id + "iPhone · app" style name
+let devId='';try{devId=localStorage.getItem('fdev')||'';if(!devId){devId=Math.random().toString(36).slice(2,12);localStorage.setItem('fdev',devId)}}catch(e){}
+const devName=(()=>{const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/Linux/.test(u)?'Linux':'Apparaat';
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,br=/Edg\//.test(u)?'Edge':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'browser';return `${os} · ${app?'app':br}`})();
+let devices=[];
+const call=(m,path,body)=>fetch(API+path+(acct?.code?(path.includes('?')?'&':'?')+'code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json','x-dev':devId+'|'+devName},body:body&&JSON.stringify(body)})
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
 let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs,sel:picks}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
@@ -430,7 +435,7 @@ function drawChips(q){
   const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length;
   const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
-  const active=`<div id="factive">${noKids&&mq.matches?'<button class="chip" data-kids aria-pressed="true" aria-label="Kinderfilms weer tonen">Zonder kinderfilms ✕</button>':''}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`;
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
       <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
@@ -501,7 +506,7 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   fabs();$('fabs').innerHTML=SORTI;
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;$('vbtn').innerHTML=`${USERS}Vrienden${cnt(friends.length)}`;$('gear').innerHTML=`${$('npanel').hidden?BELL:BELLF}<span>Meldingen</span>`;$('gear').setAttribute('aria-expanded',!$('npanel').hidden);
+  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;$('vbtn').innerHTML=`${USERS}Vrienden${cnt(friends.length)}`;$('gear').innerHTML=$('npanel').hidden?BELL:BELLF;$('gear').setAttribute('aria-expanded',!$('npanel').hidden);
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':!$('fpanel').hidden?'vriend':showNews?'nieuw':onlyMine?'mine':'agenda';
   b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;b('vriend').innerHTML=`${USERS}Vrienden${cnt(friends.length)}`;
   b('vriend').hidden=$('vbtn').hidden=$('gear').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
@@ -632,13 +637,14 @@ function drawFriends(){
 }
 
 const XI=ic('<path d="M18 6L6 18M6 6l12 12"/>');
+const fmtSeen=s=>{const d=new Date(s+':00Z'),n=new Date(),t=d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});return ymd(d)===ymd(n)?'vandaag '+t:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+t};
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
   if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel), of een uur voor een voorstelling die je geboekt hebt.</p>
       <div class="row"><button class="btn" data-act="on">Meldingen aanzetten</button></div>
       <section><h3 class="sep">Al ingesteld op een ander apparaat?</h3><p><small>Open daar de koppellink uit dit menu, of vul de code in.</small></p><div class="row"><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"><button class="btn ghost" data-act="link">Koppelen</button></div></section>`;return}
   const state=t=>{const x=showBy(tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
-  p.innerHTML=`${m}<div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
+  p.innerHTML=`${m}<p class="nintro"><b>Meldingen</b> zijn pushberichten op je telefoon, via de gratis app ntfy. Hieronder zie je waarover je ze krijgt en zet je extra's aan of uit.</p><div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
     ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(toDate(t.d)))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</small></p>'}
     <h3 class="sep">Mijn lijst (${mine.size})</h3>
     <p><small>${mine.size?'Je krijgt een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en bij films die nog in première moeten gaan zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.':'Nog leeg. Tik op het hartje bij een film.'}</small></p>
@@ -653,7 +659,8 @@ function drawNotif(){
     <ol class="steps"><li>Installeer de gratis app <b>ntfy</b> (App Store of Google Play).</li><li>Abonneer in ntfy op <code>${esc(acct.topic||'…')}</code></li><li>Stuur een testmelding.</li></ol>
     <div class="row"><button class="btn ghost" data-act="copy">Kopieer onderwerp</button><button class="btn" data-act="test">Stuur testmelding</button></div>
     <h3 class="sep">Je lijst op meer apparaten</h3><p><small>Zelfde Mijn lijst, Tickets, vrienden en meldingen op bijvoorbeeld je telefoon én je computer. Je code is <code>${esc(acct.code)}</code> (iets anders dan het ntfy-onderwerp hierboven).</small></p>
-    <div class="row"><button class="btn ghost" data-act="sharelink">Deel koppellink</button><button class="btn ghost" data-act="off">Ontkoppel dit apparaat</button></div>
+    <div class="row"><button class="btn" data-act="sharelink">Deel koppellink</button><button class="btn ghost" data-act="off">Ontkoppel dit apparaat</button></div>
+    ${devices.length?`<p><small>Gekoppelde apparaten:</small></p><ul class="devs">${devices.map(d=>`<li><div class="it"><b>${esc(d.name)}${d.id===devId?' <small>(dit apparaat)</small>':''}</b><small>laatst gezien ${esc(fmtSeen(d.last))}</small></div></li>`).join('')}</ul>`:''}
     <p><small>iPhone: de app op je beginscherm heeft een eigen geheugen en een link opent in Safari, niet in de app. Typ daar dan de code van je andere apparaat in:</small></p>
     <div class="row"><input id="ncode2" placeholder="code van je andere apparaat" autocomplete="off" autocapitalize="off" aria-label="Code van je andere apparaat"><button class="btn ghost" data-act="link2">Koppel</button></div></section></div>`;
 }
@@ -694,7 +701,7 @@ function drawCal(){
   $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
   let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
   for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
-    const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'dot',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
+    const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'dot oth',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
@@ -748,7 +755,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   if(i>=0)track.splice(i,1);else{const x=showBy(k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
 // The server copy is the truth once a device is linked: deletions on one device then reach the others too.
-function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};picks=r.sel||[];
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};picks=r.sel||[];
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 const prefChange=e=>{const k=e.target.dataset?.pref;if(!k)return;prefs[k]=e.target.checked;saveN();sync()};

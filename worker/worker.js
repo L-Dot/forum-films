@@ -4,12 +4,13 @@ const SITE = "https://l-dot.github.io/forum-films/";
 const filmLink = (title) => SITE + "?film=" + encodeURIComponent(title);  // opens the site with that film expanded
 const FORUM = "https://forum.nl/nl/agenda/";
 const UA = { "User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)" };
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type, x-dev" };
 const MONTHS = "januari februari maart april mei juni juli augustus september oktober november december".split(" ");
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], name: u.name || "", fid: u.fid });
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], name: u.name || "", fid: u.fid,
+  devices: Object.entries(u.devices || {}).map(([id, d]) => ({ id, ...d })).sort((a, b) => b.last.localeCompare(a.last)) });
 const save = (env, u) => env.LISTS.put("u:" + u.code, JSON.stringify(u));
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
 // "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
@@ -36,6 +37,17 @@ async function getUser(env, code) {
 
 // Friends. Each visitor gets a public friend id (fid, KV "f:<fid>" -> code) for the share link ?vriend=<fid>; the private code is never shown to friends.
 // Friendship is mutual and stored as codes in u.friends. Friends see only each other's name and upcoming booked screenings.
+// Devices that use this code: "x-dev: <id>|<name>" on GET /list; stored at most once an hour per device (KV writes).
+async function seen(env, u, h) {
+  const [id, name] = (h || "").split("|");
+  if (!/^[a-z0-9]{8,16}$/.test(id || "")) return;
+  const now = new Date().toISOString().slice(0, 16), d = (u.devices ||= {})[id];
+  if (d && d.name === name && now.slice(0, 13) === d.last.slice(0, 13)) return;
+  u.devices[id] = { name: String(name || "Apparaat").slice(0, 40), last: now };
+  const ids = Object.keys(u.devices).sort((a, b) => u.devices[b].last.localeCompare(u.devices[a].last));
+  for (const x of ids.slice(10)) delete u.devices[x];  // keep the 10 most recent
+  await save(env, u);
+}
 async function ensureFid(env, u) {
   if (u.fid) return;
   u.fid = rand(12);
@@ -85,7 +97,7 @@ export default {
     }
     const u = await getUser(env, url.searchParams.get("code"));
     if (!u) return json({ error: "onbekende code" }, 404);
-    if (url.pathname === "/list" && req.method === "GET") { await ensureFid(env, u); return json(pub(u)); }
+    if (url.pathname === "/list" && req.method === "GET") { await ensureFid(env, u); await seen(env, u, req.headers.get("x-dev")); return json(pub(u)); }
     if (url.pathname === "/friends" && req.method === "GET") return json(await friendsOf(env, u));
     if (url.pathname === "/friend" && req.method === "POST") return befriend(env, u, url.searchParams.get("f"), true);
     if (url.pathname === "/unfriend" && req.method === "POST") return befriend(env, u, url.searchParams.get("f"), false);
