@@ -209,8 +209,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
   .news{margin:12px 0 0;display:none}
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld]) header .in>:is(p,.top,#fwrap){display:none}
-  body:is([data-screen=sel],[data-screen=meld]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]){background:#1b3a9e}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]) .foot{margin-top:0}body[data-screen=nieuw] main{padding-top:4px;padding-bottom:12px}
-  body[data-screen=nieuw] :is(#list,#side>#cal){display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}#list{min-height:calc(100vh - 60px)}
+  body:is([data-screen=sel],[data-screen=meld]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]){background:#1b3a9e}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]) .foot{margin-top:0}body[data-screen=nieuw] main{padding-top:4px}body[data-screen=nieuw] #lcol{display:none}body:is([data-screen=sel],[data-screen=meld]) header{padding-bottom:24px}
+  body[data-screen=nieuw] :is(#list,#side>#cal){display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
@@ -223,7 +223,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
 .fbtn{display:inline-flex;align-items:center;gap:6px}.fbtn svg{width:18px;height:18px}
 #tabbar{display:none}
-@media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn{display:none!important}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
+@media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn{display:none!important}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
@@ -510,7 +510,7 @@ function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=f
   glideRender(()=>{const t=top();return scrollY>t||(mq.matches&&day)?t:null})}
 // Re-render without the page jumping: hold the list height, stay where you were, then glide (eased, ~0.3-0.6 s) to target().
 function glideRender(target){const y0=scrollY;list.style.minHeight=list.offsetHeight+'px';render();scrollTo(0,y0);
-  const t=target(),done=()=>{list.style.minHeight=''};if(t==null||Math.abs(t-scrollY)<2)return done();glide(t,done)}
+  const t=target(),done=()=>{room();list.style.minHeight=''};if(t==null||Math.abs(t-scrollY)<2)return done();glide(t,done)}
 function glide(to,done){const from=scrollY,d=to-from;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,to);return done?.()}
   const T=Math.min(650,280+Math.abs(d)/8),t0=performance.now(),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -748,6 +748,13 @@ $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);dra
 $('q').addEventListener('input',render);
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',()=>{place();placeF();render()});placeF();
+// Phone: the list's top must be able to scroll up under the tab slider (Mijn lijst, opened film), so a short list needs page below it.
+// That room goes under the footer, so the footer still sits right after the content.
+// Measures the list's content, not its box, so it also works while glideRender holds the list's height.
+const room=()=>{const f=document.querySelector('.foot'),r=parseFloat(f.style.getPropertyValue('--room'))||0,l=list.lastElementChild;
+  const h=l&&list.offsetHeight?l.getBoundingClientRect().bottom-list.getBoundingClientRect().top+parseFloat(getComputedStyle(list).paddingBottom)+1:0;
+  f.style.setProperty('--room',mq.matches&&h?Math.max(0,innerHeight-60-h-24-(f.offsetHeight-r))+'px':'0px')};
+new ResizeObserver(room).observe(list);addEventListener('resize',room);
 list.innerHTML='<p class="empty">Films laden…</p>';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 fetch('api.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j?.api)return;API=j.api.replace(/\/$/,'');$('nbtn').hidden=false;hdrBtns();
