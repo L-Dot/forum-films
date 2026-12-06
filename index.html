@@ -137,8 +137,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .b.lk{background:color-mix(in srgb,var(--warn) 20%,transparent);color:light-dark(#8a5a00,#ffd27a)}
 .b.fn{background:color-mix(in srgb,var(--hot) 20%,transparent);color:light-dark(#b4232c,#ff9a9e)}
 .b.pr{background:color-mix(in srgb,var(--acc) 20%,transparent);color:light-dark(#1f45c9,#b3c4ff)}
-.b.fr{background:color-mix(in srgb,#d9468f 20%,transparent);color:light-dark(#a3215f,#ffa6d2)}
-.frn{color:light-dark(#a3215f,#ffa6d2);font-weight:600}
+.b.fr{white-space:normal;color:var(--mut)}.b.fr .fnm,.frn .fnm{font-weight:700}
+.frn{color:var(--mut)}.frn .fnm{display:inline}
 .b.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:light-dark(#17703a,#8be0a8)}
 .b.uv{text-decoration:line-through;color:var(--mut)}
 .info{display:grid;grid-template-columns:clamp(150px,20vw,260px) max-content minmax(0,1fr);gap:14px 24px;align-items:start;padding:14px 6px 6px}
@@ -266,7 +266,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><span id="upd"></span></div>
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
   <div class="top">
-    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur of land" aria-label="Zoek film, regisseur of land"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
+    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Tickets</button>
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
@@ -338,8 +338,14 @@ let back=null;  // {y, sel}: where you were in Voorstellingen before a title tap
 // Friends (via the Worker): each friend's name and upcoming booked screenings; going(x) = names of friends booked for screening x.
 let friends=[],myName='',myFid='',fmap=new Map();
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
-const goingTxt=n=>n.length===1?`${n[0]} gaat`:n.length===2?`${n[0]} en ${n[1]} gaan`:`${n[0]} +${n.length-1} gaan`;
-function setFriends(r){friends=r||[];fmap=new Map();for(const f of friends)for(const t of f.booked){const k=t.path+'|'+t.d+'|'+t.t;fmap.set(k,[...(fmap.get(k)||[]),f.name])}}
+// each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
+const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
+const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
+const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
+// "Test gaat", "Test en Arno gaan", "Test, Arno en Peter gaan" (from five friends on: "… en 2 anderen gaan"); returns HTML
+const goingTxt=n=>{const s=n.length>4?[...n.slice(0,3).map(fname),`${n.length-3} anderen`]:n.map(fname);
+  return (s.length===1?s[0]:s.slice(0,-1).join(', ')+' en '+s.at(-1))+(n.length===1?' gaat':' gaan')};
+function setFriends(r){friends=r||[];fmap=new Map();for(const f of friends)for(const t of f.booked){const k=t.path+'|'+t.d+'|'+t.t;fmap.set(k,[...(fmap.get(k)||[]),f])}}
 const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);drawNotif();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
@@ -356,7 +362,7 @@ const ok=(keys,test)=>{const by={};keys.forEach(k=>(by[k.split('|')[0]]||=[]).pu
 const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't apply
 // search: title, director, country and the film of a series night, without accents ("almodovar" finds Almodóvar)
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
-const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,...feats(f)].filter(Boolean).join(' | '));
+const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,f.info.year,...feats(f)].filter(Boolean).join(' | '));
 const passS=(s,f,q,keys)=>hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
 const showsOf=(q,keys)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys)).map(s=>[f,s]));
 const pass=(f,q,keys,useDay=true)=>hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
@@ -462,7 +468,7 @@ const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
   SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd'};
 // Film row sub lines (variant C1): director and duration, then the Letterboxd score.
-const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">Film: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),r=f.info.lb?.rating;
+const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),r=f.info.lb?.rating;
   return `${l0}${l1?`<span class="sub">${l1}</span>`:''}${r?`<span class="sub">${stars(r)}</span>`:''}`};
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
@@ -477,7 +483,7 @@ const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLF:BELL}</button>`};
-const labels=x=>`${going(x).length?`<span class="b fr">${esc(goingTxt(going(x)))}</span>`:''}${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
+const labels=x=>`${going(x).length?`<span class="b fr">${goingTxt(going(x))}</span>`:''}${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const INFOI=ic('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>');
 const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener" aria-label="${info?'Info op forum.nl':'Tickets bestellen'}" title="${info?'Info op forum.nl':'Tickets bestellen'}">${info?INFOI:TICKET}</a>`};
 
@@ -576,7 +582,7 @@ function drawSel(){
     ${done.length?`<h3 class="bkh${todo.length?' sep':''}">Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
   // friends' booked screenings still on the agenda; "+" puts one in your own Tickets too
   const fr=[...fmap].map(([k,n])=>[showBy(k),n]).filter(([x])=>x&&upcoming(x)).sort(([a],[b])=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
-  if(fr.length)$('spanel').insertAdjacentHTML('beforeend',`<h3 class="bkh sep">Vrienden gaan (${fr.length})</h3><ul>${fr.map(([x,n])=>`<li><div class="it"><b><button class="itl" data-film="${esc(x.title)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small><span class="frn">${esc(goingTxt(n))}</span> · ${meta(x)}${inSel(x)?' · staat ook in jouw Tickets':''}</small></div>
+  if(fr.length)$('spanel').insertAdjacentHTML('beforeend',`<h3 class="bkh sep">Vrienden gaan (${fr.length})</h3><ul>${fr.map(([x,n])=>`<li><div class="it"><b><button class="itl" data-film="${esc(x.title)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small><span class="frn">${goingTxt(n)}</span> · ${meta(x)}${inSel(x)?' · staat ook in jouw Tickets':''}</small></div>
     ${inSel(x)||isSold(x)||!x.tk?'':`<div class="ib"><button class="ibtn acc" data-act="addpick" data-k="${esc(tkey(x))}" title="Ik ga ook" aria-label="Ik ga ook: bij Tickets zetten">${PLUS}</button></div>`}</li>`).join('')}</ul>`);
 }
 
@@ -597,7 +603,7 @@ function drawNotif(){
     <p><small>Vrienden zien van elkaar alleen de voorstellingen die als geboekt staan, met je naam erbij.</small></p>
     <div class="row"><input id="fname" value="${esc(myName)}" placeholder="Je naam" maxlength="30" autocomplete="off" aria-label="Je naam"><button class="btn ghost" data-act="name">Bewaar</button></div>
     ${myName&&myFid?'<div class="row"><button class="btn" data-act="share">Deel je vriendlink</button><small>Wie hem opent, wordt je vriend (en jij de zijne).</small></div>':'<p><small>Kies eerst een naam; daarna kun je je vriendlink delen.</small></p>'}
-    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it"><b>${esc(f.name)}</b><small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small></div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:''}
+    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small></div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:''}
     <label><input type="checkbox" data-pref="friendBooked"${prefs.friendBooked?' checked':''}><span>Melding als een vriend iets boekt</span></label>
     <h3 class="sep">Ook melden <small>(alle films)</small></h3>
     <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
