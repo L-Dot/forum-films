@@ -543,8 +543,8 @@ const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
   SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd'};
 // Film row sub lines (variant C1): director and duration, then the Letterboxd score.
-const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),r=f.info.lb?.rating;
-  return `${l0}${l1?`<span class="sub">${l1}</span>`:''}${r&&!noStars?`<span class="sub">${stars(r)}</span>`:''}`};
+const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):'',r&&!noStars?stars(r):''].filter(Boolean).join(' · ');  // stars on the same line as director and duration
+  return `${l0}${l1?`<span class="sub">${l1}</span>`:''}`};
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 // write only on change: rewriting the same icons on every render made the bottom bar and round buttons flicker
