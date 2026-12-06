@@ -9,7 +9,7 @@ const MONTHS = "januari februari maart april mei juni juli augustus september ok
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], cal: u.cal });
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [] });
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
 // "DD-MM-YYYY","HH:MM" -> sortable "YYYYMMDDHHMM" in Amsterdam time, to compare with now
 const stamp = (d, t) => d.split("-").reverse().join("") + t.replace(":", "");
@@ -42,19 +42,9 @@ export default {
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));
     }
-    const feed = url.pathname.match(/^\/cal\/([a-z0-9]{16})\.ics$/);
-    if (feed && req.method === "GET") {
-      const code = await env.LISTS.get("c:" + feed[1]), cu = code && (await getUser(env, code));
-      if (!cu) return new Response("onbekende agenda", { status: 404, headers: CORS });
-      return new Response(await calendar(cu), { headers: { ...CORS, "content-type": "text/calendar; charset=utf-8", "cache-control": "max-age=900" } });
-    }
     const u = await getUser(env, url.searchParams.get("code"));
     if (!u) return json({ error: "onbekende code" }, 404);
-    if (url.pathname === "/list" && req.method === "GET") {
-      // separate read-only token for the calendar feed: the list code itself also allows changes, so it must not end up in a calendar app
-      if (!u.cal) { u.cal = rand(16); await env.LISTS.put("c:" + u.cal, u.code); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
-      return json(pub(u));
-    }
+    if (url.pathname === "/list" && req.method === "GET") return json(pub(u));
     if (url.pathname === "/list" && req.method === "PUT") {
       const b = await req.json().catch(() => ({}));
       if (Array.isArray(b.films)) u.films = b.films.slice(0, 500).map((x) => String(x).slice(0, 200));
@@ -194,27 +184,6 @@ async function trackUser(env, u, pages, now) {
 async function tracker(env) {
   const now = nowAms(), pages = {};
   for (const u of await users(env)) await trackUser(env, u, pages, now);
-}
-
-// The visitor's selection as an iCalendar feed that calendar apps subscribe to; end time, hall and ticket link come from the current agenda.
-async function calendar(u) {
-  const { data } = await agenda(), all = Object.fromEntries(data.shows.map((s) => [s.path + s.d + s.t, s]));
-  const esc = (s) => String(s).replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
-  const when = (d, t) => d.split("-").reverse().join("") + "T" + t.replace(":", "") + "00";
-  const plus2h = (t) => String((+t.slice(0, 2) + 2) % 24).padStart(2, "0") + t.slice(2);
-  const stampNow = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const ev = (u.sel || []).flatMap((p) => {
-    const s = all[p.path + p.d + p.t] || {}, endT = s.e || plus2h(p.t);
-    // an end time before the start means the screening runs past midnight
-    const [dd, mm, yy] = p.d.split("-").map(Number), next = new Date(Date.UTC(yy, mm - 1, dd + 1)).toISOString().slice(0, 10).split("-").reverse().join("-");
-    const endD = endT > p.t ? p.d : next;
-    return ["BEGIN:VEVENT", "UID:" + (p.path + p.d + p.t).replace(/\W/g, "") + "@forum-films", "DTSTAMP:" + stampNow,
-      "DTSTART;TZID=Europe/Amsterdam:" + when(p.d, p.t), "DTEND;TZID=Europe/Amsterdam:" + when(endD, endT),
-      "SUMMARY:" + esc(p.title), "LOCATION:" + esc("Forum Groningen" + (s.zaal ? ", " + s.zaal : "")),
-      "DESCRIPTION:" + esc("Tickets: " + (s.tk || FORUM + p.path) + "\nFilm: " + filmLink(p.title)), "URL:" + (s.tk || FORUM + p.path), "END:VEVENT"];
-  });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//forum-films//NL", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Forum selectie", "X-WR-TIMEZONE:Europe/Amsterdam",
-    "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H", ...ev, "END:VCALENDAR"].join("\r\n") + "\r\n";
 }
 
 // GitHub's own schedule for scrape.yml turned out unreliable (it never fired), so the Worker cron starts the scrape.
