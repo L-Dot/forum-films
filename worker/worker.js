@@ -190,8 +190,10 @@ async function remind(env, u, now, site) {
   if (!due.length) return;
   const shows = (await site()).data.shows;
   for (const [t, m] of due) {
-    const zaal = shows.find((s) => s.path === t.path && s.d === t.d && s.t === t.t)?.zaal;
-    const err = await notify(u.topic, m >= 55 ? `Over een uur: ${t.title}` : `Over ${m} min: ${t.title}`, `Vandaag om ${t.t}${zaal ? " · " + zaal : ""}`, filmLink(t.title));
+    const s = shows.find((s) => s.path === t.path && s.d === t.d && s.t === t.t) || {};
+    const film = (/Film:\s*(.+?)(?:,|$)/.exec(s.tag || "") || /\s\/\s*(.+?)(?:,|$)/.exec(s.tag || ""))?.[1].trim();  // series night: the film it shows
+    const name = t.title + (film ? ` – ${film}` : "");
+    const err = await notify(u.topic, m >= 55 ? `Over een uur: ${name}` : `Over ${m} min: ${name}`, `Vandaag om ${t.t}${s.zaal ? " · " + s.zaal : ""}`, filmLink(t.title));
     if (!err) sent.add(key(t));
   }
   if (sent.size !== (u.sent || []).length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
