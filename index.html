@@ -648,7 +648,7 @@ function drawSel(){
   const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b><button class="itl" data-show="${k}" data-film="${esc(x.title)}" data-day="${dkey(x)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small>${meta(x)}</small></div><div class="ib">
       ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
       ${x.b?'':`<button class="ibtn" data-act="book" data-k="${k}" aria-pressed="false" title="Markeer als geboekt" aria-label="Markeer als geboekt">${OK}</button>`}
-      <a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>
+      ${x.b?`<a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>`:''}
       <button class="ibtn xr" data-act="${x.b?'unbook':'unsel'}" data-k="${k}" title="${x.b?'Terug naar Nog boeken':'Weghalen'}" aria-label="${x.b?'Terug naar Nog boeken':'Weghalen'}">${X}</button></div>
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
   $('spanel').innerHTML=!all.length?'<h3>Tickets</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
@@ -982,7 +982,7 @@ function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
   <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
-  <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Let op: dat is handwerk. De site boekt niets voor je; je reserveert zelf op forum.nl (achter elkaar in de winkelmand, dan in één keer afrekenen) en zet daarna zelf het vinkje: geboekt. Het agenda-icoon zet hem in Google Agenda.</li>
+  <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Let op: dat is handwerk. De site boekt niets voor je; je reserveert zelf op forum.nl (achter elkaar in de winkelmand, dan in één keer afrekenen) en zet daarna zelf het vinkje: geboekt. Pas daarna verschijnt het agenda-icoon om hem in Google Agenda te zetten.</li>
   <li><b>Belletje</b> bij een uitverkochte voorstelling: volgen, en bericht zodra er weer kaarten zijn.</li></ul></section>
   <section><h4>Meldingen en vrienden</h4><ul><li><b>Meldingen</b> komen via de gratis app ntfy: laatste kansen voor Mijn lijst, herinneringen voor je tickets en wat je verder aanzet.</li>
   <li><b>Vrienden</b>: deel je vriendlink; jullie zien elkaars geboekte voorstellingen, verder niets.</li>
