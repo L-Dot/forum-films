@@ -268,7 +268,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 .sum{margin:0 0 4px;max-width:62ch}
 .sum.none{color:var(--mut);font-size:14px}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px}
-.links a{color:var(--acc);font-weight:600;text-decoration:none;padding:4px 0}.links a:hover{text-decoration:underline}
+.links a,.facts a.dl{color:var(--acc);font-weight:600;text-decoration:none;padding:4px 0}:is(.links a,.facts a.dl):hover{text-decoration:underline}.facts a.dl{padding:0}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
 #list ol li{display:grid;grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
@@ -495,7 +495,7 @@ const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},g0=genre(f.shows[0].tag),lt=listTag(g0),g=[...genreOnly(g0).split(' '),...(lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?[lt]:[])].filter(Boolean).join(', '),pic=i.img||lb.poster,s=f.shows,
     range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),
-    fs=feats(f),facts=[[fs.length>1?'Films':'Film',fs.length&&esc(fs.join(', '))],['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',lb.dirs?.length?lb.dirs.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', '):i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g)],['Speelt',esc(range)]].filter(x=>x[1]);
+    fs=feats(f),facts=[[fs.length>1?'Films':'Film',fs.length&&esc(fs.join(', '))],['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',lb.dirs?.length?lb.dirs.map(([n,u])=>`<a class="dl" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(n)} op Letterboxd">${esc(n)}&nbsp;↗</a>`).join(', '):i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g)],['Speelt',esc(range)]].filter(x=>x[1]);
   // poster | facts | description + links side by side (stacked on phones), so nothing leaves an empty block under the poster
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div>
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
