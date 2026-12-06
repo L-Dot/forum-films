@@ -182,7 +182,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font-size:14px;margin:0 8px 0 6px;white-space:nowrap}
-#list ol li .zl{display:inline-block;min-width:8.6em;margin:0}.lmid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+
 #list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
 .olh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 6px 0;color:var(--mut);font-size:14px}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
@@ -194,7 +194,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .links a{padding:8px 0}
 .links a:hover,#list ol li a.tkt:hover{text-decoration:underline}
 #list ol{list-style:none;margin:0;padding:4px 6px 16px}
-#list ol li{display:grid;grid-template-columns:7.5em 6.2em minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 5.6em 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+#list ol li{display:grid;grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) 5.6em 30px 30px;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
 #list ol li time{white-space:nowrap;color:var(--mut)}
 #list ol li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 #list ol li.sold>:not(a){opacity:.5}
@@ -202,8 +202,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .empty{padding:40px 6px;color:var(--mut)}
 .note{color:var(--mut);font-size:13px;margin:18px 6px 0}
 @media(max-width:760px){#list{padding:6px 8px 10px}main{grid-template-columns:minmax(0,1fr)}
-  #list ol li{grid-template-columns:4.4em minmax(0,1fr) 30px 30px;gap:4px 8px}#list ol li .lmid{grid-column:2;grid-row:2}#list ol li a.tkt{grid-column:3/5;grid-row:2;white-space:nowrap}#list ol li .zl{min-width:0;white-space:normal}
   details>#cal{margin:4px 6px 18px}.info{grid-template-columns:minmax(0,1fr)}.post{max-width:420px}}
+@media(max-width:1150px){#list ol li{grid-template-columns:4.4em minmax(0,1fr) 30px 30px;gap:4px 8px}#list ol li .lmid{grid-column:2;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr)}#list ol li a.tkt{grid-column:3/5;grid-row:2;white-space:nowrap}#list ol li .zl{min-width:0;white-space:normal}}
 </style>
 <style>
 aside{position:sticky;top:16px;align-self:start}
@@ -218,11 +218,11 @@ aside{position:sticky;top:16px;align-self:start}
 .grid :where(button.d){border:0;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0}
 .grid .pick{background:var(--ink)!important;color:var(--bg)!important;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.grid .pick::after{background:var(--bg)!important}
 .grid .on{background:var(--acc);color:var(--bg);font-weight:700}
-.grid .on.fin{background:transparent;color:var(--hot);box-shadow:inset 0 0 0 2.5px var(--hot)}.grid .on.lk{background:var(--warn);color:#2b1d00}
+.grid .on.fin{box-shadow:inset 0 0 0 3px var(--hot),inset 0 0 0 5px var(--bg)}.grid .on.lk{box-shadow:inset 0 0 0 3px var(--warn),inset 0 0 0 5px var(--bg)}
 .grid .on.sold{background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px);color:var(--ink)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}
 .grid .today{font-weight:700;color:var(--acc)}.grid .today::before{content:"";position:absolute;top:12%;width:14px;height:3px;border-radius:2px;background:var(--acc)}
-.grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .pick.today::before{background:var(--bg)}.grid .on.fin.today{color:var(--hot)}.grid .on.fin.today::before{background:var(--hot)}
+.grid .on.today,.grid .pick.today{color:#fff}.grid .on.today::before{background:#fff}.grid .pick.today::before{background:var(--bg)}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}
 #dayplan{list-style:none;margin:12px 0 0;padding:0;max-height:min(55vh,560px);overflow:auto}#dayplan:empty{display:none}
 #dayplan li.hl,.srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}#dayplan li.hl{padding-left:8px}
@@ -334,7 +334,7 @@ const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0'
 const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
   const i=f.info,lb=i.lb||{},g=genreOnly(genre(f.shows[0].tag)),pic=i.img||lb.poster,
-    facts=[['Genre',g&&esc(g)],['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)]].filter(x=>x[1]);
+    facts=[['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g.split(' ').join(', '))]].filter(x=>x[1]);
   // poster | facts | description + links side by side (stacked on phones), so nothing leaves an empty block under the poster
   return `<div class="info"><div class="post" aria-hidden="true">${pic?`<img src="${esc(pic)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>${esc(lbTitle(f.title))}</span></div>
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''}
@@ -363,7 +363,7 @@ function render(){
       <span class="tm"><span class="t">${esc(f.title)}${f.info.year?`<span class="yr">${esc(f.info.year)}</span>`:''}</span><span class="meta">${lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?esc(lt)+' · ':''}${range}</span></span>
       <span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
-    </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="lmid">${x.zaal?`<span class="zl">${esc(x.zaal)}</span>`:''}${labels(x)}</span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
+    </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
   list.insertAdjacentHTML('afterbegin',alerts()+tabs());slideTabs();
   $('mine').innerHTML=`<span class="rh">♥</span> Mijn lijst${mine.size?` (${mine.size})`:''}`;
@@ -495,7 +495,7 @@ function drawCal(){
     const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}">${d}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawPlan();
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--acc)">blauw met streepje</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><br><span class="sw" style="background:var(--acc)"></span>draait · <span class="sw" style="background:repeating-linear-gradient(135deg,var(--mut) 0 3px,transparent 3px 7px)"></span>uitverkocht${f.shows.some(isLast)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--warn)"></span>laatste kaarten':''}${f.shows.some(isFinal)?' · <span class="sw" style="background:var(--acc);box-shadow:inset 0 0 0 2px var(--hot)"></span>laatste voorstelling':''} · <b style="color:var(--acc)">blauw met streepje</b> = vandaag · <b>wit vlak</b> = gekozen dag<br>Tik op een dag voor alle films van die dag.`
     :`${day?`<b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> (wit vlak) · `:''}Blauw met streepje = vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
