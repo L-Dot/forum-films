@@ -21,10 +21,19 @@ function nowAms() {
   return p.year + p.month + p.day + p.hour + p.minute;
 }
 
+// Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (minutes, or "morning"/"off");
+// everything else off unless switched on.
+const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60" };
+const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet"];
+const pref = (u, k) => u?.prefs?.[k] ?? DEF[k] ?? false;
+const quietNow = () => { const h = +nowAms().slice(8, 10); return h >= 23 || h < 8; };
+
 // Returns "" when ntfy accepted the message, otherwise a short reason (so callers don't mark it as sent).
-async function notify(topic, title, message, click) {
+// With u: during that visitor's quiet hours (23:00-08:00) the message comes in without sound (ntfy priority 2).
+async function notify(topic, title, message, click, u) {
   try {
-    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({ topic, title, message, click, tags: ["clapper"] }) });
+    const body = { topic, title, message, click, tags: ["clapper"], ...(u && pref(u, "quiet") && quietNow() ? { priority: 2 } : {}) };
+    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body) });
     if (r.ok) return "";
     console.log("ntfy", r.status, await r.text());
     return "ntfy " + r.status;
@@ -75,14 +84,18 @@ async function befriend(env, u, fid, on) {
   }
   return json({ ok: true, name: f.name || "Vriend" });
 }
-// Tell friends who opted in (prefs.friendBooked) about screenings that were just marked as booked.
+// Tell friends who opted in about screenings that were just marked as booked: anything (friendBooked) or a film on their own list (friendMine).
 async function tellFriends(env, u, before) {
   const fresh = bookedOf(u, nowAms()).filter((t) => !before.has(`${t.path}|${t.d}|${t.t}`));
   if (!fresh.length) return;
   for (const c of u.friends || []) {
     const f = await getUser(env, c);
-    if (!f?.prefs?.friendBooked) continue;
-    for (const t of fresh) await notify(f.topic, `${u.name || "Een vriend"} gaat naar ${t.title}`, `${t.d} om ${t.t}`, filmLink(t.title));
+    if (!f) continue;
+    for (const t of fresh) {
+      const mineToo = (f.films || []).includes(t.title);
+      if (pref(f, "friendBooked") || (pref(f, "friendMine") && mineToo))
+        await notify(f.topic, `${u.name || "Een vriend"} gaat naar ${t.title}`, `${t.d} om ${t.t}${mineToo ? " · staat ook op jouw lijst" : ""}`, filmLink(t.title), f);
+    }
   }
 }
 
@@ -109,20 +122,23 @@ export default {
         u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
       }
       if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, ...(t.b ? { b: 1 } : {}) }));  // b = booked
-      if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries, friendBooked: !!b.prefs.friendBooked };
+      if (b.prefs && typeof b.prefs === "object") {
+        u.prefs = Object.fromEntries(BOOL.filter((k) => k in b.prefs).map((k) => [k, !!b.prefs[k]]));
+        if (["30", "60", "120", "morning", "off"].includes(b.prefs.remind)) u.prefs.remind = b.prefs.remind;
+      }
       if (typeof b.name === "string") u.name = b.name.trim().slice(0, 30);
       await save(env, u);
       if (u.friends?.length) ctx.waitUntil(tellFriends(env, u, before));
       return json(pub(u));
     }
     if (url.pathname === "/check" && req.method === "POST") {
-      const { byTitle } = await agenda();
-      const list = await sendList(env, u, byTitle), track = await trackUser(env, u, {}, nowAms());
+      const { data, byTitle } = await agenda();
+      const list = await sendList(env, u, byTitle, data.news), track = await trackUser(env, u, {}, nowAms());
       return json({ list, track });
     }
     if (url.pathname === "/resend" && req.method === "POST") {
       // send one current list event again on request (e.g. the first push got lost); does not touch `sent`
-      const { byTitle } = await agenda(), ev = listEvents(u, byTitle).find((e) => e[0] === url.searchParams.get("k"));
+      const { data, byTitle } = await agenda(), ev = listEvents(u, byTitle, data.news).find((e) => e[0] === url.searchParams.get("k"));
       if (!ev) return json({ error: "deze melding is niet meer actueel" }, 404);
       const err = await notify(u.topic, ev[1], ev[2], ev[3] || SITE);
       return json({ ok: !err, err });
@@ -159,26 +175,28 @@ async function agenda() {
 }
 
 // Events for films on one visitor's list: [key, title, message, click]. Keys make each event go out once.
-function listEvents(u, byTitle) {
+function listEvents(u, byTitle, news = []) {
   const msgs = [], booked = new Set((u.sel || []).filter((t) => t.b).map((t) => t.title));
   for (const title of u.films) {
-    if (booked.has(title)) continue;  // already has tickets: no "last chance" alerts
     const shows = byTitle[title] || [], real = shows.filter((s) => s.t);
-    const fin = real.find((s) => /laatste voorstelling/i.test(s.tag));
+    if (pref(u, "extraShow")) for (const n of news.filter((n) => n.kind === "tijden" && n.title === title && byTitle[title]))
+      msgs.push([`extra|${title}|${n.at}`, `Extra voorstelling${n.n > 1 ? "en" : ""}: ${title}`, `${n.n} nieuwe ${n.n > 1 ? "tijden" : "tijd"} in de agenda`, filmLink(title)]);
+    if (booked.has(title)) continue;  // already has tickets: no "last chance" alerts
+    const fin = pref(u, "lastChance") && real.find((s) => /laatste voorstelling/i.test(s.tag));
     if (fin) msgs.push([`final|${title}|${fin.d} ${fin.t}`, `Laatste voorstelling: ${title}`, `${fin.d} om ${fin.t}${fin.zaal ? ", " + fin.zaal : ""}`, fin.tk]);
-    for (const s of real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)))
+    for (const s of pref(u, "lastChance") ? real.filter((s) => /laatste kaarten/i.test(s.st + " " + s.tag)) : [])
       msgs.push([`last|${title}|${s.d} ${s.t}`, `Laatste kaarten: ${title}`, `${s.d} om ${s.t}`, s.tk]);
     // only for films that are still awaiting their première: the moment real times appear
-    if (real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, filmLink(title)]);
+    if (pref(u, "premiere") && real.length && shows.some((s) => !s.t)) msgs.push([`times|${title}`, `Speeltijden bekend: ${title}`, `Eerste voorstelling ${real[0].d} om ${real[0].t}`, filmLink(title)]);
   }
   return msgs;
 }
 
 // Send the events not sent before; returns every current event with whether it went out now.
-async function sendList(env, u, byTitle) {
+async function sendList(env, u, byTitle, news) {
   const sent = new Set(u.sent), out = [];
-  for (const [k, title, msg, click] of listEvents(u, byTitle)) {
-    const err = sent.has(k) ? "" : await notify(u.topic, title, msg, click || SITE), fresh = !sent.has(k) && !err;
+  for (const [k, title, msg, click] of listEvents(u, byTitle, news)) {
+    const err = sent.has(k) ? "" : await notify(u.topic, title, msg, click || SITE, u), fresh = !sent.has(k) && !err;
     if (fresh) sent.add(k);
     out.push({ key: k, title, msg, fresh, err });
   }
@@ -199,11 +217,40 @@ async function listAlerts(env) {
     await env.LISTS.put("state:seen", JSON.stringify({ titles: [...new Set([...(seen?.titles || []), ...titles])].slice(-5000), series: [...new Set([...(seen?.series || []), ...series])].slice(-500) }));
   const first = (t) => byTitle[t][0], when = (s) => (s.t ? `${s.d} ${s.t}` : `${s.pre || "vanaf"} ${s.d}`);
   for (const u of await users(env)) {
-    if (u.prefs?.newFilms && newFilms.length)
+    if (pref(u, "newFilms") && newFilms.length)
       await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
-        newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), newFilms.length === 1 ? filmLink(newFilms[0]) : SITE);
-    if (u.prefs?.newSeries) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE);
-    await sendList(env, u, byTitle);
+        newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), newFilms.length === 1 ? filmLink(newFilms[0]) : SITE, u);
+    else if (pref(u, "newByDirector") && newFilms.length) {  // only when the full "new films" message is off
+      const mine = new Set(u.films.filter((t) => byTitle[t]).flatMap((t) => dirs(dirOf(data, t, byTitle))));
+      for (const t of newFilms) { const d = dirs(dirOf(data, t, byTitle)).find((x) => mine.has(x)); if (d) await notify(u.topic, `Nieuwe film van ${dirOf(data, t, byTitle)}: ${t}`, when(first(t)), filmLink(t), u); }
+    }
+    if (pref(u, "newSeries")) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE, u);
+    await sendList(env, u, byTitle, data.news);
+    if (pref(u, "weekly")) await weekly(env, u, data, byTitle);
+  }
+}
+
+// director of a film on the agenda (Forum's "Regie"), and its surnames for matching ("Joel Coen, Ethan Coen" -> coen)
+const dirOf = (data, title, byTitle) => data.info?.[byTitle[title]?.[0]?.path]?.dir || "";
+const dirs = (d) => d.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/,|\ben\b|&/).map((n) => n.trim().split(/\s+/).pop()).filter((n) => n && n.length > 2);
+
+// Monday around 08:15 (hourly cron): one overview of the week ahead. Key week|<monday> in sent.
+async function weekly(env, u, data, byTitle) {
+  const now = nowAms(), day = now.slice(0, 8), [y, m, d] = [now.slice(0, 4), now.slice(4, 6), now.slice(6, 8)];
+  if (new Date(Date.UTC(+y, +m - 1, +d)).getUTCDay() !== 1 || now.slice(8, 10) !== "08" || (u.sent || []).includes("week|" + day)) return;
+  const end = new Date(Date.UTC(+y, +m - 1, +d + 7)).toISOString().slice(0, 10).replace(/-/g, "") + "0000", inWeek = (s) => stamp(s.d, s.t || "23:59") < end;
+  const lines = [], fmt = (s) => `${s.d.slice(0, 5)} ${s.t}`;
+  const last = u.films.flatMap((t) => (byTitle[t] || []).filter((s) => s.t && inWeek(s) && /laatste (voorstelling|kaarten)/i.test(s.st + " " + s.tag)).slice(0, 1).map((s) => `${t} (${fmt(s)})`));
+  if (last.length) lines.push("Laatste kans: " + last.join(", "));
+  const mine = (u.sel || []).filter((t) => t.b && stamp(t.d, t.t) > now && stamp(t.d, t.t) < end).map((t) => `${t.title} (${fmt(t)})`);
+  if (mine.length) lines.push("Jij gaat: " + mine.join(", "));
+  const fr = [];
+  for (const c of u.friends || []) { const f = await getUser(env, c); if (f) for (const t of bookedOf(f, now).filter((t) => stamp(t.d, t.t) < end)) fr.push(`${f.name || "Vriend"}: ${t.title} (${fmt(t)})`); }
+  if (fr.length) lines.push("Vrienden: " + fr.slice(0, 6).join(", "));
+  const cut = new Date(Date.now() - 7 * 864e5).toISOString(), nw = (data.news || []).filter((n) => n.kind === "film" && n.at >= cut).length;
+  if (nw) lines.push(`${nw} nieuwe film${nw > 1 ? "s" : ""} op de agenda`);
+  if (!(await notify(u.topic, "Je filmweek", lines.join("\n") || "Een rustige week: niets op je lijst dat bijna stopt.", SITE, u))) {
+    u.sent = [...(u.sent || []), "week|" + day].slice(-300); await save(env, u);
   }
 }
 
@@ -243,7 +290,7 @@ async function trackUser(env, u, pages, now) {
     const page = await pages[t.path], [dd, mm] = t.d.split("-"), found = page.map[`${+dd}-${+mm} ${t.t}`], avail = found === undefined ? undefined : !!found;
     out.push({ title: t.title, d: t.d, t: t.t, state: !page.ok ? "Forum niet bereikbaar" : avail === undefined ? "niet gevonden op de filmpagina" : avail ? "tickets beschikbaar" : "uitverkocht" });
     if (avail === undefined || avail === t.avail) continue;
-    if (avail && await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn! Tik om direct te boeken.`, found || FORUM + t.path)) continue;
+    if (avail && await notify(u.topic, `Weer tickets: ${t.title}`, `${t.d} om ${t.t} — snel zijn! Tik om direct te boeken.`, found || FORUM + t.path, u)) continue;
     t.avail = avail; changed = true;
   }
   if (changed) await env.LISTS.put("u:" + u.code, JSON.stringify(u));
@@ -253,15 +300,19 @@ async function trackUser(env, u, pages, now) {
 // Also every 5 minutes: one push about an hour before each screening the visitor marked as booked (sel item with b).
 const toMin = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 6e4;
 async function remind(env, u, now, site) {
-  const key = (t) => `rem|${t.path}|${t.d}|${t.t}`, sent = new Set(u.sent || []);
-  const due = (u.sel || []).filter((t) => t.b && !sent.has(key(t))).map((t) => [t, toMin(stamp(t.d, t.t)) - toMin(now)]).filter(([, m]) => m > 0 && m <= 60);
+  const key = (t) => `rem|${t.path}|${t.d}|${t.t}`, sent = new Set(u.sent || []), when = pref(u, "remind");
+  if (when === "off") return;
+  const morning = when === "morning", lim = morning ? 0 : +when || 60;
+  const due = (u.sel || []).filter((t) => t.b && !sent.has(key(t))).map((t) => [t, toMin(stamp(t.d, t.t)) - toMin(now)])
+    .filter(([t, m]) => m > 0 && (morning ? stamp(t.d, t.t).slice(0, 8) === now.slice(0, 8) && +now.slice(8, 10) >= 9 : m <= lim));
   if (!due.length) return;
   const shows = (await site()).data.shows;
   for (const [t, m] of due) {
     const s = shows.find((s) => s.path === t.path && s.d === t.d && s.t === t.t) || {};
     const film = (/Film:\s*(.+?)(?:,|$)/.exec(s.tag || "") || /\s\/\s*(.+?)(?:,|$)/.exec(s.tag || ""))?.[1].trim();  // series night: the film it shows
     const name = t.title + (film ? ` – ${film}` : "");
-    const err = await notify(u.topic, m >= 55 ? `Over een uur: ${name}` : `Over ${m} min: ${name}`, `Vandaag om ${t.t}${s.zaal ? " · " + s.zaal : ""}`, filmLink(t.title));
+    const head = morning ? "Vandaag" : m >= 115 ? "Over twee uur" : m >= 55 && m <= 60 ? "Over een uur" : m > 60 ? `Over ${Math.floor(m / 60)} uur ${m % 60} min` : `Over ${m} min`;
+    const err = await notify(u.topic, `${head}: ${name}`, `Vandaag om ${t.t}${s.zaal ? " · " + s.zaal : ""}`, filmLink(t.title), u);
     if (!err) sent.add(key(t));
   }
   if (sent.size !== (u.sent || []).length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }

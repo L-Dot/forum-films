@@ -39,7 +39,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #upd{font-size:12px;line-height:1.5;color:#c3cfff;text-align:right;padding-top:8px}#upd span{display:block;white-space:nowrap}#upd span+span{opacity:.75}
 #chips{margin-top:12px}
 .mine{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.24)}#sbtn svg{color:#9fd0ff}#nbtn svg{color:#ffd27a}
-.mine[aria-expanded=true]{background:#fff;border-color:#fff;color:#1b3a9e;font-weight:600}#sbtn[aria-expanded=true] svg{color:#1b3a9e}#nbtn[aria-expanded=true] svg{color:#c98a00}#vbtn svg{color:#ffa6d2}#vbtn[aria-expanded=true] svg{color:#b0306f}
+.mine .dot.todo{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd27a}.mine[aria-expanded=true]{background:#fff;border-color:#fff;color:#1b3a9e;font-weight:600}#sbtn[aria-expanded=true] svg{color:#1b3a9e}#nbtn[aria-expanded=true] svg{color:#c98a00}#vbtn svg{color:#ffa6d2}#vbtn[aria-expanded=true] svg{color:#b0306f}
 .cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}.mine[aria-pressed=true] .cnt,.mine[aria-expanded=true] .cnt{background:#1b3a9e;color:#fff}
 .mine[aria-pressed=true]{background:#fff;border-color:#fff;color:#1b3a9e;font-weight:600}.rh{display:inline-flex}.mine .rh{color:#ff5a63}.mine[aria-pressed=true] .rh{color:var(--hot)}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge)}
@@ -65,11 +65,18 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
 :is(#npanel,#spanel,#fpanel) input:not([type=checkbox]){min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink);font:400 16px Barlow,sans-serif;flex:1 1 8em}
-:is(#npanel,#fpanel) input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}:is(#npanel,#fpanel) label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+:is(#npanel,#fpanel) input[type=checkbox]:not(.swi){width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}:is(#npanel,#fpanel) label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 #npanel .ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
 #npanel .ncols>section+section{border-top:0;padding-top:0}@media(max-width:700px){#npanel .ncols>section+section{border-top:1px solid var(--line);padding-top:14px}}
 #npanel code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .steps{margin:0 0 12px;padding-left:20px}.steps li{display:list-item!important;border:0!important;padding:3px 0!important}
+#npanel .nset .g{margin:20px 0 2px;font:600 12px Barlow,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.nrow{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}.nset .g+.nrow{border-top:0}
+.nrow .t{flex:1;font:400 15px/1.35 Barlow,sans-serif;color:var(--ink)}.nrow .t small{display:block;font-size:13px;color:var(--mut)}
+.swi{appearance:none;-webkit-appearance:none;flex:none;width:40px;height:24px;margin:0;border-radius:12px;background:var(--edge);position:relative;cursor:pointer;transition:background .15s}
+.swi::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
+.nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
 .nintro{padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
@@ -202,7 +209,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld],[data-screen=vriend]) header .in>:is(p,.top,#fwrap){display:none}
   body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend],[data-screen=nieuw]){background:#1b3a9e}body[data-screen=nieuw] main{padding-top:4px}body[data-screen=nieuw] #lcol{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend]) header{padding-bottom:24px}
   body[data-screen=nieuw] #side>#cal{display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}
-  #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
+  #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}#tabbar .dot.todo{background:var(--warn)}}
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
@@ -361,8 +368,13 @@ const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
 // "Test gaat", "Test en Arno gaan", "Test, Arno en Peter gaan" (from five friends on: "… en 2 anderen gaan"); returns HTML
 const goingTxt=n=>{const s=n.length>4?[...n.slice(0,3).map(fname),`${n.length-3} anderen`]:n.map(fname);
   return (s.length===1?s[0]:s.slice(0,-1).join(', ')+' en '+s.at(-1))+(n.length===1?' gaat':' gaan')};
-function setFriends(r){friends=r||[];fmap=new Map();for(const f of friends)for(const t of f.booked){const k=t.path+'|'+t.d+'|'+t.t;fmap.set(k,[...(fmap.get(k)||[]),f])}}
-const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
+let fseen=null;try{fseen=JSON.parse(localStorage.getItem('vriendgezien')||'null')}catch(e){}
+const fkeys=()=>friends.flatMap(f=>f.booked.map(t=>f.fid+'|'+t.path+'|'+t.d+'|'+t.t));
+const fnew=()=>fseen?fkeys().filter(k=>!fseen.includes(k)).length:0;
+const fmarkSeen=()=>{fseen=fkeys();try{localStorage.setItem('vriendgezien',JSON.stringify(fseen))}catch(e){}};
+// first time: what friends have booked now counts as seen
+function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();for(const f of friends)for(const t of f.booked){const k=t.path+'|'+t.d+'|'+t.t;fmap.set(k,[...(fmap.get(k)||[]),f])}}
+const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);if(!$('fpanel').hidden)fmarkSeen();drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
 // this device, for "Gekoppelde apparaten": a random id + "iPhone · app" style name
@@ -386,7 +398,7 @@ const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,f.info.year,...feats(f)].filter(Boolean).join(' | '));
 // "Kinderfilms verbergen": a setting (localStorage geenkids), not a filter; applies everywhere until switched off
 let noKids=false;try{noKids=localStorage.getItem('geenkids')==='1'}catch(e){}
-const isKid=f=>f._kid??=/\(\d+\+\)/.test(f.title)||f.shows.some(s=>/\bkinderfilm/i.test(s.tag));
+const isKid=f=>f._kid??=/\(\d+\+\)|baby friendly/i.test(f.title)||f.shows.some(s=>/\bkinderfilm/i.test(s.tag));
 const kidOk=f=>!noKids||!isKid(f);
 const setKids=v=>{noKids=v;try{localStorage.setItem('geenkids',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
 const passS=(s,f,q,keys)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
@@ -487,6 +499,7 @@ function render(){
 
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
 // Booked = a pick marked as booked (b:1). It stays visible in Selectie and the list, and silences "last chance" alerts for that film.
+const booked=()=>picks.filter(t=>t.b&&upcoming(t)),tkCnt=()=>cnt(booked().length)+(toBook().length?'<span class="dot todo" title="Nog te boeken"></span>':'');
 const isBooked=x=>picks.some(t=>t.b&&tkey(t)===tkey(x)),bookedFilm=title=>picks.some(t=>t.b&&t.title===title),toBook=()=>picks.filter(t=>!t.b);
 const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BAN=ic('<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'),USERS=ic('<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>');
@@ -506,9 +519,9 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   fabs();$('fabs').innerHTML=SORTI;
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;$('vbtn').innerHTML=`${USERS}Vrienden${cnt(friends.length)}`;$('gear').innerHTML=$('npanel').hidden?BELL:BELLF;$('gear').setAttribute('aria-expanded',!$('npanel').hidden);
+  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${tkCnt()}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;$('vbtn').innerHTML=`${USERS}Vrienden${cnt(fnew())}`;$('gear').innerHTML=$('npanel').hidden?BELL:BELLF;$('gear').setAttribute('aria-expanded',!$('npanel').hidden);
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':!$('fpanel').hidden?'vriend':showNews?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;b('vriend').innerHTML=`${USERS}Vrienden${cnt(friends.length)}`;
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Tickets${tkCnt()}`;b('vriend').innerHTML=`${USERS}Vrienden${cnt(fnew())}`;
   b('vriend').hidden=$('vbtn').hidden=$('gear').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
 const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
@@ -633,11 +646,25 @@ function drawFriends(){
     <h3 class="sep">Wie gaat wanneer${fr.length?` (${fr.length})`:''}</h3>${fr.length?friendList(fr):`<p><small>${friends.length?'Je vrienden hebben nog niets geboekt.':'Nog geen vrienden. Deel je vriendlink om te beginnen.'}</small></p>`}
     <h3 class="sep">Je vrienden (${friends.length})</h3>
     ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small></div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:''}
-    <label><input type="checkbox" data-pref="friendBooked"${prefs.friendBooked?' checked':''}><span>Pushmelding als een vriend iets boekt <small>(werkt als Meldingen in ntfy is ingesteld)</small></span></label>`;
+    <label class="nrow"><span class="t">Pushmelding als een vriend iets boekt<small>werkt als Meldingen in ntfy is ingesteld</small></span><input type="checkbox" class="swi" data-pref="friendBooked"${pv('friendBooked')?' checked':''}></label>`;
 }
 
 const XI=ic('<path d="M18 6L6 18M6 6l12 12"/>');
 const fmtSeen=s=>{const d=new Date(s+':00Z'),n=new Date(),t=d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});return ymd(d)===ymd(n)?'vandaag '+t:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+t};
+// Notification settings (design A). Defaults must match DEF in worker/worker.js.
+const PDEF={lastChance:true,premiere:true,quiet:true,remind:'60'},pv=k=>prefs[k]??PDEF[k]??false;
+const REMIND=[['30','30 min'],['60','1 uur'],['120','2 uur'],['morning','ochtend']];
+function nsettings(){
+  const sw=(k,t,s='')=>`<label class="nrow"><span class="t">${t}${s?`<small>${s}</small>`:''}</span><input type="checkbox" class="swi" data-pref="${k}"${pv(k)?' checked':''}></label>`;
+  const rem=pv('remind'),on=rem!=='off';
+  return `<div class="nset"><h3 class="sep">Wat wil je horen?</h3>
+    <p class="g">Mijn lijst</p>${sw('lastChance','Laatste voorstelling of laatste kaarten')}${sw('premiere','Speeltijden bekend voor een première')}${sw('extraShow','Extra voorstelling ingepland')}
+    <p class="g">Tickets</p><label class="nrow"><span class="t">Herinnering vóór een geboekte voorstelling</span><input type="checkbox" class="swi" data-pref="remind"${on?' checked':''}></label>
+    ${on?`<div class="nchips">${REMIND.map(([v,l])=>`<button data-remind="${v}" aria-pressed="${rem===v}">${l}</button>`).join('')}</div>`:''}
+    <p class="g">Nieuw op de agenda</p>${sw('newFilms','Nieuwe films','één bericht per update')}${sw('newSeries','Nieuwe reeksen en retrospectieven')}${sw('newByDirector','Nieuwe film van een regisseur uit je lijst','alleen als “Nieuwe films” uit staat')}
+    <p class="g">Vrienden</p>${sw('friendBooked','Een vriend boekt iets')}${sw('friendMine','Een vriend gaat naar een film uit jouw lijst')}
+    <p class="g">Overzicht</p>${sw('weekly','Weekoverzicht op maandag','rond 08:15: laatste kansen, je tickets, vrienden en nieuwe films')}${sw('quiet','Stil tussen 23:00 en 08:00','berichten komen dan zonder geluid binnen')}</div>`;
+}
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
   if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel), of een uur voor een voorstelling die je geboekt hebt.</p>
@@ -646,13 +673,7 @@ function drawNotif(){
   const state=t=>{const x=showBy(tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
   p.innerHTML=`${m}<p class="nintro"><b>Meldingen</b> zijn pushberichten op je telefoon, via de gratis app ntfy. Hieronder zie je waarover je ze krijgt en zet je extra's aan of uit.</p><div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
     ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(toDate(t.d)))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</small></p>'}
-    <h3 class="sep">Mijn lijst (${mine.size})</h3>
-    <p><small>${mine.size?'Je krijgt een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en bij films die nog in première moeten gaan zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.':'Nog leeg. Tik op het hartje bij een film.'}</small></p>
-    <h3 class="sep">Geboekt</h3>
-    <p><small>Een uur voor elke voorstelling die je in Tickets als geboekt hebt gemarkeerd, krijg je een herinnering met de zaal.</small></p>
-    <h3 class="sep">Ook melden <small>(alle films)</small></h3>
-    <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
-    <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>
+    ${nsettings()}
     </section><section><h3>Testen</h3>
     <div class="row"><button class="btn" data-act="check">Controleer nu</button><small>Kijkt meteen wat er voor je lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></div>${checkHTML()}
     <h3 class="sep">Instellingen</h3>
@@ -758,7 +779,9 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
 function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};picks=r.sel||[];
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
-const prefChange=e=>{const k=e.target.dataset?.pref;if(!k)return;prefs[k]=e.target.checked;saveN();sync()};
+let lastRemind='60';
+const prefChange=e=>{const k=e.target.dataset?.pref;if(!k)return;
+  if(k==='remind'){if(pv('remind')!=='off')lastRemind=pv('remind');prefs.remind=e.target.checked?lastRemind:'off';drawNotif()}else prefs[k]=e.target.checked;saveN();sync()};
 $('npanel').addEventListener('change',prefChange);$('fpanel').addEventListener('change',prefChange);
 const mineOff=(draw=true)=>{if(!onlyMine)return;onlyMine=false;$('mine').setAttribute('aria-pressed',false);if(draw)render()};  // opening Tickets/Meldingen leaves Mijn lijst
 function openSel(o){if(o){mineOff();openFriends(false)}$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}hdrBtns()}
@@ -782,11 +805,12 @@ list.addEventListener('click',e=>{const b=e.target.closest('.selb');if(!b)return
   saveN();sync();render()});
 function openPanel(o){if(o){mineOff();openFriends(false);if(!$('spanel').hidden)openSel(false)}$('npanel').hidden=!o;$('nbtn').setAttribute('aria-expanded',o);if(o)drawNotif();hdrBtns()}
 $('nbtn').addEventListener('click',()=>openPanel($('npanel').hidden));$('gear').addEventListener('click',()=>openPanel($('npanel').hidden));
-function openFriends(o){if(o){mineOff();if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false)}$('fpanel').hidden=!o;$('vbtn').setAttribute('aria-expanded',o);if(o)drawFriends();hdrBtns()}
+function openFriends(o){if(o){mineOff();if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false)}$('fpanel').hidden=!o;$('vbtn').setAttribute('aria-expanded',o);if(o){drawFriends();fmarkSeen()}hdrBtns()}
 $('vbtn').addEventListener('click',()=>openFriends($('fpanel').hidden));
 async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;prefs={...r.prefs,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>v))};
   r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});(r.sel||[]).forEach(t=>{if(!picks.some(x=>tkey(x)===tkey(t)))picks.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
-const panelClick=async e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
+const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){prefs.remind=rb.dataset.remind;saveN();sync();drawNotif();return}
+  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
   try{
     if(a==='fstart'){const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track,prefs,sel:picks});await pull();nmsg='Kies je naam en deel je vriendlink.'}
     if(a==='addpick'){const x=showBy(e.target.closest('[data-k]').dataset.k);if(x&&!inSel(x)){picks.push({title:x.title,path:x.path,d:x.d,t:x.t});saveN();sync();render()}}
