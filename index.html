@@ -119,7 +119,7 @@ header .seg{display:none!important}
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><span id="upd"></span></div>
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
   <div class="top">
-    <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
+    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="true">A–Z</button><button data-sort="next" aria-pressed="false">Eerstvolgend</button><button data-sort="lb" aria-pressed="false"><span class="str">★</span> Letterboxd</button></div>
     <button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Selectie</button>
@@ -725,7 +725,8 @@ addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:tr
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;showFilters=false;
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);$('news').open=true;newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
-  if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
+  if(k!=='mine'&&onlyMine){onlyMine=false;$('mine').setAttribute('aria-pressed',false);render()}
+  if(k==='agenda'){openSel(false);openPanel(false)}
   if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
   if(k==='meld')openPanel($('npanel').hidden);
@@ -746,6 +747,9 @@ list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.tar
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 $('q').addEventListener('input',render);
+// Enter / the keyboard's search key: close the keyboard and glide down to the results, same spot as a day pick (date strip at the top on a phone).
+$('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();$('q').blur();
+  const t=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;if(Math.abs(t-scrollY)>2)glide(t)});
 $('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
 mq.addEventListener('change',()=>{place();placeF();render()});placeF();
 // Phone: the list's top must be able to scroll up under the tab slider (Mijn lijst, opened film), so a short list needs page below it.
