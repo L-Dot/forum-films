@@ -36,7 +36,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
 /* pc (concept A): search as wide as the title, buttons spread up to the right edge of the list; an open panel's button becomes its tab */
 .hbtns{display:contents}
-@media(min-width:761px){.top[style*="--bw"] .qw{flex:none;width:var(--tw);max-width:none}.top[style*="--bw"] .hbtns{display:flex;width:var(--bw);gap:4px}.top[style*="--bw"] .hbtns .mine{flex:1 1 0;min-width:0}
+@media(min-width:761px){.top[style*="--bw"] .qw{flex:none;width:var(--tw);max-width:none}.top[style*="--bw"] .hbtns{display:flex;width:var(--bw);gap:4px}.top[style*="--bw"] .hbtns .mine{flex:1 1 0;min-width:0}.hbtns .mine{background:rgba(255,255,255,.07);border-radius:10px}.hbtns .mine:hover{background:rgba(255,255,255,.14)}.hbtns .mine[aria-pressed=true]{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
   :is(#npanel,#spanel,#fpanel){margin-top:0!important}.top{margin-bottom:12px}header:has(.mine[aria-expanded=true]) .top{margin-bottom:0}
   .hbtns .mine[aria-expanded=true]{background:var(--bg);color:var(--ink);border-radius:10px 10px 0 0;margin-bottom:-1px;position:relative;z-index:1;align-self:stretch}
   .hbtns .mine[aria-expanded=true]:hover{background:var(--bg);color:var(--ink)}
@@ -541,7 +541,7 @@ function hdrBtns(){
   put($('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`);put($('sbtn'),`${TICKET}Tickets${tkCnt()}`);put($('nbtn'),`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`);put($('vbtn'),`${USERS}Vrienden${cnt(fnew())}`);put($('gear'),$('npanel').hidden?BELL:BELLF);att($('gear'),'aria-expanded',!$('npanel').hidden);
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':!$('fpanel').hidden?'vriend':showNews?'nieuw':onlyMine?'mine':'agenda';
   put(b('agenda'),`${AGENDA}Agenda`);put(b('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`);put(b('nieuw'),`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`);put(b('sel'),`${TICKET}Tickets${tkCnt()}`);put(b('vriend'),`${USERS}Vrienden${cnt(fnew())}`);
-  const vh=$('nbtn').hidden;for(const el of [b('vriend'),$('vbtn'),$('gear')])if(el.hidden!==vh)el.hidden=vh;$('tabbar').querySelectorAll('button').forEach(x=>att(x,'aria-current',x.dataset.bar===panel));if(document.body.dataset.screen!==panel)document.body.dataset.screen=panel}
+  const vh=$('nbtn').hidden;if($('vbtn').hidden!==vh&&list)requestAnimationFrame(topSize);for(const el of [b('vriend'),$('vbtn'),$('gear')])if(el.hidden!==vh)el.hidden=vh;$('tabbar').querySelectorAll('button').forEach(x=>att(x,'aria-current',x.dataset.bar===panel));if(document.body.dataset.screen!==panel)document.body.dataset.screen=panel}
 const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
@@ -954,8 +954,8 @@ const room=()=>{const f=document.querySelector('.foot'),r=parseFloat(f.style.get
   const h=l&&list.offsetHeight?l.getBoundingClientRect().bottom-list.getBoundingClientRect().top+parseFloat(getComputedStyle(list).paddingBottom)+1:0;
   f.style.setProperty('--room',mq.matches&&h?Math.max(0,innerHeight-60-h-24-(f.offsetHeight-r))+'px':'0px')};
 new ResizeObserver(room).observe(list);addEventListener('resize',room);
-const topSize=()=>{const t=document.querySelector('.top'),tw=document.querySelector('header h1').getBoundingClientRect().width,bw=$('lcol').getBoundingClientRect().right-t.getBoundingClientRect().left-tw-14;
-  if(mq.matches||bw<4*68){t.style.removeProperty('--tw');t.style.removeProperty('--bw');return}t.style.setProperty('--tw',Math.round(tw)+'px');t.style.setProperty('--bw',Math.floor(bw)+'px')};
+function topSize(){const t=document.querySelector('.top'),n=t.querySelectorAll('.hbtns .mine:not([hidden])').length,bw=n*70+(n-1)*4,tw=$('lcol').getBoundingClientRect().right-t.getBoundingClientRect().left-bw-14;
+  if(mq.matches||tw<document.querySelector('header h1').getBoundingClientRect().width){t.style.removeProperty('--tw');t.style.removeProperty('--bw');return}t.style.setProperty('--tw',Math.round(tw)+'px');t.style.setProperty('--bw',Math.floor(bw)+'px')}
 topSize();addEventListener('resize',topSize);document.fonts?.ready.then(topSize);
 list.innerHTML='<p class="empty">Films laden…</p>';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
