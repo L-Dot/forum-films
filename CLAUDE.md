@@ -90,6 +90,7 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 ### Scrollen
 - Herijkt (dec 2026, op verzoek: minder automatisch scrollen): filters wijzigen scrolt niet (pc en chips in de kop); het filterscherm op mobiel is een vaste overlay (`#fsheet`, position:fixed) zodat de pagina eronder blijft staan, en sluiten springt (zonder glijden) alleen naar de agenda als je in de lijst zat. Dag kiezen scrolt alleen als de strook/lijst boven beeld is. `glide()` springt bij afstanden > 1,2 scherm in plaats van te glijden. Titel tikken onthoudt je plek in Voorstellingen (`back`); het tabblad Voorstellingen brengt je daar terug.
 - `glideRender(target)`: houdt de lijsthoogte vast, tekent opnieuw, glijdt dan (eigen easing, 0,3–0,65 s, `glide()`) naar het doel. Gebruikt door dagkeuze (`softRender()`), filters, sorteren, Mijn lijst en titel-tik.
+- Mijn lijst aan/uit (kopknop en onderbalk) scrolt nooit, ook niet op mobiel (`glideRender(()=>null)`): je blijft waar je was.
 - `reveal(el)` scrollt alleen als iets onder de schuif of onderaan het scherm valt. Tabwissel houdt de schuif op zijn plek.
 - Deeplink `?film=<titel>` opent Films met die film open (gebruikt door de Worker).
 

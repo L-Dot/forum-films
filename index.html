@@ -774,7 +774,7 @@ list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.targe
   if(go)goFilm(go.dataset.go)});
 function goFilm(t){showNews=false;on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false);if(!$('fpanel').hidden)openFriends(false)}
-  glideRender(()=>{const hd=mq.matches&&onlyMine&&list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');return hd?hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
+  glideRender(()=>null)});  // no scrolling: you stay where you are (pc and phone)
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
   if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
