@@ -58,7 +58,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
-.intro{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 15px/1.45 Barlow,sans-serif}.intro h3{margin:0 0 6px;font:600 17px/1.3 Barlow,sans-serif}.intro ul{margin:0 0 10px;padding-left:20px}.intro li{margin:3px 0}.intro b{font-weight:600}
+.intro{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 15px/1.45 Barlow,sans-serif}.intro h3{margin:0 0 6px;font:600 17px/1.3 Barlow,sans-serif}.intro ul{margin:0 0 10px;padding-left:20px}.intro h4{margin:8px 0 4px;font:600 15px Barlow,sans-serif;color:var(--acc)}.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}.helpb{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:8px;padding:5px 12px;font:500 14px Barlow,sans-serif;cursor:pointer}.helpb:hover{background:rgba(255,255,255,.12)}.intro li{margin:3px 0}.intro b{font-weight:600}
 :is(#npanel,#spanel,#fpanel){margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:16px;font:400 15px/1.5 Barlow,sans-serif}
 :is(#npanel,#spanel,#fpanel) :is(p,li,h3){color:var(--ink)}:is(#npanel,#spanel,#fpanel) p{margin:0 0 12px}:is(#npanel,#spanel,#fpanel) small{color:var(--mut);font-size:13px}
 :is(#npanel,#spanel,#fpanel) h3{margin:0 0 10px;font:600 17px/1.3 Barlow,sans-serif}:is(#npanel,#spanel,#fpanel) h3 small{font-weight:400}
@@ -333,6 +333,7 @@ aside{position:sticky;top:16px;align-self:start}
 <footer class="foot"><div class="in">
   <p><b>Bron:</b> de filmagenda van <a href="https://forum.nl/nl/agenda?categorie=film" target="_blank" rel="noopener">Forum Groningen</a>, met info van de filmpagina's en <a href="https://letterboxd.com" target="_blank" rel="noopener">Letterboxd</a>. Reguliere films staan maar ongeveer een week vooruit gepland. Dit is geen officiële site van Forum.</p>
   <p><b>Privacy:</b> geen account, geen e-mail en geen tracking. Je lijst hoort bij een willekeurige code op je apparaat; vrienden zien alleen je naam en je geboekte voorstellingen.</p>
+  <p><button class="helpb" data-help>Hulp en uitleg</button></p>
   <p class="cred">Gemaakt door <b>L-Dot</b>, met hulp van Claude (Anthropic) · <a href="https://github.com/L-Dot/forum-films" target="_blank" rel="noopener">broncode op GitHub</a></p>
 </div></footer>
 
@@ -961,10 +962,23 @@ const room=()=>{const f=document.querySelector('.foot'),r=parseFloat(f.style.get
   const h=l&&list.offsetHeight?l.getBoundingClientRect().bottom-list.getBoundingClientRect().top+parseFloat(getComputedStyle(list).paddingBottom)+1:0;
   f.style.setProperty('--room',mq.matches&&h?Math.max(0,innerHeight-60-h-24-(f.offsetHeight-r))+'px':'0px')};
 new ResizeObserver(room).observe(list);addEventListener('resize',room);
-// first visit: a few tips, once
-try{if(!localStorage.getItem('uitleg')){const i=$('intro');i.className='intro';i.hidden=false;
-  i.innerHTML=`<h3>Welkom bij Forum Filmagenda +</h3><ul><li><b>Hartje</b>: zet een film op Mijn lijst. Met Meldingen krijg je een seintje bij laatste kansen.</li><li><b>Plusje</b>: zet een voorstelling bij Tickets; daar reserveer je ze achter elkaar.</li><li><b>Agenda</b>: tik op een dag voor het programma van die dag, of op een film voor zijn speeldagen.</li><li><b>Voorstellingen of Films</b>: wissel bovenaan${'ontouchstart' in window?', of veeg opzij':''}.</li></ul><button class="btn" data-intro>Begrepen</button>`;
-  i.addEventListener('click',e=>{if(e.target.closest('[data-intro]')){i.hidden=true;try{localStorage.setItem('uitleg','1')}catch(_){}}})}}catch(e){}
+// help: shown once on the first visit, and again from "Hulp en uitleg" in the footer
+const touch='ontouchstart' in window;
+function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
+  i.innerHTML=`<h3>Zo werkt Forum Filmagenda +</h3><div class="hcols">
+  <section><h4>Kijken</h4><ul><li><b>Voorstellingen</b> toont alles per dag, <b>Films</b> elke film één keer (sorteren op titel, eerstvolgende voorstelling of Letterboxd). Wissel bovenaan${touch?' of veeg opzij':''}.</li>
+  <li><b>Agenda</b>: tik op een dag voor het programma van die dag. Tik op een voorstelling om alleen die film te zien; de agenda kleurt dan zijn speeldagen (geel balkje = laatste kaarten, rood = laatste voorstelling, gestreept = uitverkocht).</li>
+  <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar. <b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
+  <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
+  <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Daar reserveer je ze achter elkaar in Forum's winkelmand en reken je in één keer af. Daarna het vinkje: geboekt. Het agenda-icoon zet hem in Google Agenda.</li>
+  <li><b>Belletje</b> bij een uitverkochte voorstelling: volgen, en bericht zodra er weer kaarten zijn.</li></ul></section>
+  <section><h4>Meldingen en vrienden</h4><ul><li><b>Meldingen</b> komen via de gratis app ntfy: laatste kansen voor Mijn lijst, herinneringen voor je tickets en wat je verder aanzet.</li>
+  <li><b>Vrienden</b>: deel je vriendlink; jullie zien elkaars geboekte voorstellingen, verder niets.</li>
+  <li><b>Meer apparaten</b>: met de koppellink (onder Meldingen) heb je dezelfde lijst op telefoon en computer. Doe dat ook als reservekopie: wis je je browsergegevens, dan haal je zo alles terug.</li></ul></section></div>
+  <button class="btn" data-intro>Begrepen</button>`}
+$('intro').addEventListener('click',e=>{if(e.target.closest('[data-intro]')){$('intro').hidden=true;try{localStorage.setItem('uitleg','1')}catch(_){}}});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-help]'))return;showHelp();scrollTo({top:0,behavior:SMOOTH()})});
+try{if(!localStorage.getItem('uitleg'))showHelp()}catch(e){}
 function topSize(){const t=document.querySelector('.top'),n=t.querySelectorAll('.hbtns .mine:not([hidden])').length,bw=n*70+(n-1)*4,tw=$('lcol').getBoundingClientRect().right-t.getBoundingClientRect().left-bw-14;
   if(mq.matches||tw<document.querySelector('header h1').getBoundingClientRect().width){t.style.removeProperty('--tw');t.style.removeProperty('--bw');return}t.style.setProperty('--tw',Math.round(tw)+'px');t.style.setProperty('--bw',Math.floor(bw)+'px')}
 topSize();addEventListener('resize',topSize);document.fonts?.ready.then(topSize);
