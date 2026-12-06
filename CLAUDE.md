@@ -37,6 +37,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 ## Filters op de site
 - Filterrijen nu: Soort, Reeks, Zaal, Status (incl. Première = films met een komende premièredatum). Zaal-filter werkt per voorstelling en combineert met de dagfilter.
 - Reeks-filters komen volledig van Forum's reeksenpagina (naam tot de eerste ": "), dus nieuwe reeksen verschijnen en oude verdwijnen vanzelf. Lid = pad staat op de reekspagina, of (bij een reeks) de titel begint met de reeksnaam. "Grownup movies, baby friendly" wordt bewust verborgen. Reeksen die Forum niet op de reeksenpagina zet staan in `EXTRA_REEKSEN` in index.html (nu: Framed, IDFA, IFFR), gematcht op titel + labels. "Special" = Forum's specials-lijst of het label Special.
+- Een film openen scrolt nooit: de aangetikte titel blijft op dezelfde schermhoogte (ook als een open film erboven dichtgaat); geen reveal meer na een klik.
 - Uitklappen van een film: JS-klikhandler op de summary vouwt de hele kaart open/dicht (hoogte-animatie op `details`, 300 ms; de CSS `::details-content`-overgang is weg, die oogde als een fade); na een klik op een film scrollt de pagina alleen als de titel boven het scherm is verdwenen of in de onderste ~220 px staat (dan naar een derde van boven); anders blijft de pagina staan (alleen bij een echte klik, niet bij hertekenen).
 - Filmrij (compact): jaartal grijs en kleiner naast de titel, speelduur ("1u 37m", onder het uur "40 min") in de regel eronder na het genre. poster links | bij dagfilter de tijden (start groot, eind klein en iets omhoog) | titel met genre/data/score eronder | labels rechts, verticaal gecentreerd | aantal | hartje voor Mijn lijst. Op mobiel gaan de labels onder de titel.
 - "Mijn lijst": ♡/♥ per film, opgeslagen in localStorage (`mijnlijst`, filmtitels) dus per bezoeker en per apparaat; knop "★ Mijn lijst" filtert erop. Bovenaan de lijst een "Let op"-blok voor films op je lijst met een laatste voorstelling of laatste kaarten.
@@ -81,7 +82,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Voet (`footer.foot`, blauw als de kop): bron (Forum, Letterboxd, geen officiële site) en "Gemaakt door L-Dot · broncode op GitHub" (vraag de gebruiker welke auteursinfo erin moet). De grijze bronregel onder de lijst is weg.
 - Introtekst onder de titel staat ook op mobiel (14px). Zoekveld op mobiel over de volle breedte.
 - Schuif Voorstellingen/Films: matglas-balk (backdrop-filter), icoontjes (klok, filmrol), Barlow 600 16px, actieve helft blauw met zachte gloed.
-- Mobiel: titel en zaal in Voorstellingen 3px omlaag (optisch midden t.o.v. de poster, de grotere titel trok het blok omhoog).
+- Mobiel Voorstellingen: geen pixel-verschuivingen (gebruiker wil dat niet). Rijen `1fr auto auto 1fr`; titel rij 2, zaal rij 3; de knoppen (+/📅 rij 1–2 onderaan, ticket rij 3–4 bovenaan) overspannen halve rijen zodat alleen titel + zaal het midden bepalen. Première zonder zaal: i-icoon over alle rijen gecentreerd. Tijdkolom 3.4em, "Première" 15px.
 
 ## Kopknoppen en mobiele balk
 - Pc: Mijn lijst / Selectie / Meldingen zijn knoppen zonder rand met lijn-icoon (hart rood, ticket, bel) en een tellertje (`.cnt`), gevuld via `hdrBtns()`.
