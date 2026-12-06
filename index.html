@@ -54,7 +54,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{
 :is(#npanel,#spanel) li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}:is(#npanel,#spanel) li:first-child{border-top:0;padding-top:2px}
 .it{flex:1}.it b{display:block;font-weight:600}.it small{display:block}
 .ib{display:flex;gap:6px;flex:none}
-.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.itl{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.itl:hover{color:var(--acc);text-decoration:underline}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
@@ -257,7 +257,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div class="top">
     <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
-    <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Selectie</button>
+    <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Tickets</button>
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button>
     <span class="count" id="count"></span>
   </div>
@@ -270,7 +270,7 @@ aside{position:sticky;top:16px;align-self:start}
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
 <div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button></div>
 <div id="sortmenu" hidden role="menu" aria-label="Sorteren"></div>
-<nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Selectie</button><button data-bar="meld" hidden>Meldingen</button></nav>
+<nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Tickets</button><button data-bar="meld" hidden>Meldingen</button></nav>
 <main>
   <div class="lcol" id="lcol"><section id="list" aria-label="Films"></section></div>
   <aside id="side">
@@ -442,11 +442,11 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   fabs();$('fabs').innerHTML=SORTI;
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;
+  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(toBook().length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Tickets${cnt(toBook().length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
   b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
-const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
+const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
@@ -520,7 +520,7 @@ function alerts(){
 let checkRes=null;
 const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></div>${x.key&&!x.fresh?`<button class="btn ghost" data-act="resend" data-k="${esc(x.key)}">Opnieuw</button>`:''}</li>`).join('')||'<li><div class="it"><small>Geen meldingen voor je lijst op dit moment.</small></div></li>'}
   ${checkRes.track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(t.d)} · ${esc(t.t)} · ${esc(t.state)}</small></div></li>`).join('')}</ul>`;
-// "Selectie": screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
+// "Tickets" (code name: Selectie, picks, #spanel): screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening.
 const CAL=ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M12 14v4M10 16h4"/>');
 const BASKET='https://tickets.forum.nl/mtTicket/shoppingbasket?lang=nl';
@@ -535,13 +535,13 @@ function drawSel(){
   const todo=all.filter(x=>!x.b),done=all.filter(x=>x.b);
   const X=ic('<path d="M18 6L6 18M6 6l12 12"/>'),OK=ic('<path d="M5 12l5 5l10 -10"/>');
   const meta=x=>`${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)&&!x.b?' · uitverkocht':''}`;
-  const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b>${esc(x.title)}</b><small>${meta(x)}</small></div><div class="ib">
+  const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b><button class="itl" data-film="${esc(x.title)}">${esc(x.title)}</button></b><small>${meta(x)}</small></div><div class="ib">
       ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
       <button class="ibtn${x.b?' ok':''}" data-act="${x.b?'unbook':'book'}" data-k="${k}" aria-pressed="${!!x.b}" title="${x.b?'Geboekt (tik om terug te zetten)':'Markeer als geboekt'}" aria-label="${x.b?'Geboekt, terugzetten':'Markeer als geboekt'}">${OK}</button>
       <a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>
       <button class="ibtn" data-act="unsel" data-k="${k}" title="Weghalen" aria-label="Weghalen">${X}</button></div>
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
-  $('spanel').innerHTML=!all.length?'<h3>Je selectie</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
+  $('spanel').innerHTML=!all.length?'<h3>Tickets</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
     :`${todo.length?`<h3>Nog boeken (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
     <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af. Geboekt? Tik op het vinkje.</small></p>
     ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
@@ -737,7 +737,11 @@ let sx=null,sy=0;
 list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});
 list.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
   if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))setMode(dx<0?'films':'shows')},{passive:true});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;glideRender(()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
+const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+// Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
+$('spanel').addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(!b)return;openSel(false);
+  on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)});
 list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.target.closest('button,a'))return;
   sel=sel===r.dataset.film?null:r.dataset.film;const f=sel&&films.find(x=>x.title===sel);if(f){const s=f.shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}filmFilter(r)});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
