@@ -542,7 +542,7 @@ const HEART=ic('<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.56
 const mlBar=()=>onlyMine&&mode==='shows'?`<p class="mlbar"><span class="rh">${HEARTF}</span>Je bekijkt Mijn lijst (${mine.size})<button data-unmine>Alle films</button></p>`:'';
 const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine?HEARTF:HEART;
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
-  SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd'};
+  SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd-rating'};
 // Film row sub lines (variant C1): director and duration, then the Letterboxd score.
 const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):'',r&&!noStars?stars(r):''].filter(Boolean).join(' · ');  // stars on the same line as director and duration
   return `${l0}${l1?`<span class="sub">${l1}</span>`:''}`};
@@ -774,9 +774,8 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids);if(e.target.closest('[data-stars]'))setStars(!noStars)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
-const agendaTop=()=>(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8;
 // closing: stay where you were, unless you were down in the (now changed) list: then jump, no glide, to the top of the agenda
-const setFilters=v=>{showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches&&scrollY>agendaTop())scrollTo(0,agendaTop())};
+let fy=0;const setFilters=v=>{if(v&&!showFilters)fy=scrollY;showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches){scrollTo(0,fy);requestAnimationFrame(()=>scrollTo(0,fy))}};  // closing the phone sheet brings you back where you were
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
 // sort menu: opened from the sort button under the search field or the floating one
