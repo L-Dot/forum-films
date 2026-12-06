@@ -48,7 +48,9 @@ async function getUser(env, code) {
 // Friendship is mutual and stored as codes in u.friends. Friends see only each other's name and upcoming booked screenings.
 // Devices that use this code: "x-dev: <id>|<name>" on GET /list; stored at most once an hour per device (KV writes).
 async function seen(env, u, h) {
-  const [id, name] = (h || "").split("|");
+  const [id, enc] = (h || "").split("|");
+  let name = enc;
+  try { name = decodeURIComponent(enc || ""); } catch {}  // the site sends the name URI-encoded (headers are Latin-1)
   if (!/^[a-z0-9]{8,16}$/.test(id || "")) return;
   const now = new Date().toISOString().slice(0, 16), d = (u.devices ||= {})[id];
   if (d && d.name === name && now.slice(0, 13) === d.last.slice(0, 13)) return;

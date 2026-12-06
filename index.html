@@ -77,7 +77,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .swi::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
 .swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
 .nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
-.nintro{padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
+.nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
 .chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
@@ -267,7 +267,7 @@ aside{position:sticky;top:16px;align-self:start}
 .ch button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .grid .h{font-size:13px;color:var(--mut);padding-bottom:2px}
-.grid .d{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-variant-numeric:tabular-nums;position:relative;font-size:15px}
+.grid .d{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-variant-numeric:tabular-nums;position:relative;font-size:15px}.grid span.d{color:var(--mut);opacity:.6}
 .grid :where(button.d){border:0;font:inherit;color:inherit;background:transparent;cursor:pointer;padding:0}
 .grid .pick{background:var(--ink)!important;color:var(--bg)!important;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.grid .pick::after{background:var(--bg)!important}
 .grid .on{background:var(--acc);color:var(--bg);font-weight:700}
@@ -382,7 +382,7 @@ let devId='';try{devId=localStorage.getItem('fdev')||'';if(!devId){devId=Math.ra
 const devName=(()=>{const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad|Macintosh.*Mobile/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':/Linux/.test(u)?'Linux':'Apparaat';
   const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,br=/Edg\//.test(u)?'Edge':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'browser';return `${os} · ${app?'app':br}`})();
 let devices=[];
-const call=(m,path,body)=>fetch(API+path+(acct?.code?(path.includes('?')?'&':'?')+'code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json','x-dev':devId+'|'+devName},body:body&&JSON.stringify(body)})
+const call=(m,path,body)=>fetch(API+path+(acct?.code?(path.includes('?')?'&':'?')+'code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json','x-dev':devId+'|'+encodeURIComponent(devName)},body:body&&JSON.stringify(body)})
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
 let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs,sel:picks}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t;
@@ -625,8 +625,6 @@ function drawSel(){
     ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
     <div class="row"><a class="btn" data-basket href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`:''}
     ${done.length?`<h3 class="bkh${todo.length?' sep':''}">Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
-  const fr=friendShows();
-  if(fr.length)$('spanel').insertAdjacentHTML('beforeend',`<h3 class="bkh sep">Vrienden gaan (${fr.length})</h3>${friendList(fr)}`);
 }
 // friends' booked screenings still on the agenda, by date; "+" puts one in your own Tickets too
 const friendShows=()=>[...fmap].map(([k,n])=>[showBy(k),n]).filter(([x])=>x&&upcoming(x)).sort(([a],[b])=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
@@ -646,7 +644,7 @@ function drawFriends(){
     <h3 class="sep">Wie gaat wanneer${fr.length?` (${fr.length})`:''}</h3>${fr.length?friendList(fr):`<p><small>${friends.length?'Je vrienden hebben nog niets geboekt.':'Nog geen vrienden. Deel je vriendlink om te beginnen.'}</small></p>`}
     <h3 class="sep">Je vrienden (${friends.length})</h3>
     ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small></div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:''}
-    <label class="nrow"><span class="t">Pushmelding als een vriend iets boekt<small>werkt als Meldingen in ntfy is ingesteld</small></span><input type="checkbox" class="swi" data-pref="friendBooked"${pv('friendBooked')?' checked':''}></label>`;
+    <p><small>Meldingen over vrienden zet je aan onder Meldingen.</small></p>`;
 }
 
 const XI=ic('<path d="M18 6L6 18M6 6l12 12"/>');
@@ -736,7 +734,7 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   else if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k))on.delete(k);else{neg.delete(k);on.add(k)}}
   if(on.size||neg.size)mineOff(false);
-  back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
+  back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'';if(sel2)document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
