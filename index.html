@@ -215,7 +215,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip small{font:500 11px Barlow,sans-serif;color:var(--mut)}
   .strip .on{background:var(--cday);color:var(--cdayt);border-color:transparent}.strip .on small{color:inherit}
   .strip .on.fin{background:var(--barfin),var(--cday)}.strip .on.lk{background:var(--barlk),var(--cday)}
-  .strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--barfin),var(--csold)}.strip .on.sold.lk{background:var(--barlk),var(--csold)}
+  .strip .oth{color:var(--mut);opacity:.5}.strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--barfin),var(--csold)}.strip .on.sold.lk{background:var(--barlk),var(--csold)}
   .strip .today{border-color:var(--today);box-shadow:inset 0 0 0 1px var(--today);color:var(--today)}.strip .today.on{color:var(--today)}
   .strip .pick{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .news{margin:12px 0 0;display:none}
@@ -745,11 +745,14 @@ $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(
   const key='Reeks|'+it.dataset.nt.split(': ')[0];if(!FN[key])return;on.clear();neg.clear();day=null;on.add(key);mode='films';render();scrollTo({top:list.getBoundingClientRect().top+scrollY-12,behavior:SMOOTH()})});
 // Phone: a scrollable strip of coming days instead of the whole month (button "Hele maand" opens the grid).
 function drawStrip(base,f){
-  const src=f?f.shows:base,by={};src.forEach(s=>{const k=ymd(s.date),o=by[k]??={date:s.date,open:0,fin:0,lk:0};if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1});
+  // all days stay; with a film chosen, its days are blue and the others grey (like the month view)
+  const by={},add=(s,o)=>{if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1};
+  base.forEach(s=>{by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,film:null}});
+  (f?f.shows:base).forEach(s=>{const o=by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,film:null};if(f)add(s,o.film??={open:0,fin:0,lk:0});else add(s,o)});
   const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(0,60),t=ymd(today);
-  $('strip').innerHTML=ks.map(k=>{const o=by[k],c=[f?'on':'',!o.open?'sold':'',f&&o.fin?'fin':'',f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
-    return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}">${cfr(k,f)}<small>${o.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${o.date.getDate()}<small>${o.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
-  const p=$('strip').querySelector('.pick');if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
+  $('strip').innerHTML=ks.map(k=>{const d=by[k],o=f?d.film:d,c=[f?(o?'on':'oth'):'',o&&!o.open?'sold':'',o&&f&&o.fin?'fin':'',o&&f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
+    return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}">${cfr(k,f)}<small>${d.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${d.date.getDate()}<small>${d.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
+  const p=$('strip').querySelector('.pick')||(f&&$('strip').querySelector('.on'));if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   const f=sel&&films.find(x=>x.title===sel),q=qv(),base=films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};

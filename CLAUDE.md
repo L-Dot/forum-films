@@ -157,3 +157,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Filterscherm mobiel: bij openen wordt `scrollY` onthouden (`fy`), bij sluiten terug naar die plek (eerder: naar boven van de agenda). Sorteeroptie heet "Letterboxd-rating".
 - Sorteren: alleen via de zwevende sorteerknop (`sortFab`) en alleen als je onder de bovenkant van de lijst zit, schuift de pagina omhoog naar de lijst; via de knop bovenaan nooit scrollen.
 - Introtekst in de kop noemt: dag/filters/Mijn lijst, seintjes (weer kaarten, laatste kansen, nieuwe films) en geboekte voorstellingen van vrienden.
+- Dagstrook (mobiel) met een film gekozen: alle dagen blijven staan; dagen van de film blauw (`on`, met laatste kaarten/voorstelling/uitverkocht van die film), andere dagen grijs (`oth`), zoals de maandweergave. Zonder gekozen dag schuift de strook naar de eerste dag van de film.
