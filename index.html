@@ -157,12 +157,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .alerts ul{margin:0;padding:0;list-style:none}.alerts li+li{border-top:1px solid var(--line)}
 .alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts .when{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-size:16px;color:var(--ink)}.alerts .when b{font-variant-numeric:tabular-nums}.alerts .when .zl{margin:0}
-.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;opacity:1!important}
-.trk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 #list ol li.sold>.sbt{opacity:1}
-.selb,.gcal{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border-radius:50%;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;font:700 17px/1 Barlow,sans-serif;text-decoration:none}
-.emo{font-size:15px;line-height:1;display:block;transform:translateY(.5px)}
-.selb[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.selb,.gcal,.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;text-decoration:none;opacity:1!important}
+.selb:hover,.gcal:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true]{color:var(--acc)}
+.selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 #spanel .acts{display:flex;flex-wrap:wrap;gap:6px}#spanel .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #1b3a9e;border-radius:8px;text-decoration:none}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #totop[hidden]{display:none}#totop:hover{background:#1f45c9}
@@ -375,9 +373,11 @@ function render(){
 
 // Heads-up for films on my list: last screening or last tickets.
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
-const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?'✓':'+'}</button>`:'';
+const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PLUS=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/>'),CHECK=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/>');
+const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
-const BELL='<span class="emo" aria-hidden="true">🔔</span>';
+const BELL=ic('<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${BELL}</button>`};
 const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
@@ -428,7 +428,7 @@ const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc
   ${checkRes.track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(t.d)} ${esc(t.t)} · ${esc(t.state)}</small></span></li>`).join('')}</ul>`;
 // "Selectie": screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening, or one .ics file for the whole selection.
-const CAL='<span class="emo" aria-hidden="true">📅</span>';
+const CAL=ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M12 14v4M10 16h4"/>');
 const BASKET='https://tickets.forum.nl/mtTicket/shoppingbasket?lang=nl';
 const dt=(d,t)=>d.split('-').reverse().join('')+'T'+t.replace(':','')+'00';
 const endOf=x=>x.e||String((+x.t.slice(0,2)+2)%24).padStart(2,'0')+x.t.slice(2);
