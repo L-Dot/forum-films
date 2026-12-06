@@ -139,7 +139,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
 #list summary:hover{background:var(--soft);border-radius:10px}
-#list details[name=film][open]{border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;overflow:clip;margin:6px 0}#list details[open]>summary{background:var(--tint);border-radius:0}#list details[name=film][open]>.body{padding-left:10px;padding-right:10px}
+#list details[name=film][open]{border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;overflow:clip;margin:6px 0;background:color-mix(in srgb,var(--tint) 45%,var(--bg))}#list details[open]>summary{background:linear-gradient(var(--tint) 55%,color-mix(in srgb,var(--tint) 45%,var(--bg)));border-radius:0}#list details[name=film][open]>.body{padding-left:10px;padding-right:10px}
 .tm{flex:1 1 auto}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
@@ -165,7 +165,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .frn{color:var(--mut)}.frn .fnm{display:inline}
 .b.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:light-dark(#17703a,#8be0a8)}
 .b.uv{text-decoration:line-through;color:var(--mut)}
-.info{display:grid;grid-template-columns:clamp(150px,20vw,260px) max-content minmax(0,1fr);gap:14px 24px;align-items:start;padding:14px 6px 6px}
+.info{display:grid;grid-template-columns:clamp(150px,20vw,260px) minmax(0,max-content) minmax(260px,1fr);gap:14px 24px;align-items:start;padding:14px 6px 6px}
 @media(max-width:1150px){.info{grid-template-columns:clamp(150px,24vw,260px) minmax(0,1fr)}.info>div:last-child{grid-column:1/-1}}
 .post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere;position:relative}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
@@ -226,7 +226,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .fbtn svg{width:18px;height:18px}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
-  #list{touch-action:pan-y}
+  #list{touch-action:pan-y}#tabbar,#fab,#totop{transform:translateZ(0)}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [data-bar=agenda]:not([aria-current=true]) svg{color:light-dark(#7a8091,#dfe4ee)}#tabbar [data-bar=sel] svg{color:var(--acc)}#tabbar [data-bar=nieuw] svg{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=vriend] svg{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=nieuw][aria-current=true]{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=nieuw][aria-current=true] svg{background:color-mix(in srgb,#5fb0f0 24%,transparent)}#tabbar [data-bar=vriend][aria-current=true]{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=vriend][aria-current=true] svg{background:color-mix(in srgb,#ff7ab8 24%,transparent)}#tabbar [hidden]{display:none}
@@ -620,11 +620,11 @@ function drawSel(){
   const todo=all.filter(x=>!x.b),done=all.filter(x=>x.b);
   const X=ic('<path d="M18 6L6 18M6 6l12 12"/>'),OK=ic('<path d="M5 12l5 5l10 -10"/>');
   const meta=x=>`${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)&&!x.b?' · uitverkocht':''}`;
-  const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b><button class="itl" data-film="${esc(x.title)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small>${meta(x)}</small></div><div class="ib">
+  const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b><button class="itl" data-show="${k}" data-film="${esc(x.title)}" data-day="${dkey(x)}">${esc(x.title)}</button></b>${feat(x)?`<span class="ftl">Film: <b>${esc(feat(x))}</b></span>`:''}<small>${meta(x)}</small></div><div class="ib">
       ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
       ${x.b?'':`<button class="ibtn" data-act="book" data-k="${k}" aria-pressed="false" title="Markeer als geboekt" aria-label="Markeer als geboekt">${OK}</button>`}
       <a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>
-      <button class="ibtn xr" data-act="unsel" data-k="${k}" title="Weghalen" aria-label="Weghalen">${X}</button></div>
+      <button class="ibtn xr" data-act="${x.b?'unbook':'unsel'}" data-k="${k}" title="${x.b?'Terug naar Nog boeken':'Weghalen'}" aria-label="${x.b?'Terug naar Nog boeken':'Weghalen'}">${X}</button></div>
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
   $('spanel').innerHTML=!all.length?'<h3>Tickets</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
     :`<div class="ncards">${todo.length?`<section class="ncard"><h3>Nog boeken (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
@@ -850,17 +850,17 @@ let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summ
 // Open/close a film by folding the whole card (summary stays, body and calendar slide open/closed); same in every browser
 list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>summary');if(!su||e.target.closest('button'))return;
   const d=su.parentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();
-  const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
-    a.onfinish=()=>{d.style.overflow='';end?.()}};
+  const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    a.onfinish=()=>{end?.();d.style.overflow='';a.cancel()}};  // fill + cancel after closing: no frame at full height (that flashed)
   if(d.open){fold(d.offsetHeight,su.offsetHeight,()=>{d.open=false});return}
   const y=su.getBoundingClientRect().top,h0=d.offsetHeight,prev=list.querySelector('details[name=film][open]');
   if(prev&&prev!==d){const ps=prev.querySelector('summary'),ph=prev.offsetHeight;prev.removeAttribute('name');prev.style.overflow='hidden';
-    const a=prev.animate([{height:ph+'px'},{height:ps.offsetHeight+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+    const a=prev.animate([{height:ph+'px'},{height:ps.offsetHeight+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     // keep the tapped title where the finger is while the film above shrinks
     // (browser scroll anchoring off meanwhile, or it corrects twice)
     const R=document.documentElement;R.style.overflowAnchor='none';
     const hold=()=>{scrollBy(0,su.getBoundingClientRect().top-y);if(a.playState==='running')requestAnimationFrame(hold)};requestAnimationFrame(hold);
-    a.onfinish=()=>{prev.style.overflow='';prev.open=false;prev.setAttribute('name','film');scrollBy(0,su.getBoundingClientRect().top-y);R.style.overflowAnchor=''}}
+    a.onfinish=()=>{prev.open=false;prev.setAttribute('name','film');prev.style.overflow='';a.cancel();scrollBy(0,su.getBoundingClientRect().top-y);R.style.overflowAnchor=''}}
   d.open=true;wantScroll=false;sel=d.dataset.t;place();drawCal();scrollBy(0,su.getBoundingClientRect().top-y);fold(h0,d.offsetHeight)});
 list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[name=film]'))return;
   if(d.open&&wantScroll){wantScroll=false;setTimeout(()=>{
@@ -898,7 +898,7 @@ let sx=null,sy=0;
 list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});
 // the page follows the finger (all but the sticky tabs), then slides out and the other view slides in
 let swp=false,raf=0,sxNow=0;
-const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';
+const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';list.style.willChange=x?'transform':'';
   if(tb){tb.style.transition=t;tb.style.transform=x?`translate3d(${-x}px,0,0)`:''}};
 list.addEventListener('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!swp){if(Math.abs(dx)>10&&Math.abs(dx)>1.3*Math.abs(dy)){swp=true;sx=t.clientX-(dx>0?1:-1)}else{if(Math.abs(dy)>12)sx=null;return}}
@@ -907,8 +907,10 @@ list.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
   const to=dx<0?'films':'shows',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(Math.abs(dx)<60||to===mode){slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');return}
   if(still){slide(0);setMode(to);return}
-  const w=innerWidth*(dx<0?-1:1);slide(w,'transform .16s cubic-bezier(.4,0,1,1)');
-  setTimeout(()=>{slide(0);setMode(to);slide(-w*.5);requestAnimationFrame(()=>requestAnimationFrame(()=>slide(0,'transform .26s cubic-bezier(.2,.8,.2,1)')))},160)},{passive:true});
+  const w=innerWidth*(dx<0?-1:1),t0=performance.now();slide(w,'transform .15s cubic-bezier(.4,0,1,1)');
+  // the slide-out runs on the compositor, so the new view is built meanwhile instead of after it
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{setMode(to);const left=Math.max(0,150-(performance.now()-t0));
+    setTimeout(()=>{slide(-w*.4);requestAnimationFrame(()=>requestAnimationFrame(()=>{slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');setTimeout(()=>{list.style.willChange=''},260)}))},left)}))},{passive:true});
 list.addEventListener('touchcancel',()=>{if(swp){swp=false;slide(0,'transform .2s ease-out')}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;back={y:scrollY,sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
@@ -917,12 +919,12 @@ const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.sho
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};
 $('spanel').addEventListener('click',titleOpen);$('fpanel').addEventListener('click',titleOpen);
 // followed screening in Meldingen: that day in Voorstellingen, the row briefly lit; gone from the agenda → the film instead
-const goShow=e=>{const b=e.target.closest('[data-show]');if(!b)return;openPanel(false);openFriends(false);
+const goShow=e=>{const b=e.target.closest('[data-show]');if(!b)return;openPanel(false);openFriends(false);openSel(false);
   showNews=false;on.clear();neg.clear();onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='shows';sel=null;
   day=+b.dataset.day;view=new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,1);render();
   requestAnimationFrame(()=>{const r=list.querySelector(`.srow[data-k="${CSS.escape(b.dataset.show)}"]`);if(!r)return goFilm(b.dataset.film);
     reveal(r);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)})};
-$('npanel').addEventListener('click',goShow);$('fpanel').addEventListener('click',goShow);
+$('npanel').addEventListener('click',goShow);$('fpanel').addEventListener('click',goShow);$('spanel').addEventListener('click',goShow);
 list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.target.closest('button,a'))return;
   sel=sel===r.dataset.film?null:r.dataset.film;const f=sel&&films.find(x=>x.title===sel);if(f){const s=f.shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}filmFilter(r)});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
