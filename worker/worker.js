@@ -30,13 +30,18 @@ const quietNow = () => { const h = +nowAms().slice(8, 10); return h >= 23 || h <
 
 // Returns "" when ntfy accepted the message, otherwise a short reason (so callers don't mark it as sent).
 // With u: during that visitor's quiet hours (23:00-08:00) the message comes in without sound (ntfy priority 2).
+// Anonymous ntfy.sh limits are per IP, and Cloudflare Workers share their IPs with many others, so the daily
+// quota can run out for reasons outside this Worker; with NTFY_TOKEN (a free ntfy.sh account) the quota is our own.
+let NTFY_TOKEN = "";
 async function notify(topic, title, message, click, u) {
   try {
     const body = { topic, title, message, click, tags: ["clapper"], ...(u && pref(u, "quiet") && quietNow() ? { priority: 2 } : {}) };
-    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body) });
+    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body), headers: NTFY_TOKEN ? { authorization: "Bearer " + NTFY_TOKEN } : {} });
     if (r.ok) return "";
-    console.log("ntfy", r.status, await r.text());
-    return "ntfy " + r.status;
+    const t = await r.text();
+    console.log("ntfy", r.status, t);
+    let why = ""; try { why = JSON.parse(t).error || ""; } catch { why = t.slice(0, 80); }
+    return "ntfy " + r.status + (why ? ": " + why : "");
   } catch (e) { console.log("ntfy", e.message); return "ntfy onbereikbaar"; }
 }
 
@@ -117,6 +122,7 @@ async function newToday(env) {
 
 export default {
   async fetch(req, env, ctx) {
+    NTFY_TOKEN = env.NTFY_TOKEN || "";
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     const url = new URL(req.url);
     // Brake on writes, so nobody can use up the daily KV write quota for everyone.
@@ -171,6 +177,7 @@ export default {
   },
 
   async scheduled(evt, env, ctx) {
+    NTFY_TOKEN = env.NTFY_TOKEN || "";
     ctx.waitUntil(evt.cron === "*/5 * * * *" ? tracker(env) : evt.cron === SCRAPE_CRON ? startScrape(env) : listAlerts(env));
   },
 };
