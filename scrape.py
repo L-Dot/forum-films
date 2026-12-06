@@ -1,7 +1,7 @@
 """Scrape the Forum Groningen film agenda into films.json for the static site.
 
-Usage: python scrape.py            (writes films.json, info cache, debug HTML)
-       python scrape.py --selftest  (parser check on a synthetic card, no network)
+Usage: python scrape.py            (writes films.json, info.json, halls.json, seen.json and debug/*.html)
+       python scrape.py --selftest  (parser checks on trimmed real HTML, no network)
 """
 import json, re, sys, time, unicodedata
 from datetime import datetime, timedelta, timezone
@@ -15,6 +15,7 @@ BASE = "https://forum.nl"
 AGENDA = BASE + "/nl/agenda?categorie=film&p={}"
 UA = {"User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)"}
 TIME = re.compile(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})")
+MINS = re.compile(r"(\d+)(?:\s|&nbsp;|\xa0)*mins")  # Letterboxd footer line "106 mins"
 OUT, CACHE, DEBUG, SEEN = Path("films.json"), Path("info.json"), Path("debug"), Path("seen.json")
 LBV = 4  # bump when the Letterboxd matcher improves: films without a match are tried again once
 LBV_ALL = 3  # bump to re-check films that already have a match too
@@ -151,7 +152,8 @@ def lb_page(sl, year, director=None):
     if r.status_code != 200:
         return None
     soup = BeautifulSoup(r.text, "html.parser")
-    if not near(year, {int(y) for y in re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")}):
+    years = [int(y) for y in re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")]
+    if not near(year, years):
         return None
     lb_dir = meta(soup, "twitter:data1") or ""  # "Directed by" line; rules out same-title films (e.g. a 1976 "Rocky" that is not Rocky)
     if director and lb_dir and not same_director(director, lb_dir):
@@ -164,10 +166,9 @@ def lb_page(sl, year, director=None):
             poster = json.loads(re.sub(r"/\*.*?\*/", "", ld.string, flags=re.S)).get("image")
         except (ValueError, AttributeError):
             pass
-    years = re.findall(r"\((\d{4})\)", meta(soup, "og:title") or "")
-    mins = re.search(r"(\d+)(?:\s|&nbsp;|\xa0)*mins", r.text)  # footer line "106 mins"
+    mins = MINS.search(r.text)
     return {"url": r.url, "rating": float(rating.group(1)) if rating else None, "poster": poster,
-            "year": int(years[0]) if years else None, "min": int(mins.group(1)) if mins else None}
+            "year": years[0] if years else None, "min": int(mins.group(1)) if mins else None}
 
 
 def letterboxd(title, tags, year, director=None):
@@ -310,12 +311,6 @@ def main():
     if len(shows) < 20:  # parser broke on a site change: keep the old data instead of publishing an empty site
         sys.exit(f"Only {len(shows)} screenings parsed; see debug/agenda-p1.html")
 
-    tk = next((x["tk"] for x in shows if x.get("tk")), None)
-    if tk:  # shortcut: temporary, saves a ticket page to find where the hall (zaal) is shown; remove once parsed
-        try:
-            r = s.get(tk, timeout=30); (DEBUG / "ticket.html").write_text(f"<!-- {r.status_code} {r.url} -->\n" + r.text)
-        except requests.RequestException as e:
-            print("ticket debug:", e)
     x = [s for s in shows if s["t"]][len(shows) // 3]  # fresh copy of a film page with upcoming screenings, for debugging the layout
     (DEBUG / "film-page.html").write_text(get(f"{BASE}/nl/agenda/{x['path']}?date={x['d']}"))
     sold = next((s for s in shows if s["st"] == "Uitverkocht"), None)  # the Worker's ticket tracker reads this layout
@@ -420,7 +415,7 @@ def selftest():
         assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
         assert update_news([a2], [], "2026-12-30T16:00+00:00", sp) == []  # older than 14 days
     lbhtml = '<meta property="og:title" content="Behemoth! (2026)" /><p class="text-link text-footer">106&nbsp;mins &nbsp;More at</p>'
-    assert re.search(r"(\d+)(?:\s|&nbsp;|\xa0)*mins", lbhtml).group(1) == "106"
+    assert MINS.search(lbhtml).group(1) == "106"
     print("selftest ok")
 
 
