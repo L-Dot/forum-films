@@ -60,18 +60,25 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .seg button[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{color:var(--warn)}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
-#npanel,#spanel{margin-top:12px;background:#fff;color:#111522;border-radius:10px;padding:14px 16px}
-:is(#npanel,#spanel) :is(p,li,h3){color:#111522}:is(#npanel,#spanel) a{color:#1f45c9;font-weight:600}:is(#npanel,#spanel) h3{margin:4px 0 6px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
-#npanel ul{list-style:none;margin:0 0 12px;padding:0}#npanel li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e6ee}
-#npanel li span{flex:1 1 14em}#npanel li small{color:#5d6372}#npanel li button{margin:0}
-#npanel input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:#1b3a9e}#npanel label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
-#npanel .ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}
-#npanel .ncols>section{min-width:0}
-#npanel hr{border:0;border-top:1px solid #e3e6ee;margin:12px 0}
-#npanel p{margin:0 0 10px}#npanel code{background:#eaf0fd;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
-:is(#npanel,#spanel) button{min-height:40px;padding:0 14px;margin:0 8px 8px 0;border-radius:8px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;cursor:pointer;font-size:15px}
-#npanel button.ghost{background:#fff;color:#1b3a9e}#npanel input{min-height:40px;padding:6px 10px;border:1px solid #b9c3e6;border-radius:8px;font-size:16px;width:12em}
-#npanel .msg{color:#1f45c9;font-weight:600}
+:is(#npanel,#spanel){margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:16px;font:400 15px/1.5 Barlow,sans-serif}
+:is(#npanel,#spanel) :is(p,li,h3){color:var(--ink)}:is(#npanel,#spanel) p{margin:0 0 12px}:is(#npanel,#spanel) small{color:var(--mut);font-size:13px}
+:is(#npanel,#spanel) h3{margin:0 0 10px;font:600 17px/1.3 Barlow,sans-serif}:is(#npanel,#spanel) h3 small{font-weight:400}
+:is(#npanel,#spanel) section+section,#npanel .sep{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+:is(#npanel,#spanel) ul{list-style:none;margin:0 0 14px;padding:0}
+:is(#npanel,#spanel) li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}:is(#npanel,#spanel) li:first-child{border-top:0;padding-top:2px}
+.it{flex:1;min-width:0}.it b{display:block;font-weight:600}.it small{display:block}
+.ib{display:flex;gap:6px;flex:none}
+.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
+:is(#npanel,#spanel) input:not([type=checkbox]){min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink);font:400 16px Barlow,sans-serif;flex:1 1 8em;min-width:0}
+#npanel input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}#npanel label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+#npanel .ncols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:4px 32px}#npanel .ncols>section{min-width:0}
+#npanel .ncols>section+section{border-top:0;padding-top:0}@media(max-width:700px){#npanel .ncols>section+section{border-top:1px solid var(--line);padding-top:14px}}
+#npanel code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.steps{margin:0 0 12px;padding-left:20px}.steps li{display:list-item!important;border:0!important;padding:3px 0!important}
+#npanel .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
 .chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
@@ -174,7 +181,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb,.gcal,.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;text-decoration:none;opacity:1!important}
 .selb:hover,.gcal:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true],.trk[aria-pressed=true]:hover{color:var(--warn)}
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
-#spanel .acts{display:flex;flex-wrap:wrap;gap:6px}#spanel .acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid #1b3a9e;border-radius:8px;text-decoration:none}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .strip,.calmore{display:none}
 .news{margin-top:16px;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;background:var(--bg)}
@@ -203,7 +209,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
   .news{margin:12px 0 0;display:none}
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld]) header .in>:is(p,.top,#fwrap){display:none}
-  body:is([data-screen=sel],[data-screen=meld]) main{display:none}
+  body:is([data-screen=sel],[data-screen=meld]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters]){background:#1b3a9e}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters]) .foot{margin-top:0}
   body[data-screen=nieuw] :is(#list,#side>#cal){display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}#list{min-height:calc(100vh - 60px)}
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint)}
@@ -530,8 +536,8 @@ function alerts(){
 }
 
 let checkRes=null;
-const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></span>${x.key&&!x.fresh?`<button class="ghost" data-act="resend" data-k="${esc(x.key)}">Stuur opnieuw</button>`:''}</li>`).join('')||'<li><span>Geen meldingen voor je lijst op dit moment.</span></li>'}
-  ${checkRes.track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(t.d)} ${esc(t.t)} · ${esc(t.state)}</small></span></li>`).join('')}</ul>`;
+const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></div>${x.key&&!x.fresh?`<button class="btn ghost" data-act="resend" data-k="${esc(x.key)}">Opnieuw</button>`:''}</li>`).join('')||'<li><div class="it"><small>Geen meldingen voor je lijst op dit moment.</small></div></li>'}
+  ${checkRes.track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(t.d)} · ${esc(t.t)} · ${esc(t.state)}</small></div></li>`).join('')}</ul>`;
 // "Selectie": screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening.
 const CAL=ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16M12 14v4M10 16h4"/>');
@@ -543,32 +549,34 @@ function gcal(x){const q=new URLSearchParams({action:'TEMPLATE',text:x.title,dat
 function drawSel(){
   const all=films.flatMap(f=>f.shows),items=picks.map(t=>all.find(s=>tkey(s)===tkey(t))||t).sort((a,b)=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
   hdrBtns();
-  $('spanel').innerHTML=!items.length?'<p>Nog leeg. Open een film en tik bij een voorstelling op <b>+</b>. Daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
-    :`<h3>Je selectie (${items.length})</h3><ul>${items.map(x=>`<li><span><b>${esc(x.title)}</b><br><small>${esc(fmtD(new Date(x.d.split('-').reverse().join('-')+'T12:00')))} ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)?' · uitverkocht':''}</small></span>
-      <span class="acts"><a href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener">Reserveer ↗</a><a href="${esc(gcal(x))}" target="_blank" rel="noopener">📅 Agenda</a><button class="ghost" data-act="unsel" data-k="${esc(tkey(x))}">✕</button></span></li>`).join('')}</ul>
-    <p><small>Tik bij elke film op <b>Reserveer</b> en zet hem in je winkelmand. Daarna reken je in één keer af:</small></p>
-    <p class="acts"><a href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="ghost" data-act="clearsel">Selectie leegmaken</button></p>`;
+  const X=ic('<path d="M18 6L6 18M6 6l12 12"/>');
+  $('spanel').innerHTML=!items.length?'<h3>Je selectie</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
+    :`<h3>Je selectie (${items.length})</h3><ul>${items.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(fmtD(new Date(x.d.split('-').reverse().join('-')+'T12:00')))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)?' · uitverkocht':''}</small></div>
+      <div class="ib"><a class="ibtn acc" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a><a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a><button class="ibtn" data-act="unsel" data-k="${esc(tkey(x))}" title="Uit selectie" aria-label="Uit selectie">${X}</button></div></li>`).join('')}</ul>
+    <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af.</small></p>
+    <div class="row"><a class="btn" href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`;
 }
 
 function drawNotif(){
   const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'',link=location.origin+location.pathname+'?koppel='+(acct?.code||'');
-  if(!acct){p.innerHTML=`${m}<p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel).</p>
-      <p><button data-act="on">Meldingen aanzetten</button></p><p><b>Al ingesteld op een ander apparaat?</b> Open daar de koppellink uit dit menu, of vul de code in:<br><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"> <button class="ghost" data-act="link">Koppelen</button></p>`;return}
+  if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, of als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel).</p>
+      <div class="row"><button class="btn" data-act="on">Meldingen aanzetten</button></div>
+      <section><h3 class="sep">Al ingesteld op een ander apparaat?</h3><p><small>Open daar de koppellink uit dit menu, of vul de code in.</small></p><div class="row"><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"><button class="btn ghost" data-act="link">Koppelen</button></div></section>`;return}
   const all=films.flatMap(f=>f.shows),state=t=>{const x=all.find(s=>tkey(s)===tkey(t));return !x?'niet meer in de agenda':isSold(x)?'nog uitverkocht':'er zijn weer tickets!'};
   p.innerHTML=`${m}<div class="ncols"><section><h3>Gevolgde voorstellingen (${track.length})</h3>
-    ${track.length?`<ul>${track.map(t=>`<li><span><b>${esc(t.title)}</b><br><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} ${esc(t.t)} · ${esc(state(t))}</small></span><button class="ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</p>'}</section>
-    <section><h3>Mijn lijst (${mine.size})</h3>
-    ${mine.size?`<p><small>Voor de films op je lijst krijg je een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en, alleen bij films die nog in première moeten gaan, zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.</small></p>`:'<p>Nog leeg. Tik op ♡ bij een film.</p>'}
-    <h3>Ook melden <small>(alle films, niet alleen je lijst)</small></h3>
+    ${track.length?`<ul>${track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(fmtD(new Date(t.d.split('-').reverse().join('-')+'T12:00')))} · ${esc(t.t)} · ${esc(state(t))}</small></div><button class="btn ghost" data-act="untrack" data-k="${esc(tkey(t))}">Stop</button></li>`).join('')}</ul>`:'<p><small>Nog niets. Tik bij een uitverkochte voorstelling op de bel.</small></p>'}
+    <h3 class="sep">Mijn lijst (${mine.size})</h3>
+    <p><small>${mine.size?'Je krijgt een melding als Forum de <b>laatste voorstelling</b> inplant, bij <b>laatste kaarten</b>, en bij films die nog in première moeten gaan zodra de <b>eerste speeltijden</b> bekend zijn. Gewone extra voorstellingen geven geen melding.':'Nog leeg. Tik op het hartje bij een film.'}</small></p>
+    <h3 class="sep">Ook melden <small>(alle films)</small></h3>
     <label><input type="checkbox" data-pref="newFilms"${prefs.newFilms?' checked':''}><span>Nieuwe films in de agenda <small>(één bericht per update)</small></span></label>
     <label><input type="checkbox" data-pref="newSeries"${prefs.newSeries?' checked':''}><span>Nieuwe reeksen en retrospectieven</span></label>
     </section><section><h3>Testen</h3>
-    <p><button data-act="check">Controleer nu</button> <small>Kijkt meteen wat er voor jouw lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></p>${checkHTML()}
-    <h3>Instellingen</h3>
-    <p>1. Installeer de gratis app <b>ntfy</b> (App Store of Google Play).<br>2. Abonneer in ntfy op: <code>${esc(acct.topic||'…')}</code> <button class="ghost" data-act="copy">Kopieer</button></p>
-    <p>3. <button data-act="test">Stuur testmelding</button></p>
-    <p><b>Ander apparaat?</b> Open deze koppellink daar (of vul code <code>${esc(acct.code)}</code> in). Dan delen beide apparaten dezelfde lijst en meldingen.<br><button class="ghost" data-act="copylink">Kopieer koppellink</button></p>
-    <p><button class="ghost" data-act="off">Ontkoppel dit apparaat</button></p></section></div>`;
+    <div class="row"><button class="btn" data-act="check">Controleer nu</button><small>Kijkt meteen wat er voor je lijst en gevolgde voorstellingen speelt en stuurt nieuwe meldingen direct.</small></div>${checkHTML()}
+    <h3 class="sep">Instellingen</h3>
+    <ol class="steps"><li>Installeer de gratis app <b>ntfy</b> (App Store of Google Play).</li><li>Abonneer in ntfy op <code>${esc(acct.topic||'…')}</code></li><li>Stuur een testmelding.</li></ol>
+    <div class="row"><button class="btn ghost" data-act="copy">Kopieer onderwerp</button><button class="btn" data-act="test">Stuur testmelding</button></div>
+    <h3 class="sep">Ander apparaat</h3><p><small>Open de koppellink daar (of vul code <code>${esc(acct.code)}</code> in); dan delen beide apparaten dezelfde lijst en meldingen.</small></p>
+    <div class="row"><button class="btn ghost" data-act="copylink">Kopieer koppellink</button><button class="btn ghost" data-act="off">Ontkoppel</button></div></section></div>`;
 }
 
 function placeF(){mq.matches?$('fsheet').before($('fwrap')):$('lcol').prepend($('fwrap'))}
