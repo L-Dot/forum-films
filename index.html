@@ -152,13 +152,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tm{flex:1 1 auto}
 .yr{display:inline-block;vertical-align:middle;position:relative;top:-.08em;font:500 15px/1 Barlow,sans-serif;color:var(--mut);white-space:nowrap}
 .pst{flex:none;width:48px;height:64px;object-fit:cover;border-radius:4px;background:linear-gradient(160deg,#2f5ae0,#10245f)}
-.sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.ftl{display:block;font:400 14px/1.3 Barlow,sans-serif;color:var(--mut);margin-top:1px}.ftl b{font-weight:600;color:var(--ink)}.ftl .yr{font-size:12px}.it .ftl b{display:inline}.sub .str{font-weight:600}
+.sub{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.nw{white-space:nowrap}.ftl{display:block;font:400 14px/1.3 Barlow,sans-serif;color:var(--mut);margin-top:1px}.ftl b{font-weight:600;color:var(--ink)}.ftl .yr{font-size:12px}.it .ftl b{display:inline}.sub .str{font-weight:600}
 .bs{display:flex;flex-wrap:wrap;gap:4px;flex:none;width:var(--lw,min(300px,34%));align-self:center}.bs .b{margin:0}
 .dt{flex:none;display:flex;flex-direction:column;gap:4px;min-width:4.4em}
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;align-self:center}
-@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;padding-left:66px;margin-top:-2px}.bs:empty{display:none}.tm{flex:1 1 0}header .in>p{font-size:14px;margin:6px 0 0}}
+@media(max-width:600px){#list summary .sub{font-size:13px}#list summary{gap:6px 10px}#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;padding-left:66px;margin-top:-2px}.bs:empty{display:none}.tm{flex:1 1 0}header .in>p{font-size:14px;margin:6px 0 0}}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
 .b{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:5px;margin:3px 4px 0 0;white-space:nowrap;border:0;background:color-mix(in srgb,var(--mut) 16%,transparent);color:light-dark(#4b5163,#c3c9d8)}
@@ -546,7 +546,8 @@ const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
   SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd-rating'};
 // Film row sub lines (variant C1): director and duration, then the Letterboxd score.
-const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l1=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):'',r&&!noStars?stars(r):''].filter(Boolean).join(' · ');  // stars on the same line as director and duration
+const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l0b=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),
+    l1=r&&!noStars?(l0b?`${l0b} <span class="nw">· ${stars(r)}</span>`:stars(r)):l0b;  // stars on the same line as director and duration; dot and stars wrap together
   return `${l0}${l1?`<span class="sub">${l1}</span>`:''}`};
 const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons

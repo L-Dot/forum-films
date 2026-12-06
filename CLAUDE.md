@@ -159,3 +159,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Introtekst in de kop noemt: dag/filters/Mijn lijst, seintjes (weer kaarten, laatste kansen, nieuwe films) en geboekte voorstellingen van vrienden.
 - Dagstrook (mobiel) met een film gekozen: alle dagen blijven staan; dagen van de film blauw (`on`, met laatste kaarten/voorstelling/uitverkocht van die film), andere dagen grijs (`oth`), zoals de maandweergave. Zonder gekozen dag schuift de strook naar de eerste dag van de film.
 - Agenda met een film gekozen: alleen de dagen van die film zijn aan te tikken (maand én strook); andere dagen zijn grijs en geen knop. Legenda dan alleen filmtitel + labels (geen uitleg over vandaag/gekozen dag).
+- Filmrij telefoon (≤600px): regel regisseur/duur/sterren 13px en iets kleinere tussenruimte, zodat hij vaker op één regel past (bij 390px breed wrapt nog ±40% i.p.v. 67%); "· ★ x" breekt als geheel (`.nw`).
