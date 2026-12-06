@@ -87,7 +87,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
 .nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;margin-top:14px}.ncol{display:grid;gap:16px}
-#list :is(ol li,.srow).flash{position:relative;isolation:isolate}#list :is(ol li,.srow).flash::before{content:"";position:absolute;inset:-1px -6px;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:opacity .8s}#list :is(ol li,.srow).flash.fade::before{opacity:0}
+#list :is(ol li,.srow).flash,#list ol li.hlr{position:relative;isolation:isolate}#list :is(ol li,.srow).flash::before,#list ol li.hlr::before{content:"";position:absolute;inset:-1px -6px;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:opacity .8s}#list :is(ol li,.srow).flash.fade::before{opacity:0}
 .ncards+.ncard,.ncard+.ncards{margin-top:16px}:is(#npanel,#spanel,#fpanel) .ncard+.ncard{margin-top:0;padding-top:14px;border-top:1px solid var(--edge)}.ncards:first-child{margin-top:0}.ncard{border:1px solid var(--edge);border-radius:12px;padding:14px 16px 6px;background:color-mix(in srgb,var(--soft) 60%,var(--bg))}.ncard>h3{margin-bottom:8px}
 :is(#npanel,#spanel,#fpanel) p{max-width:none}
 .nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
@@ -500,8 +500,10 @@ function infoHTML(f){
 }
 
 // a film's open part is only built when it opens: building it for every film made switching views slow on phones
-const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}${hlT===f.title&&hl===ymd(x.date)?' hlr':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
+let hl=null,hlT=null;  // highlighted day of the open film (Films view), and for which film
+const pk=k=>k===day||(mode==='films'&&sel&&hlT===sel&&k===hl);
 function render(){
   const q=qv();
   shown=films.filter(f=>pass(f,q,[...on]));
@@ -745,7 +747,7 @@ $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(
 function drawStrip(base,f){
   const src=f?f.shows:base,by={};src.forEach(s=>{const k=ymd(s.date),o=by[k]??={date:s.date,open:0,fin:0,lk:0};if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1});
   const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(0,60),t=ymd(today);
-  $('strip').innerHTML=ks.map(k=>{const o=by[k],c=[f?'on':'',!o.open?'sold':'',f&&o.fin?'fin':'',f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',k===day?'pick':''].filter(Boolean).join(' ');
+  $('strip').innerHTML=ks.map(k=>{const o=by[k],c=[f?'on':'',!o.open?'sold':'',f&&o.fin?'fin':'',f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
     return `<button class="${c}" data-day="${k}" aria-pressed="${k===day}">${cfr(k,f)}<small>${o.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${o.date.getDate()}<small>${o.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></button>`}).join('');
   const p=$('strip').querySelector('.pick');if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
@@ -757,7 +759,7 @@ function drawCal(){
   let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
   for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
     const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'dot oth',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
-    const k=y*1e4+(m+1)*100+d,pick=k===day?' pick':'';
+    const k=y*1e4+(m+1)*100+d,pick=pk(k)?' pick':'';
     h+=o||a?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f);
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span><span class="sw rg" style="--r:var(--today)"></span>vandaag · <span class="sw rg" style="--r:var(--ink)"></span>gekozen dag<br>Tik op een blauwe dag voor die voorstellingen, op een andere dag voor alles wat er dan draait.`
@@ -897,8 +899,9 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}});
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day,od=mode==='films'&&sel&&list.querySelector('details[name=film][open]');
-  if(od&&!day){const lis=[...od.querySelectorAll('ol li[data-dk="'+k+'"]')];
-    if(lis.length){reveal(lis[0]);lis.forEach(li=>{li.classList.remove('flash','fade');void li.offsetWidth;li.classList.add('flash');setTimeout(()=>li.classList.add('fade'),1800);setTimeout(()=>li.classList.remove('flash','fade'),2700)});return}
+  if(od&&!day){
+    // a day of the open film: light up its screenings and ring the day, no scrolling; tap again to undo
+    if(od.querySelector('ol li[data-dk="'+k+'"]')){hl=hl===k&&hlT===sel?null:k;hlT=sel;od.querySelectorAll('ol li').forEach(li=>li.classList.toggle('hlr',+li.dataset.dk===hl));drawCal();return}
     mode='shows';sel=null}
   day=day===k?null:k;if(day)mineOff(false);
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
