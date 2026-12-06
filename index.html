@@ -233,8 +233,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dhead{padding:7px 10px;margin:22px 0 2px!important;border-radius:6px;background:var(--tint);border-left:4px solid var(--acc);color:var(--ink);font:700 17px Barlow,sans-serif!important;letter-spacing:.01em}
 a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--acc)!important;text-decoration:none!important;padding:0!important;margin:0!important}a.tkt:hover{background:var(--tint)}.stk{display:grid;place-items:center}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .gcal,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}
-@media(max-width:760px){.srow{grid-template-columns:3em 36px minmax(0,1fr) 30px 30px;gap:2px 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/3/2;align-self:center}.srow .pst{grid-area:1/2/3/3;align-self:center}.srow .tm{grid-column:3;grid-row:1;align-self:end}.srow .smid{align-self:start}
-  .smid{grid-column:3/4;grid-row:2;display:flex;flex-wrap:wrap}.stk{grid-column:4/6;grid-row:2;justify-items:end}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:14px;hyphens:auto}.smid{min-width:0}.smid .zl{white-space:normal}}
+@media(max-width:760px){.srow{grid-template-columns:3em 36px minmax(0,1fr) 30px 30px;grid-template-rows:1fr auto auto 1fr;gap:0 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/5/2;align-self:center}.srow .pst{grid-area:1/2/5/3;align-self:center}.srow .tm{grid-column:3;grid-row:2}.srow>.sbt{grid-row:2}.srow .smid{align-self:start;margin-top:2px}.srow:has(.zl:empty):not(:has(.lbls .b)) .stk{grid-row:2}
+  .smid{grid-column:3/4;grid-row:3;display:flex;flex-wrap:wrap}.stk{grid-column:4/6;grid-row:3;justify-items:end}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:14px;hyphens:auto}.smid{min-width:0}.smid .zl{white-space:normal}}
 #list ol li .et{font-weight:400;font-size:14px;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font:400 14px Barlow,sans-serif;margin:0 8px 0 6px;white-space:nowrap}
@@ -512,7 +512,7 @@ const REFRESH_UTC=[4,10,16,22];
 function drawUpd(){if(!updated)return;const u=new Date(updated),m=Math.max(0,Math.round((Date.now()-u)/6e4)),now=new Date();
   const ago=m<1?'zojuist':m<60?`${m} min geleden`:m<1440?`${Math.floor(m/60)} uur geleden`:u.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
   const next=REFRESH_UTC.map(x=>{const d=new Date(now);d.setUTCHours(x,0,0,0);if(d<=now)d.setUTCDate(d.getUTCDate()+1);return d}).sort((a,b)=>a-b)[0];
-  $('upd').innerHTML=`<span>bijgewerkt ${ago}</span><span>volgende rond ${next.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
+  $('upd').innerHTML=`<span>bijgewerkt ${ago}</span><span>volgende sync rond ${next.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
   $('upd').title='Bijgewerkt '+u.toLocaleString('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
 setInterval(drawUpd,6e4);
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">Films</button></div>`;
@@ -729,7 +729,7 @@ let sx=null,sy=0;
 list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});
 list.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
   if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy))setMode(dx<0?'films':'shows')},{passive:true});
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;mode='films';sel=b.dataset.open;glideRender(()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
 list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.target.closest('button,a'))return;
   sel=sel===r.dataset.film?null:r.dataset.film;const f=sel&&films.find(x=>x.title===sel);if(f){const s=f.shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}filmFilter(r)});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
