@@ -675,7 +675,7 @@ function friendList(fr){const meta=x=>`${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}$
 }
 // "Vrienden" screen: you (name + share link), who goes when, your friends
 function drawFriends(){
-  const m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
+  const m=nmsg?`<p class="msg">${esc(nmsg)}${reshare?` <button class="btn ghost" data-act="${reshare}">Toch het deelmenu</button>`:''}</p>`:'';
   if(!acct){$('fpanel').innerHTML=`${m}<h3>Vrienden</h3><p>Zie wanneer je vrienden naar Forum gaan, en laat zien wanneer jij gaat. Je deelt alleen de voorstellingen die je in Tickets als geboekt hebt gemarkeerd.</p>
     <div class="row"><button class="btn" data-act="fstart">Begin met vrienden</button></div>`;return}
   const fr=friendShows();
@@ -705,7 +705,7 @@ function nsettings(){
     <p class="g">Overzicht</p>${sw('weekly','Weekoverzicht op maandag','rond 08:15: laatste kansen, je tickets, vrienden en nieuwe films')}${sw('quiet','Stil tussen 23:00 en 08:00','berichten komen dan zonder geluid binnen')}</div>`;
 }
 function drawNotif(){
-  const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}</p>`:'';
+  const p=$('npanel'),m=nmsg?`<p class="msg">${esc(nmsg)}${reshare?` <button class="btn ghost" data-act="${reshare}">Toch het deelmenu</button>`:''}</p>`:'';
   if(!acct){p.innerHTML=`${m}<h3>Meldingen</h3><p>Krijg een pushbericht als een film op je lijst een laatste voorstelling of laatste kaarten krijgt, als er speeltijden bekend worden voor een première, als er weer tickets zijn voor een uitverkochte voorstelling die je volgt (tik op de bel), of een uur voor een voorstelling die je geboekt hebt.</p>
       <div class="row"><button class="btn" data-act="on">Meldingen aanzetten</button></div>
       <section><h3 class="sep">Al ingesteld op een ander apparaat?</h3><p><small>Open daar de koppellink uit dit menu, of vul de code in.</small></p><div class="row"><input id="ncode" placeholder="code" autocomplete="off" aria-label="Code"><button class="btn ghost" data-act="link">Koppelen</button></div></section>`;return}
@@ -860,11 +860,14 @@ function openFriends(o){if(o){mineOff();if(!$('spanel').hidden)openSel(false);if
 $('vbtn').addEventListener('click',()=>openFriends($('fpanel').hidden));
 async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;prefs={...r.prefs,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>v))};
   r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});(r.sel||[]).forEach(t=>{if(!picks.some(x=>tkey(x)===tkey(t)))picks.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
-const shareLink=async(url,title,text,copied)=>{
-  if(navigator.share){try{await navigator.share(text?{title,text,url}:{title,url});return}catch(e){if(e.name==='AbortError')return}}  // cancelled by you: fine; anything else: copy instead
+// share sheet; if the browser refuses (on Android often once, e.g. while an earlier share still 'hangs'), copy the
+// link and offer the share sheet again under a fresh tap
+let reshare='';
+const shareLink=async(url,title,text,copied,act)=>{
+  if(navigator.share){try{await navigator.share(text?{title,text,url}:{title,url});return}catch(e){if(e.name==='AbortError')return;reshare=act}}
   try{await navigator.clipboard.writeText(url);nmsg=copied}catch(e){nmsg='Kopieer deze link: '+url}};
 const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){prefs.remind=rb.dataset.remind;saveN();sync();drawNotif();return}
-  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
+  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';reshare='';
   try{
     if(a==='fstart'){const r=await call('POST','/list');acct={code:r.code,topic:r.topic};saveN();await call('PUT','/list',{films:[...mine],track,prefs,sel:picks});await pull();nmsg='Kies je naam en deel je vriendlink.'}
     if(a==='addpick'){const x=showBy(e.target.closest('[data-k]').dataset.k);if(x&&!inSel(x)){picks.push({title:x.title,path:x.path,d:x.d,t:x.t});saveN();sync();render()}}
@@ -875,14 +878,14 @@ const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){pre
       try{await linkCode(c)}catch(err){acct=old;saveN();throw err}
       await call('PUT','/list',{films:[...mine],track,prefs,sel:picks});await pull()}  // keep what this device had, merged into the other code
     if(a==='bgpop'){const r=await Notification.requestPermission();nmsg=r==='granted'?'Browsermeldingen staan aan.':'Geen toestemming gekregen; de pop-ups in de site blijven werken.'}
-    if(a==='sharelink')await shareLink(location.origin+location.pathname+'?koppel='+acct.code,'Forum Filmagenda + koppelen','','Koppellink gekopieerd. Open hem op je andere apparaat.');
+    if(a==='sharelink')await shareLink(location.origin+location.pathname+'?koppel='+acct.code,'Forum Filmagenda + koppelen','','Koppellink gekopieerd. Open hem op je andere apparaat.','sharelink');
         if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
     if(a==='check'){nmsg='Bezig met controleren…';drawNotif();checkRes=await call('POST','/check');nmsg='Controle klaar.'}
     if(a==='resend'){const r=await fetch(API+'/resend?code='+encodeURIComponent(acct.code)+'&k='+encodeURIComponent(e.target.closest('[data-k]').dataset.k),{method:'POST'}).then(r=>r.json());if(!r.ok)throw new Error(r.error||'ntfy weigerde het bericht ('+r.err+')');nmsg='Opnieuw verstuurd. Kijk in de ntfy-app.'}
     if(a==='test'){const r=await call('POST','/test');if(r.err)throw new Error('ntfy weigerde het bericht ('+r.err+')');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='name'){const r=await call('PUT','/list',{name:$('fname').value});myName=r.name;myFid=r.fid||myFid;nmsg=myName?'Naam bewaard.':'Naam gewist.'}
-    if(a==='share')await shareLink(location.origin+location.pathname+'?vriend='+myFid,'Forum Filmagenda +',`${myName} wil met je delen welke films we gaan zien op Forum Filmagenda +`,'Vriendlink gekopieerd. Stuur hem naar je vriend.');
+    if(a==='share')await shareLink(location.origin+location.pathname+'?vriend='+myFid,'Forum Filmagenda +',`${myName} wil met je delen welke films we gaan zien op Forum Filmagenda +`,'Vriendlink gekopieerd. Stuur hem naar je vriend.','share');
     if(a==='unfriend'){const f=e.target.closest('[data-f]').dataset.f,n=friends.find(x=>x.fid===f)?.name;if(!confirm(`${n} weghalen als vriend? Jullie zien elkaars voorstellingen dan niet meer.`))return;await call('POST','/unfriend?f='+encodeURIComponent(f));setFriends(friends.filter(x=>x.fid!==f));render();nmsg=`${n} is weggehaald.`}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on'||a==='fstart')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
