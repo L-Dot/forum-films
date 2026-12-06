@@ -36,16 +36,17 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 16px}
 #upd{flex:none;font-size:12px;line-height:1.5;color:#c3cfff;text-align:right;padding-top:8px}#upd span{display:block;white-space:nowrap}#upd span+span{opacity:.75}
 #chips{margin-top:12px}
-.mine{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.12)}
+.mine{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.24)}#sbtn svg{color:#9fd0ff}#nbtn svg{color:#ffd27a}
+.mine[aria-expanded=true]{background:#fff;border-color:#fff;color:#1b3a9e;font-weight:600}#sbtn[aria-expanded=true] svg{color:#1b3a9e}#nbtn[aria-expanded=true] svg{color:#c98a00}
 .cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}.mine[aria-pressed=true] .cnt,.mine[aria-expanded=true] .cnt{background:#1b3a9e;color:#fff}
-.mine[aria-pressed=true]{background:#fff;color:#1b3a9e;font-weight:600}.rh{display:inline-flex}.mine .rh{color:#ff5a63}.mine[aria-pressed=true] .rh{color:var(--hot)}
+.mine[aria-pressed=true]{background:#fff;border-color:#fff;color:#1b3a9e;font-weight:600}.rh{display:inline-flex}.mine .rh{color:#ff5a63}.mine[aria-pressed=true] .rh{color:var(--hot)}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge)}
 .vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--acc);box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}
 .vtabs button{position:relative;min-height:40px;transition:color .3s ease;border:0;background:none;color:var(--mut);font:600 16px Barlow,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.vtabs svg{width:18px;height:18px}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{color:var(--warn)}#sbtn[aria-expanded=true],#nbtn[aria-expanded=true]{background:#fff;color:#1b3a9e;font-weight:600}
+h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}
 :is(#npanel,#spanel){margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:16px;font:400 15px/1.5 Barlow,sans-serif}
 :is(#npanel,#spanel) :is(p,li,h3){color:var(--ink)}:is(#npanel,#spanel) p{margin:0 0 12px}:is(#npanel,#spanel) small{color:var(--mut);font-size:13px}
 :is(#npanel,#spanel) h3{margin:0 0 10px;font:600 17px/1.3 Barlow,sans-serif}:is(#npanel,#spanel) h3 small{font-weight:400}
@@ -627,6 +628,7 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips(qv());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
   if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k)){on.delete(k);neg.add(k)}else if(neg.has(k))neg.delete(k);else on.add(k)}
+  if(on.size||neg.size)mineOff(false);
   if(showFilters)render();else glideRender(agendaTop);const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 // phones: Filters opens its own screen; "Toon …" closes it
@@ -654,7 +656,7 @@ list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.targe
   if(go)goFilm(go.dataset.go)});
 function goFilm(t){showNews=false;on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false)}
-  glideRender(()=>{const hd=onlyMine&&list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');return hd?hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
+  glideRender(()=>{const hd=mq.matches&&onlyMine&&list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');return hd?hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
   if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
@@ -666,7 +668,7 @@ function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;mine=new 
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 $('npanel').addEventListener('change',e=>{const k=e.target.dataset?.pref;if(!k)return;prefs[k]=e.target.checked;saveN();sync()});
-const mineOff=()=>{if(!onlyMine)return;onlyMine=false;$('mine').setAttribute('aria-pressed',false);render()};  // opening Tickets/Meldingen leaves Mijn lijst
+const mineOff=(draw=true)=>{if(!onlyMine)return;onlyMine=false;$('mine').setAttribute('aria-pressed',false);if(draw)render()};  // opening Tickets/Meldingen leaves Mijn lijst
 function openSel(o){if(o)mineOff();$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}hdrBtns()}
 $('sbtn').addEventListener('click',()=>openSel($('spanel').hidden));
 $('spanel').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
@@ -719,7 +721,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
   place();drawCal()},true);
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}});
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
-  const k=+b.dataset.day;day=day===k?null:k;
+  const k=+b.dataset.day;day=day===k?null:k;if(day)mineOff(false);
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
   softRender()};
 $('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
