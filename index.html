@@ -932,7 +932,7 @@ const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.sho
 $('spanel').addEventListener('click',titleOpen);$('fpanel').addEventListener('click',titleOpen);
 // followed screening in Meldingen: that day in Voorstellingen, the row briefly lit; gone from the agenda → the film instead
 const goShow=e=>{const b=e.target.closest('[data-show]');if(!b)return;openPanel(false);openFriends(false);openSel(false);
-  showNews=false;on.clear();neg.clear();onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='shows';sel=null;
+  showNews=false;on.clear();neg.clear();onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='shows';sel=b.dataset.film||null;
   day=+b.dataset.day;view=new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,1);render();
   requestAnimationFrame(()=>{const r=list.querySelector(`.srow[data-k="${CSS.escape(b.dataset.show)}"]`);if(!r)return goFilm(b.dataset.film);
     reveal(r);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)})};
