@@ -190,7 +190,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .sold{background:repeating-linear-gradient(135deg,var(--edge) 0 3px,transparent 3px 7px);color:var(--mut)}.strip .sold small{color:inherit}
   .strip .today{color:var(--acc)}.strip .today.on{color:var(--bg)}
   .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
-  .news{margin:12px 0 0}#list{min-height:calc(100vh - 60px)}}
+  .news{margin:12px 0 0;display:none}body.shownews .news{display:block}#list:not(.mlview) .alerts{display:none}#list{min-height:calc(100vh - 60px)}
+  #tabbar .dot{position:absolute;top:2px;left:calc(50% + 12px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint);box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}
 #totop[hidden]{display:none}
 #tabbar{display:none}
@@ -261,7 +262,7 @@ aside{position:sticky;top:16px;align-self:start}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 </style>
 <button id="totop" aria-label="Terug naar boven" hidden>↑</button>
-<nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Selectie</button><button data-bar="meld" hidden>Meldingen</button></nav>
+<nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Selectie</button><button data-bar="meld" hidden>Meldingen</button></nav>
 <main>
   <section id="list" aria-label="Films"></section>
   <aside id="side">
@@ -342,7 +343,7 @@ function start(data){
   if(deep&&films.some(f=>f.title===deep)){mode='films';sel=deep;history.replaceState(null,'',location.pathname);
     setTimeout(()=>reveal(list.querySelector('details[name=film][open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
-  render();drawNews();
+  render();drawNews();hdrBtns();
 }
 
 // All active chips must match (AND); each chip shows how many films remain if you add it.
@@ -380,8 +381,8 @@ function render(){
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
   $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
-  document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');
-  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',alerts()+tabs()+mlBar());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
+  document.querySelector('.seg').hidden=mode==='shows';list.classList.add('days');list.classList.toggle('mlview',onlyMine);
+  if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',(onlyMine?'':alerts())+tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
   list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),g=genre(s[0].tag),lt=listTag(g),ds=day?s.filter(x=>ymd(x.date)===day):[];
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
@@ -392,7 +393,7 @@ function render(){
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?'♥':'♡'}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span><span class="sbt">${calBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
-  list.insertAdjacentHTML('afterbegin',alerts()+tabs()+mlBar());slideTabs();
+  list.insertAdjacentHTML('afterbegin',(onlyMine?'':alerts())+tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();
   hdrBtns();
   list.insertAdjacentHTML('beforeend',`<p class="note">Bron: de filmagenda van Forum Groningen, met info van de filmpagina's en Letterboxd. Reguliere films staan maar ongeveer een week vooruit gepland, dus die lijken zeldzamer dan ze zijn.</p>`);
   $('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();
@@ -411,8 +412,8 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${BELL}Meldingen`;
-  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${BELL}Meldingen`;
+  const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':document.body.classList.contains('shownews')?'nieuw':onlyMine?'mine':'agenda';
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${BELL}Meldingen`;
   b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel))}
 const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const calBtn=x=>x.t?`<a class="gcal" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="Zet in Google Agenda" aria-label="Zet in Google Agenda">${CAL}</a>`:'';
@@ -457,8 +458,9 @@ const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mod
 function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
 
 let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch(e){}
+const alertItems=()=>films.filter(f=>mine.has(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
 function alerts(){
-  const out=films.filter(f=>mine.has(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
+  const out=alertItems();
   return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
 }
 
@@ -511,8 +513,9 @@ function place(){const d=sel&&mq.matches&&list.querySelector('details[name=film]
 // "Nieuw op de agenda": scraper's news (first-seen films, screenings, series) from the last 14 days.
 let NEWS=[],nkind='';
 const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5l-6.5 -2.5l6.5 -2.5z"/>'),tijden:ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),reeks:ic('<path d="M12 4l8 4l-8 4l-8 -4z"/><path d="M4 12l8 4l8 -4M4 16l8 4l8 -4"/>')};
+const newsItems=()=>{const live=new Set(films.map(f=>f.title));return NEWS.filter(n=>n.kind==='reeks'||live.has(n.title))};
 function drawNews(){
-  const live=new Set(films.map(f=>f.title)),items=NEWS.filter(n=>n.kind==='reeks'||live.has(n.title)),show=items.filter(n=>!nkind||n.kind===nkind);
+  const items=newsItems(),show=items.filter(n=>!nkind||n.kind===nkind);
   $('ncnt').textContent=items.length||'';
   $('nkinds').innerHTML=items.length?[['','Alles'],['film','Films'],['tijden','Tijden'],['reeks','Reeksen']].map(([k,l])=>`<button data-nk="${k}" aria-pressed="${nkind===k}">${l}</button>`).join(''):'';
   const dl=d=>{const k=ymd(d),t=ymd(today),y=ymd(new Date(today.getTime()-864e5));return k===t?'vandaag':k===y?'gisteren':fmtD(d)};
@@ -557,7 +560,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=open
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go)goFilm(go.dataset.go)});
-function goFilm(t){on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
+function goFilm(t){document.body.classList.remove('shownews');on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null}render();if(onlyMine){const hd=list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');if(hd)scrollTo({top:hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12),behavior:SMOOTH()})}});
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
@@ -621,6 +624,7 @@ setFull(calFull);$('calmore').addEventListener('click',()=>setFull(!calFull));
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;
+  const nw=k==='nieuw'&&!document.body.classList.contains('shownews');document.body.classList.toggle('shownews',nw);if(nw){openSel(false);openPanel(false);$('news').open=true}
   if(k==='agenda'){openSel(false);openPanel(false);if(onlyMine)$('mine').click()}
   if(k==='mine'){openSel(false);openPanel(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
