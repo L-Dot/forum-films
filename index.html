@@ -16,6 +16,7 @@
    Order matters in a few places: phone rules (max-width:760px) and the 1150px rule for screenings inside a film come after their base rules. */
 :root{--xr:light-dark(#d9474f,#ff8f95);color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 *{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
 button,input{font:inherit;color:inherit}
@@ -106,6 +107,9 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .fdone{position:sticky;bottom:0;padding-bottom:12px;display:flex;gap:8px;justify-content:flex-end;padding-top:10px;background:#fff}
 .fdone button{min-height:46px;padding:0 18px;white-space:nowrap;border-radius:10px;border:1px solid #1b3a9e;background:#1b3a9e;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
 .fdone .ghost{background:#fff;color:#1b3a9e}
+.kidt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:6px 0 2px;padding:0 4px;border:0;background:none;color:#111522;font:500 16px Barlow,sans-serif;cursor:pointer;text-align:left}.kidt small{color:#5d6372;font-size:13px}
+.kidt .sw{flex:none;width:38px;height:22px;border-radius:11px;background:#c9d2ec;position:relative;transition:background .15s}.kidt .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.kidt[aria-pressed=true] .sw{background:#1b3a9e}.kidt[aria-pressed=true] .sw::after{left:19px}
 @media(max-width:760px){#fsheet{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;overflow-y:auto;overscroll-behavior:contain;background:#1b3a9e;padding:16px max(5vw,16px) 0}body[data-screen=filters] :is(#totop,#fab){display:none!important}body[data-screen=filters]{overflow:hidden}}
 @media(min-width:761px){#fsheet:not(:empty){position:fixed;left:max(16px,calc(50vw - 800px + 16px));bottom:84px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#fsheet .fcard{margin:0}#fsheet .fdone{bottom:0}}
 .clear{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:36px;font-size:15px}
@@ -138,7 +142,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .b.lk{background:color-mix(in srgb,var(--warn) 20%,transparent);color:light-dark(#8a5a00,#ffd27a)}
 .b.fn{background:color-mix(in srgb,var(--hot) 20%,transparent);color:light-dark(#b4232c,#ff9a9e)}
 .b.pr{background:color-mix(in srgb,var(--acc) 20%,transparent);color:light-dark(#1f45c9,#b3c4ff)}
-.b.fr{white-space:normal;color:var(--mut)}.b.fr .fnm,.frn .fnm{font-weight:700}
+.frn .fnm{font-weight:700}
+.fdots{display:inline-flex;align-items:center;flex:none;padding-left:2px}.fdots i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 11px/1 Barlow,sans-serif;font-style:normal;color:var(--bg);box-shadow:0 0 0 2px var(--bg)}.fdots i+i{margin-left:-4px}
 .frn{color:var(--mut)}.frn .fnm{display:inline}
 .b.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:light-dark(#17703a,#8be0a8)}
 .b.uv{text-decoration:line-through;color:var(--mut)}
@@ -207,7 +212,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [hidden]{display:none}
   #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:#1f45c9}
-.srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(200px,28%,360px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .acts{display:contents}.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
 .stitle:hover{color:var(--acc)}
@@ -344,6 +349,7 @@ const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
 // each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
 const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
 const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
+const fdots=n=>n.length?`<span class="fdots" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}">${n.map(f=>`<i style="background:${fcol(f)}">${esc((f.name.trim()[0]||'?').toUpperCase())}</i>`).join('')}</span>`:'';
 const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
 // "Test gaat", "Test en Arno gaan", "Test, Arno en Peter gaan" (from five friends on: "… en 2 anderen gaan"); returns HTML
 const goingTxt=n=>{const s=n.length>4?[...n.slice(0,3).map(fname),`${n.length-3} anderen`]:n.map(fname);
@@ -366,9 +372,14 @@ const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't
 // search: title, director, country and the film of a series night, without accents ("almodovar" finds Almodóvar)
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,f.info.year,...feats(f)].filter(Boolean).join(' | '));
-const passS=(s,f,q,keys)=>hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
+// "Kinderfilms verbergen": a setting (localStorage geenkids), not a filter; applies everywhere until switched off
+let noKids=false;try{noKids=localStorage.getItem('geenkids')==='1'}catch(e){}
+const isKid=f=>f._kid??=/\(\d+\+\)/.test(f.title)||f.shows.some(s=>/\bkinderfilm/i.test(s.tag));
+const kidOk=f=>!noKids||!isKid(f);
+const setKids=v=>{noKids=v;try{localStorage.setItem('geenkids',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
+const passS=(s,f,q,keys)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
 const showsOf=(q,keys)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys)).map(s=>[f,s]));
-const pass=(f,q,keys,useDay=true)=>hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
+const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
 
 function start(data){
   INFO=data.info||{};updated=data.updated||'';NEWS=data.news||[];$('news').open=!mq.matches;
@@ -409,14 +420,15 @@ function drawChips(q){
   const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length;
   const hint='<p class="fhint">Tik 1× = alleen dit · 2× = alles behalve dit · 3× = uit</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
-  const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
-  $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
+  const active=`<div id="factive">${noKids&&mq.matches?'<button class="chip" data-kids aria-pressed="true" aria-label="Kinderfilms weer tonen">Zonder kinderfilms ✕</button>':''}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`;
+  $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
       <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent)}</button></div></div>`:'';
   if(mq.matches){
     $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">${FILTER}Filters${nact?` (${nact})`:''}</button>${sortB}${clr}</div>${active}`;
     return}
   $('chips').innerHTML=`<div class="fbar">${groups.map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;
-    return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>opt(g,n)).join('')}${hint}</div>`:''}</div>`}).join('')}${sortB}${clr}</div>${active}`;
+    return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>opt(g,n)).join('')}${hint}</div>`:''}</div>`}).join('')}<button class="fbtn${noKids?' act':''}" data-kids aria-pressed="${noKids}">${noKids?'Zonder kinderfilms':'Kinderfilms'}</button>${sortB}${clr}</div>${active}`;
 }
 
 const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
@@ -448,7 +460,7 @@ function render(){
     return `<details name="film" data-t="${esc(f.title)}"${f.title===sel?' open':''}><summary>
       ${f.info.poster?`<img class="pst" src="${esc(f.info.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}
       ${day&&FILM_DAY_TIMES?`<span class="dt">${ds.map(x=>`<span><b>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span>`).join('')}</span>`:''}
-      <span class="tm"><span class="t">${esc(f.title)}${f.info.year&&!feats(f).length?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}</span><span class="bs">${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
+      <span class="tm"><span class="t">${esc(f.title)}${f.info.year&&!feats(f).length?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>${sub(f)}</span><span class="bs">${fdots([...new Map(s.flatMap(going).map(fr=>[fr.fid,fr])).values()])}${pre}${s.some(isSpec)?'<span class="b sp">Special</span>':''}${s.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${s.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${sold?`<span class="b uv">${sold===s.length?'Uitverkocht':sold+' uitverkocht'}</span>`:''}</span>
       <button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?HEARTF:HEART}</button>
     </summary><div class="body">${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?`${f.real.length}<small>×</small>`:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li class="${isSold(x)?'sold':''}${nd&&i?' nd':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol></div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
@@ -488,7 +500,7 @@ const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLF:BELL}</button>`};
-const labels=x=>`${going(x).length?`<span class="b fr">${goingTxt(going(x))}</span>`:''}${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
+const labels=x=>`${fdots(going(x))}${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const INFOI=ic('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>');
 const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener" aria-label="${info?'Info op forum.nl':'Tickets bestellen'}" title="${info?'Info op forum.nl':'Tickets bestellen'}">${info?INFOI:TICKET}</a>`};
 
@@ -685,6 +697,7 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   if(on.size||neg.size)mineOff(false);
   back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
+const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
 const agendaTop=()=>(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8;
 // closing: stay where you were, unless you were down in the (now changed) list: then jump, no glide, to the top of the agenda
