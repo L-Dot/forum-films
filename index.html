@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 <style>
 header{background:#1b3a9e;color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) clamp(16px,2.5vw,26px)}
 header .in,.foot .in{max-width:1600px;margin:0 auto}
-.foot{background:#1b3a9e;color:#c3cfff;padding:22px max(5vw,16px) 26px;margin-top:24px;font-size:14px;line-height:1.5}.foot p{margin:0 0 6px}.foot b{color:#fff}.foot a{color:#fff}
+.foot{background:#1b3a9e;color:#c3cfff;padding:22px max(5vw,16px) 26px;margin-top:24px;font-size:14px;line-height:1.5}.foot p{margin:0 0 6px}.foot b{color:#fff}.foot a{color:#fff}.foot .cred{font-size:12px;margin-top:10px}
 header h1{margin:0;font-size:clamp(32px,5vw,50px);text-wrap:balance}
 header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
@@ -117,7 +117,7 @@ header .seg{display:none!important}
 </style>
 <header><div class="in">
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><span id="upd"></span></div>
-  <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
+  <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal, bewaar films in Mijn lijst en krijg een seintje bij laatste kansen of nieuwe tickets.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
     <div class="seg" role="group" aria-label="Sorteren"><button data-sort="az" aria-pressed="true">A–Z</button><button data-sort="next" aria-pressed="false">Eerstvolgend</button><button data-sort="lb" aria-pressed="false"><span class="str">★</span> Letterboxd</button></div>
@@ -183,15 +183,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .strip,.calmore{display:none}
-.news{margin-top:16px;border:1px solid var(--edge);border-radius:10px;padding:12px 14px;background:var(--bg)}
-.news summary{cursor:pointer;font:700 20px/1.2 "Barlow Condensed",sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}.news summary::-webkit-details-marker{display:none}
+.news{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:16px;background:var(--bg);font:400 15px/1.5 Barlow,sans-serif}
+.news summary{cursor:pointer;font:600 17px/1.3 Barlow,sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}.news summary::-webkit-details-marker{display:none}
 .news summary::after{content:"▾";margin-left:auto;color:var(--mut);font-size:16px}.news[open] summary::after{content:"▴"}
 .news .cnt{background:var(--acc);color:var(--bg)}.news .cnt:empty{display:none}
-.nkinds{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.nkinds button{border:1px solid var(--edge);background:none;color:var(--mut);border-radius:999px;padding:3px 11px;font:500 13px Barlow,sans-serif;cursor:pointer}
-.nkinds button[aria-pressed=true]{background:var(--tint);border-color:transparent;color:var(--acc)}
-.nday{margin:10px 0 2px;font-size:12px;color:var(--mut);text-transform:lowercase}
-.nit{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 0;text-align:left;color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
-.nit svg{flex:none;color:var(--mut);width:18px;height:18px}.nit.film svg{color:var(--acc)}.nit span{flex:1;min-width:0}.nit small{color:var(--mut);font-size:13px;white-space:nowrap}.nit:hover span{color:var(--acc);text-decoration:underline}
+.nkinds{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.nkinds button{min-height:32px;border:1px solid var(--edge);background:none;color:var(--mut);border-radius:999px;padding:0 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+.nkinds button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
+.nday{margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.nday:first-child{border-top:0;padding-top:0}
+.nit{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:8px 0;text-align:left;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.nit svg{flex:none;color:var(--mut);width:18px;height:18px}.nit.film svg{color:var(--acc)}.nit span{flex:1;min-width:0}.nit small{color:var(--mut);font:400 13px Barlow,sans-serif;white-space:nowrap}.nit:hover span{color:var(--acc);text-decoration:underline}
 @media(min-width:761px){#nlist{max-height:46vh;overflow:auto}}
 .nempty{color:var(--mut);font-size:14px;margin:8px 0 0}
 #list .dhead.mlbar{text-transform:none!important}.mlbar{display:flex;align-items:center;gap:8px;margin:0 2px 10px;color:var(--ink);font-weight:600}.mlbar .rh{color:var(--hot)}.mlbar button{margin-left:auto;border:1px solid var(--edge);background:var(--bg);color:var(--acc);border-radius:8px;padding:6px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
@@ -209,7 +209,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .pick{background:var(--ink);color:var(--bg);border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.strip .pick small{color:inherit}
   .news{margin:12px 0 0;display:none}
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld]) header .in>:is(p,.top,#fwrap){display:none}
-  body:is([data-screen=sel],[data-screen=meld]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters]){background:#1b3a9e}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters]) .foot{margin-top:0}
+  body:is([data-screen=sel],[data-screen=meld]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]){background:#1b3a9e}body:is([data-screen=sel],[data-screen=meld],[data-screen=filters],[data-screen=nieuw]) .foot{margin-top:0}body[data-screen=nieuw] main{padding-top:4px;padding-bottom:12px}
   body[data-screen=nieuw] :is(#list,#side>#cal){display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}#list{min-height:calc(100vh - 60px)}
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}}
 .srow.hl{background:var(--tint)}
@@ -308,7 +308,7 @@ aside{position:sticky;top:16px;align-self:start}
 </main>
 <footer class="foot"><div class="in">
   <p><b>Bron:</b> de filmagenda van <a href="https://forum.nl/nl/agenda?categorie=film" target="_blank" rel="noopener">Forum Groningen</a>, met info van de filmpagina's en <a href="https://letterboxd.com" target="_blank" rel="noopener">Letterboxd</a>. Reguliere films staan maar ongeveer een week vooruit gepland. Dit is geen officiële site van Forum.</p>
-  <p>Gemaakt door <b>L-Dot</b> · <a href="https://github.com/L-Dot/forum-films" target="_blank" rel="noopener">broncode op GitHub</a></p>
+  <p class="cred">Gemaakt door <b>L-Dot</b>, met hulp van Claude (Anthropic) · <a href="https://github.com/L-Dot/forum-films" target="_blank" rel="noopener">broncode op GitHub</a></p>
 </div></footer>
 
 <script>

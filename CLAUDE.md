@@ -79,7 +79,7 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
 ## Kop, voet en schuif
-- Voet (`footer.foot`, blauw als de kop): bron (Forum, Letterboxd, geen officiële site) en "Gemaakt door L-Dot · broncode op GitHub" (vraag de gebruiker welke auteursinfo erin moet). De grijze bronregel onder de lijst is weg.
+- Voet (`footer.foot`, blauw als de kop): bron (Forum, Letterboxd, geen officiële site) en in klein lettertype (`.cred`, 12px als de ververs-info) "Gemaakt door L-Dot, met hulp van Claude (Anthropic) · broncode op GitHub". Nieuw-blok (`.news`) heeft dezelfde paneelstijl als Selectie/Meldingen (Barlow 15px, kop 600 17px, gevulde actieve soort-knop, dagen gescheiden door een lijn); op mobiel is het Nieuw-scherm net als Selectie/Meldingen blauw, zodat de voet aansluit. De grijze bronregel onder de lijst is weg.
 - Introtekst onder de titel staat ook op mobiel (14px). Zoekveld op mobiel over de volle breedte.
 - Schuif Voorstellingen/Films: matglas-balk (backdrop-filter), icoontjes (klok, filmrol), Barlow 600 16px, actieve helft blauw met zachte gloed.
 - Mobiel Voorstellingen: geen pixel-verschuivingen (gebruiker wil dat niet). Rijen `1fr auto auto 1fr`; titel rij 2, zaal rij 3; de knoppen (+/📅 rij 1–2 onderaan, ticket rij 3–4 bovenaan) overspannen halve rijen zodat alleen titel + zaal het midden bepalen. Première zonder zaal: i-icoon over alle rijen gecentreerd. Tijdkolom 3.4em, "Première" 15px.
