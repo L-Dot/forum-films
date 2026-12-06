@@ -77,6 +77,12 @@ Geen API. `letterboxd()` probeert per film een reeks kandidaattitels (`candidate
 - Filterrijen: Soort (Classics, Docs, Special, Letterboxd ★4+), Thema (= `THEMES` + automatische reeksen, bewust samengevoegd) en Status. Filters staan in één balk met uitklapmenu's per groep (`openG`; sluit bij klik erbuiten of Escape), met de actieve filters als ✕-labels eronder (`#factive`); de dagknop staat er los boven. Bijwerktijd staat rechtsboven in de kop (`#upd`, `drawUpd()`, ontwerp C: "bijgewerkt 54 min geleden" / "volgende sync rond 05:00", elke minuut ververst, volledige tijd als tooltip). Sorteren: A–Z, eerstvolgende voorstelling (bij een dagfilter: eerste tijd op die dag) of Letterboxd-score; nog een keer op de actieve knop draait de volgorde om (films zonder score blijven onderaan). 
 - "Nog tickets" als filter is afgewezen: bijna alles heeft nog tickets.
 
+## Kop, voet en schuif
+- Voet (`footer.foot`, blauw als de kop): bron (Forum, Letterboxd, geen officiële site) en "Gemaakt door L-Dot · broncode op GitHub" (vraag de gebruiker welke auteursinfo erin moet). De grijze bronregel onder de lijst is weg.
+- Introtekst onder de titel staat ook op mobiel (14px). Zoekveld op mobiel over de volle breedte.
+- Schuif Voorstellingen/Films: matglas-balk (backdrop-filter), icoontjes (klok, filmrol), Barlow 600 16px, actieve helft blauw met zachte gloed.
+- Mobiel: titel en zaal in Voorstellingen 3px omlaag (optisch midden t.o.v. de poster, de grotere titel trok het blok omhoog).
+
 ## Kopknoppen en mobiele balk
 - Pc: Mijn lijst / Selectie / Meldingen zijn knoppen zonder rand met lijn-icoon (hart rood, ticket, bel) en een tellertje (`.cnt`), gevuld via `hdrBtns()`.
 - Mobiel (≤760px): die knoppen zijn verborgen; onderaan staat een vaste balk `#tabbar` (Agenda, Mijn lijst, Selectie, Meldingen; optie D). De balk stuurt alleen door naar de kopknoppen/`openSel`/`openPanel`; Agenda sluit panelen en zet Mijn lijst uit. Actieve knop via `aria-current`, bijgewerkt in `hdrBtns()` (aangeroepen in render, openSel, openPanel). ↑-knop staat op mobiel boven de balk.
