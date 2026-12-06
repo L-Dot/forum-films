@@ -90,7 +90,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .swi:checked{background:var(--acc)}.swi:checked::after{left:19px}
 .nchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.nchips button{min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;background:none;color:var(--ink);font:400 14px Barlow,sans-serif;cursor:pointer}.nchips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
 .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;margin-top:14px}.ncol{display:grid;gap:16px}
-#list :is(ol li,.srow).flash,#list ol li.hlr{position:relative;isolation:isolate}#list :is(ol li,.srow).flash::before,#list ol li.hlr::before{content:"";position:absolute;inset:-1px -6px;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:opacity .8s}#list :is(ol li,.srow).flash.fade::before{opacity:0}
+#list :is(ol li,.srow).flash,#list :is(ol li,.cday).hlr{position:relative;isolation:isolate}#list :is(ol li,.srow).flash::before,#list :is(ol li,.cday).hlr::before{content:"";position:absolute;inset:-1px -6px;z-index:-1;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);transition:opacity .8s}#list :is(ol li,.srow).flash.fade::before{opacity:0}
 .ncards+.ncard,.ncard+.ncards{margin-top:16px}:is(#npanel,#spanel,#fpanel) .ncard+.ncard{margin-top:0;padding-top:14px;border-top:1px solid var(--edge)}.ncards:first-child{margin-top:0}.ncard{border:1px solid var(--edge);border-radius:12px;padding:14px 16px 6px;background:color-mix(in srgb,var(--soft) 60%,var(--bg))}.ncard>h3{margin-bottom:8px}
 :is(#npanel,#spanel,#fpanel) p{max-width:none}
 .nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
@@ -264,6 +264,15 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 
 #list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
 
+.cdays{margin:0 0 6px}.cday{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-top:1px dashed var(--line)}.cdl{flex:none;width:6.2em;color:var(--mut);font:400 14px Barlow,sans-serif;padding-top:6px}.cts{display:flex;flex-wrap:wrap;gap:6px}
+.ct{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ct:hover{border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.ct.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ct.sold{color:var(--mut);font-weight:400;text-decoration:line-through;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 14%,transparent) 0 3px,transparent 3px 7px)}
+.ct.lk{background:var(--clk);color:var(--clkt);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}.ct.fn{background:var(--cfn);color:var(--cfnt);border-color:color-mix(in srgb,var(--hot) 45%,transparent)}
+.ct.pk{border-color:color-mix(in srgb,var(--ok) 65%,transparent);color:var(--ok)}.ct.bk{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.cfd .fdots{padding:0}.cfd .fdots i{width:16px;height:16px;font-size:9px;box-shadow:0 0 0 1.5px var(--bg)}.cfd .fdots i+i{margin-left:-4px}
+.cact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px calc(6.2em + 12px);padding:8px 10px;border-radius:10px;background:var(--tint);font:400 14px/1.4 Barlow,sans-serif;color:var(--mut)}.cact b{color:var(--ink);font-weight:600}.cact .cinf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.cact .b{margin:0}.cact .cbtn{display:flex;gap:6px;margin-left:auto}
+@media(max-width:600px){.cdl{width:4.6em}.cact{margin-left:0}}
 .olh{display:flex;align-items:center;gap:8px;margin:6px 0 4px;color:var(--ink);font:600 16px/1.3 Barlow,sans-serif}.olh .n{width:auto;min-width:24px;height:22px;padding:0 8px;border-radius:11px;display:inline-grid;place-items:center;font:600 13px/1 Barlow,sans-serif;color:light-dark(#1f45c9,#b3c4ff);background:color-mix(in srgb,var(--acc) 18%,transparent)}.olh .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}.olh .n:has(small){background:none;padding:0}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:0;align-content:start}.facts dt{color:var(--mut)}.facts dd{margin:0}.facts small{color:var(--mut)}
@@ -506,7 +515,18 @@ function infoHTML(f){
 }
 
 // a film's open part is only built when it opens: building it for every film made switching views slow on phones
-const filmBody=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}${!day&&hlT===f.title&&hl===ymd(x.date)?' hlr':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+const filmBodyList=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><ol>${s.map((x,i)=>{const nd=!i||x.d!==s[i-1].d;return `<li data-dk="${ymd(x.date)}" class="${isSold(x)?'sold':''}${nd&&i?' nd':''}${!day&&hlT===f.title&&hl===ymd(x.date)?' hlr':''}"><time>${nd?fmtD(x.date):''}</time><b>${esc(x.t||x.pre)}${x.e?`<span class="et">${esc(x.e)}</span>`:''}</b><span class="smid lmid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</span></span>${friends.length?`<span class="frc">${fdots(going(x))}</span>`:''}${tktLink(x)}<span class="sbt">${selBtn(x)||trkBtn(x)}</span></li>`}).join('')}</ol>`};
+// Film card screenings, design A (dec 2026): one line per day with time chips coloured by status; tapping a time
+// opens a strip with end time, hall, labels, friends, ticket and plus. The old full list stays as filmBodyList (SHOWLIST).
+const SHOWLIST='compact';let openCk=null;
+const chipCls=x=>isBooked(x)?'bk':inSel(x)?'pk':isSold(x)?'sold':isFinal(x)?'fn':isLast(x)?'lk':'';
+const chipAct=(f,x)=>`<div class="cact"><span class="cinf"><b>${esc(x.t||x.pre)}${x.e?'–'+esc(x.e):''}</b>${x.zaal?` · ${esc(x.zaal)}`:''}${feats(f).length>1&&feat(x)?` <span class="b">${esc(feat(x))}</span>`:''} ${labels(x)}${friends.length?fdots(going(x)):''}</span><span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div>`;
+const filmBodyCompact=f=>{const by=new Map();for(const x of f.shows){const k=ymd(x.date);by.set(k,[...(by.get(k)||[]),x])}
+  return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><div class="cdays">${[...by].map(([k,xs])=>{const o=xs.find(x=>tkey(x)===openCk);
+    return `<div class="cday${!day&&hlT===f.title&&hl===k?' hlr':''}" data-dk="${k}"><span class="cdl">${fmtD(xs[0].date)}</span><span class="cts">${xs.map(x=>{const g=friends.length?going(x):[];return `<button class="ct ${chipCls(x)}${tkey(x)===openCk?' on':''}" data-ck="${esc(tkey(x))}" aria-expanded="${tkey(x)===openCk}">${esc(x.t||x.pre)}${g.length?`<span class="cfd">${fdots(g.slice(0,3))}</span>`:''}</button>`}).join('')}</span></div>${o?chipAct(f,o):''}`}).join('')}</div>`};
+const filmBody=f=>SHOWLIST==='compact'?filmBodyCompact(f):filmBodyList(f);
+list.addEventListener('click',e=>{const b=e.target.closest('.ct[data-ck]');if(!b)return;const k=b.dataset.ck,d=b.closest('details[name=film]'),f=d&&films.find(x=>x.title===d.dataset.t);if(!f)return;
+  openCk=openCk===k?null:k;d.querySelector(':scope>.body').innerHTML=filmBody(f)});
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
 let hl=null,hlT=null;  // highlighted day of the open film (Films view), and for which film
 const pk=k=>k===day||(!day&&mode==='films'&&sel&&hlT===sel&&k===hl);
@@ -920,7 +940,7 @@ const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day,od=mode==='films'&&sel&&list.querySelector('details[name=film][open]');
   if(od&&!day){
     // a day of the open film: light up its screenings and ring the day, no scrolling; tap again to undo
-    if(od.querySelector('ol li[data-dk="'+k+'"]')){hl=hl===k&&hlT===sel?null:k;hlT=sel;od.querySelectorAll('ol li').forEach(li=>li.classList.toggle('hlr',+li.dataset.dk===hl));drawCal()}return}
+    if(od.querySelector('.body [data-dk="'+k+'"]')){hl=hl===k&&hlT===sel?null:k;hlT=sel;od.querySelectorAll('.body [data-dk]').forEach(li=>li.classList.toggle('hlr',+li.dataset.dk===hl));drawCal()}return}
   day=day===k?null:k;if(day)mineOff(false);
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
   softRender()};
@@ -938,9 +958,15 @@ $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?
   if(k==='sel')openSel($('spanel').hidden);
   if(k==='vriend')openFriends($('fpanel').hidden);
   hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})});
-function setMode(m){if(m===mode)return;
-  if(m==='shows'&&back){mode=m;sel=back.sel;const y=back.y;back=null;render();scrollTo(0,y);return}const y=list.querySelector('.vtabs')?.getBoundingClientRect().top;mode=m;render();
-  const nb=list.querySelector('.vtabs');if(nb&&y!=null)scrollBy(0,nb.getBoundingClientRect().top-y);
+// each view remembers where you were: the first row under the view tabs and its place on screen (pixel offsets
+// drift because off-screen days are only estimated); a view you haven't seen yet starts at its top
+const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t]',rkey=r=>r.dataset.k||r.dataset.t;
+function setMode(m){if(m===mode)return;const was=scrollY-lt(),edge=(list.querySelector('.vtabs')?.getBoundingClientRect().bottom||0)+4;
+  const a=was>0&&[...list.querySelectorAll(ROWS)].find(r=>r.getBoundingClientRect().bottom>edge);vpos[mode]=a?{k:rkey(a),y:a.getBoundingClientRect().top}:null;
+  if(m==='shows'&&back){mode=m;sel=back.sel;const y=back.y;back=null;render();scrollTo(0,y);return}mode=m;render();
+  const p=vpos[m];
+  const fix=()=>{const r=p&&[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===p.k);if(r)scrollBy(0,r.getBoundingClientRect().top-p.y);return r};
+  if(fix())requestAnimationFrame(()=>requestAnimationFrame(fix));else scrollTo(0,lt()+Math.min(was,0));  // again after the days around it are laid out
   // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
   if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.dayblk')))}
 list.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
