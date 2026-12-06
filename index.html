@@ -41,8 +41,8 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 #q::-webkit-search-cancel-button{display:none}
 .top input{flex:1 1 auto;padding-right:44px!important;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
 .count{margin-left:auto;font-weight:600;white-space:nowrap}
-.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 20px;flex-wrap:wrap}
-#upd{font-size:14px;color:#c3cfff;white-space:nowrap;padding-top:6px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 16px}
+#upd{flex:none;font-size:12px;line-height:1.5;color:#c3cfff;text-align:right;padding-top:8px}#upd span{display:block;white-space:nowrap}#upd span+span{opacity:.75}
 #chips{margin-top:12px}
 .mine{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}.mine:hover{background:rgba(255,255,255,.12)}
 .cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}.mine[aria-pressed=true] .cnt,.mine[aria-expanded=true] .cnt{background:#1b3a9e;color:#fff}
@@ -108,7 +108,7 @@ header .seg{display:none!important}
 @media(max-width:600px){.grp>span{width:100%}}
 </style>
 <header><div class="in">
-  <div class="hrow"><h1>Forum Filmagenda <span class="plus">+</span></h1><span id="upd"></span></div>
+  <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><span id="upd"></span></div>
   <p>Alle films uit de agenda. Combineer zoveel filters als je wilt, en klik op een film voor info en voorstellingen. De kalender laat zien op welke dagen hij draait.</p>
   <div class="top">
     <span class="qw"><input type="search" id="q" placeholder="Zoek een film" aria-label="Zoek een film"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
@@ -147,7 +147,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dt span{white-space:nowrap}.dt b{font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .dt sup{font-size:14px;color:var(--mut);margin-left:3px;position:relative;top:-.7em;vertical-align:baseline;font-variant-numeric:tabular-nums}
 .heart{flex:none;border:0;background:none;color:var(--hot);line-height:1;cursor:pointer;min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;align-self:center}
-@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;padding-left:66px;margin-top:-2px}.bs:empty{display:none}.tm{flex:1 1 0}#upd{white-space:normal}header .in>p{display:none}}
+@media(max-width:600px){#list summary{flex-wrap:wrap}.bs{order:9;flex-basis:100%;width:auto;padding-left:66px;margin-top:-2px}.bs:empty{display:none}.tm{flex:1 1 0}header .in>p{display:none}}
 .n{flex:none;width:4.6em;text-align:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--acc);white-space:nowrap}
 .n small{font-size:14px;color:var(--mut);font-family:Barlow,sans-serif;font-weight:500;white-space:normal;line-height:1.15;display:inline-block}
 .b{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:5px;margin:3px 4px 0 0;white-space:nowrap;border:0;background:color-mix(in srgb,var(--mut) 16%,transparent);color:light-dark(#4b5163,#c3c9d8)}
@@ -411,9 +411,8 @@ function render(){
   const k=f=>{const s=f.shows.find(s=>!day||ymd(s.date)===day);return ymd(s.date)*1e4+ +(s.t||'2359').replace(':','')},lr=f=>f.info.lb?.rating;
   const by={az:(a,b)=>a.title.localeCompare(b.title,'nl',{sensitivity:'base'}),next:(a,b)=>k(a)-k(b),lb:(a,b)=>lr(b)-lr(a)};
   shown.sort((a,b)=>sort==='lb'&&!lr(a)!==!lr(b)?(lr(a)?-1:1):dir*by[sort](a,b));
-  const up=updated?new Date(updated).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'onbekend';
   $('count').textContent=`${shown.length} films · ${shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0)} voorstellingen${day?' op deze dag':''}`;
-  $('upd').textContent=`Bijgewerkt ${up} · ververst rond ${REFRESH_UTC.map(u=>{const d=new Date();d.setUTCHours(u,0,0,0);return d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}).sort().join(', ')}`;
+  drawUpd();
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   list.classList.add('days');list.classList.toggle('mlview',onlyMine);
   if(mode==='shows'){renderShows(q);list.insertAdjacentHTML('afterbegin',tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();hdrBtns();$('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();return}
@@ -498,13 +497,24 @@ function filmFilter(row){
   const tag=()=>list.querySelectorAll('.srow').forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom>-300&&b.top<innerHeight+300)r.style.viewTransitionName=nm(r.dataset.k)});
   tag();const t=document.startViewTransition(()=>{apply();tag()});
   t.finished.finally(()=>list.querySelectorAll('.srow').forEach(r=>r.style.viewTransitionName=''))}
-function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const lh=list.offsetHeight;list.style.minHeight=lh+'px';render();
-  const top=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10,up=scrollY>top,release=()=>{list.style.minHeight=''};
-  if(!up){release();if(mq.matches&&day)scrollTo({top,behavior:SMOOTH()});return}
-  scrollTo({top,behavior:SMOOTH()});clearTimeout(softRender.t);softRender.t=setTimeout(release,600);
-  addEventListener('scrollend',()=>{clearTimeout(softRender.t);release()},{once:true})}
+function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const top=()=>(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;
+  glideRender(()=>{const t=top();return scrollY>t||(mq.matches&&day)?t:null})}
+// Re-render without the page jumping: hold the list height, stay where you were, then glide (eased, ~0.3-0.6 s) to target().
+function glideRender(target){const y0=scrollY;list.style.minHeight=list.offsetHeight+'px';render();scrollTo(0,y0);
+  const t=target(),done=()=>{list.style.minHeight=''};if(t==null||Math.abs(t-scrollY)<2)return done();glide(t,done)}
+function glide(to,done){const from=scrollY,d=to-from;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,to);return done?.()}
+  const T=Math.min(650,280+Math.abs(d)/8),t0=performance.now(),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const f=now=>{const x=Math.min(1,(now-t0)/T);scrollTo(0,from+d*ease(x));x<1?requestAnimationFrame(f):done?.()};requestAnimationFrame(f)}
 // Scraper schedule in UTC hours; keep in step with the cron line in .github/workflows/scrape.yml
 const REFRESH_UTC=[4,10,16,22];
+// Top right: "bijgewerkt 54 min geleden" / "volgende rond 05:00" (relative, refreshed every minute; full time in the tooltip)
+function drawUpd(){if(!updated)return;const u=new Date(updated),m=Math.max(0,Math.round((Date.now()-u)/6e4)),now=new Date();
+  const ago=m<1?'zojuist':m<60?`${m} min geleden`:m<1440?`${Math.floor(m/60)} uur geleden`:u.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
+  const next=REFRESH_UTC.map(x=>{const d=new Date(now);d.setUTCHours(x,0,0,0);if(d<=now)d.setUTCDate(d.getUTCDate()+1);return d}).sort((a,b)=>a-b)[0];
+  $('upd').innerHTML=`<span>bijgewerkt ${ago}</span><span>volgende rond ${next.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
+  $('upd').title='Bijgewerkt '+u.toLocaleString('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
+setInterval(drawUpd,6e4);
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">Films</button></div>`;
 
 function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
@@ -606,10 +616,10 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips($('q').value.trim().toLowerCase());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
   if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k)){on.delete(k);neg.add(k)}else if(neg.has(k))neg.delete(k);else on.add(k)}
-  render();const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true});if(!showFilters)toAgenda()};
+  if(showFilters)render();else glideRender(agendaTop);const sel2=b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'#q';document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 // phones: Filters opens its own screen; "Toon …" closes it
-const toAgenda=()=>scrollTo({top:(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8,behavior:SMOOTH()});
+const agendaTop=()=>(mq.matches?side:$('lcol')).getBoundingClientRect().top+scrollY-8,toAgenda=()=>glide(agendaTop());
 const setFilters=v=>{showFilters=v;drawChips($('q').value.trim().toLowerCase());hdrBtns();if(v)scrollTo({top:0});else toAgenda()};
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
@@ -632,7 +642,8 @@ list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.targe
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go)goFilm(go.dataset.go)});
 function goFilm(t){showNews=false;on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
-$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null}render();if(onlyMine){const hd=list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');if(hd)scrollTo({top:hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12),behavior:SMOOTH()})}});
+$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null}
+  glideRender(()=>{const hd=onlyMine&&list.querySelector('.mlbar'),tb=list.querySelector('.vtabs');return hd?hd.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null})});
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
   if(!acct){nmsg='Zet eerst meldingen aan, dan krijg je bericht als er weer tickets zijn.';openPanel(true);$('npanel').scrollIntoView({behavior:'smooth'});return}
@@ -688,7 +699,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
   place();drawCal()},true);
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-sort]');if(!b)return;
-  dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();render();scrollTo({top:list.getBoundingClientRect().top+scrollY-10,behavior:SMOOTH()})});
+  dir=sort===b.dataset.sort?-dir:1;sort=b.dataset.sort;drawSort();glideRender(()=>list.getBoundingClientRect().top+scrollY-10)});
 function drawSort(){const star='<span class="str">★</span> ',L={az:dir>0?'A–Z':'Z–A',next:'Eerstvolgend'+(dir>0?'':' ↑'),lb:star+'Letterboxd '+(dir>0?'↓':'↑')};
   document.querySelectorAll('.seg button').forEach(x=>{const on=x.dataset.sort===sort;x.setAttribute('aria-pressed',on);x.innerHTML=on?L[sort]:{az:'A–Z',next:'Eerstvolgend',lb:star+'Letterboxd'}[x.dataset.sort]})}
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;

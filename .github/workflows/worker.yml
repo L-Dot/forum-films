@@ -39,6 +39,11 @@ jobs:
         run: |
           if [ -z "$GH_DISPATCH_TOKEN" ]; then echo "::warning::Secret GH_DISPATCH_TOKEN ontbreekt: de Worker kan de scraper niet starten"; exit 0; fi
           printf %s "$GH_DISPATCH_TOKEN" | npx --yes wrangler@4 secret put GH_TOKEN
+          # check the token really may start the scraper (this also starts one run)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/scrape.yml/dispatches -d '{"ref":"main"}')
+          [ "$code" = 204 ] || { echo "::error::GH_DISPATCH_TOKEN mag de scraper niet starten (HTTP $code): controleer Actions: Read and write op forum-films"; exit 1; }
+          echo "Token werkt: scraper gestart"
       - name: Adres van de Worker doorgeven aan de site
         run: |
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
