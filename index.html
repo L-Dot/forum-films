@@ -74,6 +74,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
+@media(max-width:760px){:is(#npanel,#spanel,#fpanel) .row:not(:has(input)){display:grid;grid-template-columns:1fr}:is(#npanel,#spanel,#fpanel) .row:not(:has(input))>.btn{width:100%;margin:0;justify-content:center;text-align:center}:is(#npanel,#spanel,#fpanel) .row:not(:has(input))>small{grid-column:1/-1}}
 :is(#npanel,#spanel,#fpanel) input:not([type=checkbox]){min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;background:var(--soft);color:var(--ink);font:400 16px Barlow,sans-serif;flex:1 1 8em}
 :is(#npanel,#fpanel) input[type=checkbox]:not(.swi){width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc)}:is(#npanel,#fpanel) label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
 #npanel code{background:var(--soft);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
@@ -844,6 +845,9 @@ function openFriends(o){if(o){mineOff();if(!$('spanel').hidden)openSel(false);if
 $('vbtn').addEventListener('click',()=>openFriends($('fpanel').hidden));
 async function linkCode(c){acct={code:c};const r=await call('GET','/list');acct.topic=r.topic;prefs={...r.prefs,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>v))};
   r.films.forEach(t=>mine.add(t));r.track.forEach(t=>{if(!track.some(x=>tkey(x)===tkey(t)))track.push(t)});(r.sel||[]).forEach(t=>{if(!picks.some(x=>tkey(x)===tkey(t)))picks.push(t)});saveN();saveMine();render();nmsg='Gekoppeld: dit apparaat deelt nu je lijst en meldingen. Abonneer je in ntfy op hetzelfde onderwerp als op je andere apparaat.'}
+const shareLink=async(url,title,text,copied)=>{
+  if(navigator.share){try{await navigator.share(text?{title,text,url}:{title,url});return}catch(e){if(e.name==='AbortError')return}}  // cancelled by you: fine; anything else: copy instead
+  try{await navigator.clipboard.writeText(url);nmsg=copied}catch(e){nmsg='Kopieer deze link: '+url}};
 const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){prefs.remind=rb.dataset.remind;saveN();sync();drawNotif();return}
   const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;nmsg='';
   try{
@@ -855,16 +859,14 @@ const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){pre
       if(friends.length&&!confirm('Dit apparaat neemt de lijst, vrienden en meldingen van de andere code over. Je huidige vrienden horen bij de oude code. Doorgaan?'))return;
       try{await linkCode(c)}catch(err){acct=old;saveN();throw err}
       await call('PUT','/list',{films:[...mine],track,prefs,sel:picks});await pull()}  // keep what this device had, merged into the other code
-    if(a==='sharelink'){const url=location.origin+location.pathname+'?koppel='+acct.code;
-      if(navigator.share)await navigator.share({title:'Forum Filmagenda + koppelen',url}).catch(()=>{});else{await navigator.clipboard.writeText(url);nmsg='Koppellink gekopieerd. Open hem op je andere apparaat.'}}
+    if(a==='sharelink')await shareLink(location.origin+location.pathname+'?koppel='+acct.code,'Forum Filmagenda + koppelen','','Koppellink gekopieerd. Open hem op je andere apparaat.');
         if(a==='untrack'){const k=e.target.closest('[data-k]').dataset.k;track=track.filter(t=>tkey(t)!==k);saveN();sync();render()}
     if(a==='check'){nmsg='Bezig met controleren…';drawNotif();checkRes=await call('POST','/check');nmsg='Controle klaar.'}
     if(a==='resend'){const r=await fetch(API+'/resend?code='+encodeURIComponent(acct.code)+'&k='+encodeURIComponent(e.target.closest('[data-k]').dataset.k),{method:'POST'}).then(r=>r.json());if(!r.ok)throw new Error(r.error||'ntfy weigerde het bericht ('+r.err+')');nmsg='Opnieuw verstuurd. Kijk in de ntfy-app.'}
     if(a==='test'){const r=await call('POST','/test');if(r.err)throw new Error('ntfy weigerde het bericht ('+r.err+')');nmsg='Testmelding verstuurd. Niets ontvangen? Controleer of je in ntfy op het juiste onderwerp bent geabonneerd.'}
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='name'){const r=await call('PUT','/list',{name:$('fname').value});myName=r.name;myFid=r.fid||myFid;nmsg=myName?'Naam bewaard.':'Naam gewist.'}
-    if(a==='share'){const url=location.origin+location.pathname+'?vriend='+myFid,text=`${myName} wil met je delen welke films we gaan zien op Forum Filmagenda +`;
-      if(navigator.share)await navigator.share({title:'Forum Filmagenda +',text,url}).catch(()=>{});else{await navigator.clipboard.writeText(url);nmsg='Vriendlink gekopieerd.'}}
+    if(a==='share')await shareLink(location.origin+location.pathname+'?vriend='+myFid,'Forum Filmagenda +',`${myName} wil met je delen welke films we gaan zien op Forum Filmagenda +`,'Vriendlink gekopieerd. Stuur hem naar je vriend.');
     if(a==='unfriend'){const f=e.target.closest('[data-f]').dataset.f,n=friends.find(x=>x.fid===f)?.name;if(!confirm(`${n} weghalen als vriend? Jullie zien elkaars voorstellingen dan niet meer.`))return;await call('POST','/unfriend?f='+encodeURIComponent(f));setFriends(friends.filter(x=>x.fid!==f));render();nmsg=`${n} is weggehaald.`}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on'||a==='fstart')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
