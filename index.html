@@ -58,7 +58,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
-.intro{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 15px/1.45 Barlow,sans-serif}.intro h3{margin:0 0 6px;font:600 17px/1.3 Barlow,sans-serif}.intro ul{margin:0 0 10px;padding-left:20px}.intro h4{margin:8px 0 4px;font:600 15px Barlow,sans-serif;color:var(--acc)}.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}.helpb{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:8px;padding:5px 12px;font:500 14px Barlow,sans-serif;cursor:pointer}.helpb:hover{background:rgba(255,255,255,.12)}.intro li{margin:3px 0}.intro b{font-weight:600}
+.intro{margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;font:400 15px/1.45 Barlow,sans-serif}.intro h3{margin:0 0 6px;font:600 17px/1.3 Barlow,sans-serif}.intro ul{margin:0 0 10px;padding-left:20px}.intro h4{margin:8px 0 4px;font:600 15px Barlow,sans-serif;color:var(--acc)}.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 24px}.helpb{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:8px;padding:5px 12px;font:500 14px Barlow,sans-serif;cursor:pointer}.helpb:hover{background:rgba(255,255,255,.12)}.intro li{margin:3px 0}.intro b{font-weight:600}
 :is(#npanel,#spanel,#fpanel){margin-top:12px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:12px;padding:16px;font:400 15px/1.5 Barlow,sans-serif}
 :is(#npanel,#spanel,#fpanel) :is(p,li,h3){color:var(--ink)}:is(#npanel,#spanel,#fpanel) p{margin:0 0 12px}:is(#npanel,#spanel,#fpanel) small{color:var(--mut);font-size:13px}
 :is(#npanel,#spanel,#fpanel) h3{margin:0 0 10px;font:600 17px/1.3 Barlow,sans-serif}:is(#npanel,#spanel,#fpanel) h3 small{font-weight:400}
@@ -966,15 +966,18 @@ new ResizeObserver(room).observe(list);addEventListener('resize',room);
 const touch='ontouchstart' in window;
 function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   i.innerHTML=`<h3>Zo werkt Forum Filmagenda +</h3><div class="hcols">
-  <section><h4>Kijken</h4><ul><li><b>Voorstellingen</b> toont alles per dag, <b>Films</b> elke film één keer (sorteren op titel, eerstvolgende voorstelling of Letterboxd). Wissel bovenaan${touch?' of veeg opzij':''}.</li>
+  <section><h4>Kijken</h4><ul><li><b>Voorstellingen</b> toont alles per dag, <b>Films</b> elke film één keer (sorteren op titel, eerstvolgende voorstelling of Letterboxd-rating). Wissel bovenaan${touch?' of veeg opzij':''}.</li>
   <li><b>Agenda</b>: tik op een dag voor het programma van die dag. Tik op een voorstelling om alleen die film te zien; de agenda kleurt dan zijn speeldagen (geel balkje = laatste kaarten, rood = laatste voorstelling, gestreept = uitverkocht).</li>
-  <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar. <b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
+  <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
+  <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
-  <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Daar reserveer je ze achter elkaar in Forum's winkelmand en reken je in één keer af. Daarna het vinkje: geboekt. Het agenda-icoon zet hem in Google Agenda.</li>
+  <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Let op: dat is handwerk. De site boekt niets voor je; je reserveert zelf op forum.nl (achter elkaar in de winkelmand, dan in één keer afrekenen) en zet daarna zelf het vinkje: geboekt. Het agenda-icoon zet hem in Google Agenda.</li>
   <li><b>Belletje</b> bij een uitverkochte voorstelling: volgen, en bericht zodra er weer kaarten zijn.</li></ul></section>
   <section><h4>Meldingen en vrienden</h4><ul><li><b>Meldingen</b> komen via de gratis app ntfy: laatste kansen voor Mijn lijst, herinneringen voor je tickets en wat je verder aanzet.</li>
   <li><b>Vrienden</b>: deel je vriendlink; jullie zien elkaars geboekte voorstellingen, verder niets.</li>
-  <li><b>Meer apparaten</b>: met de koppellink (onder Meldingen) heb je dezelfde lijst op telefoon en computer. Doe dat ook als reservekopie: wis je je browsergegevens, dan haal je zo alles terug.</li></ul></section></div>
+  <li><b>Meer apparaten</b>: met de koppellink (onder Meldingen) heb je dezelfde lijst op telefoon en computer. Doe dat ook als reservekopie: wis je je browsergegevens, dan haal je zo alles terug.</li></ul></section>
+  <section><h4>Hoe vers is het?</h4><ul><li>De agenda wordt vier keer per dag bij Forum opgehaald; rechtsboven zie je wanneer het laatst en wanneer weer. Een open pagina ververst zichzelf.</li>
+  <li>Uitverkocht of laatste kaarten kan dus een paar uur achterlopen; kijk bij twijfel op forum.nl. Gevolgde uitverkochte voorstellingen worden elke 5 minuten gecontroleerd. Reguliere films staan maar zo'n week vooruit gepland.</li></ul></section></div>
   <button class="btn" data-intro>Begrepen</button>`}
 $('intro').addEventListener('click',e=>{if(e.target.closest('[data-intro]')){$('intro').hidden=true;try{localStorage.setItem('uitleg','1')}catch(_){}}});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-help]'))return;showHelp();scrollTo({top:0,behavior:SMOOTH()})});
