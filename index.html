@@ -51,10 +51,11 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden]{display:none}#nbtn[aria-expanded=true] svg{
 :is(#npanel,#spanel) h3{margin:0 0 10px;font:600 17px/1.3 Barlow,sans-serif}:is(#npanel,#spanel) h3 small{font-weight:400}
 :is(#npanel,#spanel) section+section,#npanel .sep{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 :is(#npanel,#spanel) ul{list-style:none;margin:0 0 14px;padding:0}
-:is(#npanel,#spanel) li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}:is(#npanel,#spanel) li:first-child{border-top:0;padding-top:2px}
+:is(#npanel,#spanel) li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}:is(#npanel,#spanel) li:first-child{border-top:0;padding-top:2px}
 .it{flex:1}.it b{display:block;font-weight:600}.it small{display:block}
 .ib{display:flex;gap:6px;flex:none}
-.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}
+.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
@@ -127,6 +128,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .b.lk{background:color-mix(in srgb,var(--warn) 20%,transparent);color:light-dark(#8a5a00,#ffd27a)}
 .b.fn{background:color-mix(in srgb,var(--hot) 20%,transparent);color:light-dark(#b4232c,#ff9a9e)}
 .b.pr{background:color-mix(in srgb,var(--acc) 20%,transparent);color:light-dark(#1f45c9,#b3c4ff)}
+.b.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:light-dark(#17703a,#8be0a8)}
 .b.uv{text-decoration:line-through;color:var(--mut)}
 .info{display:grid;grid-template-columns:clamp(150px,20vw,260px) max-content minmax(0,1fr);gap:14px 24px;align-items:start;padding:14px 6px 6px}
 @media(max-width:1150px){.info{grid-template-columns:clamp(150px,24vw,260px) minmax(0,1fr)}.info>div:last-child{grid-column:1/-1}}
@@ -145,6 +147,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb,.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;text-decoration:none;opacity:1!important}
 .selb:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true],.trk[aria-pressed=true]:hover{color:var(--warn)}
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
+.bkd{display:inline-grid;place-items:center;width:30px;height:30px;color:var(--ok)}
 #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#1b3a9e;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .strip,.calmore{display:none}
 .news{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:16px;background:var(--bg);font:400 15px/1.5 Barlow,sans-serif}
@@ -420,7 +423,10 @@ function render(){
 }
 
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
+// Booked = a pick marked as booked (b:1). It stays visible in Selectie and the list, and silences "last chance" alerts for that film.
+const isBooked=x=>picks.some(t=>t.b&&tkey(t)===tkey(x)),bookedFilm=title=>picks.some(t=>t.b&&t.title===title),toBook=()=>picks.filter(t=>!t.b);
 const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BOOKED=ic('<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M9 12l2 2l4 -4" stroke="var(--bg)" stroke-width="2.2"/>');
 const PLUS=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/>'),CHECK=ic('<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2l4 -4"/>');
 const HEART=ic('<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/>'),
   TICKET=ic('<path d="M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-3a2 2 0 0 0 0 -4v-3a2 2 0 0 1 2 -2"/>'),
@@ -436,16 +442,16 @@ const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 function hdrBtns(){
   fabs();$('fabs').innerHTML=SORTI;
-  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;
+  $('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`;$('sbtn').innerHTML=`${TICKET}Selectie${cnt(toBook().length)}`;$('nbtn').innerHTML=`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`;
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':showNews?'nieuw':onlyMine?'mine':'agenda';
-  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(picks.length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
+  b('agenda').innerHTML=`${AGENDA}Agenda`;b('mine').innerHTML=`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`;b('nieuw').innerHTML=`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`;b('sel').innerHTML=`${TICKET}Selectie${cnt(toBook().length)}`;b('meld').innerHTML=`${panel==='meld'?BELLF:BELL}Meldingen${cnt(track.length)}`;
   b('meld').hidden=$('nbtn').hidden;$('tabbar').querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x.dataset.bar===panel));document.body.dataset.screen=panel}
-const selBtn=x=>x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
+const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit selectie halen':'Aan selectie toevoegen'}" title="${inSel(x)?'In je selectie':'Aan selectie toevoegen'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
 const BELL=ic(BELLD),BELLF=ic(BELLD).replace('fill="none"','fill="currentColor"');
 const trkBtn=x=>{if(!(API&&isSold(x)&&x.t))return '';const f=track.some(t=>tkey(t)===tkey(x));
   return `<button class="trk" data-trk="${esc(tkey(x))}" aria-pressed="${f}" aria-label="${f?'Stop met volgen':'Volg: melding als er weer tickets zijn'}" title="${f?'Je krijgt een melding als er weer tickets zijn':'Volg: melding als er weer tickets zijn'}">${f?BELLF:BELL}</button>`};
-const labels=x=>`${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
+const labels=x=>`${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x)?'<span class="b uv">Uitverkocht</span>':''}${isLast(x)?'<span class="b lk">Laatste kaarten</span>':''}${TAGS.filter(([,re])=>re.test(x.tag)).map(([n])=>`<span class="b${n==='Laatste voorstelling'?' fn':''}">${n}</span>`).join('')}`;
 const INFOI=ic('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>');
 const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener" aria-label="${info?'Info op forum.nl':'Tickets bestellen'}" title="${info?'Info op forum.nl':'Tickets bestellen'}">${info?INFOI:TICKET}</a>`};
 
@@ -505,7 +511,7 @@ function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame
 
 // "Let op" in Mijn lijst: films on my list with a last screening or last tickets.
 let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch(e){}
-const alertItems=()=>films.filter(f=>mine.has(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
+const alertItems=()=>films.filter(f=>mine.has(f.title)&&!bookedFilm(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
 function alerts(){
   const out=alertItems();
   return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
@@ -522,14 +528,25 @@ const dt=(d,t)=>d.split('-').reverse().join('')+'T'+t.replace(':','')+'00';
 const endOf=x=>x.e||String((+x.t.slice(0,2)+2)%24).padStart(2,'0')+x.t.slice(2);
 function gcal(x){const q=new URLSearchParams({action:'TEMPLATE',text:x.title,dates:dt(x.d,x.t)+'/'+dt(x.d,endOf(x)),ctz:'Europe/Amsterdam',
   location:'Forum Groningen'+(x.zaal?', '+x.zaal:''),details:'Tickets: '+(x.tk||'https://forum.nl/nl/agenda/'+x.path)});return 'https://calendar.google.com/calendar/render?'+q}
+// askK: the pick whose Reserveer was just tapped; askAll: the basket was opened. Both only ask "gelukt?" in the panel.
+let askK=null,askAll=false;
 function drawSel(){
-  const items=picks.map(t=>showBy(tkey(t))||t).sort((a,b)=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
-  const X=ic('<path d="M18 6L6 18M6 6l12 12"/>');
-  $('spanel').innerHTML=!items.length?'<h3>Je selectie</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
-    :`<h3>Je selectie (${items.length})</h3><ul>${items.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)?' · uitverkocht':''}</small></div>
-      <div class="ib"><a class="ibtn acc" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a><a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a><button class="ibtn" data-act="unsel" data-k="${esc(tkey(x))}" title="Uit selectie" aria-label="Uit selectie">${X}</button></div></li>`).join('')}</ul>
-    <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af.</small></p>
-    <div class="row"><a class="btn" href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`;
+  const all=picks.map(t=>({...(showBy(tkey(t))||t),b:t.b})).sort((a,b)=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
+  const todo=all.filter(x=>!x.b),done=all.filter(x=>x.b);
+  const X=ic('<path d="M18 6L6 18M6 6l12 12"/>'),OK=ic('<path d="M5 12l5 5l10 -10"/>');
+  const meta=x=>`${esc(fmtD(toDate(x.d)))} · ${esc(x.t)}${x.e?'–'+esc(x.e):''}${x.zaal?' · '+esc(x.zaal):''}${x.st&&isSold(x)&&!x.b?' · uitverkocht':''}`;
+  const row=x=>{const k=esc(tkey(x));return `<li><div class="it"><b>${esc(x.title)}</b><small>${meta(x)}</small></div><div class="ib">
+      ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
+      <button class="ibtn${x.b?' ok':''}" data-act="${x.b?'unbook':'book'}" data-k="${k}" aria-pressed="${!!x.b}" title="${x.b?'Geboekt (tik om terug te zetten)':'Markeer als geboekt'}" aria-label="${x.b?'Geboekt, terugzetten':'Markeer als geboekt'}">${OK}</button>
+      <a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>
+      <button class="ibtn" data-act="unsel" data-k="${k}" title="Weghalen" aria-label="Weghalen">${X}</button></div>
+    ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
+  $('spanel').innerHTML=!all.length?'<h3>Je selectie</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
+    :`${todo.length?`<h3>Nog boeken (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
+    <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af. Geboekt? Tik op het vinkje.</small></p>
+    ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
+    <div class="row"><a class="btn" data-basket href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div>`:''}
+    ${done.length?`<h3${todo.length?' class="sep"':''}>Geboekt (${done.length})</h3><ul>${done.map(row).join('')}</ul>`:''}`;
 }
 
 function drawNotif(){
@@ -644,9 +661,17 @@ $('npanel').addEventListener('change',e=>{const k=e.target.dataset?.pref;if(!k)r
 function openSel(o){$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}hdrBtns()}
 $('sbtn').addEventListener('click',()=>openSel($('spanel').hidden));
 $('spanel').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
-  if(a==='unsel'){const k=e.target.closest('[data-k]').dataset.k;picks=picks.filter(t=>tkey(t)!==k)}
-  if(a==='clearsel')picks=[];
+  const k=e.target.closest('[data-k]')?.dataset.k,p=picks.find(t=>tkey(t)===k);
+  if(a==='unsel')picks=picks.filter(t=>t!==p);
+  if(a==='clearsel')picks=picks.filter(t=>t.b);  // "Leegmaken" clears what is still to book, not your bookings
+  if(a==='book'&&p)p.b=1;
+  if(a==='unbook'&&p)delete p.b;
+  if(a==='bookall')picks.forEach(t=>t.b=1);
+  askK=null;askAll=false;
   saveN();sync();render()});
+// Reserveer / basket open Forum in a new tab; when you come back the panel asks whether it worked.
+$('spanel').addEventListener('click',e=>{const r=e.target.closest('[data-reserve]'),bk=e.target.closest('[data-basket]');
+  if(r)askK=r.dataset.reserve;if(bk)askAll=true;if(r||bk)setTimeout(drawSel,300)},true);
 list.addEventListener('click',e=>{const b=e.target.closest('.selb');if(!b)return;e.preventDefault();
   const k=b.dataset.pick,i=picks.findIndex(t=>tkey(t)===k);
   if(i>=0)picks.splice(i,1);else{const x=showBy(k);if(x)picks.push({title:x.title,path:x.path,d:x.d,t:x.t})}

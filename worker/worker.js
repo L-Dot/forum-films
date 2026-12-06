@@ -52,7 +52,7 @@ export default {
         const old = Object.fromEntries(u.track.map((t) => [t.path + t.d + t.t, t]));
         u.track = b.track.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, avail: old[t.path + t.d + t.t]?.avail || false }));
       }
-      if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t }));
+      if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, ...(t.b ? { b: 1 } : {}) }));  // b = booked
       if (b.prefs && typeof b.prefs === "object") u.prefs = { newFilms: !!b.prefs.newFilms, newSeries: !!b.prefs.newSeries };
       await env.LISTS.put("u:" + u.code, JSON.stringify(u));
       return json(pub(u));
@@ -102,8 +102,9 @@ async function agenda() {
 
 // Events for films on one visitor's list: [key, title, message, click]. Keys make each event go out once.
 function listEvents(u, byTitle) {
-  const msgs = [];
+  const msgs = [], booked = new Set((u.sel || []).filter((t) => t.b).map((t) => t.title));
   for (const title of u.films) {
+    if (booked.has(title)) continue;  // already has tickets: no "last chance" alerts
     const shows = byTitle[title] || [], real = shows.filter((s) => s.t);
     const fin = real.find((s) => /laatste voorstelling/i.test(s.tag));
     if (fin) msgs.push([`final|${title}|${fin.d} ${fin.t}`, `Laatste voorstelling: ${title}`, `${fin.d} om ${fin.t}${fin.zaal ? ", " + fin.zaal : ""}`, fin.tk]);

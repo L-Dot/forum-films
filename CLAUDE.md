@@ -64,7 +64,8 @@ Geen API. `candidates()` geeft kandidaattitels (film uit de labels "Film: X" of 
 
 ### Mijn lijst, Selectie, Meldingen, Nieuw
 - Mijn lijst: hartjes (localStorage `mijnlijst`). Is een weergave (tabblad Films, dag uit) met kop "♥ Mijn lijst (n) … Alle films" en daaronder "Let op" (laatste voorstelling/kaarten van je films, inklapbaar, `letop`). Een ander tabblad in de onderste balk zet Mijn lijst uit.
-- Selectie (`picks`, localStorage `fsel`): voorstellingen om samen te boeken. Paneel met per item Reserveer, Google Agenda (`gcal()`), weghalen, en "Naar winkelmand" (Forum's winkelmand).
+- Selectie (`picks`, localStorage `fsel`): voorstellingen om samen te boeken. Paneel "Nog boeken" met per item Reserveer, ✓ geboekt, Google Agenda (`gcal()`), weghalen, en "Naar winkelmand" (Forum's winkelmand); daaronder "Geboekt".
+- Geboekt = pick met `b:1` (handmatig, de gebruiker wil geen Forum-koppeling; een bookmarklet die Forum's bestellingenpagina uitleest is besproken en niet gekozen). Na Reserveer of Naar winkelmand vraagt het paneel "Gelukt?" (`askK`/`askAll`). In de lijst: groen gevuld vinkje (`.bkd`) op de plek van de + en label "Geboekt". Een geboekte film geeft geen Let op en de Worker stuurt er geen laatste-kans-meldingen voor. Teller Selectie = nog te boeken. "Leegmaken" laat geboekte staan.
 - Meldingen-paneel (alleen met `api.json`): gevolgde uitverkochte voorstellingen, uitleg, opt-in voor nieuwe films/reeksen, "Controleer nu", ntfy-instellingen, koppellink `?koppel=<code>`.
 - Nieuw op de agenda (`drawNews()`): `news` uit `update_news()` in de scraper, voor iedereen gelijk, venster 14 dagen, max 40. De teller telt items na localStorage `nieuwgezien` (per apparaat), gezet bij openen.
 - Selectie en Meldingen delen één paneelstijl (`:is(#npanel,#spanel)`, `.it`, `.ibtn`, `.btn`, `.btn.ghost`, `.row`); Nieuw (`.news`) volgt die stijl.
@@ -97,5 +98,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 
 ## Open punten
 - Logo (nu placeholder "F+"); liever een woordmerk of met referentie.
-- Optioneel: zelf "✓ Geboekt" aanvinken per voorstelling.
 - De repository is openbaar en de site toont teksten en beelden van Forum: niet breed delen.
