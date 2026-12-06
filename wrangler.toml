@@ -4,8 +4,8 @@ compatibility_date = "2026-11-01"
 
 [triggers]
 # every 5 min: sold-out tracker; hourly at :15 (after a scrape on the hour has been published): alerts for "Mijn lijst";
-# 4x a day on the hour: start the scrape workflow (startScrape)
-crons = ["*/5 * * * *", "15 * * * *", "0 4,10,16,22 * * *"]
+# every hour 7-22 UTC (daytime NL): start the scrape workflow (startScrape)
+crons = ["*/5 * * * *", "15 * * * *", "0 7-22 * * *"]
 
 [[kv_namespaces]]
 binding = "LISTS"

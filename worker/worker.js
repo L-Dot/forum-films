@@ -347,7 +347,7 @@ async function tracker(env) {
 
 // GitHub's own schedule for scrape.yml turned out unreliable (it never fired), so the Worker cron starts the scrape.
 // Needs Worker secret GH_TOKEN (fine-grained token, this repo, Actions: read and write); without it nothing happens.
-const SCRAPE_CRON = "0 4,10,16,22 * * *";
+const SCRAPE_CRON = "0 7-22 * * *";  // every hour 7-22 UTC (8-23 NL in winter), not at night
 async function startScrape(env) {
   if (!env.GH_TOKEN) return console.log("startScrape: geen GH_TOKEN");
   const r = await fetch("https://api.github.com/repos/L-Dot/forum-films/actions/workflows/scrape.yml/dispatches", {

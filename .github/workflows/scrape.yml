@@ -2,7 +2,7 @@ name: Scrape en publiceer
 
 on:
   schedule:
-    - cron: "0 4,10,16,22 * * *"   # 4x per dag op hele uren (UTC; = 5/11/17/23 uur in de winter). Kan bij drukte bij GitHub een paar minuten later starten.
+    - cron: "0 7-22 * * *"   # elk uur overdag (UTC; = 8-23 uur in de winter). Kan bij drukte bij GitHub een paar minuten later starten.
   workflow_dispatch:        # handmatig starten via het tabblad Actions
     inputs:
       test_alert:

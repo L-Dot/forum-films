@@ -16,7 +16,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - `worker/worker.js` + `wrangler.toml`: Cloudflare Worker (KV `forum-films-lists`) voor sync van Mijn lijst/Selectie, ntfy-meldingen, de uitverkocht-tracker en het starten van de scraper.
 - `.github/workflows/scrape.yml`: zelftest, scrape, data committen, publiceren op GitHub Pages. Start bij push naar main, handmatig, en via de Worker.
 - `.github/workflows/worker.yml`: deploy van de Worker (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`), schrijft `api.json`, zet Worker-secret `GH_TOKEN` uit GitHub-secret `GH_DISPATCH_TOKEN` en test die (HTTP 204).
-- LET OP: GitHub's eigen `schedule` heeft nooit gevuurd. De Worker-cron `0 4,10,16,22 * * *` start de scrape met `workflow_dispatch` (`startScrape()`). `REFRESH_UTC` in index.html moet daarmee kloppen (de site toont "volgende sync rond …").
+- LET OP: GitHub's eigen `schedule` heeft nooit gevuurd. De Worker-cron `0 7-22 * * *` (elk uur overdag, dec 2026; eerst 4x per dag) start de scrape met `workflow_dispatch` (`startScrape()`). `REFRESH_UTC` in index.html moet daarmee kloppen (de site toont "volgende sync rond …").
 
 ## Data (`films.json`)
 `{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM"|"" , e:"HH:MM", pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], news:[{at, kind:"film"|"tijden"|"reeks", title, n}], info:{path:{url, desc, img, poster, dir, year, min, land, lb:{url, rating, poster, year, min}, lbv}}}`
@@ -142,3 +142,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Filmdetail: kopje "Voorstellingen" (16px, ink) met het aantal als blauw bolletje (`.olh .n`); zonder tijden "nog geen tijden" in grijs.
 - Vegen, vervolg: na het wegschuiven (0,15 s) komt de nieuwe weergave binnen als view transition (`html[data-sw=l|r]`, `::view-transition-new(root)` schuift 40% in en vervaagt in, oude blijft staan). De nieuwe lijst wordt dus achter een stilstaand beeld opgebouwd; `#tabbar`, `#fab`, `#totop` hebben een eigen `view-transition-name`, zodat ze tijdens elke overgang stil blijven staan. Afgebroken overgangen (viewport verandert, bv. adresbalk) worden stil genegeerd (`t.ready.catch`). Zonder de API: de oude schuifanimatie.
 - Hulp, Kijken: kaart van een voorstelling = alle voorstellingen van die film; titel = filmdetails.
+- Vegen naar Voorstellingen brak de view transition af ("Viewport size changed"): de naar rechts weggeschoven lijst maakte de pagina op mobiel breder. Daarom tijdens het schuiven `#lcol{overflow-x:clip}` (in `slide()`). Test: /tmp/sw7.py (beide richtingen moeten `ready` geven).
+- Vrienden in de agenda (ontwerp B): `fday` (dag → unieke vrienden, gevuld in `setFriends`), `cfr(k)` zet max. 3 mini-initialen (14px, vriendkleur) rechtsboven in de dag, in maand én strook; titel van de dag noemt wie er gaat.
+- Scrape elk uur van 7 tot 22 uur UTC (`SCRAPE_CRON` in worker.js, crons in wrangler.toml, `REFRESH_UTC` in index.html voor "volgende sync", hulptekst; scrape.yml-schedule voor de vorm). Per run ±15–20 pagina's bij Forum met 1,5 s pauze.
