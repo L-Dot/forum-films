@@ -241,3 +241,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Ballon (definitief): één regel met tijd–eindtijd, zaal, labels, vrienden, ticket en plus; passen de labels niet, dan krijgt de ballon .two en staan alleen de labels op een eigen regel eronder (aim() meet dat).
 - Pc: Nieuw-blok telt als gezien zodra het open in beeld staat (bij laden of openklappen): seeNews() bewaart nieuwgezien in localStorage (per apparaat). Vet blijft voor dit bezoek, bij het volgende bezoek gelezen.
 - Hulptekst: openingsregel (onofficieel, geen account, alles op je eigen apparaat), uitleg Nieuw en Let op + kleuren van de tellers. NTFY_TOKEN staat sinds 7 dec 22:49 UTC op de worker.
+- Telefoon: filters (#fwrap, met Dag/Film/Zoek-chips) staan niet meer in de blauwe kop maar op de donkere pagina, direct boven de lijst: slider, agenda, filters, lijst (main-volgorde -2/-1/0/1). Stijl gedeeld met pc via :is(.lcol,.fdark).
+- Tabbalk: de getikte tab licht direct op; het werk (tabGo) volgt een frame later, zodat de tik niet traag voelt.
+- Versheid: "volgende om 08:00" (het ophalen start precies op het hele uur; de tooltip zegt dat het een paar minuten later online staat).

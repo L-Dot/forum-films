@@ -117,9 +117,9 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:600px){.fdd{position:static}.fmenu{left:0;right:0}}
 #fsheet:empty{display:none}
 .lcol>#fwrap{margin:0 0 14px}
-.lcol #daybar,.lcol #chips{margin-top:0}.lcol #daybar{margin-bottom:8px}.lcol .grp>span{color:var(--mut)}
-.lcol :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
-.lcol :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
+:is(.lcol,.fdark) #daybar,:is(.lcol,.fdark) #chips{margin-top:0}:is(.lcol,.fdark) #daybar{margin-bottom:8px}:is(.lcol,.fdark) .grp>span{color:var(--mut)}
+:is(.lcol,.fdark) :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
+:is(.lcol,.fdark) :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
 
 /* all-filters sheet: a full overlay on phones, a panel above the floating filter button on PC */
 .fcard{background:#fff;color:#111522;border-radius:10px;padding:14px 12px;margin-bottom:16px}
@@ -239,7 +239,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
-.fbtn svg{width:18px;height:18px}.fbtn.clr{border-color:transparent;background:rgba(255,255,255,.14);font-weight:500}.fbtn.clr svg{width:15px;height:15px}.lcol .fbtn.clr{border-color:transparent;background:#e3e8f7;color:#1b3a9e}.fbtn.clr:hover{background:rgba(255,255,255,.24)}.lcol .fbtn.clr:hover{background:#d3dbf3}
+.fbtn svg{width:18px;height:18px}.fbtn.clr{border-color:transparent;background:rgba(255,255,255,.14);font-weight:500}.fbtn.clr svg{width:15px;height:15px}:is(.lcol,.fdark) .fbtn.clr{border-color:transparent;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.fbtn.clr:hover{background:rgba(255,255,255,.24)}:is(.lcol,.fdark) .fbtn.clr:hover{background:color-mix(in srgb,var(--acc) 26%,transparent)}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
   #list,#side,main>.vtabs{touch-action:pan-y pinch-zoom}#tabbar,#fab,#totop{transform:translateZ(0)}
@@ -305,7 +305,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
   #list ol li{--lc:calc(var(--lw) - 42px);grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 30px 30px}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 62px 30px 30px}
   #list ol li .lmid{display:contents}#list ol li .zl{grid-column:4}#list ol li .lbls{grid-column:5}}
 aside{position:sticky;top:16px;align-self:start}
-@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
+@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
 #cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
@@ -679,11 +679,11 @@ function glide(to,done){const from=scrollY,d=to-from;
   const f=now=>{const x=Math.min(1,(now-t0)/T);scrollTo(0,from+d*ease(x));x<1?requestAnimationFrame(f):done?.()};requestAnimationFrame(f)}
 // Scraper schedule in UTC hours; keep in step with the cron line in .github/workflows/scrape.yml
 const REFRESH_UTC=Array.from({length:16},(_,i)=>7+i);  // same hours as SCRAPE_CRON in worker.js
-// Top right: "bijgewerkt 54 min geleden" / "volgende rond 05:00" (relative, refreshed every minute; full time in the tooltip)
+// Top right: "bijgewerkt 54 min geleden" / "volgende om 05:00" (relative, refreshed every minute; full time in the tooltip)
 function drawUpd(){if(!updated)return;const u=new Date(updated),m=Math.max(0,Math.round((Date.now()-u)/6e4)),now=new Date();
   const ago=m<1?'zojuist':m<60?`${m} min geleden`:m<1440?`${Math.floor(m/60)} uur geleden`:u.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
   const next=REFRESH_UTC.map(x=>{const d=new Date(now);d.setUTCHours(x,0,0,0);if(d<=now)d.setUTCDate(d.getUTCDate()+1);return d}).sort((a,b)=>a-b)[0];
-  $('upd').innerHTML=`<span>bijgewerkt ${ago}</span><span>volgende sync rond ${next.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
+  $('upd').innerHTML=`<span>bijgewerkt ${ago}</span><span title="Het ophalen start precies op het hele uur; een paar minuten later staat het online.">volgende om ${next.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
   $('upd').title='Bijgewerkt '+u.toLocaleString('nl-NL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}
 setInterval(drawUpd,6e4);
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>')}Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">${ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 8h4M4 16h4M4 12h16M16 8h4M16 16h4"/>')}Films</button></div>`;
@@ -793,7 +793,7 @@ function drawNotif(){
   </div></div>`;
 }
 
-function placeF(){mq.matches?$('fsheet').before($('fwrap')):$('lcol').prepend($('fwrap'))}
+function placeF(){const w=$('fwrap');w.classList.toggle('fdark',mq.matches);mq.matches?document.querySelector('main').prepend(w):$('lcol').prepend(w)}
 function place(){side.prepend(cal)}
 
 
@@ -1014,17 +1014,16 @@ setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lm
 addEventListener('resize',()=>lmin());
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
-$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;if(showFilters)setFilters(false);  // also builds the list the sheet held back
-  
+$('tabbar').addEventListener('click',e=>{const t=e.target.closest('[data-bar]'),k=t?.dataset.bar;if(!k)return;
+  for(const x of $('tabbar').querySelectorAll('[data-bar]'))x.setAttribute('aria-current',x===t);requestAnimationFrame(()=>setTimeout(()=>tabGo(k)))});
+function tabGo(k){mineFrom=k==='mine'?document.body.dataset.screen:null;if(showFilters)setFilters(false);  // also builds the list the sheet held back
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsOld=newsSeen;drawNews();seeNews()}
   if(k!=='mine'&&onlyMine){if(k==='agenda')mineOff();else{mineOff(false);setTimeout(render)}}
   if(k==='agenda'){openSel(false);openPanel(false);openFriends(false)}
   if(k==='mine'){openSel(false);openPanel(false);openFriends(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
   if(k==='vriend')openFriends($('fpanel').hidden);
-  hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})});
-// each view remembers where you were: the first row under the view tabs and its place on screen (pixel offsets
-// drift because off-screen days are only estimated); a view you haven't seen yet starts at its top
+  hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})}
 const homeY=()=>{const M=document.querySelector('main'),v=document.querySelector('.vtabs'),st=v?parseFloat(getComputedStyle(v).top)||0:0;
   return Math.max(0,(mq.matches?M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop):lt())-st)};  // top of a view: phones slider + calendar, pc the list
 const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4)+'px');
