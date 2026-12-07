@@ -221,3 +221,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Agenda volgt in Voorstellingen dezelfde per-voorstelling-filters als de lijst (showsOf(...,false)); voorheen telden show-filters als Uitverkocht niet mee in de agenda.
 - Telefoon: zwevende filterbubbels altijd zichtbaar op de agenda.
 - Meldingen nieuwe films/reeksen openen ?tab=nieuw&soort=film|reeks (start() opent Nieuw op dat soort).
+- Nieuw: items van vóór dit bezoek (n.at <= newsOld, gezet bij openen van de Nieuw-tab) zonder icoon en niet vet; alleen wat sindsdien binnenkwam valt op.
+- Swipen kan ook vanaf de tabbalk onderin (swipeOn registreert op main en #tabbar; alleen op agenda/mine-scherm; in Nieuw wisselt het van soort).
