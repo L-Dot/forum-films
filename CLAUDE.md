@@ -191,3 +191,7 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Dagstrook: met een film gekozen geen 60-dagen-limiet; een stippeltje (.sgap) waar dagen zonder voorstellingen overgeslagen worden.
 - Uitverkocht in maand, strook en legenda: doorgestreept met lichte tint, geen schuine streepjes meer.
 - Hele maand/Alleen komende dagen: kleine pil met chevron.
+- Telefoon: de slider (.vtabs) staat boven de agenda: render() verplaatst hem naar `main` (order:-2); op pc blijft hij in #list. Zoek hem daarom altijd met document.querySelector('.vtabs'); alleen slide() kijkt in #list (dan schuift hij niet mee).
+- setMode op de telefoon zet alles in één keer (geen correcties in latere frames, die gaven zwart tijdens de slide): naar Voorstellingen → slider bovenaan, agenda eronder; naar Films met film → agenda (in de film) onder de slider; zonder film → onthouden rij, anders niet lager dan de slider.
+- Film inklappen: alleen scrollen als de titel boven beeld was; anders blijft de titel op dezelfde plek op het scherm (d._al = schermpositie).
+- Filters-teller (knop en zwevend bolletje) telt dag, film en zoekterm mee; het filterblad toont ze bovenaan als chips (.fcur, data-fx).

@@ -123,7 +123,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 
 /* all-filters sheet: a full overlay on phones, a panel above the floating filter button on PC */
 .fcard{background:#fff;color:#111522;border-radius:10px;padding:14px 12px;margin-bottom:16px}
-#fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+#fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}#fsheet .fcur{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 10px;padding:0 4px 12px;border-bottom:1px solid #e3e8f7}#fsheet .fcur .grp{min-width:0;max-width:100%}#fsheet .fcur .grp>span{color:#5b6478}#fsheet .fcur .chip{background:#1b3a9e;color:#fff;border-color:#1b3a9e;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #fsheet h4{margin:14px 0 4px;font:700 17px Barlow,sans-serif;color:#1b3a9e}
 #fsheet .fhint{margin:12px 4px}
 .fsort{display:flex;gap:6px;flex-wrap:wrap}
@@ -299,7 +299,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
   #list ol li{--lc:calc(var(--lw) - 42px);grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 30px 30px}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 62px 30px 30px}
   #list ol li .lmid{display:contents}#list ol li .zl{grid-column:4}#list ol li .lbls{grid-column:5}}
 aside{position:sticky;top:16px;align-self:start}
-@media(max-width:760px){aside{position:static;order:-1}}
+@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}}
 #cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
@@ -494,15 +494,16 @@ function drawChips(q){
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
     return `<div class="frow"><button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)==='in'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${st(k)==='out'?'niet':c}</small></button><button class="fx" data-x="${esc(k)}" aria-pressed="${st(k)==='out'}" aria-label="${esc(n)} uitsluiten" title="Uitsluiten: alles behalve ${esc(n)}">${BAN}</button></div>`};
-  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt;
+  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
   const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=any?`<button class="fbtn clr" id="clr">${RESET}Wis alles</button>`:'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
   const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`+(mode==='films'?`<button class="kidt" data-stars aria-pressed="${!noStars}"><span class="sw" aria-hidden="true"></span>Letterboxd-sterren tonen</button>`:'');
-  $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
+  const cur=(dd?`<div class="grp"><span>Dag</span><button class="chip" data-fx="day" aria-pressed="true" aria-label="Dagfilter weghalen">${fmtD(dd)} ✕</button></div>`:'')+(sel?`<div class="grp"><span>Film</span><button class="chip" data-fx="sel" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')+(qt?`<div class="grp"><span>Zoek</span><button class="chip" data-fx="q" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
+  $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${cur?`<div class="fcur">${cur}</div>`:''}${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
       <div class="fdone">${any?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
   if(mq.matches){
-    $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">${FILTER}Filters${nact?` (${nact})`:''}</button>${sortB}${clr}</div>${active}`;
+    $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nall?' act':''}" id="fopen">${FILTER}Filters${nall?` (${nall})`:''}</button>${sortB}${clr}</div>${active}`;
     return}
   $('chips').innerHTML=`<div class="fbar">${groups.map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;
     return `<div class="fdd"><button class="fbtn${act?' act':''}" data-g="${esc(g)}" aria-expanded="${open}" aria-haspopup="true">${esc(g)}${act?` (${act})`:''} ${open?'▴':'▾'}</button>${open?`<div class="fmenu" role="group" aria-label="${esc(g)}">${items.map(([n])=>opt(g,n)).join('')}${hint}</div>`:''}</div>`}).join('')}${sortB}${clr}<button class="kidpc" data-kids aria-pressed="${noKids}" title="Wordt bewaard"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen</button>${mode==='films'?`<button class="kidpc kp2" data-stars aria-pressed="${!noStars}" title="Wordt bewaard"><span class="sw" aria-hidden="true"></span>Sterren</button>`:''}</div>${active}`;
@@ -562,7 +563,8 @@ function render(){
       ${friends.length?`<span class="frc">${fdots([...new Map(s.flatMap(going).map(fr=>[fr.fid,fr])).values()])}</span>`:''}<button class="heart" data-star="${esc(f.title)}" aria-pressed="${mine.has(f.title)}" aria-label="${mine.has(f.title)?'Haal van mijn lijst':'Zet op mijn lijst'}">${mine.has(f.title)?HEARTF:HEART}</button>
     </summary><div class="body">${f.title===sel?filmBody(f):''}</div></details>`}).join('')+'</section>'
     :`<p class="empty">${onlyMine&&!mine.size?'Je lijst is nog leeg. Tik op ♡ bij een film om hem te bewaren.':'Geen films gevonden met deze filters.'}</p>`;
-  list.insertAdjacentHTML('afterbegin',tabs()+mlBar());if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();
+  list.insertAdjacentHTML('afterbegin',tabs()+mlBar());document.querySelectorAll('main>.vtabs').forEach(x=>x.remove());if(mq.matches)document.querySelector('main').prepend(list.querySelector('.vtabs'));  // phones: the slider sits above the calendar
+  if(onlyMine)list.querySelector('.mlbar')?.insertAdjacentHTML('afterend',alerts());slideTabs();
   hdrBtns();
   $('qx').hidden=!q;drawChips(q);place();drawCal();drawSel();aim();
 }
@@ -624,7 +626,7 @@ const FILM_DAY_TIMES=false;
 let tabFrom='shows';
 // Scroll only when needed and always smoothly: an element above the screen (or under the sticky slider) or near the bottom edge is brought into view.
 const SMOOTH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-function reveal(el){if(!el)return;const top=(list.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
+function reveal(el){if(!el)return;const top=(document.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Film filter in Voorstellingen via the View Transitions API: rows that stay glide to their new place, the rest fade;
 // the tapped row keeps its place on screen. Browsers without the API just switch.
@@ -658,7 +660,7 @@ function drawUpd(){if(!updated)return;const u=new Date(updated),m=Math.max(0,Mat
 setInterval(drawUpd,6e4);
 const tabs=()=>`<div class="vtabs" role="tablist" aria-label="Weergave" data-mode="${tabFrom}"><button role="tab" data-view="shows" aria-selected="${mode==='shows'}">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>')}Voorstellingen</button><button role="tab" data-view="films" aria-selected="${mode==='films'}">${ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 8h4M4 16h4M4 12h16M16 8h4M16 16h4"/>')}Films</button></div>`;
 
-function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
+function slideTabs(){if(tabFrom===mode)return;tabFrom=mode;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.vtabs')?.setAttribute('data-mode',mode)))}
 
 // "Let op" in Mijn lijst: films on my list with a last screening or last tickets.
 let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch(e){}
@@ -824,7 +826,7 @@ const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids);if(e.targ
 // closing: stay where you were, unless you were down in the (now changed) list: then jump, no glide, to the top of the agenda
 let fy=0;const setFilters=v=>{if(v&&!showFilters)fy=scrollY;showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches){scrollTo(0,fy);requestAnimationFrame(()=>{scrollTo(0,fy);settle()})}};  // closing the phone sheet brings you back where you were (unless the list got too short for that)
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
-$('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false)});
+$('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;render()}if(x==='sel'){sel=null;render()}if(x==='q')clearQ()});
 // sort menu: opened from the sort button under the search field or the floating one
 let sortFab=false;
 function sortMenu(btn){const m=$('sortmenu'),r=btn.getBoundingClientRect();
@@ -838,7 +840,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
-  const n=on.size+neg.size,qt=$('q').value.trim();put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));
+  const qt=$('q').value.trim(),n=on.size+neg.size+!!day+!!sel+!!qt;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));
   const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button>`:'');
   put($('fabd'),h)};
 $('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
@@ -928,7 +930,7 @@ list.addEventListener('toggle',e=>{if(e.target.classList?.contains('alerts')){al
 let wantScroll=false;list.addEventListener('click',e=>{if(e.target.closest('summary')&&!e.target.closest('button'))wantScroll=true},true);
 // Open/close a film by folding the whole card (summary stays, body and calendar slide open/closed); same in every browser
 list.addEventListener('click',e=>{const su=e.target.closest('details[name=film]>summary');if(!su||e.target.closest('button'))return;
-  const d=su.parentElement;if(d.open&&mq.matches){d._al=1;if(su.getBoundingClientRect().top<tabEdge())scrollBy(0,su.getBoundingClientRect().top-tabEdge())}
+  const d=su.parentElement;if(d.open&&mq.matches){if(su.getBoundingClientRect().top<tabEdge())scrollBy(0,su.getBoundingClientRect().top-tabEdge());d._al=su.getBoundingClientRect().top}
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();
   const fold=(from,to,end)=>{d.style.overflow='hidden';const a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     a.onfinish=()=>{end?.();d.style.overflow='';a.cancel()}};  // fill + cancel after closing: no frame at full height (that flashed)
@@ -947,7 +949,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
     reveal(d)},180)}
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[name=film][open]'))sel=null;
-  place();drawCal();drawChips(qv());fabs();if(!d.open&&d._al){d._al=0;scrollBy(0,d.getBoundingClientRect().top-tabEdge())}},true);  // the Film chip follows the open film
+  place();drawCal();drawChips(qv());fabs();if(!d.open&&d._al!=null){scrollBy(0,d.getBoundingClientRect().top-d._al);d._al=null}},true);  // the Film chip follows the open film
 $('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}if(e.target.closest('#qchip'))clearQ()});
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day,od=mode==='films'&&sel&&list.querySelector('details[name=film][open]');
@@ -973,7 +975,7 @@ $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?
   hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})});
 // each view remembers where you were: the first row under the view tabs and its place on screen (pixel offsets
 // drift because off-screen days are only estimated); a view you haven't seen yet starts at its top
-const tabEdge=()=>{const v=list.querySelector('.vtabs');return v?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+8:0};
+const tabEdge=()=>{const v=document.querySelector('.vtabs');return v?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+8:0};
 // after the list got shorter (filters, a film chosen, another view): if you're past its last row, go back to the rows;
 // if the footer came into view, scroll up just enough to hide it
 function settle(){const rs=list.querySelectorAll(ROWS),l=rs[rs.length-1],f=document.querySelector('.foot').getBoundingClientRect().top;
@@ -981,16 +983,19 @@ function settle(){const rs=list.querySelectorAll(ROWS),l=rs[rs.length-1],f=docum
   if(f<innerHeight)scrollBy(0,f-innerHeight)}
 let lh=0;new ResizeObserver(()=>{const h=list.offsetHeight;if(h<lh-1)settle();lh=h}).observe(list);
 const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t]',rkey=r=>r.dataset.k||r.dataset.t;
-function setMode(m){if(m===mode)return;const was=scrollY-lt(),edge=(list.querySelector('.vtabs')?.getBoundingClientRect().bottom||0)+4;
+function setMode(m){if(m===mode)return;const was=scrollY-lt(),edge=(document.querySelector('.vtabs')?.getBoundingClientRect().bottom||0)+4;
   const a=was>0&&[...list.querySelectorAll(ROWS)].find(r=>r.getBoundingClientRect().bottom>edge);vpos[mode]=a?{k:rkey(a),y:a.getBoundingClientRect().top}:null;
+  const p=vpos[m],fix=()=>{const r=p&&[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===p.k);if(r)scrollBy(0,r.getBoundingClientRect().top-p.y);return r};
+  // phones: Voorstellingen opens with the slider at the top and the calendar under it; Films with a film chosen opens
+  // at the calendar (in the film), without one where you were
+  if(mq.matches){if(m==='shows'&&back){sel=back.sel;back=null}mode=m;render();const home=()=>{const M=document.querySelector('main');return M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop)-8};
+    if(m==='shows')scrollTo(0,home());else if(sel&&cal.closest('details'))scrollBy(0,cal.getBoundingClientRect().top-tabEdge());else if(!fix())scrollTo(0,Math.min(scrollY,home()));
+    requestAnimationFrame(()=>requestAnimationFrame(settle));return}
   if(m==='shows'&&back){mode=m;sel=back.sel;const y=back.y;back=null;render();scrollTo(0,y);requestAnimationFrame(settle);return}mode=m;render();
-  if(m==='films'&&sel&&mq.matches){const go=()=>scrollBy(0,cal.getBoundingClientRect().top-tabEdge());go();requestAnimationFrame(()=>requestAnimationFrame(go));return}
-  const p=vpos[m];
-  const fix=()=>{const r=p&&[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===p.k);if(r)scrollBy(0,r.getBoundingClientRect().top-p.y);return r};
-  if(fix())requestAnimationFrame(()=>requestAnimationFrame(fix));else scrollTo(0,lt()+Math.min(was,0));  // again after the days around it are laid out
+    if(fix())requestAnimationFrame(()=>requestAnimationFrame(fix));else scrollTo(0,lt()+Math.min(was,0));  // again after the days around it are laid out
   // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
   if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.dayblk')));requestAnimationFrame(()=>requestAnimationFrame(settle))}
-list.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
+document.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
 list.addEventListener('click',e=>{const d=e.target.closest('details[name=film][open]');
   if(!d||e.target.closest('summary,a,button,input,select,textarea,label,.ct,.cbal,#cal,[role=button],[tabindex]')||getSelection().toString())return;
   d.querySelector(':scope>summary').click()});
@@ -1017,7 +1022,7 @@ list.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
   requestAnimationFrame(()=>requestAnimationFrame(()=>{setMode(to);const left=Math.max(0,150-(performance.now()-t0));
     setTimeout(()=>{slide(-w*.4);requestAnimationFrame(()=>requestAnimationFrame(()=>{slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');setTimeout(()=>{list.style.willChange=''},260)}))},left)}))},{passive:true});
 list.addEventListener('touchcancel',()=>{if(swp){swp=false;slide(0,'transform .2s ease-out')}sx=null},{passive:true});
-const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=list.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
+const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;back={y:scrollY,sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
