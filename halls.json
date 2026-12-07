@@ -632,5 +632,9 @@
  "film/rip-michael-caine-youth": {
   "24-12 18:30": "Camera 1",
   "26-12 13:50": "Camera 1"
+ },
+ "film/rip-michael-caine-the-italian-job": {
+  "25-12 14:00": "Camera 1",
+  "29-12 21:00": "Camera 2"
  }
 }

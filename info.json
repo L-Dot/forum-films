@@ -2826,5 +2826,29 @@
    ]
   },
   "lbv": 4
+ },
+ "film/rip-michael-caine-the-italian-job": {
+  "url": "https://forum.nl/nl/agenda/film/rip-michael-caine-the-italian-job",
+  "desc": "Spectaculair stuntwerk met auto's, de heerlijke acteerprestatie van Michael Caine en een luchtige toon hebben van deze verder doorsnee heist-film een klassieke publieksfavoriet gemaakt.",
+  "img": "https://static.forum.nl/cache/rip-michael-caine-the-italian-job.29484/rip-michael-caine-the-italian-job-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29485/-s240x320.png",
+  "dir": "Peter Collinson",
+  "year": 1969,
+  "min": 100,
+  "land": "Verenigde Staten",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-italian-job/",
+   "rating": 3.53,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/1/3/6/46136-the-italian-job-0-600-0-900-crop.jpg?v=490273fd25",
+   "year": 1969,
+   "min": 100,
+   "dirs": [
+    [
+     "Peter Collinson",
+     "https://letterboxd.com/director/peter-collinson/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }

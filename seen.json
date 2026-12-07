@@ -130,11 +130,10 @@
   "Classics: Les Amants Du Pont-Neuf": "2026-12-07T11:32+00:00",
   "Classics: Moonlight - 10th Anniversary": "2026-12-07T11:32+00:00",
   "Docs: Whispers in May": "2026-12-07T13:13+00:00",
-  "RIP Michael Caine: Youth": "2026-12-07T15:01+00:00"
+  "RIP Michael Caine: Youth": "2026-12-07T15:01+00:00",
+  "RIP Michael Caine: The Italian Job": "2026-12-07T16:01+00:00"
  },
  "shows": {
-  "film/fatherland|07-12-2026|16:10": "",
-  "film/paper-tiger|07-12-2026|16:30": "",
   "film/nagi-notes|07-12-2026|18:00": "",
   "film/digger|07-12-2026|18:00": "",
   "film/fjord|07-12-2026|18:15": "",
@@ -496,7 +495,9 @@
   "film/violette|15-12-2026|12:15": "2026-12-07T13:41+00:00",
   "film/violette|16-12-2026|20:15": "2026-12-07T13:41+00:00",
   "film/rip-michael-caine-youth|24-12-2026|18:30": "2026-12-07T15:01+00:00",
-  "film/rip-michael-caine-youth|26-12-2026|13:50": "2026-12-07T15:01+00:00"
+  "film/rip-michael-caine-youth|26-12-2026|13:50": "2026-12-07T15:01+00:00",
+  "film/rip-michael-caine-the-italian-job|25-12-2026|14:00": "2026-12-07T16:01+00:00",
+  "film/rip-michael-caine-the-italian-job|29-12-2026|21:00": "2026-12-07T16:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
