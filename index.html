@@ -797,7 +797,7 @@ const NICON={film:ic('<path d="M12 3l2.5 6.5l6.5 2.5l-6.5 2.5l-2.5 6.5l-2.5 -6.5
 const newsItems=()=>{const live=new Set(films.map(f=>f.title));return NEWS.filter(n=>n.kind==='reeks'||live.has(n.title))};
 function drawNews(){
   const items=newsItems(),show=items.filter(n=>!nkind||n.kind===nkind);
-  $('ncnt').textContent=items.length||'';
+  $('ncnt').textContent=items.filter(n=>n.at>newsOld).length||'';  // only what is new since your previous visit
   $('nkinds').innerHTML=items.length?[['','Alles'],['film','Films'],['tijden','Tijden'],['reeks','Reeksen']].map(([k,l])=>`<button data-nk="${k}" aria-pressed="${nkind===k}">${l}</button>`).join(''):'';
   const dl=d=>{const k=ymd(d),t=ymd(today),y=ymd(new Date(today.getTime()-864e5));return k===t?'vandaag':k===y?'gisteren':fmtD(d)};
   let last='';$('nlist').innerHTML=show.length?show.map(n=>{const d=new Date(n.at),l=dl(d),head=l!==last?`<p class="nday">${l}</p>`:'';last=l;
