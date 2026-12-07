@@ -210,3 +210,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Vandaag: blauwe ring (--acc) om het vakje, vulling blijft zoals de dag anders zou zijn (filmdag gevuld). Gekozen dag = vol blauw. --today wordt niet meer gebruikt.
 - Grote agenda openklappen (telefoon): scrolt de maand direct onder de slider.
 - Worker: sendNew() (nieuwe films) draait elk uur én bij "Controleer nu"; /check geeft er regels voor terug (verstuurd / mislukt + reden / eerder verstuurd / off = staat uit bij Meldingen). Site toont "staat uit".
+- Hartje: werkt het icoon/label bij in plaats van de lijst te herbouwen (alleen aria-pressed bijwerken liet het hartje dood lijken). Zwevend klein #fabx-bubbeltje wist alle filters (dag, film, zoekterm, filters), zichtbaar zodra er iets filtert.
