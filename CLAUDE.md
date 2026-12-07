@@ -240,3 +240,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Ballon: twee regels: tijd (+eindtijd) met labels erachter (die zakken onder de tijd als ze niet passen); daaronder zaal + vrienden links, ticket en plus rechts. Mijn lijst → Tickets/Vrienden/Nieuw: de lijst wordt pas na het openen van het paneel herbouwd (flitste eerst).
 - Ballon (definitief): één regel met tijd–eindtijd, zaal, labels, vrienden, ticket en plus; passen de labels niet, dan krijgt de ballon .two en staan alleen de labels op een eigen regel eronder (aim() meet dat).
 - Pc: Nieuw-blok telt als gezien zodra het open in beeld staat (bij laden of openklappen): seeNews() bewaart nieuwgezien in localStorage (per apparaat). Vet blijft voor dit bezoek, bij het volgende bezoek gelezen.
+- Hulptekst: openingsregel (onofficieel, geen account, alles op je eigen apparaat), uitleg Nieuw en Let op + kleuren van de tellers. NTFY_TOKEN staat sinds 7 dec 22:49 UTC op de worker.
