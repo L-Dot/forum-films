@@ -252,3 +252,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Mijn lijst-tab scrolt ook naar homeY() (slider bovenaan).
 - Telefoon: geen introtekst in de kop (header .lede verborgen; staat in de hulp). Dag- en Film-chips weer zichtbaar, net als op pc.
 - Maand: geen blauwe stipjes meer onder dagen met voorstellingen.
+- Telefoon, kop: kleinere titel, zoekbalk (40px) met rechts de tellers onder elkaar (setCount(a,b): twee spans met een " · " die op de telefoon verborgen is; textContent houdt de punt, zodat "Toon …" blijft werken). Iets minder ruimte tussen kop, slider, agenda en filters (main gap 12px). Eerste voorstelling ~90px hoger.
+- Zwevende rij onderin toont alleen nog de zoekterm-chip; dag en film staan alleen bovenaan.
