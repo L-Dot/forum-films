@@ -270,10 +270,10 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 #list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
 
 .cdays{margin:0 0 6px}.cday{position:relative;flex-wrap:wrap}.cts{flex:1 1 0;min-width:0}
-.cbal{--cb:var(--acc);position:relative;flex-basis:100%;display:block;margin:6px 0 2px;padding:8px 6px 4px 12px;border:1.5px solid var(--cb);border-radius:12px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
+.cbal{--cb:var(--acc);position:relative;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0 2px;padding:6px 6px 6px 12px;font:400 14px Barlow,sans-serif;color:var(--mut);border:1.5px solid var(--cb);border-radius:12px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
 .cbal::before{content:"";position:absolute;top:-7px;left:var(--ax,22px);width:11px;height:11px;margin-left:-6px;background:var(--bg);border:solid var(--cb);border-width:1.5px 0 0 1.5px;transform:rotate(45deg);border-radius:2px 0 0 0}
-.cbal .cbi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cbal .cbr{display:flex;align-items:center;gap:8px;font:400 14px Barlow,sans-serif;color:var(--mut)}.cbal .cbi>b{font:600 15px Barlow,sans-serif;color:var(--ink)}.cbal .cte{font-weight:400;opacity:.75}.cbal .b{margin:0}
-.cbal .cbtn{display:inline-flex;gap:4px;margin-left:auto}.cbal .cbtn :is(a,button,span){margin:0}.cbal.sold .cbi>b{text-decoration:line-through}
+.cbal .clb{display:flex;flex-wrap:wrap;gap:4px 6px}.cbal.two .clb{order:9;flex-basis:100%}.cbal .cbt{font:600 15px Barlow,sans-serif;color:var(--ink)}.cbal .cte{font-weight:400;opacity:.75}.cbal .b{margin:0}
+.cbal .cbtn{display:inline-flex;gap:4px;margin-left:auto}.cbal .cbtn :is(a,button,span){margin:0}.cbal.sold .cbt{text-decoration:line-through}
 .ct.on:not(:is(.lk,.fn,.pk,.bk)){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.cday{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-top:1px dashed var(--line)}.cdl{flex:none;width:6.2em;color:var(--mut);font:400 14px Barlow,sans-serif;padding-top:6px}.cts{display:flex;flex-wrap:wrap;gap:6px}
 .ct{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ct:hover{border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.ct.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -488,7 +488,7 @@ function start(data){
   if(deep&&films.some(f=>f.title===deep)){mode='films';sel=deep;history.replaceState(null,'',location.pathname);
     setTimeout(()=>reveal(list.querySelector('details[name=film][open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
-  render();drawNews();hdrBtns();
+  render();drawNews();if(!mq.matches&&$('news').open)seeNews();hdrBtns();
   const qs=new URLSearchParams(location.search);if(qs.get('tab')==='nieuw'){history.replaceState(null,'',location.pathname);nkind=['film','tijden','reeks'].includes(qs.get('soort'))?qs.get('soort'):'';drawNews();$('tabbar').querySelector('[data-bar=nieuw]').click()}
 }
 
@@ -538,9 +538,12 @@ const SHOWLIST='compact';let openCk=null;
 const chipCls=x=>isBooked(x)?'bk':inSel(x)?'pk':isSold(x)?'sold':isFinal(x)?'fn':isLast(x)?'lk':'';
 // balloon: the tapped time gets a ring and a balloon below its day row with end time, hall, labels, friends,
 // ticket and plus; tap anywhere on the balloon (or the time again) to close it
-const chipBal=(f,x,g)=>`<div class="cbal ${chipCls(x)}" data-bal="${esc(tkey(x))}"><div class="cbi"><b>${esc(x.t||x.pre)}${x.e?`<span class="cte">–${esc(x.e)}</span>`:''}</b>${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</div><div class="cbr">${x.zaal?`<span class="czl">${esc(x.zaal)}</span>`:''}${g.length?`<span class="cfd">${fdots(g)}</span>`:''}<span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div></div>`;
+// One line: time, hall, labels, friends, ticket and plus. Labels that don't fit move to a line of their own below (aim()).
+const chipBal=(f,x,g)=>{const lb=(feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:'')+labels(x);
+  return `<div class="cbal ${chipCls(x)}" data-bal="${esc(tkey(x))}"><b class="cbt">${esc(x.t||x.pre)}${x.e?`<span class="cte">–${esc(x.e)}</span>`:''}</b>${x.zaal?`<span class="czl">${esc(x.zaal)}</span>`:''}${lb?`<span class="clb">${lb}</span>`:''}${g.length?`<span class="cfd">${fdots(g)}</span>`:''}<span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div>`};
 // point the balloon's tip at its time
-const aim=(r=list)=>r.querySelectorAll('.cbal').forEach(b=>{const c=b.parentElement.querySelector('.ct.on');if(c)b.style.setProperty('--ax',c.offsetLeft+c.offsetWidth/2+'px')});
+const aim=(r=list)=>r.querySelectorAll('.cbal').forEach(b=>{const c=b.parentElement.querySelector('.ct.on');if(c)b.style.setProperty('--ax',c.offsetLeft+c.offsetWidth/2+'px');
+  b.classList.remove('two');const t=b.querySelector('.cbtn');if(b.querySelector('.clb')&&t.offsetTop>b.querySelector('.cbt').offsetTop+4)b.classList.add('two')});  // labels to their own line
 const filmBodyCompact=f=>{const by=new Map();for(const x of f.shows){const k=ymd(x.date);by.set(k,[...(by.get(k)||[]),x])}
   return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><div class="cdays">${[...by].map(([k,xs])=>{
     return `<div class="cday${!day&&hlT===f.title&&hl===k?' hlr':''}" data-dk="${k}"><span class="cdl">${fmtD(xs[0].date)}</span><span class="cts">${xs.map(x=>{const g=friends.length?going(x):[],o=tkey(x)===openCk;return `<button class="ct ${chipCls(x)}${o?' on':''}" data-ck="${esc(tkey(x))}" aria-expanded="${o}">${esc(x.t||x.pre)}${g.length?`<span class="cfd">${fdots(g.slice(0,3))}</span>`:''}</button>`}).join('')}</span>${xs.filter(x=>tkey(x)===openCk).map(x=>chipBal(f,x,friends.length?going(x):[])).join('')}</div>`}).join('')}</div>`};
@@ -813,6 +816,10 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];nx=e.touches.len
 document.addEventListener('touchend',e=>{if(nx===null)return;const t=e.changedTouches[0],dx=t.clientX-nx,dy=t.clientY-ny;nx=null;if(Math.abs(dx)<60||Math.abs(dx)<1.5*Math.abs(dy))return;
   const ks=['','film','tijden','reeks'],i=ks.indexOf(nkind)+(dx<0?1:-1);if(i<0||i>=ks.length)return;nkind=ks[i];drawNews();
   $('nlist').animate([{transform:`translateX(${dx<0?48:-48}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})},{passive:true});
+// Nieuw counts as seen on this device once it has been shown: the phone tab, or on pc the open block in the side
+// column (at load or when you open it). Bold stays for this visit; the next visit shows them as read.
+function seeNews(){newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
+$('news').addEventListener('toggle',()=>{if($('news').open&&!mq.matches)seeNews()});
 $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(k){nkind=k.dataset.nk;drawNews();return}
   const it=e.target.closest('[data-nt]');if(!it)return;
   if(it.dataset.nkind!=='reeks')return goFilm(it.dataset.nt);
@@ -1009,7 +1016,7 @@ addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:tr
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;if(showFilters)setFilters(false);  // also builds the list the sheet held back
   
-  showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsOld=newsSeen;drawNews();newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
+  showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsOld=newsSeen;drawNews();seeNews()}
   if(k!=='mine'&&onlyMine){if(k==='agenda')mineOff();else{mineOff(false);setTimeout(render)}}
   if(k==='agenda'){openSel(false);openPanel(false);openFriends(false)}
   if(k==='mine'){openSel(false);openPanel(false);openFriends(false);$('mine').click()}
