@@ -29,7 +29,7 @@ header h1{margin:0;font-size:clamp(32px,5vw,50px);text-wrap:balance}
 header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:18px}
 .qw{position:relative;flex:1 1 220px;max-width:340px;display:flex}@media(max-width:760px){.qw{flex-basis:100%;max-width:none}}
-.qw #qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#e3e8f7;color:#1b3a9e;font-size:22px;line-height:1;cursor:pointer}
+.qw #qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#e3e8f7;color:#1b3a9e;display:grid;place-items:center;padding:0;cursor:pointer}
 .qw #qx[hidden]{display:none}
 #q::-webkit-search-cancel-button{display:none}
 .top input{flex:1 1 auto;padding-right:44px!important;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#111522;font-size:16px}
@@ -120,7 +120,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .lcol #daybar,.lcol #chips{margin-top:0}.lcol #daybar{margin-bottom:8px}.lcol .grp>span{color:var(--mut)}
 .lcol :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
 .lcol :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.lcol .clear{color:var(--acc)}
+
 /* all-filters sheet: a full overlay on phones, a panel above the floating filter button on PC */
 .fcard{background:#fff;color:#111522;border-radius:10px;padding:14px 12px;margin-bottom:16px}
 #fsheet h3{margin:0 0 4px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -139,8 +139,8 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .kidpc .sw{width:30px;height:18px;border-radius:9px;background:var(--edge);position:relative;transition:background .15s}.kidpc .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.kidpc[aria-pressed=true] .sw{background:var(--acc)}.kidpc[aria-pressed=true] .sw::after{left:14px}
 @media(max-width:760px){#fsheet{position:fixed;left:0;right:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:40;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;background:#1b3a9e;padding:16px max(5vw,16px) 0}body[data-screen=filters] :is(#totop,#fab){display:none!important}body[data-screen=filters]{overflow:hidden}}
 @media(min-width:761px){#fsheet:not(:empty){position:fixed;left:max(16px,calc(50vw - 800px + 16px));bottom:84px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#fsheet .fcard{margin:0}#fsheet .fdone{bottom:0}}
-.clear{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;min-height:36px;font-size:15px}
-@media(max-width:600px){.grp>span{width:100%}}
+
+@media(max-width:600px){.grp>span{width:100%}#daybar{display:flex;flex-wrap:wrap;gap:8px 18px}#daybar .grp{min-width:0;max-width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{align-self:start}
 .dayblk.fl{content-visibility:visible}  /* the Films list is one block: skipping it collapsed the page and broke jumping to a film */
@@ -185,7 +185,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .alerts{border:1px solid var(--line);border-left:4px solid var(--hot);background:var(--soft);border-radius:10px;padding:10px 14px 4px;margin:0 0 14px}
-.alerts>summary{list-style:none;cursor:pointer}.alerts>summary::-webkit-details-marker{display:none}
+#list details.alerts>summary{display:block;padding:0;min-height:0;background:none;border-radius:0}.alerts>summary{list-style:none;cursor:pointer}@media(max-width:600px){.alerts .at{flex-basis:100%}.alerts button{gap:6px 10px;padding:8px 0}.alerts .when{font-size:15px}.alerts .when .zl{display:none}}.alerts>summary::-webkit-details-marker{display:none}
 .alerts>summary h2::after{content:"▾";margin-left:auto;color:var(--mut);font-size:16px}.alerts[open]>summary h2::after{content:"▴"}
 .alerts:not([open]){padding-bottom:10px}.alerts:not([open]) h2{margin:0}
 .alerts h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:20px}.alerts h2 small{font:400 13px Barlow,sans-serif;color:var(--mut)}
@@ -238,7 +238,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
-.fbtn svg{width:18px;height:18px}
+.fbtn svg{width:18px;height:18px}.fbtn.clr{border-color:transparent;background:rgba(255,255,255,.14);font-weight:500}.fbtn.clr svg{width:15px;height:15px}.lcol .fbtn.clr{border-color:transparent;background:#e3e8f7;color:#1b3a9e}.fbtn.clr:hover{background:rgba(255,255,255,.24)}.lcol .fbtn.clr:hover{background:#d3dbf3}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
   #list{touch-action:pan-y pinch-zoom}#tabbar,#fab,#totop{transform:translateZ(0)}
@@ -323,7 +323,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><div class="hside"><span id="upd"></span><button id="gear" aria-label="Meldingen" title="Meldingen" aria-controls="npanel" hidden></button></div></div>
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal en bewaar films in Mijn lijst. Krijg een seintje als er weer kaarten zijn en bij nieuwe films, en zie welke voorstellingen je vrienden hebben geboekt.</p>
   <div class="top">
-    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden>×</button></span>
+    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7L7 17M7 7l10 10"/></svg></button></span>
     <span class="hbtns"><button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Tickets</button>
     <button class="mine" id="vbtn" aria-expanded="false" aria-controls="fpanel" hidden>Vrienden</button>
@@ -399,13 +399,14 @@ const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine
 let API=null,acct=null,track=[],prefs={},picks=[],nmsg='';
 let back=null;  // {y, sel}: where you were in Voorstellingen before a title tap; the Voorstellingen tab returns there
 // Friends (via the Worker): each friend's name and upcoming booked screenings; going(x) = names of friends booked for screening x.
-let friends=[],myName='',myFid='',fmap=new Map(),fday=new Map();
+let friends=[],myName='',myFid='',fmap=new Map();
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
 // each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
 const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
 const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
+let visKeys=new Set();  // screenings that pass the current search, filters and Mijn lijst (set in drawCal)
 const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going))]
-  :onlyMine?friends.filter(fr=>fr.booked.some(t=>mine.has(t.title)&&ymd(toDate(t.d))===k)):fday.get(k)||[];  // Mijn lijst on: only friends going to films on your list
+  :friends.filter(fr=>fr.booked.some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))));  // only friends going to something you're looking at
 const cfr=(k,f)=>{const n=dfr(k,f);return n.length?`<span class="cfr">${fdots(n.slice(0,3))}</span>`:''};
 const fdots=n=>n.length?`<span class="fdots" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,''))}">${n.map(f=>`<i style="--fc:${fcol(f)}">${esc((f.name.trim()[0]||'?').toUpperCase())}</i>`).join('')}</span>`:'';
 const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
@@ -417,7 +418,7 @@ const fkeys=()=>friends.flatMap(f=>f.booked.map(t=>f.fid+'|'+t.path+'|'+t.d+'|'+
 const fnew=()=>fseen?fkeys().filter(k=>!fseen.includes(k)).length:0;
 const fmarkSeen=()=>{fseen=fkeys();try{localStorage.setItem('vriendgezien',JSON.stringify(fseen))}catch(e){}};
 // first time: what friends have booked now counts as seen
-function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();fday=new Map();for(const f of friends)for(const t of f.booked){const k=t.path+'|'+t.d+'|'+t.t;fmap.set(k,[...(fmap.get(k)||[]),f]);const d=ymd(toDate(t.d)),a=fday.get(d)||[];if(!a.includes(f))fday.set(d,[...a,f])}}
+function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();for(const f of friends)for(const t of f.booked){const k=tkey(t);fmap.set(k,[...(fmap.get(k)||[]),f])}}
 const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);if(!$('fpanel').hidden)fmarkSeen();drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
@@ -483,20 +484,21 @@ function start(data){
 
 // All active chips must match (AND); each chip shows how many films remain if you add it.
 function drawChips(q){
-  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100);
+  const qt=$('q').value.trim(),dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100);
   $('daybar').innerHTML=(dd?`<div class="grp"><span>Dag</span><button class="chip" id="dayx" aria-pressed="true">${fmtD(dd)} ✕</button></div>`:'')
-    +(sel?`<div class="grp"><span>Film</span><button class="chip" id="selx" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'');
+    +(sel?`<div class="grp"><span>Film</span><button class="chip" id="selx" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')
+    +(qt?`<div class="grp"><span>Zoek</span><button class="chip" id="qchip" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
   // One bar of drop-down menus; active filters as removable chips underneath. openG = the open menu.
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
     return `<div class="frow"><button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)==='in'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${st(k)==='out'?'niet':c}</small></button><button class="fx" data-x="${esc(k)}" aria-pressed="${st(k)==='out'}" aria-label="${esc(n)} uitsluiten" title="Uitsluiten: alles behalve ${esc(n)}">${BAN}</button></div>`};
-  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length;
-  const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=nact?'<button class="clear" id="clr">Wis alles</button>':'';
+  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt;
+  const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=any?`<button class="fbtn clr" id="clr">${RESET}Wis alles</button>`:'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
   const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`+(mode==='films'?`<button class="kidt" data-stars aria-pressed="${!noStars}"><span class="sw" aria-hidden="true"></span>Letterboxd-sterren tonen</button>`:'');
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
-      <div class="fdone">${nact?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
+      <div class="fdone">${any?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
   if(mq.matches){
     $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nact?' act':''}" id="fopen">${FILTER}Filters${nact?` (${nact})`:''}</button>${sortB}${clr}</div>${active}`;
     return}
@@ -574,7 +576,7 @@ const HEART=ic('<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.56
 const mlBar=()=>onlyMine&&mode==='shows'?`<p class="mlbar"><span class="rh">${HEARTF}</span>Je bekijkt Mijn lijst (${mine.size})<button data-unmine>Alle films</button></p>`:'';
 const HEARTF=HEART.replace('fill="none"','fill="currentColor"'),hrt=()=>onlyMine?HEARTF:HEART;
 const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/>'),
-  SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd-rating'};
+  RESET=ic('<path d="M18 6L6 18M6 6l12 12"/>'),SORTI=ic('<path d="M3 9l4 -4l4 4M7 5v14M21 15l-4 4l-4 -4M17 19v-14"/>'),SORTL={az:'A–Z',next:'Eerstvolgend',lb:'Letterboxd-rating'};
 // Film row sub lines (variant C1): director and duration, then the Letterboxd score.
 const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l0b=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),
     l1=r&&!noStars?(l0b?`${l0b} <span class="nw">· ${stars(r)}</span>`:stars(r)):l0b;  // stars on the same line as director and duration; dot and stars wrap together
@@ -777,19 +779,21 @@ $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(
   if(it.dataset.nkind!=='reeks')return goFilm(it.dataset.nt);
   const key='Reeks|'+it.dataset.nt.split(': ')[0];if(!FN[key])return;on.clear();neg.clear();day=null;on.add(key);mode='films';render();scrollTo({top:list.getBoundingClientRect().top+scrollY-12,behavior:SMOOTH()})});
 // Phone: a scrollable strip of coming days instead of the whole month (button "Hele maand" opens the grid).
-function drawStrip(base,f){
-  // all days stay; with a film chosen, its days are blue and the others grey (like the month view)
+function drawStrip(base,f,all){
+  // all days stay; days that don't match (the chosen film, your search or filters) are grey and can't be tapped
   const by={},add=(s,o)=>{if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1};
-  base.forEach(s=>{by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,film:null}});
-  (f?f.shows:base).forEach(s=>{const o=by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,film:null};if(f)add(s,o.film??={open:0,fin:0,lk:0});else add(s,o)});
+  all.forEach(s=>{by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,n:0,film:null}});
+  base.forEach(s=>{const o=by[ymd(s.date)];if(!o)return;o.n++;if(!f)add(s,o)});
+  if(f)f.shows.forEach(s=>{const o=by[ymd(s.date)];if(o)add(s,o.film??={open:0,fin:0,lk:0})});
   const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(0,60),t=ymd(today);
-  $('strip').innerHTML=ks.map(k=>{const d=by[k],o=f?d.film:d,c=[f?(o?'on':'oth'):'',o&&!o.open?'sold':'',o&&f&&o.fin?'fin':'',o&&f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
-    const tag=f&&!o?'span':'button';  // with a film chosen, its days only
+  $('strip').innerHTML=ks.map(k=>{const d=by[k],o=f?d.film:d.n?d:null,c=[f?(o?'on':'oth'):o?'':'oth',o&&!o.open?'sold':'',o&&f&&o.fin?'fin':'',o&&f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
+    const tag=o?'button':'span';
     return `<${tag} class="${c}"${tag==='button'?` data-day="${k}" aria-pressed="${k===day}"`:''}>${cfr(k,f)}<small>${d.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${d.date.getDate()}<small>${d.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></${tag}>`}).join('');
   const p=$('strip').querySelector('.pick')||(f&&$('strip').querySelector('.on'));if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
   const f=sel&&films.find(x=>x.title===sel),q=qv(),base=films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};
+  visKeys=new Set(base.map(tkey));  // base already honours Mijn lijst
   base.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m)any[s.date.getDate()]=(any[s.date.getDate()]||0)+1});
   src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1}});
   $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
@@ -798,7 +802,7 @@ function drawCal(){
     const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'oth',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=pk(k)?' pick':'';
     h+=(f?o:o||a)?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
-  $('days').innerHTML=h;drawStrip(base,f);
+  $('days').innerHTML=h;drawStrip(base,f,films.flatMap(x=>x.shows));
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span>`
     :`${day?`<span class="sw rg" style="--r:var(--ink)"></span><b>Gekozen: ${esc(fmtD(new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100)))}</b> · `:''}<span class="sw rg" style="--r:var(--today)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
@@ -806,9 +810,8 @@ function drawCal(){
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.dataset.x||b.id==='clr'))return;
   if(b.dataset.g){openG=openG===b.dataset.g?null:b.dataset.g;drawChips(qv());document.querySelector(`[data-g="${CSS.escape(b.dataset.g)}"]`)?.focus();return}
   if(b.dataset.x){const k=b.dataset.x;on.delete(k);neg.has(k)?neg.delete(k):neg.add(k)}
-  else if(b.id==='clr'){on.clear();neg.clear();openG=null}else{const k=b.dataset.k;
+  else if(b.id==='clr'){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value=''}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k))on.delete(k);else{neg.delete(k);on.add(k)}}
-  if(on.size||neg.size)mineOff(false);
   back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'';if(sel2)document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids);if(e.target.closest('[data-stars]'))setStars(!noStars)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
@@ -830,10 +833,10 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
-  const n=on.size+neg.size;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));
-  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'');
+  const n=on.size+neg.size,qt=$('q').value.trim();put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));
+  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button>`:'');
   put($('fabd'),h)};
-$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}});
+$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
 // PC: the filter panel closes on a click elsewhere or Escape
 document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showFilters&&!mq.matches)setFilters(false)});
@@ -842,7 +845,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=open
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();render()}
   if(go)goFilm(go.dataset.go)});
-function goFilm(t){showNews=false;on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
+function goFilm(t){showNews=false;on.clear();neg.clear();day=null;if(!mine.has(t))mineOff(false);$('q').value='';mode='films';sel=t;render();requestAnimationFrame(()=>reveal(list.querySelector('details[name=film][open]')))}
 $('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false);if(!$('fpanel').hidden)openFriends(false)}
   glideRender(()=>null)});  // no scrolling: you stay where you are (pc and phone)
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
@@ -939,13 +942,13 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[name=film][open]'))sel=null;
   place();drawCal();drawChips(qv());fabs()},true);  // the Film chip follows the open film
-$('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}});
+$('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}if(e.target.closest('#qchip'))clearQ()});
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day,od=mode==='films'&&sel&&list.querySelector('details[name=film][open]');
   if(od&&!day){
     // a day of the open film: light up its screenings and ring the day, no scrolling; tap again to undo
     if(od.querySelector('.body [data-dk="'+k+'"]')){hl=hl===k&&hlT===sel?null:k;hlT=sel;od.querySelectorAll('.body [data-dk]').forEach(li=>li.classList.toggle('hlr',+li.dataset.dk===hl));drawCal()}return}
-  day=day===k?null:k;if(day)mineOff(false);
+  day=day===k?null:k;
   if(day&&sel&&!films.find(x=>x.title===sel)?.shows.some(s=>ymd(s.date)===day))sel=null;
   softRender()};
 $('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
@@ -1018,7 +1021,8 @@ $('q').addEventListener('input',render);
 // Enter / the keyboard's search key: close the keyboard and glide down to the results, same spot as a day pick (date strip at the top on a phone).
 $('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();$('q').blur();
   const t=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;if(Math.abs(t-scrollY)>2)glide(t)});
-$('qx').addEventListener('click',()=>{$('q').value='';render();$('q').focus()});
+function clearQ(){$('q').value='';render()}
+$('qx').addEventListener('click',()=>{clearQ();$('q').focus()});
 mq.addEventListener('change',()=>{place();placeF();render()});placeF();
 // Phone: the list's top must be able to scroll up under the tab slider (Mijn lijst, opened film), so a short list needs page below it.
 // That room goes under the footer, so the footer still sits right after the content.
