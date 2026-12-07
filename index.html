@@ -215,7 +215,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 @media(max-width:760px){
   #side>#cal:not(.full) .ch,#side>#cal:not(.full) #days,#side>#cal:not(.full) #leg{display:none}
   #side>#cal .strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 8px 6px 2px;margin:-6px -4px 0}#side>#cal.full .strip{display:none}
-  #side>#cal .calmore{display:flex;align-items:center;gap:4px;width:max-content;margin:8px auto 0;min-height:30px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font:500 13px Barlow,sans-serif;cursor:pointer}#cal .calmore svg{transition:transform .2s}#cal .calmore[aria-expanded=true] svg{transform:rotate(180deg)}#side>#cal.full .calmore{margin:6px auto 12px}#cal .calmore:hover{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+  #side>#cal .calmore{display:flex;align-items:center;gap:4px;width:max-content;margin:8px auto 0;min-height:30px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mut);font:500 13px Barlow,sans-serif;cursor:pointer}#cal .calmore svg{transition:transform .2s}#cal .calmore[aria-expanded=true] svg{transform:rotate(180deg)}#side>#cal .cfoot{display:flex;align-items:center;justify-content:center;gap:8px}#side>#cal.full .cfoot{justify-content:space-between;margin-top:8px}#side>#cal.full #leg{margin:0;min-width:0}#side>#cal.full .calmore{margin:0;flex:none}#side>#cal .ch{margin-bottom:4px}#side>#cal .ch button{width:36px;height:36px;font-size:18px}#side>#cal .ch h2{font-size:21px}#cal .calmore:hover{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
   #side>#cal{padding:10px 12px}
   .strip>:is(button,span){flex:none;width:48px;padding:6px 0 7px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;font:600 17px/1 Barlow,sans-serif}
   .strip small{font:500 11px Barlow,sans-serif;color:var(--mut)}
@@ -353,9 +353,9 @@ aside{position:sticky;top:16px;align-self:start}
   <aside id="side">
     <div id="cal" aria-live="polite">
       <div class="ch"><button id="prev" aria-label="Vorige maand">‹</button><h2 id="mon"></h2><button id="next" aria-label="Volgende maand">›</button></div>
-      <div class="strip" id="strip" aria-label="Kies een dag"></div><button class="calmore" id="calmore" aria-expanded="false"><span>Hele maand</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></button>
+      <div class="strip" id="strip" aria-label="Kies een dag"></div>
       <div class="grid" id="days"></div>
-      <p class="leg" id="leg"></p>
+      <div class="cfoot"><p class="leg" id="leg"></p><button class="calmore" id="calmore" aria-expanded="false"><span>Hele maand</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></button></div>
     </div>
     <details class="news" id="news"><summary>Nieuw op de agenda <span class="cnt" id="ncnt"></span></summary><div class="nkinds" id="nkinds"></div><div id="nlist"></div></details>
   </aside>
@@ -840,7 +840,7 @@ function drawCal(){
     h+=(f?o:o||a)?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f,films.flatMap(x=>x.shows));
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span>`
-    :`<span class="sw rg" style="--r:var(--acc)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
+    :`<span class="sw rg" style="--r:var(--acc)"></span>vandaag`;
 }
 
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.dataset.x||b.id==='clr'))return;
@@ -1094,7 +1094,7 @@ const touch='ontouchstart' in window;
 function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   i.innerHTML=`<h3>Zo werkt Forum Filmagenda +</h3><div class="hcols">
   <section><h4>Kijken</h4><ul><li><b>Voorstellingen</b> toont alles per dag, <b>Films</b> elke film één keer (sorteren op titel, eerstvolgende voorstelling of Letterboxd-rating). Wissel bovenaan${touch?' of veeg opzij':''}.</li>
-  <li><b>Agenda</b>: tik op een dag voor het programma van die dag. In Voorstellingen: tik op de kaart van een voorstelling (niet op de titel) voor alle voorstellingen van die film, en op de titel voor de filmdetails. De agenda kleurt dan zijn speeldagen (geel balkje = laatste kaarten, rood = laatste voorstelling, gestreept = uitverkocht).</li>
+  <li><b>Agenda</b>: tik op een dag voor het programma van die dag. In Voorstellingen: tik op de kaart van een voorstelling (niet op de titel) voor alle voorstellingen van die film, en op de titel voor de filmdetails. De agenda kleurt dan zijn speeldagen (geel = laatste kaarten, terracotta = laatste voorstelling, grijs doorgestreept = uitverkocht). Blauwe ring = vandaag, vol blauw = de dag die je gekozen hebt. Op de telefoon zie je eerst alleen de komende dagen; met <b>Hele maand</b> klap je de hele maand open (en met <b>Alleen komende dagen</b> weer dicht).</li>
   <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
   <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
