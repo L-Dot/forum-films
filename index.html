@@ -20,7 +20,7 @@ html{scrollbar-gutter:stable}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#q:focus-visible{outline:none}  /* the white box on blue is clear enough */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:#1b3a9e;color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) clamp(16px,2.5vw,26px)}
 header .in,.foot .in{max-width:1600px;margin:0 auto}
@@ -303,7 +303,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
   #list ol li{--lc:calc(var(--lw) - 42px);grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 30px 30px}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 62px 30px 30px}
   #list ol li .lmid{display:contents}#list ol li .zl{grid-column:4}#list ol li .lbls{grid-column:5}}
 aside{position:sticky;top:16px;align-self:start}
-@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}header .lede{display:none}header{padding-top:14px}header h1{font-size:30px}.top{margin-top:10px;flex-wrap:nowrap;gap:12px}.qw{flex:1 1 auto;min-width:0}.top input{min-height:40px}.qw #qx{width:32px;height:32px}.count{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;line-height:1.25}.count .sep{display:none}main{gap:12px}#side>#cal{padding:8px 10px}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
+@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}header .lede{display:none}header{padding-top:14px}header h1{font-size:30px}.top{margin-top:16px;flex-wrap:nowrap;gap:12px}.qw{flex:1 1 auto;min-width:0}.top input{min-height:36px;padding-top:6px;padding-bottom:6px}.qw #qx{width:28px;height:28px}.count{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;line-height:1.25}.count .sep{display:none}main{gap:12px}#side>#cal{padding:8px 10px}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
 #cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
