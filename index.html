@@ -73,7 +73,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .ibtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0;margin:0;text-decoration:none}.ibtn svg{width:19px;height:19px}.ibtn.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}.ibtn:hover{color:var(--acc)}.itl{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.itl:hover{color:var(--acc);text-decoration:underline}#spanel .ibtn[data-act=book]{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.ibtn.ok,.ibtn.ok:hover{color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.ibtn.ok svg{stroke-width:2.4}
 .ibtn.xr,.ibtn.xr:hover{color:var(--xr);border-color:color-mix(in srgb,var(--xr) 40%,transparent)}.x{color:var(--xr)}
 
-.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:2px 0 4px}.ask span{flex:1 1 auto;color:var(--mut)}.ask .btn{min-height:34px;padding:0 12px;font-size:14px}.ask.cf{justify-content:flex-end}.ask.cf span{flex-basis:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;margin:0;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:light-dark(#fff,#0b1020)!important;font:600 15px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn.ghost{background:none;border-color:var(--edge);color:var(--acc)!important}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}.row small{flex:1 1 12em}
@@ -146,7 +146,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list .dhead{padding:0 4px;margin:26px 0 8px;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}
 #list .vtabs+.dhead{margin-top:6px}.dayblk .srow:last-child,#list .dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{display:block;font:600 17px/1.25 Barlow,sans-serif}
-#list .alerts{background:var(--bg)}
+#list details.alerts,#list details.alerts[open]{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:0 0 14px;background:transparent;box-shadow:none}
+#list details.alerts>summary,#list details.alerts[open]>summary,#list details.alerts>summary:hover{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border-radius:0;list-style:none;cursor:pointer}.alerts>summary::-webkit-details-marker{display:none}
+.alerts .ah{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font:600 16px Barlow,sans-serif;color:var(--ink)}.alerts .ah svg{width:17px;height:17px;color:var(--hot);flex:none}
+.alerts .ah .n{flex:none;width:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:inline-grid;place-items:center;font-size:12px;background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+.alerts .ah small{font:400 13px Barlow,sans-serif;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alerts>summary::after{content:"";width:8px;height:8px;margin:0 4px 4px 0;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}.alerts[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.alerts ul{margin:0 0 6px;padding:0;list-style:none}.alerts li{border-top:1px solid var(--line)}
+.alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;min-height:44px;padding:7px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.alerts .at{font:500 15px Barlow,sans-serif;min-width:0}.alerts button:hover .at{color:var(--acc)}.alerts .b{margin:0;font-size:12px}
+.alerts .when{margin-left:auto;display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:14px;color:var(--mut)}.alerts .when b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.alerts .when .zl{margin:0}
+@media(max-width:600px){.alerts .at{flex-basis:100%}.alerts .when .zl{display:none}}
 #list details{border-bottom:1px solid var(--line);scroll-margin-top:10px}
 #list summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:6px 12px;padding:10px 6px;min-height:44px}
 #list summary::-webkit-details-marker{display:none}
@@ -183,14 +193,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .post{aspect-ratio:16/9;border-radius:6px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:linear-gradient(160deg,#2f5ae0,#10245f);font:700 15px/1.05 "Barlow Condensed",sans-serif;overflow:hidden;overflow-wrap:anywhere;position:relative}
 .post small{font:500 13px Barlow,sans-serif;opacity:.8}
 .post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.alerts{border:1px solid var(--line);border-left:4px solid var(--hot);background:var(--soft);border-radius:10px;padding:10px 14px 4px;margin:0 0 14px}
-#list details.alerts>summary{display:block;padding:0;min-height:0;background:none;border-radius:0}.alerts>summary{list-style:none;cursor:pointer}@media(max-width:600px){.alerts .at{flex-basis:100%}.alerts button{gap:6px 10px;padding:8px 0}.alerts .when{font-size:15px}.alerts .when .zl{display:none}}.alerts>summary::-webkit-details-marker{display:none}
-.alerts>summary h2::after{content:"▾";margin-left:auto;color:var(--mut);font-size:16px}.alerts[open]>summary h2::after{content:"▴"}
-.alerts:not([open]){padding-bottom:10px}.alerts:not([open]) h2{margin:0}
-.alerts h2{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;font-size:20px}.alerts h2 small{font:400 13px Barlow,sans-serif;color:var(--mut)}
-.alerts ul{margin:0;padding:0;list-style:none}.alerts li+li{border-top:1px solid var(--line)}
-.alerts button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
-.alerts button:hover .at{color:var(--acc);text-decoration:underline}.alerts .at{font-weight:600}.alerts .b{margin:0}.alerts .when{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap;font-size:16px;color:var(--ink)}.alerts .when b{font-variant-numeric:tabular-nums}.alerts .when .zl{margin:0}
 #list ol li.sold>.sbt{opacity:1}
 .selb,.trk{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:0;margin-right:6px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;text-decoration:none;opacity:1!important}
 .selb:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true],.trk[aria-pressed=true]:hover{color:var(--warn)}
@@ -231,9 +233,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #totop[hidden]{display:none}
 #tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-#fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
+#fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 56px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab>#fabd{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px;margin:-6px -2px}#fab .fct{min-width:2.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
 #fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{width:auto;height:36px;max-width:42vw;padding:0 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;width:auto;height:36px;max-width:none;padding:0 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
@@ -311,6 +313,7 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .on{background:var(--cday);color:var(--cdayt);font-weight:700}
 .grid .on.fin{background:var(--cfn);color:var(--cfnt)}.grid .on.lk{background:var(--clk);color:var(--clkt)}
 .grid .on.sold{background:var(--csold);color:var(--mut);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--csold);color:var(--mut)}
+@media(max-width:760px){.grid{gap:3px}.grid .d{aspect-ratio:auto;height:36px}}  /* phones: wider than tall, the month takes less room */
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}.grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
 .grid .today{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .grid .pick,.grid .pick:is(.on,.today,.sold,.fin,.lk,.dot){background:var(--acc);color:light-dark(#fff,#0b1020);font-weight:700;box-shadow:none}.grid .pick.dot::after{background:currentColor}
@@ -683,7 +686,7 @@ let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch
 const alertItems=()=>films.filter(f=>mine.has(f.title)&&!bookedFilm(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
 function alerts(){
   const out=alertItems();
-  return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-letop="${esc(tkey(s))}" data-film="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
+  return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><span class="ah">${BELL}Let op<span class="n">${out.length}</span><small>films op je lijst</small></span></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-letop="${esc(tkey(s))}" data-film="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
 }
 
 let checkRes=null;
@@ -698,7 +701,7 @@ const endOf=x=>x.e||String((+x.t.slice(0,2)+2)%24).padStart(2,'0')+x.t.slice(2);
 function gcal(x){const q=new URLSearchParams({action:'TEMPLATE',text:fullTitle(x),dates:dt(x.d,x.t)+'/'+dt(x.d,endOf(x)),ctz:'Europe/Amsterdam',
   location:'Forum Groningen'+(x.zaal?', '+x.zaal:''),details:'Tickets: '+(x.tk||'https://forum.nl/nl/agenda/'+x.path)});return 'https://calendar.google.com/calendar/render?'+q}
 // askK: the pick whose Reserveer was just tapped; askAll: the basket was opened. Both only ask "gelukt?" in the panel.
-let askK=null,askAll=false;
+let askK=null,askAll=false,conf=null;  // conf {k,a}: the ✓ or ✕ waiting for a yes
 function drawSel(){
   const all=picks.map(t=>({...(showBy(tkey(t))||t),b:t.b})).sort((a,b)=>dt(a.d,a.t).localeCompare(dt(b.d,b.t)));
   const todo=all.filter(x=>!x.b),done=all.filter(x=>x.b);
@@ -709,6 +712,7 @@ function drawSel(){
       ${x.b?'':`<button class="ibtn" data-act="book" data-k="${k}" aria-pressed="false" title="Markeer als geboekt" aria-label="Markeer als geboekt">${OK}</button>`}
       ${x.b?`<a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>`:''}
       <button class="ibtn xr" data-act="${x.b?'unbook':'unsel'}" data-k="${k}" title="${x.b?'Terug naar Nog boeken':'Weghalen'}" aria-label="${x.b?'Terug naar Nog boeken':'Weghalen'}">${X}</button></div>
+    ${conf?.k===tkey(x)?`<div class="ask cf"><span>${conf.a==='book'?'Markeren als geboekt?':'Terug naar Nog boeken?'}</span><button class="btn" data-act="${conf.a}" data-k="${k}">${conf.a==='book'?'Ja, geboekt':'Ja, terugzetten'}</button><button class="btn ghost" data-act="noask">Annuleer</button></div>`:''}
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
   $('spanel').innerHTML=!all.length?'<h3>Tickets</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
     :`<div class="ncards">${todo.length?`<section class="ncard"><h3>Nog boeken (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
@@ -864,7 +868,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=mq.matches||$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
   const qt=$('q').value.trim(),n=on.size+neg.size+!!day+!!sel+!!qt;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;if(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
-  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button>`:'');
+  const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen"><span class="fct">${esc(fmtD(dd))}</span>✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen"><span class="fct">${esc(sel)}</span>✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen"><span class="fct">“${esc(qt)}”</span>✕</button>`:'');
   put($('fabd'),h)};
 $('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);if(e.target.closest('#fabx')){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value='';back=null;render();return}const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
 // PC: the filter panel closes on a click elsewhere or Escape
@@ -901,6 +905,8 @@ function openSel(o){if(o){mineOff();openFriends(false)}$('spanel').hidden=!o;$('
 $('sbtn').addEventListener('click',()=>openSel($('spanel').hidden));
 $('spanel').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
   const k=e.target.closest('[data-k]')?.dataset.k,p=picks.find(t=>tkey(t)===k);
+  if((a==='book'||a==='unbook')&&p&&!e.target.closest('.ask')){conf={k,a};askK=null;return drawSel()}
+  conf=null;
   if(a==='unsel')picks=picks.filter(t=>t!==p);
   if(a==='clearsel')picks=picks.filter(t=>t.b);  // "Leegmaken" clears what is still to book, not your bookings
   if(a==='book'&&p)p.b=1;

@@ -226,3 +226,7 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Nieuw: het scraper-nieuws houdt nieuwe films en reeksen hun volle 14 dagen; alleen "tijden" wordt afgekapt (60 nieuwste). Vroeger was het totaal 40, waardoor een golf nieuwe tijden de films eruit duwde.
 - Telefoon: keuzes in het filterblad worden pas toegepast bij sluiten ("Toon …"): render() bouwt de lijst niet zolang het blad open is, alleen het blad, de telling en de knoppen. Pc blijft live.
 - Nieuw: al geziene items grijs icoon en normale tekst, nieuwe gekleurd icoon en vet.
+- Tickets: ✓ (als geboekt markeren) en ✕ op een geboekte vragen eerst bevestiging (`conf` {k,a}, inline `.ask.cf` onder de regel: Ja / Annuleer). De ✓ in "Gelukt?" bevestigt al zelf.
+- Let op: rustiger: dunne rand, geen rode zijbalk of achtergrond, kop met bel-icoon + teller-bolletje, kleinere regels; overschrijft de stijl van open filmkaarten (`#list details.alerts[open]`).
+- Zwevende chips: tekst afgekapt met … (`.fct`), ✕ altijd zichtbaar; de rij loopt nooit onder de pijl-omhoog (#fab right) en scrolt zijwaarts als er te veel staan.
+- Telefoon: maandagenda-vakjes 36px hoog i.p.v. vierkant.
