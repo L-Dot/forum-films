@@ -235,3 +235,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zoekbalk is leeg na herladen (autocomplete=off, waarde leeg bij start, en bij terugkomen uit de cache).
 - Telefoon, hele maand: knop 'Alleen komende dagen' onder de maand naast de legenda (.cfoot); legenda alleen nog 'vandaag' (uitleg staat in de hulptekst); kop compacter (36px knoppen, 21px titel). Maand ~317px hoog i.p.v. ~380.
 - Nieuw: het getal bij 'Nieuw op de agenda' telt alleen wat nieuw is sinds je vorige bezoek (zelfde als de vetgedrukte items); het bolletje op de tabbalk telde dat al.
+- Filmlinks: kleiner (36px, 13px tekst), altijd naast elkaar: 'Filmpagina op Forum' en 'Letterboxd'; op heel smalle telefoons kleiner en zonder icoon, desnoods afgekapt met …
