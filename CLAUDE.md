@@ -251,3 +251,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Lager: filterknoppen 34px, chips 32px; zwevende bubbels 42px, chips 32px, ✕ 30px, pijl omhoog 42px.
 - Mijn lijst-tab scrolt ook naar homeY() (slider bovenaan).
 - Telefoon: geen introtekst in de kop (header .lede verborgen; staat in de hulp). Dag- en Film-chips weer zichtbaar, net als op pc.
+- Maand: geen blauwe stipjes meer onder dagen met voorstellingen.
