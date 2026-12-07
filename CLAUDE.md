@@ -211,3 +211,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Grote agenda openklappen (telefoon): scrolt de maand direct onder de slider.
 - Worker: sendNew() (nieuwe films) draait elk uur én bij "Controleer nu"; /check geeft er regels voor terug (verstuurd / mislukt + reden / eerder verstuurd / off = staat uit bij Meldingen). Site toont "staat uit".
 - Hartje: werkt het icoon/label bij in plaats van de lijst te herbouwen (alleen aria-pressed bijwerken liet het hartje dood lijken). Zwevend klein #fabx-bubbeltje wist alle filters (dag, film, zoekterm, filters), zichtbaar zodra er iets filtert.
+- Swipen: #side (agenda) schuift mee met de lijst tijdens het slepen en hoort op de telefoon bij de root-snapshot (geen eigen view-transition-name), dus schuift ook mee in de overgang. main krijgt overflow-x:clip tijdens het slepen.
+- vtStart(): elke view transition wordt na 650 ms afgebroken (skipTransition) als hij nog loopt, een tik breekt hem direct af, en daarna een scroll-duwtje van 1 px voor een volledige repaint. Tegen het zwarte blok over tabbalk/bubbels op Android dat pas na een tik verdween.
+- Uitverkocht in agenda (strook, maand, legenda): grijs, doorgestreept, grijze streepjes (--csold); ook als het de laatste voorstelling is.

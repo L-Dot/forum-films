@@ -14,7 +14,7 @@
 <style>
 /* One stylesheet for the whole site. Colours are light-dark() tokens on :root; the blue (#1b3a9e) header/footer bands are fixed.
    Order matters in a few places: phone rules (max-width:760px) and the 1150px rule for screenings inside a film come after their base rules. */
-:root{--xr:light-dark(#d9474f,#ff8f95);--clk:color-mix(in srgb,var(--warn) 24%,transparent);--clkt:light-dark(#8a5a00,#ffd27a);--cfn:color-mix(in srgb,var(--hot) 24%,transparent);--cfnt:light-dark(#b4232c,#ff9a9e);--cfnsold:color-mix(in srgb,var(--hot) 12%,transparent);--cday:light-dark(color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc) 32%,transparent));--cdayt:light-dark(#1f45c9,#b3c4ff);--csold:color-mix(in srgb,var(--acc) 12%,transparent);color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
+:root{--xr:light-dark(#d9474f,#ff8f95);--clk:color-mix(in srgb,var(--warn) 24%,transparent);--clkt:light-dark(#8a5a00,#ffd27a);--cfn:color-mix(in srgb,var(--hot) 24%,transparent);--cfnt:light-dark(#b4232c,#ff9a9e);--cfnsold:var(--csold);--cday:light-dark(color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--acc) 32%,transparent));--cdayt:light-dark(#1f45c9,#b3c4ff);--csold:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 24%,transparent) 0 3px,color-mix(in srgb,var(--mut) 6%,transparent) 3px 7px);color-scheme:light dark;--today:light-dark(#0284c7,#7dd3fc);--bg:light-dark(#fff,#171b26);--page:light-dark(#eef1f6,#090b10);--edge:light-dark(#dfe3ec,#262c3b);--ink:light-dark(#111522,#eef1f8);--mut:light-dark(#5d6372,#9aa2b5);--line:light-dark(#e3e6ee,#2a3040);--acc:light-dark(#1f45c9,#7f9dff);--hot:light-dark(#d1202f,#e5484d);--warn:light-dark(#f0a000,#f5b324);--ok:light-dark(#1e8a3c,#34b45a);--tint:light-dark(#eaf0fd,#18213d);--soft:light-dark(#f4f6fb,#1f2433)}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -220,7 +220,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip small{font:500 11px Barlow,sans-serif;color:var(--mut)}
   .strip .on{background:var(--cday);color:var(--cdayt);border-color:transparent}.strip .on small{color:inherit}
   .strip .on.fin{background:var(--cfn);color:var(--cfnt)}.strip .on.lk{background:var(--clk);color:var(--clkt)}
-  .strip .oth{color:var(--mut);opacity:.5}.strip .sold{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
+  .strip .oth{color:var(--mut);opacity:.5}.strip .sold{background:var(--csold);color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--mut)}.strip .on.sold.fin{background:var(--csold);color:var(--mut)}
   .strip .today{border-color:var(--acc);box-shadow:inset 0 0 0 .5px var(--acc)}
   .strip .pick,.strip .pick:is(.on,.today,.sold,.fin,.lk){background:var(--acc);color:light-dark(#fff,#0b1020);border-color:transparent;box-shadow:none}.strip .pick small{color:inherit}
   .news{margin:12px 0 0;display:none}
@@ -230,7 +230,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}#tabbar .dot.todo{background:var(--warn)}}
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
-#tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}html[data-sw]{overflow-anchor:none}html[data-sw] header{view-transition-name:hdr}html[data-sw] #side{view-transition-name:side}html[data-sw] .vtabs{view-transition-name:vtabs}html[data-sw] #fsheet{view-transition-name:fsheet}  /* while swiping only the list moves */html[data-sw]::view-transition-old(root){animation:vtOut .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}@keyframes vtOut{to{transform:translateX(calc(var(--vtx) * -1))}}html[data-sw]::view-transition-new(root){animation:vtIn .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}html[data-sw=l]{--vtx:100%}html[data-sw=r]{--vtx:-100%}@keyframes vtIn{from{transform:translateX(calc(var(--vtx) + var(--dx,0px)))}}  /* starts right against the old view, which is already moved by your finger */
+#tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}html[data-sw]{overflow-anchor:none}html[data-sw] header{view-transition-name:hdr}html[data-sw] #side{view-transition-name:side}@media(max-width:760px){html[data-sw] #side{view-transition-name:none}}html[data-sw] .vtabs{view-transition-name:vtabs}html[data-sw] #fsheet{view-transition-name:fsheet}  /* while swiping only the list moves */html[data-sw]::view-transition-old(root){animation:vtOut .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}@keyframes vtOut{to{transform:translateX(calc(var(--vtx) * -1))}}html[data-sw]::view-transition-new(root){animation:vtIn .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}html[data-sw=l]{--vtx:100%}html[data-sw=r]{--vtx:-100%}@keyframes vtIn{from{transform:translateX(calc(var(--vtx) + var(--dx,0px)))}}  /* starts right against the old view, which is already moved by your finger */
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
 #fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -311,11 +311,11 @@ aside{position:sticky;top:16px;align-self:start}
 
 .grid .on{background:var(--cday);color:var(--cdayt);font-weight:700}
 .grid .on.fin{background:var(--cfn);color:var(--cfnt)}.grid .on.lk{background:var(--clk);color:var(--clkt)}
-.grid .on.sold{background:var(--csold);color:var(--cdayt);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
+.grid .on.sold{background:var(--csold);color:var(--mut);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--csold);color:var(--mut)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}.grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
 .grid .today{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .grid .pick,.grid .pick:is(.on,.today,.sold,.fin,.lk,.dot){background:var(--acc);color:light-dark(#fff,#0b1020);font-weight:700;box-shadow:none}.grid .pick.dot::after{background:currentColor}
-.leg{font-size:13px;color:var(--mut);margin:10px 0 0}.lgb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.lgb .b{margin:0}.b.uvl{background:var(--csold);color:var(--cdayt);text-decoration:line-through}
+.leg{font-size:13px;color:var(--mut);margin:10px 0 0}.lgb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.lgb .b{margin:0}.b.uvl{background:var(--csold);color:var(--mut);text-decoration:line-through}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.sw.rg{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--r);vertical-align:-2px}
 </style>
 </head>
@@ -633,6 +633,14 @@ function reveal(el){if(!el)return;const top=(document.querySelector('.vtabs')?.o
   if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
 // Film filter in Voorstellingen via the View Transitions API: rows that stay glide to their new place, the rest fade;
 // the tapped row keeps its place on screen. Browsers without the API just switch.
+// View transitions with a safety net: on some phones the transition's overlay stayed on screen after the slide
+// (a black block over the tab bar until you tapped). It is ended after its own length at the latest, a tap ends it
+// at once, and afterwards the page is nudged so everything repaints.
+let curVT=null;
+function vtStart(update){const t=document.startViewTransition(update);curVT=t;t.ready.catch(()=>{});
+  const k=setTimeout(()=>t.skipTransition?.(),650);
+  t.finished.catch(()=>{}).finally(()=>{clearTimeout(k);if(curVT===t)curVT=null;requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})});return t}
+addEventListener('pointerdown',()=>curVT?.skipTransition?.(),{capture:true,passive:true});
 function filmFilter(row){
   const k=row?.dataset.k,y=row?.getBoundingClientRect().top;
   const apply=()=>{render();const r=k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(r&&y!=null)scrollBy(0,r.getBoundingClientRect().top-y)};
@@ -640,7 +648,7 @@ function filmFilter(row){
   const names=new Map(),nm=x=>names.get(x)||(names.set(x,'r'+names.size),names.get(x));
   // name only rows near the screen: few snapshots, and the rest is off-screen anyway
   const tag=()=>list.querySelectorAll('.srow').forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom>-300&&b.top<innerHeight+300)r.style.viewTransitionName=nm(r.dataset.k)});
-  tag();const t=document.startViewTransition(()=>{apply();tag()});t.ready.catch(()=>{});  // aborted (e.g. phone toolbar resizes the viewport): no animation, the update still happens
+  tag();const t=vtStart(()=>{apply();tag()});  // aborted (e.g. phone toolbar resizes the viewport): no animation, the update still happens
   t.finished.finally(()=>list.querySelectorAll('.srow').forEach(r=>r.style.viewTransitionName=''))}
 function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const top=()=>(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;
   back=null;if(mq.matches){const y=cal.getBoundingClientRect().top;glideRender(()=>null);scrollBy(0,cal.getBoundingClientRect().top-y);return}glideRender(()=>{const t=top();return scrollY>t?t:null})}
@@ -1019,7 +1027,7 @@ let sx=null,sy=0;
 document.querySelector('main').addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&document.body.dataset.screen!=='nieuw'&&!e.target.closest('input,select,textarea,#strip')?t.clientX:null;sy=t.clientY},{passive:true});
 // the page follows the finger (all but the sticky tabs), then slides out and the other view slides in
 let swp=false,raf=0,sxNow=0;
-const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';list.style.willChange=x?'transform':'';$('lcol').style.overflowX=x?'clip':'';  // a list pushed off to the right widened the page on phones, which aborted the view transition
+const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';list.style.willChange=x?'transform':'';$('lcol').style.overflowX=x?'clip':'';document.querySelector('main').style.overflowX=x?'clip':'';if(mq.matches){side.style.transition=t;side.style.transform=x?`translate3d(${x}px,0,0)`:'';side.style.willChange=x?'transform':''}  // a list pushed off to the right widened the page on phones, which aborted the view transition
   if(tb){tb.style.transition=t;tb.style.transform=x?`translate3d(${-x}px,0,0)`:''}};
 document.querySelector('main').addEventListener('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!swp){if(Math.abs(dx)>10&&Math.abs(dx)>1.3*Math.abs(dy)){swp=true;sx=t.clientX-(dx>0?1:-1)}else{if(Math.abs(dy)>12)sx=null;return}}
@@ -1031,7 +1039,7 @@ document.querySelector('main').addEventListener('touchend',e=>{if(sx===null)retu
   // straight into a view transition: the list stays frozen where your finger left it (no empty dark page while
   // the new view is built), then the old view slides out and the new one in, both on the compositor
   if(document.startViewTransition){const R=document.documentElement;R.dataset.sw=dx<0?'l':'r';R.style.setProperty('--dx',Math.round(dx*.35)+'px');
-    const t=document.startViewTransition(()=>{slide(0);setMode(to)});t.ready.catch(()=>{});t.finished.finally(()=>{delete R.dataset.sw;R.style.removeProperty('--dx')});return}
+    const t=vtStart(()=>{slide(0);setMode(to)});t.finished.finally(()=>{delete R.dataset.sw;R.style.removeProperty('--dx')});return}
   const w=innerWidth*(dx<0?-1:1),t0=performance.now();slide(w,'transform .15s cubic-bezier(.4,0,1,1)');
   // the slide-out runs on the compositor, so the new view is built meanwhile instead of after it
   requestAnimationFrame(()=>requestAnimationFrame(()=>{setMode(to);const left=Math.max(0,150-(performance.now()-t0));
