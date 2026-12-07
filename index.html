@@ -271,8 +271,11 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 .ct.lk{background:var(--clk);color:var(--clkt);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}.ct.fn{background:var(--cfn);color:var(--cfnt);border-color:color-mix(in srgb,var(--hot) 45%,transparent)}
 .ct.pk{border-color:color-mix(in srgb,var(--ok) 65%,transparent);color:var(--ok)}.ct.bk{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
 .cfd .fdots{padding:0}.cfd .fdots i{width:16px;height:16px;font-size:9px;box-shadow:0 0 0 1.5px var(--bg)}.cfd .fdots i+i{margin-left:-4px}
-.cact{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px calc(6.2em + 12px);padding:8px 10px;border-radius:10px;background:var(--tint);font:400 14px/1.4 Barlow,sans-serif;color:var(--mut)}.cact b{color:var(--ink);font-weight:600}.cact .cinf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.cact .b{margin:0}.cact .cbtn{display:flex;gap:6px;margin-left:auto}
-@media(max-width:600px){.cdl{width:4.6em}.cact{margin-left:0}}
+.ct.open{flex-wrap:wrap;height:auto;min-height:32px;padding:3px 4px 3px 11px;gap:4px 10px;max-width:100%;cursor:default;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ct.open .cth{border:0;background:none;color:inherit;font:inherit;padding:0;height:26px;cursor:pointer;display:inline-flex;align-items:baseline;gap:2px}.ct.open .cte{font-weight:400;opacity:.75}
+.ct.open .ctm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:400 14px Barlow,sans-serif;color:var(--mut)}.ct.open .ctm .b{margin:0}.ct.open:is(.lk,.fn,.bk) .ctm{color:inherit}
+.ct.open .cbtn{display:inline-flex;gap:4px}.ct.open .cbtn :is(a,button,span){margin:0}.ct.open.sold{text-decoration:none}.ct.open.sold .cth{text-decoration:line-through}
+@media(max-width:600px){.cdl{width:4.6em}}
 .olh{display:flex;align-items:center;gap:8px;margin:6px 0 4px;color:var(--ink);font:600 16px/1.3 Barlow,sans-serif}.olh .n{width:auto;min-width:24px;height:22px;padding:0 8px;border-radius:11px;display:inline-grid;place-items:center;font:600 13px/1 Barlow,sans-serif;color:light-dark(#1f45c9,#b3c4ff);background:color-mix(in srgb,var(--acc) 18%,transparent)}.olh .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}.olh .n:has(small){background:none;padding:0}
 .str{color:light-dark(#a86f00,#f5c518);font-weight:600;white-space:nowrap}
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:0;align-content:start}.facts dt{color:var(--mut)}.facts dd{margin:0}.facts small{color:var(--mut)}
@@ -520,12 +523,13 @@ const filmBodyList=f=>{const s=f.shows;return `${infoHTML(f)}<p class="olh"><spa
 // opens a strip with end time, hall, labels, friends, ticket and plus. The old full list stays as filmBodyList (SHOWLIST).
 const SHOWLIST='compact';let openCk=null;
 const chipCls=x=>isBooked(x)?'bk':inSel(x)?'pk':isSold(x)?'sold':isFinal(x)?'fn':isLast(x)?'lk':'';
-const chipAct=(f,x)=>`<div class="cact"><span class="cinf"><b>${esc(x.t||x.pre)}${x.e?'–'+esc(x.e):''}</b>${x.zaal?` · ${esc(x.zaal)}`:''}${feats(f).length>1&&feat(x)?` <span class="b">${esc(feat(x))}</span>`:''} ${labels(x)}${friends.length?fdots(going(x)):''}</span><span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div>`;
+// design C: the tapped time opens up in place (and wraps onto more lines when it has to)
+const chipOpen=(f,x,g)=>`<span class="ct open ${chipCls(x)}"><button class="cth" data-ck="${esc(tkey(x))}" aria-expanded="true">${esc(x.t||x.pre)}${x.e?`<span class="cte">–${esc(x.e)}</span>`:''}</button><span class="ctm">${x.zaal?`<span class="czl">${esc(x.zaal)}</span>`:''}${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}${g.length?fdots(g):''}</span><span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></span>`;
 const filmBodyCompact=f=>{const by=new Map();for(const x of f.shows){const k=ymd(x.date);by.set(k,[...(by.get(k)||[]),x])}
-  return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><div class="cdays">${[...by].map(([k,xs])=>{const o=xs.find(x=>tkey(x)===openCk);
-    return `<div class="cday${!day&&hlT===f.title&&hl===k?' hlr':''}" data-dk="${k}"><span class="cdl">${fmtD(xs[0].date)}</span><span class="cts">${xs.map(x=>{const g=friends.length?going(x):[];return `<button class="ct ${chipCls(x)}${tkey(x)===openCk?' on':''}" data-ck="${esc(tkey(x))}" aria-expanded="${tkey(x)===openCk}">${esc(x.t||x.pre)}${g.length?`<span class="cfd">${fdots(g.slice(0,3))}</span>`:''}</button>`}).join('')}</span></div>${o?chipAct(f,o):''}`}).join('')}</div>`};
+  return `${infoHTML(f)}<p class="olh"><span>Voorstellingen</span><span class="n">${f.real.length?f.real.length:'<small>nog geen tijden</small>'}</span></p><div class="cdays">${[...by].map(([k,xs])=>{
+    return `<div class="cday${!day&&hlT===f.title&&hl===k?' hlr':''}" data-dk="${k}"><span class="cdl">${fmtD(xs[0].date)}</span><span class="cts">${xs.map(x=>{const g=friends.length?going(x):[];return tkey(x)===openCk?chipOpen(f,x,g):`<button class="ct ${chipCls(x)}" data-ck="${esc(tkey(x))}" aria-expanded="false">${esc(x.t||x.pre)}${g.length?`<span class="cfd">${fdots(g.slice(0,3))}</span>`:''}</button>`}).join('')}</span></div>`}).join('')}</div>`};
 const filmBody=f=>SHOWLIST==='compact'?filmBodyCompact(f):filmBodyList(f);
-list.addEventListener('click',e=>{const b=e.target.closest('.ct[data-ck]');if(!b)return;const k=b.dataset.ck,d=b.closest('details[name=film]'),f=d&&films.find(x=>x.title===d.dataset.t);if(!f)return;
+list.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b)return;const k=b.dataset.ck,d=b.closest('details[name=film]'),f=d&&films.find(x=>x.title===d.dataset.t);if(!f)return;
   openCk=openCk===k?null:k;d.querySelector(':scope>.body').innerHTML=filmBody(f)});
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f)b.innerHTML=filmBody(f)}};
 let hl=null,hlT=null;  // highlighted day of the open film (Films view), and for which film
