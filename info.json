@@ -2802,5 +2802,29 @@
    ]
   },
   "lbv": 4
+ },
+ "film/rip-michael-caine-youth": {
+  "url": "https://forum.nl/nl/agenda/film/rip-michael-caine-youth",
+  "desc": "Michael Caine speelt een beroemde 80-jarige componist-dirigent in een operatesk drama over ouderdrom, melancholie en de kunst van het leven. Film van oscarwinnaar Paolo Sorrentino.",
+  "img": "https://static.forum.nl/cache/rip-michael-caine-youth.29479/rip-michael-caine-youth-s1920x1080.png",
+  "poster": "https://static.forum.nl/cache/.29480/-s240x320.jpg",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/youth-2015/",
+   "rating": 3.72,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/2/3/7/6/0/8/237608-youth-0-600-0-900-crop.jpg?v=5e441b72ec",
+   "year": 2015,
+   "min": 125,
+   "dirs": [
+    [
+     "Paolo Sorrentino",
+     "https://letterboxd.com/director/paolo-sorrentino/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
