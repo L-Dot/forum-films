@@ -142,7 +142,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 
 @media(max-width:600px){.grp>span{width:100%}#daybar{display:flex;flex-wrap:wrap;gap:8px 18px}#daybar .grp{min-width:0;max-width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
-#list{align-self:start}
+#list{align-self:start}#list.vshows{min-height:calc(100dvh + 24px)}
 .dayblk.fl{content-visibility:visible}  /* the Films list is one block: skipping it collapsed the page and broke jumping to a film */
 .dayblk{content-visibility:auto;contain-intrinsic-size:auto 640px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list .dhead{padding:0 4px;margin:26px 0 8px;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}
@@ -267,13 +267,14 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 .cdays{margin:0 0 6px}.cday{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-top:1px dashed var(--line)}.cdl{flex:none;width:6.2em;color:var(--mut);font:400 14px Barlow,sans-serif;padding-top:6px}.cts{display:flex;flex-wrap:wrap;gap:6px}
 .ct{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ct:hover{border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.ct.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.ct.sold{color:var(--mut);font-weight:400;text-decoration:line-through;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mut) 14%,transparent) 0 3px,transparent 3px 7px)}
-.ct.lk{background:var(--clk);color:var(--clkt);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}.ct.fn{background:var(--cfn);color:var(--cfnt);border-color:color-mix(in srgb,var(--hot) 45%,transparent)}
-.ct.pk{border-color:color-mix(in srgb,var(--ok) 65%,transparent);color:var(--ok)}.ct.bk{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+/* status lives in the border only, so an opened time doesn't spread a coloured block */
+.ct.sold{color:var(--mut);font-weight:400;text-decoration:line-through}
+.ct.lk{--cb:var(--warn)}.ct.fn{--cb:var(--hot)}.ct.pk,.ct.bk{--cb:var(--ok)}.ct.pk{border-style:dashed}
+.ct:is(.lk,.fn,.pk,.bk),.ct.open:is(.lk,.fn,.pk,.bk){border-color:var(--cb);box-shadow:inset 0 0 0 1px var(--cb)}.ct.pk,.ct.open.pk{box-shadow:none;border-width:2px}
 .cfd .fdots{padding:0}.cfd .fdots i{width:16px;height:16px;font-size:9px;box-shadow:0 0 0 1.5px var(--bg)}.cfd .fdots i+i{margin-left:-4px}
 .ct.open{flex-wrap:wrap;height:auto;min-height:32px;padding:3px 4px 3px 11px;gap:4px 10px;max-width:100%;cursor:default;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .ct.open .cthd{display:inline-flex;align-items:center;gap:6px}.ct.open .cth{border:0;background:none;color:inherit;font:inherit;padding:0;height:26px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;gap:2px}.ct.open .cte{font-weight:400;opacity:.75}
-.ct.open .ctm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:400 14px Barlow,sans-serif;color:var(--mut)}.ct.open .ctm .b{margin:0}.ct.open:is(.lk,.fn,.bk) .ctm{color:inherit}
+.ct.open .ctm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:400 14px Barlow,sans-serif;color:var(--mut)}.ct.open .ctm .b{margin:0}
 .ct.open .cbtn{display:inline-flex;gap:4px}.ct.open .cbtn :is(a,button,span){margin:0}.ct.open.sold{text-decoration:none}.ct.open.sold .cth{text-decoration:line-through}
 @media(max-width:600px){.cdl{width:4.6em}}
 .olh{display:flex;align-items:center;gap:8px;margin:6px 0 4px;color:var(--ink);font:600 16px/1.3 Barlow,sans-serif}.olh .n{width:auto;min-width:24px;height:22px;padding:0 8px;border-radius:11px;display:inline-grid;place-items:center;font:600 13px/1 Barlow,sans-serif;color:light-dark(#1f45c9,#b3c4ff);background:color-mix(in srgb,var(--acc) 18%,transparent)}.olh .n small{font:500 13px Barlow,sans-serif;color:var(--mut)}.olh .n:has(small){background:none;padding:0}
@@ -546,7 +547,7 @@ function render(){
   $('count').textContent=`${pl(shown.length,'film','films')} · ${pl(shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0),'voorstelling','voorstellingen')}${day?' op deze dag':''}`;
   drawUpd();
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
-  list.classList.toggle('hasfr',friends.length>0);
+  list.classList.toggle('hasfr',friends.length>0);list.classList.toggle('vshows',mode==='shows');
   if(mode==='shows')renderShows(q);
   else list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk fl">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),ds=day?s.filter(x=>ymd(x.date)===day):[];
@@ -977,6 +978,9 @@ function setMode(m){if(m===mode)return;const was=scrollY-lt(),edge=(list.querySe
   // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
   if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.dayblk')))}
 list.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
+list.addEventListener('click',e=>{const d=e.target.closest('details[name=film][open]');
+  if(!d||e.target.closest('summary,a,button,input,select,textarea,label,.ct,[role=button],[tabindex]')||getSelection().toString())return;
+  d.querySelector(':scope>summary').click()});
 // swipe left = Films, right = Voorstellingen; only clearly horizontal swipes, so scrolling stays untouched
 let sx=null,sy=0;
 list.addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&!e.target.closest('input,select,textarea')?t.clientX:null;sy=t.clientY},{passive:true});

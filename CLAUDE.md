@@ -180,3 +180,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Wis alles (#clr): .fbtn.clr-pil in de filterbalk, zichtbaar zodra er iets filtert (filters, dag, film of zoekterm) en wist dat allemaal. Mijn lijst blijft staan.
 - Mijn lijst gaat alleen uit via "Alle films" (en bij openen van Tickets/Meldingen/Vrienden of een andere tab). Filters, dag kiezen en Wis alles laten hem aan; een film uit Let op houdt hem aan als die film op je lijst staat.
 - Let op: `#list details.alerts>summary` zet de filmkaart-summarystijl (grid op mobiel) uit. Op telefoons: titel op regel 1, label + datum/tijd op regel 2 (zaal verborgen).
+- Voorstellingen: `#list.vshows{min-height:calc(100dvh + 24px)}` zodat de blauwe footer na het terugswipen nooit meteen in beeld is (ook als er maar één voorstelling is).
+- Uitgeklapte film: tik ergens op het blad (niet op links, knoppen, tijden of de open tijd) en hij klapt in; dat klikt de summary, dus dezelfde logica als bovenaan tikken. Tekst selecteren klapt niet in.
+- Tijdknoppen (.ct): status alleen in de rand (--cb): geel laatste kaarten, rood laatste voorstelling, groen geboekt, groen gestippeld nog boeken; uitverkocht doorgestreept zonder streepjesachtergrond. Ook in de opengeklapte tijd.
