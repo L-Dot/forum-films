@@ -198,3 +198,12 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - #list min-height = --lmin (lmin(): net genoeg dat de footer buiten beeld is op de thuispositie homeY(): telefoon = slider bovenaan, pc = 0). Was 100dvh+24: dat gaf een grote zwarte vlakte onder een korte lijst (Fjord/Behemoth gekozen, naar beneden gescrold) — dat was het "zwarte scherm".
 - Gekozen dag (concept A): gevuld met --acc, in strook en maand; "Gekozen:" uit de legenda (staat al in de filters). Vandaag-ring blijft voorlopig.
 - Swipen kan vanaf heel main (ook agenda en slider), niet vanaf de dagstrook (die scrolt zelf) en niet in het Nieuw-scherm.
+- Telefoon: geen agenda bij Films (body[data-view=films] verbergt #side); place() zet #cal altijd in #side.
+- Swipe-posities (telefoon): Voorstellingen met film → slider bovenaan + agenda; zonder film → onthouden rij. Films → onthouden rij (ook binnen een open film; vpos bewaart sel); is er sinds vertrek een andere film gekozen → die film onder de slider. Tijdens het slepen beweegt de lijst 35% mee (minder donkere strook); html[data-sw] zet overflow-anchor uit.
+- render() zet de bovenste zichtbare rij terug op dezelfde schermplek (keepRow) — structurele fix voor verspringen na een rebuild; een expliciete scroll daarna wint. Hartje herbouwt de lijst niet meer (behalve in Mijn lijst).
+- settle() doet niets als de lijst niet zichtbaar is (Tickets e.d.); dat brak het scrollen naar boven ("blauw blok").
+- Inklappen: scroll loopt synchroon met de fold (zelfde easing via getComputedTiming().progress); daarna geen sprongetje door de wegvallende kaartmarge.
+- Nieuw/Let op/tickets → film: open film direct onder de slider (goFilm).
+- Dagstrook: elke dag vanaf vandaag (max 60, met film t/m zijn laatste dag); dagen zonder voorstellingen grijs. Geen stippel-gaten meer.
+- Nieuw-scherm: geen slider; swipen wisselt Alles/Films/Tijden/Reeksen; body[data-screen=nieuw] touch-action pan-y (anders browser-terug bij swipe naar rechts).
+- Worker: nieuwe films komen uit data.news (laatste 2 dagen) en worden per bezoeker in u.sent ("nf|titel") onthouden; een door ntfy geweigerd bericht wordt het volgende uur opnieuw geprobeerd. Test: /tmp/nf.mjs.

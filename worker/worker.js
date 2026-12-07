@@ -238,19 +238,25 @@ async function listAlerts(env) {
   // New films and series: compare with everything seen before (only grows, so a film that drops out and returns is not "new").
   const seen = JSON.parse((await env.LISTS.get("state:seen")) || "null");
   const titles = Object.keys(byTitle), series = (data.series || []).map((x) => x.name);
-  const newFilms = seen ? titles.filter((t) => !seen.titles.includes(t)) : [];
+  // New films come from the scraper's news (first seen in the last 2 days) and are remembered per visitor in u.sent,
+  // so a message ntfy refused is tried again next hour instead of being lost.
+  const cut = new Date(Date.now() - 2 * 864e5).toISOString();
+  const fresh = [...new Set((data.news || []).filter((n) => n.kind === "film" && n.at >= cut && byTitle[n.title]).map((n) => n.title))];
   const newSeries = seen ? series.filter((n) => !seen.series.includes(n)) : [];
-  if (!seen || newFilms.length || newSeries.length)  // first run only records a baseline
+  if (!seen || titles.some((t) => !seen.titles.includes(t)) || newSeries.length)  // first run only records a baseline
     await env.LISTS.put("state:seen", JSON.stringify({ titles: [...new Set([...(seen?.titles || []), ...titles])].slice(-5000), series: [...new Set([...(seen?.series || []), ...series])].slice(-500) }));
   const first = (t) => byTitle[t][0], when = (s) => (s.t ? `${s.d} ${s.t}` : `${s.pre || "vanaf"} ${s.d}`);
   for (const u of await users(env)) {
-    if (pref(u, "newFilms") && newFilms.length)
-      await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
+    const sent = new Set(u.sent), done = (t) => sent.add("nf|" + t), newFilms = fresh.filter((t) => !sent.has("nf|" + t)), n0 = sent.size;
+    if (pref(u, "newFilms") && newFilms.length) {
+      const err = await notify(u.topic, newFilms.length === 1 ? `Nieuw in de agenda: ${newFilms[0]}` : `${newFilms.length} nieuwe films in de agenda`,
         newFilms.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (newFilms.length > 15 ? `\n… en ${newFilms.length - 15} meer` : ""), newFilms.length === 1 ? filmLink(newFilms[0]) : SITE, u);
-    else if (pref(u, "newByDirector") && newFilms.length) {  // only when the full "new films" message is off
+      if (!err) newFilms.forEach(done);
+    } else if (pref(u, "newByDirector") && newFilms.length) {  // only when the full "new films" message is off
       const mine = new Set(u.films.filter((t) => byTitle[t]).flatMap((t) => dirs(dirOf(data, t, byTitle))));
-      for (const t of newFilms) { const d = dirs(dirOf(data, t, byTitle)).find((x) => mine.has(x)); if (d) await notify(u.topic, `Nieuwe film van ${dirOf(data, t, byTitle)}: ${t}`, when(first(t)), filmLink(t), u); }
+      for (const t of newFilms) { const d = dirs(dirOf(data, t, byTitle)).find((x) => mine.has(x)); if (d && !(await notify(u.topic, `Nieuwe film van ${dirOf(data, t, byTitle)}: ${t}`, when(first(t)), filmLink(t), u))) done(t); }
     }
+    if (sent.size > n0) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
     if (pref(u, "newSeries")) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE, u);
     await sendList(env, u, byTitle, data.news);
     if (pref(u, "weekly")) await weekly(env, u, data, byTitle);
