@@ -230,3 +230,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Let op: rustiger: dunne rand, geen rode zijbalk of achtergrond, kop met bel-icoon + teller-bolletje, kleinere regels; overschrijft de stijl van open filmkaarten (`#list details.alerts[open]`).
 - Zwevende chips: tekst afgekapt met … (`.fct`), ✕ altijd zichtbaar; de rij loopt nooit onder de pijl-omhoog (#fab right) en scrolt zijwaarts als er te veel staan.
 - Telefoon: maandagenda-vakjes 36px hoog i.p.v. vierkant.
+- Laatste voorstelling = terracotta (`--fin`, `--cfn`, `--cfnt`): label, tijdvakje, dag in de agenda, Let op-bel/teller en de stip op Mijn lijst. Hartjes blijven rood (`--hot`).
+- Regisseur: naam met stippellijn eronder (alleen onder de naam), geen ↗. Filmlinks: twee even brede knoppen "Filmpagina op Forum" en "Op Letterboxd" met een extern-icoon (`EXT`), naast elkaar als het past, anders onder elkaar.
