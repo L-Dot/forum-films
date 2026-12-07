@@ -221,7 +221,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   .strip .on{background:var(--cday);color:var(--cdayt);border-color:transparent}.strip .on small{color:inherit}
   .strip .on.fin{background:var(--cfn);color:var(--cfnt)}.strip .on.lk{background:var(--clk);color:var(--clkt)}
   .strip .oth{color:var(--mut);opacity:.5}.strip .sold{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}.strip .sold small{color:inherit}.strip .on.sold{background:var(--csold);color:var(--cdayt)}.strip .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
-  .strip .today{border-color:var(--today);box-shadow:inset 0 0 0 1px var(--today);color:var(--today)}.strip .today.on{color:var(--today)}
+  .strip .today{border-color:var(--acc);box-shadow:inset 0 0 0 .5px var(--acc)}
   .strip .pick,.strip .pick:is(.on,.today,.sold,.fin,.lk){background:var(--acc);color:light-dark(#fff,#0b1020);border-color:transparent;box-shadow:none}.strip .pick small{color:inherit}
   .news{margin:12px 0 0;display:none}
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld],[data-screen=vriend]) header .in>:is(p,.top,#fwrap){display:none}
@@ -313,8 +313,8 @@ aside{position:sticky;top:16px;align-self:start}
 .grid .on.fin{background:var(--cfn);color:var(--cfnt)}.grid .on.lk{background:var(--clk);color:var(--clkt)}
 .grid .on.sold{background:var(--csold);color:var(--cdayt);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--cfnsold);color:var(--cfnt)}
 .grid .dot::after{content:"";position:absolute;bottom:12%;width:5px;height:5px;border-radius:50%;background:var(--acc)}.grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
-.grid .today{font-weight:700;color:var(--today);box-shadow:0 0 0 2px var(--today)}.grid .today.dot::after{background:var(--today);opacity:1}
-.grid .on.today{color:var(--today)}.grid .pick,.grid .pick:is(.on,.today,.sold,.fin,.lk,.dot){background:var(--acc);color:light-dark(#fff,#0b1020);font-weight:700;box-shadow:none}.grid .pick.dot::after{background:currentColor}
+.grid .today{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.grid .pick,.grid .pick:is(.on,.today,.sold,.fin,.lk,.dot){background:var(--acc);color:light-dark(#fff,#0b1020);font-weight:700;box-shadow:none}.grid .pick.dot::after{background:currentColor}
 .leg{font-size:13px;color:var(--mut);margin:10px 0 0}.lgb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.lgb .b{margin:0}.b.uvl{background:var(--csold);color:var(--cdayt);text-decoration:line-through}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.sw.rg{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--r);vertical-align:-2px}
 </style>
@@ -820,7 +820,7 @@ function drawCal(){
     h+=(f?o:o||a)?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f,films.flatMap(x=>x.shows));
   $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span>`
-    :`<span class="sw rg" style="--r:var(--today)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
+    :`<span class="sw rg" style="--r:var(--acc)"></span>vandaag. Tik op een dag voor alle films van die dag, of kies een film om zijn speeldagen te zien.`;
 }
 
 const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.dataset.k||b.dataset.x||b.id==='clr'))return;

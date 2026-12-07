@@ -207,3 +207,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Dagstrook: elke dag vanaf vandaag (max 60, met film t/m zijn laatste dag); dagen zonder voorstellingen grijs. Geen stippel-gaten meer.
 - Nieuw-scherm: geen slider; swipen wisselt Alles/Films/Tijden/Reeksen; body[data-screen=nieuw] touch-action pan-y (anders browser-terug bij swipe naar rechts).
 - Worker: nieuwe films komen uit data.news (laatste 2 dagen) en worden per bezoeker in u.sent ("nf|titel") onthouden; een door ntfy geweigerd bericht wordt het volgende uur opnieuw geprobeerd. Test: /tmp/nf.mjs.
+- Vandaag: blauwe ring (--acc) om het vakje, vulling blijft zoals de dag anders zou zijn (filmdag gevuld). Gekozen dag = vol blauw. --today wordt niet meer gebruikt.
