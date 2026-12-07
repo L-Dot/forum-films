@@ -50,7 +50,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .mine:hover{background:rgba(255,255,255,.1);color:#fff}.mine svg{width:24px;height:24px}.mine:is([aria-pressed=true],[aria-expanded=true]){background:rgba(255,255,255,.16);color:#fff;font-weight:600}
 #sbtn svg{color:#9fd0ff}#nbtn svg{color:#ffd27a}#vbtn svg{color:#ffa6d2}.rh{display:inline-flex}.mine .rh{color:#ff8f95}
 .cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}
-.mine .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;font-size:11px}.mine .dot.todo{position:absolute;top:5px;right:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:#ffd27a}
+.mine .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;font-size:11px}.cnt.todo{background:var(--warn);color:#2b1d00}.cnt.alert{background:var(--fin);color:#fff}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge)}
 .vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--acc);box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .45s cubic-bezier(.22,1,.36,1),translate .25s ease-out}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}.vtabs::before{translate:var(--drag,0px) 0}.vtabs.drag::before{transition:none}
@@ -228,7 +228,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   body:is([data-screen=nieuw],[data-screen=sel],[data-screen=meld],[data-screen=vriend]) header .in>:is(p,.top,#fwrap){display:none}
   body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend]) main{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend],[data-screen=nieuw]){background:#1b3a9e}body[data-screen=nieuw] main{padding-top:4px}body[data-screen=nieuw] #lcol{display:none}body:is([data-screen=sel],[data-screen=meld],[data-screen=vriend]) header{padding-bottom:24px}
   body[data-screen=nieuw] #side>#cal{display:none}body[data-screen=nieuw] .news{display:block;margin:0}body[data-screen=nieuw] .news summary{pointer-events:none}body[data-screen=nieuw] .news summary::after{content:none}
-  #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--fin);box-shadow:0 0 0 2px var(--bg)}#tabbar .dot.todo{background:var(--warn)}}
+  }
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
 #tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}
@@ -245,8 +245,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #list,#side,main>.vtabs{touch-action:pan-y pinch-zoom}#tabbar,#fab,#totop{transform:translateZ(0)}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
-  #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [data-bar=agenda]:not([aria-current=true]) svg{color:light-dark(#7a8091,#dfe4ee)}#tabbar [data-bar=sel] svg{color:var(--acc)}#tabbar [data-bar=nieuw] svg{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=vriend] svg{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=nieuw][aria-current=true]{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=nieuw][aria-current=true] svg{background:color-mix(in srgb,#5fb0f0 24%,transparent)}#tabbar [data-bar=vriend][aria-current=true]{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=vriend][aria-current=true] svg{background:color-mix(in srgb,#ff7ab8 24%,transparent)}#tabbar [hidden]{display:none}
-  #tabbar .cnt{position:absolute;top:0;left:calc(50% + 10px);background:var(--acc);color:var(--bg)}}#totop:hover{background:var(--tint)}
+  #tabbar [hidden]{display:none}
+#tabbar svg{box-sizing:content-box;padding:4px 18px;border-radius:16px;color:var(--mut);transition:background .2s,color .2s}
+#tabbar button[aria-current=true]{color:var(--acc);font-weight:700}#tabbar button[aria-current=true] svg{color:var(--acc);background:color-mix(in srgb,var(--acc) 20%,transparent)}
+#tabbar .cnt{position:absolute;top:0;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Barlow,sans-serif;background:var(--acc);color:light-dark(#fff,#0b1020);box-shadow:0 0 0 2px var(--bg)}
+#tabbar .cnt.alert{background:var(--fin);color:#fff}#tabbar .cnt.todo{background:var(--warn);color:#2b1d00}
+  }#totop:hover{background:var(--tint)}
 .srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
 .srow .acts{display:contents}.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
@@ -579,7 +583,7 @@ function render(){
 
 const inSel=x=>picks.some(t=>tkey(t)===tkey(x));
 // Booked = a pick marked as booked (b:1). It stays visible in Selectie and the list, and silences "last chance" alerts for that film.
-const booked=()=>picks.filter(t=>t.b&&upcoming(t)),tkCnt=()=>cnt(booked().length)+(toBook().length?'<span class="dot todo" title="Nog te boeken"></span>':'');
+const booked=()=>picks.filter(t=>t.b&&upcoming(t)),tkCnt=()=>toBook().length?cnt(toBook().length,'todo'):cnt(booked().length);  // yellow: still to book, otherwise how many booked
 const isBooked=x=>picks.some(t=>t.b&&tkey(t)===tkey(x)),bookedFilm=title=>picks.some(t=>t.b&&t.title===title),toBook=()=>picks.filter(t=>!t.b);
 const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BAN=ic('<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'),USERS=ic('<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>');
@@ -596,15 +600,15 @@ const FILTER=ic('<path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 
 const sub=f=>{const fs=feats(f),l0=fs.length?`<span class="sub ftl">${fs.length>1?'Films':'Film'}: <b>${esc(fs.join(', '))}</b>${fs.length===1&&f.info.year?` <span class="yr">${esc(f.info.year)}</span>`:''}</span>`:'',r=f.info.lb?.rating,l0b=[f.info.dir?esc(f.info.dir):'',f.info.min?dur(f.info.min):''].filter(Boolean).join(' · '),
     l1=r&&!noStars?(l0b?`${l0b} <span class="nw">· ${stars(r)}</span>`:stars(r)):l0b;  // stars on the same line as director and duration; dot and stars wrap together
   return `${l0}${l1?`<span class="sub">${l1}</span>`:''}`};
-const cnt=n=>n?`<span class="cnt">${n}</span>`:'';
+const cnt=(n,c='')=>n?`<span class="cnt ${c}">${n}</span>`:'';  // c: alert (terracotta, Let op) or todo (yellow, still to book)
 // header buttons (desktop) and the bottom bar (phone) show the same icons and counts; the bar only forwards to the header buttons
 // write only on change: rewriting the same icons on every render made the bottom bar and round buttons flicker
 const put=(el,s)=>{if(el._h!==s){el._h=s;el.innerHTML=s}},att=(el,k,v)=>{v=String(v);if(el.getAttribute(k)!==v)el.setAttribute(k,v)};
 function hdrBtns(){
   fabs();put($('fabs'),SORTI);
-  put($('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size)}`);put($('sbtn'),`${TICKET}Tickets${tkCnt()}`);put($('nbtn'),`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`);put($('vbtn'),`${USERS}Vrienden${cnt(fnew())}`);put($('gear'),$('npanel').hidden?BELL:BELLF);att($('gear'),'aria-expanded',!$('npanel').hidden);
+  put($('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size,alertItems().length?'alert':'')}`);put($('sbtn'),`${TICKET}Tickets${tkCnt()}`);put($('nbtn'),`${$('npanel').hidden?BELL:BELLF}Meldingen${cnt(track.length)}`);put($('vbtn'),`${USERS}Vrienden${cnt(fnew())}`);put($('gear'),$('npanel').hidden?BELL:BELLF);att($('gear'),'aria-expanded',!$('npanel').hidden);
   const b=k=>$('tabbar').querySelector(`[data-bar=${k}]`),panel=showFilters?'filters':!$('spanel').hidden?'sel':!$('npanel').hidden?'meld':!$('fpanel').hidden?'vriend':showNews?'nieuw':onlyMine?'mine':'agenda';
-  put(b('agenda'),`${AGENDA}Agenda`);put(b('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${alertItems().length?'<span class="dot" title="Let op"></span>':''}${cnt(mine.size)}`);put(b('nieuw'),`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`);put(b('sel'),`${TICKET}Tickets${tkCnt()}`);put(b('vriend'),`${USERS}Vrienden${cnt(fnew())}`);
+  put(b('agenda'),`${AGENDA}Agenda`);put(b('mine'),`<span class="rh">${hrt()}</span>Mijn lijst${cnt(mine.size,alertItems().length?'alert':'')}`);put(b('nieuw'),`${NICON.film}Nieuw${cnt(newsItems().filter(n=>n.at>newsSeen).length)}`);put(b('sel'),`${TICKET}Tickets${tkCnt()}`);put(b('vriend'),`${USERS}Vrienden${cnt(fnew())}`);
   const vh=$('nbtn').hidden;if($('vbtn').hidden!==vh&&list)requestAnimationFrame(topSize);for(const el of [b('vriend'),$('vbtn'),$('gear')])if(el.hidden!==vh)el.hidden=vh;$('tabbar').querySelectorAll('button').forEach(x=>att(x,'aria-current',x.dataset.bar===panel));if(document.body.dataset.screen!==panel)document.body.dataset.screen=panel}
 const selBtn=x=>isBooked(x)?`<span class="bkd" title="Geboekt" aria-label="Geboekt">${BOOKED}</span>`:x.t&&!isSold(x)&&x.tk?`<button class="selb" data-pick="${esc(tkey(x))}" aria-pressed="${inSel(x)}" aria-label="${inSel(x)?'Uit Tickets halen':'Bij Tickets zetten'}" title="${inSel(x)?'Staat bij Tickets':'Bij Tickets zetten'}">${inSel(x)?CHECK:PLUS}</button>`:'';
 const BELLD='<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>';
