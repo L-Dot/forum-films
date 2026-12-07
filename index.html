@@ -270,9 +270,9 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
 #list ol li .lmid{grid-column:4}#list ol li a.tkt{justify-self:end}
 
 .cdays{margin:0 0 6px}.cday{position:relative;flex-wrap:wrap}.cts{flex:1 1 0;min-width:0}
-.cbal{--cb:var(--acc);position:relative;flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:6px 0 2px;padding:6px 6px 6px 12px;border:1.5px solid var(--cb);border-radius:12px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
+.cbal{--cb:var(--acc);position:relative;flex-basis:100%;display:block;margin:6px 0 2px;padding:8px 6px 4px 12px;border:1.5px solid var(--cb);border-radius:12px;background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer}
 .cbal::before{content:"";position:absolute;top:-7px;left:var(--ax,22px);width:11px;height:11px;margin-left:-6px;background:var(--bg);border:solid var(--cb);border-width:1.5px 0 0 1.5px;transform:rotate(45deg);border-radius:2px 0 0 0}
-.cbal .cbi{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:400 14px Barlow,sans-serif;color:var(--mut)}.cbal .cbi>b{font:600 15px Barlow,sans-serif;color:var(--ink)}.cbal .cte{font-weight:400;opacity:.75}.cbal .b{margin:0}
+.cbal .cbi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cbal .cbr{display:flex;align-items:center;gap:8px;font:400 14px Barlow,sans-serif;color:var(--mut)}.cbal .cbi>b{font:600 15px Barlow,sans-serif;color:var(--ink)}.cbal .cte{font-weight:400;opacity:.75}.cbal .b{margin:0}
 .cbal .cbtn{display:inline-flex;gap:4px;margin-left:auto}.cbal .cbtn :is(a,button,span){margin:0}.cbal.sold .cbi>b{text-decoration:line-through}
 .ct.on:not(:is(.lk,.fn,.pk,.bk)){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.cday{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-top:1px dashed var(--line)}.cdl{flex:none;width:6.2em;color:var(--mut);font:400 14px Barlow,sans-serif;padding-top:6px}.cts{display:flex;flex-wrap:wrap;gap:6px}
 .ct{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -538,7 +538,7 @@ const SHOWLIST='compact';let openCk=null;
 const chipCls=x=>isBooked(x)?'bk':inSel(x)?'pk':isSold(x)?'sold':isFinal(x)?'fn':isLast(x)?'lk':'';
 // balloon: the tapped time gets a ring and a balloon below its day row with end time, hall, labels, friends,
 // ticket and plus; tap anywhere on the balloon (or the time again) to close it
-const chipBal=(f,x,g)=>`<div class="cbal ${chipCls(x)}" data-bal="${esc(tkey(x))}"><span class="cbi"><b>${esc(x.t||x.pre)}${x.e?`<span class="cte">–${esc(x.e)}</span>`:''}</b>${x.zaal?`<span class="czl">${esc(x.zaal)}</span>`:''}${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}${g.length?`<span class="cfd">${fdots(g)}</span>`:''}</span><span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div>`;
+const chipBal=(f,x,g)=>`<div class="cbal ${chipCls(x)}" data-bal="${esc(tkey(x))}"><div class="cbi"><b>${esc(x.t||x.pre)}${x.e?`<span class="cte">–${esc(x.e)}</span>`:''}</b>${feats(f).length>1&&feat(x)?`<span class="b">${esc(feat(x))}</span>`:''}${labels(x)}</div><div class="cbr">${x.zaal?`<span class="czl">${esc(x.zaal)}</span>`:''}${g.length?`<span class="cfd">${fdots(g)}</span>`:''}<span class="cbtn">${tktLink(x)}${selBtn(x)||trkBtn(x)}</span></div></div>`;
 // point the balloon's tip at its time
 const aim=(r=list)=>r.querySelectorAll('.cbal').forEach(b=>{const c=b.parentElement.querySelector('.ct.on');if(c)b.style.setProperty('--ax',c.offsetLeft+c.offsetWidth/2+'px')});
 const filmBodyCompact=f=>{const by=new Map();for(const x of f.shows){const k=ymd(x.date);by.set(k,[...(by.get(k)||[]),x])}
@@ -1010,7 +1010,7 @@ $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;if(showFilters)setFilters(false);  // also builds the list the sheet held back
   
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsOld=newsSeen;drawNews();newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
-  if(k!=='mine')mineOff();
+  if(k!=='mine'&&onlyMine){if(k==='agenda')mineOff();else{mineOff(false);setTimeout(render)}}
   if(k==='agenda'){openSel(false);openPanel(false);openFriends(false)}
   if(k==='mine'){openSel(false);openPanel(false);openFriends(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
