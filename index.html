@@ -52,8 +52,8 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .cnt{font-size:12px;font-weight:600;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:inline-grid;place-items:center;background:#fff;color:#1b3a9e}
 .mine .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;font-size:11px}.mine .dot.todo{position:absolute;top:5px;right:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:#ffd27a}
 .vtabs{position:sticky;top:8px;z-index:25;box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;grid-template-columns:1fr 1fr;margin:0 0 14px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge)}
-.vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--acc);box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.vtabs[data-mode=films]::before{transform:translateX(100%)}
+.vtabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--acc);box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .45s cubic-bezier(.22,1,.36,1),translate .25s ease-out}
+.vtabs[data-mode=films]::before{transform:translateX(100%)}.vtabs::before{translate:var(--drag,0px) 0}.vtabs.drag::before{transition:none}
 .vtabs button{position:relative;min-height:40px;transition:color .3s ease;border:0;background:none;color:var(--mut);font:600 16px Barlow,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.vtabs svg{width:18px;height:18px}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
 #daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -206,7 +206,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .nkinds button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}
 .nday{margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.nday:first-child{border-top:0;padding-top:0}
 .nit{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:8px 0;text-align:left;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
-.nit svg{flex:none;color:var(--mut);width:18px;height:18px}.nit.film svg{color:var(--acc)}.nit span{flex:1}.nit small{color:var(--mut);font:400 13px Barlow,sans-serif;white-space:nowrap}.nit.read{font-weight:400}.nit .nsp{flex:none;width:18px}.nit:hover span{color:var(--acc);text-decoration:underline}
+.nit svg{flex:none;color:var(--mut);width:18px;height:18px}.nit.film svg{color:var(--acc)}.nit span{flex:1}.nit small{color:var(--mut);font:400 13px Barlow,sans-serif;white-space:nowrap}.nit.read{font-weight:400}.nit.read svg{color:var(--mut)}.nit:hover span{color:var(--acc);text-decoration:underline}
 @media(min-width:761px){#nlist{max-height:46vh;overflow:auto}}
 .nempty{color:var(--mut);font-size:14px;margin:8px 0 0}
 #list .dhead.mlbar{text-transform:none}.mlbar{display:flex;align-items:center;gap:8px;margin:0 2px 10px;color:var(--ink);font-weight:600}.mlbar .rh{color:var(--hot)}.mlbar button{margin-left:auto;border:1px solid var(--edge);background:var(--bg);color:var(--acc);border-radius:8px;padding:6px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
@@ -554,6 +554,8 @@ function render(){
   $('count').textContent=`${pl(shown.length,'film','films')} · ${pl(shown.reduce((n,f)=>n+(day?f.shows.filter(s=>ymd(s.date)===day).length:f.shows.length),0),'voorstelling','voorstellingen')}${day?' op deze dag':''}`;
   drawUpd();
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
+  // phones: the filter sheet covers the page, so the list is only rebuilt when you close it ("Toon …")
+  if(showFilters&&mq.matches){if(mode==='shows')showCount(showsOf(q,[...on]).filter(([f])=>!sel||f.title===sel));drawChips(q);hdrBtns();fabs();return}
   list.classList.toggle('hasfr',friends.length>0);document.body.dataset.view=mode;
   if(mode==='shows')renderShows(q);
   else list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk fl">`+shown.map(f=>{
@@ -609,10 +611,11 @@ const labels=x=>`${isBooked(x)?'<span class="b ok">Geboekt</span>':''}${isSold(x
 const INFOI=ic('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>');
 const tktLink=x=>{const info=isSold(x)||!x.t;return `<a class="tkt" href="${esc(x.tk||`https://forum.nl/nl/agenda/${x.path}?date=${x.d}`)}" target="_blank" rel="noopener" aria-label="${info?'Info op forum.nl':'Tickets bestellen'}" title="${info?'Info op forum.nl':'Tickets bestellen'}">${info?INFOI:TICKET}</a>`};
 
+const showCount=rows=>$('count').textContent=`${pl(rows.length,'voorstelling','voorstellingen')} · ${pl(new Set(rows.map(([f])=>f.title)).size,'film','films')}${day?' op deze dag':''}`;
 // Screenings view: one row per screening, grouped per day, always in time order.
 function renderShows(q){
   const rows=showsOf(q,[...on]).filter(([f])=>!sel||f.title===sel).sort((a,b)=>dt(a[1].d,a[1].t||'23:59').localeCompare(dt(b[1].d,b[1].t||'23:59')));
-  $('count').textContent=`${pl(rows.length,'voorstelling','voorstellingen')} · ${pl(new Set(rows.map(([f])=>f.title)).size,'film','films')}${day?' op deze dag':''}`;
+  showCount(rows);
   let last='',out='';
   for(const [f,x] of rows){const dk=x.d;if(dk!==last){out+=(last?'</section>':'')+`<h3 class="dhead">${esc(x.date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</h3><section class="dayblk">`;last=dk}
     out+=`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f.title)}" data-k="${esc(tkey(x))}"><span class="dt"><span><b${x.t?'':' class="pre"'}>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
@@ -793,7 +796,7 @@ function drawNews(){
   const dl=d=>{const k=ymd(d),t=ymd(today),y=ymd(new Date(today.getTime()-864e5));return k===t?'vandaag':k===y?'gisteren':fmtD(d)};
   let last='';$('nlist').innerHTML=show.length?show.map(n=>{const d=new Date(n.at),l=dl(d),head=l!==last?`<p class="nday">${l}</p>`:'';last=l;
     const what=n.kind==='film'?'nieuwe film':n.kind==='reeks'?'nieuwe reeks':`+${n.n} ${n.n>1?'tijden':'tijd'}`;
-    const rd=n.at<=newsOld;return head+`<button class="nit ${n.kind}${rd?' read':''}" data-nt="${esc(n.title)}" data-nkind="${n.kind}">${rd?'<i class="nsp" aria-hidden="true"></i>':NICON[n.kind]}<span>${esc(n.kind==='reeks'?n.title.split(': ')[0]:n.title)}</span><small>${what}</small></button>`}).join('')
+    const rd=n.at<=newsOld;return head+`<button class="nit ${n.kind}${rd?' read':''}" data-nt="${esc(n.title)}" data-nkind="${n.kind}">${NICON[n.kind]}<span>${esc(n.kind==='reeks'?n.title.split(': ')[0]:n.title)}</span><small>${what}</small></button>`}).join('')
     :`<p class="nempty">${items.length?'Niets in deze soort.':'Nog niets nieuw. Zodra Forum nieuwe films, speeltijden of reeksen toevoegt, staan ze hier twee weken lang.'}</p>`}
 let nx=null,ny=0;
 document.addEventListener('touchstart',e=>{const t=e.touches[0];nx=e.touches.length===1&&document.body.dataset.screen==='nieuw'?t.clientX:null;ny=t.clientY},{passive:true});
@@ -844,7 +847,7 @@ $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('cli
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids);if(e.target.closest('[data-stars]'))setStars(!noStars)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
 // closing: stay where you were, unless you were down in the (now changed) list: then jump, no glide, to the top of the agenda
-let fy=0;const setFilters=v=>{if(v&&!showFilters)fy=scrollY;showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches){scrollTo(0,fy);requestAnimationFrame(()=>{scrollTo(0,fy);settle()})}};  // closing the phone sheet brings you back where you were (unless the list got too short for that)
+let fy=0;const setFilters=v=>{if(v&&!showFilters)fy=scrollY;showFilters=v;if(v)openG=null;drawChips(qv());hdrBtns();if(!v&&mq.matches){render();scrollTo(0,fy);requestAnimationFrame(()=>{scrollTo(0,fy);settle()})}};  // closing the phone sheet brings you back where you were (unless the list got too short for that)
 $('chips').addEventListener('click',e=>{if(e.target.closest('#fopen'))setFilters(true)});
 $('fsheet').addEventListener('click',e=>{if(e.target.closest('#fclose'))setFilters(false);const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;render()}if(x==='sel'){sel=null;render()}if(x==='q')clearQ()});
 // sort menu: opened from the sort button under the search field or the floating one
@@ -1036,18 +1039,16 @@ let sx=null,sy=0;
 swipeOn('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&['agenda','mine'].includes(document.body.dataset.screen)&&!e.target.closest('input,select,textarea,#strip')?t.clientX:null;sy=t.clientY},{passive:true});
 // the page follows the finger (all but the sticky tabs), then slides out and the other view slides in
 let swp=false,raf=0,sxNow=0;
-const slide=(x,tr)=>{const tb=list.querySelector('.vtabs'),t=tr||'none';list.style.transition=t;list.style.transform=x?`translate3d(${x}px,0,0)`:'';list.style.willChange=x?'transform':'';$('lcol').style.overflowX=x?'clip':'';document.querySelector('main').style.overflowX=x?'clip':'';if(mq.matches){side.style.transition=t;side.style.transform=x?`translate3d(${x}px,0,0)`:'';side.style.willChange=x?'transform':''}  // a list pushed off to the right widened the page on phones, which aborted the view transition
-  if(tb){tb.style.transition=t;tb.style.transform=x?`translate3d(${-x}px,0,0)`:''}};
+// While you swipe only the slider's blue pill follows your finger; the page itself does not move. Moving the whole,
+// very tall list (and scrolling it far at the same time) left unpainted black areas and misplaced bars on Android.
+const slide=x=>{const v=document.querySelector('.vtabs');if(!v)return;const m=v.offsetWidth/2-4;v.classList.toggle('drag',!!x);v.style.setProperty('--drag',Math.max(-m,Math.min(m,x))+'px')};
 swipeOn('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
   if(!swp){if(Math.abs(dx)>10&&Math.abs(dx)>1.3*Math.abs(dy)){swp=true;sx=t.clientX-(dx>0?1:-1)}else{if(Math.abs(dy)>12)sx=null;return}}
-  sxNow=t.clientX-sx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!swp)return;const to=sxNow<0?'films':'shows';slide(sxNow*(to===mode?.25:.35))})},{passive:true});
+  sxNow=t.clientX-sx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!swp)return;const to=sxNow<0?'films':'shows';slide(-sxNow*(to===mode?.15:.5))})},{passive:true});
 swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(!swp)return;swp=false;
-  const to=dx<0?'films':'shows',ease='transform .26s cubic-bezier(.2,.8,.2,1)';
-  if(Math.abs(dx)<60||to===mode)return slide(0,ease);
-  // the new view is built and placed while the old one still sits where your finger left it, then slides in from that side
-  setMode(to);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return slide(0);
-  slide(-Math.sign(dx)*innerWidth*.3);list.offsetWidth;slide(0,ease)},{passive:true});
-swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0,'transform .2s ease-out')}sx=null},{passive:true});
+  const to=dx<0?'films':'shows';slide(0);if(Math.abs(dx)<60||to===mode)return;
+  setMode(to);requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})},{passive:true});  // tiny nudge: makes the phone repaint everything
+swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0)}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
 list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();back={sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
