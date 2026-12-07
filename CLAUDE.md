@@ -183,3 +183,11 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Voorstellingen: `#list.vshows{min-height:calc(100dvh + 24px)}` zodat de blauwe footer na het terugswipen nooit meteen in beeld is (ook als er maar één voorstelling is).
 - Uitgeklapte film: tik ergens op het blad (niet op links, knoppen, tijden of de open tijd) en hij klapt in; dat klikt de summary, dus dezelfde logica als bovenaan tikken. Tekst selecteren klapt niet in.
 - Tijdknoppen (.ct): status alleen in de rand (--cb): geel laatste kaarten, rood laatste voorstelling, groen geboekt, groen gestippeld nog boeken; uitverkocht doorgestreept zonder streepjesachtergrond. Ook in de opengeklapte tijd.
+- Tijd openen = ballonnetje (chipBal): de getikte tijd krijgt een ring (.ct.on), eronder een .cbal over de hele dagregel met eindtijd, zaal, labels, vrienden, ticket en plus; het puntje wijst naar de tijd via --ax (aim()). Tik op de ballon (niet op ticket/plus) of de tijd zelf om te sluiten. Ontwerp C (.ct.open) is weg.
+- Tik-om-in-te-klappen negeert #cal (de agenda staat op de telefoon in de open film) en de ballon. Op de telefoon eindigt een film na inklappen bovenaan onder de tabs (d._al in de toggle-handler, tabEdge()).
+- #list is in beide weergaven minstens 100dvh+24px. settle() (ResizeObserver als de lijst krimpt, na setMode en na sluiten van het filterblad): voorbij de laatste rij → terug naar de rijen (was het zwarte scherm bij Fantastic Mr. Fox: terug naar een diepe positie in een korte lijst), footer in beeld → net zo ver omhoog dat hij weg is.
+- Naar Films met een film gekozen (telefoon): agenda bovenaan in beeld. Zonder film: onthouden plek.
+- Dag tikken in de agenda (telefoon): agenda blijft staan (de Dag-chip erboven duwde hem omlaag), geen glide meer naar boven.
+- Dagstrook: met een film gekozen geen 60-dagen-limiet; een stippeltje (.sgap) waar dagen zonder voorstellingen overgeslagen worden.
+- Uitverkocht in maand, strook en legenda: doorgestreept met lichte tint, geen schuine streepjes meer.
+- Hele maand/Alleen komende dagen: kleine pil met chevron.
