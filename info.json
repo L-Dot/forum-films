@@ -123,8 +123,18 @@
   "lb": {
    "url": "https://letterboxd.com/film/whispers-in-may/",
    "rating": 3.53,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/9/4/8/7/909487-whispers-in-may-0-600-0-900-crop.jpg?v=52b871baac"
-  }
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/9/4/8/7/909487-whispers-in-may-0-600-0-900-crop.jpg?v=52b871baac",
+   "year": 2026,
+   "min": 96,
+   "dirs": [
+    [
+     "Chen Dongnan",
+     "https://letterboxd.com/director/chen-dongnan/"
+    ]
+   ]
+  },
+  "poster": "https://static.forum.nl/cache/.28713/-s240x320.jpg",
+  "lbv": 4
  },
  "film/ramayana": {
   "url": "https://forum.nl/nl/agenda/film/ramayana",
@@ -544,7 +554,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/killer-of-sheep/",
    "rating": 3.97,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/3/4/5/2/9/34529-killer-of-sheep-0-600-0-900-crop.jpg?v=f589a84c3d"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/3/4/5/2/9/34529-killer-of-sheep-0-600-0-900-crop.jpg?v=f589a84c3d",
+   "dirs": [
+    [
+     "Charles Burnett",
+     "https://letterboxd.com/director/charles-burnett/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28890/-s240x320.jpg"
@@ -578,7 +594,17 @@
    "rating": 3.64,
    "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/8/0/8/9/2/1080892-wicker-0-600-0-900-crop.jpg?v=7bc9498e8b",
    "year": 2026,
-   "min": 105
+   "min": 105,
+   "dirs": [
+    [
+     "Eleanor Wilson",
+     "https://letterboxd.com/director/eleanor-wilson/"
+    ],
+    [
+     "Alex Huston Fischer",
+     "https://letterboxd.com/director/alex-huston-fischer/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28129/-s240x320.jpg"
@@ -594,7 +620,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/wildwood-2026/",
    "rating": 4.37,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=e0b4be5769",
+   "dirs": [
+    [
+     "Travis Knight",
+     "https://letterboxd.com/director/travis-knight/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28059/-s240x320.jpg"
@@ -610,7 +642,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/i-play-rocky/",
    "rating": 3.84,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/0/2/2/8/1170228-i-play-rocky-0-600-0-900-crop.jpg?v=d568ec1f72"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/7/0/2/2/8/1170228-i-play-rocky-0-600-0-900-crop.jpg?v=d568ec1f72",
+   "dirs": [
+    [
+     "Peter Farrelly",
+     "https://letterboxd.com/director/peter-farrelly/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.29090/-s240x320.jpg"
@@ -626,7 +664,13 @@
   "lb": {
    "url": "https://letterboxd.com/film/the-texas-chain-saw-massacre/",
    "rating": 3.76,
-   "poster": "https://a.ltrbxd.com/resized/film-poster/3/1/9/8/5/31985-the-texas-chain-saw-massacre-0-600-0-900-crop.jpg?v=c63b3f1958"
+   "poster": "https://a.ltrbxd.com/resized/film-poster/3/1/9/8/5/31985-the-texas-chain-saw-massacre-0-600-0-900-crop.jpg?v=c63b3f1958",
+   "dirs": [
+    [
+     "Tobe Hooper",
+     "https://letterboxd.com/director/tobe-hooper/"
+    ]
+   ]
   },
   "lbv": 3,
   "poster": "https://static.forum.nl/cache/.28409/-s240x320.jpg"
