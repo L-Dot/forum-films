@@ -328,7 +328,7 @@ aside{position:sticky;top:16px;align-self:start}
   <div class="hrow"><h1>Forum <span style="white-space:nowrap">Filmagenda <span class="plus">+</span></span></h1><div class="hside"><span id="upd"></span><button id="gear" aria-label="Meldingen" title="Meldingen" aria-controls="npanel" hidden></button></div></div>
   <p>Alle films en voorstellingen van Forum Groningen op één plek. Kies een dag, filter op soort, reeks of zaal en bewaar films in Mijn lijst. Krijg een seintje als er weer kaarten zijn en bij nieuwe films, en zie welke voorstellingen je vrienden hebben geboekt.</p>
   <div class="top">
-    <span class="qw"><input type="search" id="q" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7L7 17M7 7l10 10"/></svg></button></span>
+    <span class="qw"><input type="search" id="q" autocomplete="off" enterkeyhint="search" placeholder="Zoek film, regisseur, land of jaar" aria-label="Zoek film, regisseur, land of jaar"><button id="qx" aria-label="Wis zoekopdracht" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7L7 17M7 7l10 10"/></svg></button></span>
     <span class="hbtns"><button class="mine" id="mine" aria-pressed="false"><span class="rh">♥</span> Mijn lijst</button>
     <button class="mine" id="sbtn" aria-expanded="false" aria-controls="spanel">🎟 Tickets</button>
     <button class="mine" id="vbtn" aria-expanded="false" aria-controls="fpanel" hidden>Vrienden</button>
@@ -1079,6 +1079,7 @@ $('q').addEventListener('input',render);
 $('q').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();$('q').blur();
   const t=(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;if(Math.abs(t-scrollY)>2)glide(t)});
 function clearQ(){$('q').value='';render()}
+$('q').value='';addEventListener('pageshow',e=>{if(e.persisted&&$('q').value)clearQ()});  // a reload (or back to the page) starts with an empty search box
 $('qx').addEventListener('click',()=>{clearQ();$('q').focus()});
 mq.addEventListener('change',()=>{place();placeF();render()});placeF();
 // Phone: the list's top must be able to scroll up under the tab slider (Mijn lijst, opened film), so a short list needs page below it.

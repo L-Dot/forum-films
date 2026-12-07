@@ -232,3 +232,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Telefoon: maandagenda-vakjes 36px hoog i.p.v. vierkant.
 - Laatste voorstelling = terracotta (`--fin`, `--cfn`, `--cfnt`): label, tijdvakje, dag in de agenda, Let op-bel/teller en de stip op Mijn lijst. Hartjes blijven rood (`--hot`).
 - Regisseur: naam met stippellijn eronder (alleen onder de naam), geen ↗. Filmlinks: twee even brede knoppen "Filmpagina op Forum" en "Op Letterboxd" met een extern-icoon (`EXT`), naast elkaar als het past, anders onder elkaar.
+- Zoekbalk is leeg na herladen (autocomplete=off, waarde leeg bij start, en bij terugkomen uit de cache).
