@@ -1003,7 +1003,8 @@ setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lm
 addEventListener('resize',()=>lmin());
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
-$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;showFilters=false;
+$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;if(showFilters)setFilters(false);  // also builds the list the sheet held back
+  
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsOld=newsSeen;drawNews();newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
   if(k!=='mine')mineOff();
   if(k==='agenda'){openSel(false);openPanel(false);openFriends(false)}
