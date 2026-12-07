@@ -244,3 +244,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Telefoon: filters (#fwrap, met Dag/Film/Zoek-chips) staan niet meer in de blauwe kop maar op de donkere pagina, direct boven de lijst: slider, agenda, filters, lijst (main-volgorde -2/-1/0/1). Stijl gedeeld met pc via :is(.lcol,.fdark).
 - Tabbalk: de getikte tab licht direct op; het werk (tabGo) volgt een frame later, zodat de tik niet traag voelt.
 - Versheid: "volgende om 08:00" (het ophalen start precies op het hele uur; de tooltip zegt dat het een paar minuten later online staat).
+- Zwevende bubbels weer alleen als de filters (#fwrap) uit beeld zijn. Telefoon: Dag- en Film-chips verborgen (daybar en bubbels); resetten via ✕-bubbel of Wis alles.
+- Ticket aantikken → voorstelling op ~1/4 van het zichtbare deel. Daarvoor mag de lijst op de telefoon altijd zo hoog zijn dat elke rij onder de slider kan komen (lmin).
+- Agenda-tab scrolt naar homeY() (slider bovenaan), andere tabs naar boven.

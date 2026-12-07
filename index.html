@@ -305,7 +305,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
   #list ol li{--lc:calc(var(--lw) - 42px);grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 30px 30px}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 62px 30px 30px}
   #list ol li .lmid{display:contents}#list ol li .zl{grid-column:4}#list ol li .lbls{grid-column:5}}
 aside{position:sticky;top:16px;align-self:start}
-@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
+@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}#daybar .grp:has(#dayx,#selx),#fab [data-fx=day],#fab [data-fx=sel]{display:none}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
 #cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
@@ -879,7 +879,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(o){sortFab=o.id==='fabs';$('sortmenu').hidden?sortMenu(o):$('sortmenu').hidden=true;return}
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
-const fabs=()=>{const out=mq.matches||$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
+const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
   const qt=$('q').value.trim(),n=on.size+neg.size+!!day+!!sel+!!qt;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;if(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
   const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen"><span class="fct">${esc(fmtD(dd))}</span>✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen"><span class="fct">${esc(sel)}</span>✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen"><span class="fct">“${esc(qt)}”</span>✕</button>`:'');
   put($('fabd'),h)};
@@ -1023,10 +1023,10 @@ function tabGo(k){mineFrom=k==='mine'?document.body.dataset.screen:null;if(showF
   if(k==='mine'){openSel(false);openPanel(false);openFriends(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
   if(k==='vriend')openFriends($('fpanel').hidden);
-  hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})}
+  hdrBtns();if(k!=='mine')scrollTo({top:k==='agenda'?homeY():0,behavior:SMOOTH()})}
 const homeY=()=>{const M=document.querySelector('main'),v=document.querySelector('.vtabs'),st=v?parseFloat(getComputedStyle(v).top)||0:0;
   return Math.max(0,(mq.matches?M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop):lt())-st)};  // top of a view: phones slider + calendar, pc the list
-const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4)+'px');
+const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4,mq.matches?innerHeight-viewTop():0)+'px');  // phones: any row can come up under the slider
 const tabEdge=()=>{const v=document.querySelector('.vtabs');return v&&v.offsetParent?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+GAP:0};
 // after the list got shorter (filters, a film chosen, another view): if you're past its last row, go back to the rows;
 // if the footer came into view, scroll up just enough to hide it
@@ -1079,7 +1079,7 @@ const goShow=e=>{const b=e.target.closest('[data-show]');if(!b)return;openPanel(
   showNews=false;on.clear();neg.clear();onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='shows';sel=b.dataset.film||null;
   day=+b.dataset.day;view=new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,1);render();
   requestAnimationFrame(()=>{const r=list.querySelector(`.srow[data-k="${CSS.escape(b.dataset.show)}"]`);if(!r)return goFilm(b.dataset.film);
-    reveal(r);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)})};
+    scrollBy(0,r.getBoundingClientRect().top-viewTop()-(viewBottom()-viewTop())*.25);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)})};
 $('npanel').addEventListener('click',goShow);$('fpanel').addEventListener('click',goShow);$('spanel').addEventListener('click',goShow);
 list.addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r||e.target.closest('button,a'))return;
   sel=sel===r.dataset.film?null:r.dataset.film;const f=sel&&films.find(x=>x.title===sel);if(f){const s=f.shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}filmFilter(r)});
