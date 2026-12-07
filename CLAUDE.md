@@ -217,3 +217,7 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Let op: knoppen hebben data-letop (tkey) → goLetOp(): naar Voorstellingen, Mijn lijst blijft aan, filters/dag/film/zoekterm uit, de voorstelling op ~1/3 van het scherm met flash.
 - Mijn lijst: vanaf de agenda (scherm agenda/mine/filters) blijft de huidige weergave (Voorstellingen blijft Voorstellingen); vanaf een ander scherm (Tickets, Meldingen, Vrienden, Nieuw) gaat hij naar Films. mineFrom = scherm op het moment van de tabtik.
 - Fix: addEventListener('resize', lmin) stond per ongeluk achter een commentaar.
+- Scrollen dynamisch: één zichtbaar gebied (viewTop() = onder de sticky slider, viewBottom() = boven de tabbalk, gemeten) met één GAP=8. reveal(el,jump) scrolt zo weinig mogelijk: bovenkant niet onder de slider, zoveel mogelijk boven de tabbalk. Gebruikt voor maand openklappen, Let op, film tonen. settle() en homeY() gebruiken dezelfde maten.
+- Agenda volgt in Voorstellingen dezelfde per-voorstelling-filters als de lijst (showsOf(...,false)); voorheen telden show-filters als Uitverkocht niet mee in de agenda.
+- Telefoon: zwevende filterbubbels altijd zichtbaar op de agenda.
+- Meldingen nieuwe films/reeksen openen ?tab=nieuw&soort=film|reeks (start() opent Nieuw op dat soort).

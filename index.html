@@ -450,8 +450,8 @@ const isKid=f=>f._kid??=/\(\d+\+\)|baby friendly/i.test(f.title)||f.shows.some(s
 const kidOk=f=>!noKids||!isKid(f);
 const setStars=v=>{noStars=v;try{localStorage.setItem('geensterren',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
 const setKids=v=>{noKids=v;try{localStorage.setItem('geenkids',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
-const passS=(s,f,q,keys)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
-const showsOf=(q,keys)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys)).map(s=>[f,s]));
+const passS=(s,f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
+const showsOf=(q,keys,useDay=true)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys,useDay)).map(s=>[f,s]));
 const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
 
 let lastData=null,lastStart=0;
@@ -482,6 +482,7 @@ function start(data){
     setTimeout(()=>reveal(list.querySelector('details[name=film][open]')),120)}
   console.assert(lbTitle('Classics: Rocky - 50th Anniversary')==='Rocky','self-check');
   render();drawNews();hdrBtns();
+  const qs=new URLSearchParams(location.search);if(qs.get('tab')==='nieuw'){history.replaceState(null,'',location.pathname);nkind=['film','tijden','reeks'].includes(qs.get('soort'))?qs.get('soort'):'';drawNews();$('tabbar').querySelector('[data-bar=nieuw]').click()}
 }
 
 // All active chips must match (AND); each chip shows how many films remain if you add it.
@@ -629,8 +630,11 @@ const FILM_DAY_TIMES=false;
 let tabFrom='shows';
 // Scroll only when needed and always smoothly: an element above the screen (or under the sticky slider) or near the bottom edge is brought into view.
 const SMOOTH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-function reveal(el){if(!el)return;const top=(document.querySelector('.vtabs')?.offsetHeight||0)+20,r=el.getBoundingClientRect();
-  if(r.top<top)scrollTo({top:scrollY+r.top-top,behavior:SMOOTH()});else if(r.top>innerHeight-220)scrollTo({top:scrollY+r.top-innerHeight*.3,behavior:SMOOTH()})}
+// The visible part of the page: under the sticky slider, above the bottom tab bar (both measured), GAP of air.
+const GAP=8,viewTop=()=>tabEdge(),viewBottom=()=>{const t=$('tabbar');return(t&&getComputedStyle(t).display!=='none'?Math.min(innerHeight,t.getBoundingClientRect().top):innerHeight)-GAP};
+// scroll as little as needed to show el: its top under the slider, and as much of it as fits above the bottom bar
+function reveal(el,jump){if(!el)return;const r=el.getBoundingClientRect(),t=viewTop(),b=viewBottom();
+  const d=r.top<t?r.top-t:r.bottom>b?Math.min(r.bottom-b,r.top-t):0;if(d)scrollTo({top:scrollY+d,behavior:jump?'instant':SMOOTH()})}
 // Film filter in Voorstellingen via the View Transitions API: rows that stay glide to their new place, the rest fade;
 // the tapped row keeps its place on screen. Browsers without the API just switch.
 // View transitions with a safety net: on some phones the transition's overlay stayed on screen after the slide
@@ -816,7 +820,7 @@ function drawStrip(base,f,all){
   const p=$('strip').querySelector('.pick')||(f&&$('strip').querySelector('.on'));if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
 function drawCal(){
   const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-  const f=sel&&films.find(x=>x.title===sel),q=qv(),base=films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};
+  const f=sel&&films.find(x=>x.title===sel),q=qv(),base=mode==='shows'?showsOf(q,[...on],false).map(x=>x[1]):films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};
   visKeys=new Set(base.map(tkey));  // base already honours Mijn lijst
   base.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m)any[s.date.getDate()]=(any[s.date.getDate()]||0)+1});
   src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1}});
@@ -856,7 +860,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(o){sortFab=o.id==='fabs';$('sortmenu').hidden?sortMenu(o):$('sortmenu').hidden=true;return}
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
-const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
+const fabs=()=>{const out=mq.matches||$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
   const qt=$('q').value.trim(),n=on.size+neg.size+!!day+!!sel+!!qt;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;if(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
   const dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100),h=(dd?`<button class="fchip" data-fx="day" aria-label="Dagfilter weghalen">${esc(fmtD(dd))} ✕</button>`:'')+(sel?`<button class="fchip" data-fx="sel" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'')+(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button>`:'');
   put($('fabd'),h)};
@@ -872,7 +876,7 @@ list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.targe
   if(go)goFilm(go.dataset.go);const lo=e.target.closest('[data-letop]');if(lo)goLetOp(lo.dataset.letop,lo.dataset.film)});
 function goLetOp(k,film){showNews=false;on.clear();neg.clear();$('q').value='';day=null;sel=null;mode='shows';render();
   const r=list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(!r)return goFilm(film);
-  scrollBy(0,r.getBoundingClientRect().top-innerHeight*.35);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)}
+  reveal(r,true);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)}
 function goFilm(t){showNews=false;on.clear();neg.clear();day=null;if(!mine.has(t))mineOff(false);$('q').value='';mode='films';sel=t;render();const d=list.querySelector('details[name=film][open]');if(d)scrollBy(0,d.getBoundingClientRect().top-tabEdge())}
 let mineFrom=null;$('mine').addEventListener('click',()=>{const from=mineFrom||document.body.dataset.screen;mineFrom=null;onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){if(!['agenda','mine','filters'].includes(from))mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false);if(!$('fpanel').hidden)openFriends(false)}
   glideRender(()=>null)});  // no scrolling: you stay where you are (pc and phone)
@@ -985,7 +989,7 @@ const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
 $('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
 let calFull=false;try{calFull=localStorage.getItem('calfull')==='1'}catch(e){}
 const setFull=v=>{calFull=v;cal.classList.toggle('full',v);$('calmore').firstChild.textContent=v?'Alleen komende dagen':'Hele maand';$('calmore').setAttribute('aria-expanded',v);try{localStorage.setItem('calfull',v?'1':'0')}catch(e){}};
-setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin();if(calFull&&mq.matches)scrollTo({top:scrollY+cal.getBoundingClientRect().top-tabEdge(),behavior:SMOOTH()})});  // phones: the opened month right under the slider
+setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin();if(calFull&&mq.matches)reveal(cal)});  // phones: the opened month into view, scrolling as little as needed
 addEventListener('resize',()=>lmin());
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
@@ -999,13 +1003,13 @@ $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?
   hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})});
 // each view remembers where you were: the first row under the view tabs and its place on screen (pixel offsets
 // drift because off-screen days are only estimated); a view you haven't seen yet starts at its top
-const homeY=()=>{if(!mq.matches)return 0;const M=document.querySelector('main');return M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop)-8};  // phones: slider at the top
+const homeY=()=>{if(!mq.matches)return 0;const M=document.querySelector('main');const v=document.querySelector('.vtabs');return M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop)-(v?parseFloat(getComputedStyle(v).top)||0:0)};  // phones: slider at the top
 const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4)+'px');
-const tabEdge=()=>{const v=document.querySelector('.vtabs');return v?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+8:0};
+const tabEdge=()=>{const v=document.querySelector('.vtabs');return v&&v.offsetParent?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+GAP:0};
 // after the list got shorter (filters, a film chosen, another view): if you're past its last row, go back to the rows;
 // if the footer came into view, scroll up just enough to hide it
 function settle(){if(!list.offsetParent)return;const rs=list.querySelectorAll(ROWS),l=rs[rs.length-1],f=document.querySelector('.foot').getBoundingClientRect().top;
-  if(l&&l.getBoundingClientRect().bottom<tabEdge()+40)return scrollTo(0,Math.max(lt(),scrollY+l.getBoundingClientRect().bottom-innerHeight*.6));
+  if(l&&l.getBoundingClientRect().bottom<viewTop()+l.offsetHeight)return scrollTo(0,Math.max(lt()-viewTop(),scrollY+l.getBoundingClientRect().bottom-viewBottom()));
   if(f<innerHeight)scrollBy(0,f-innerHeight)}
 let lh=0;new ResizeObserver(()=>{const h=list.offsetHeight;if(h<lh-1)settle();lh=h}).observe(list);
 const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t]',rkey=r=>r.dataset.k||r.dataset.t;

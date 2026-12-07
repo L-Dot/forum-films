@@ -2,6 +2,7 @@
 // A visitor is identified only by a random code that the site keeps in localStorage; the ntfy topic is random too.
 const SITE = "https://l-dot.github.io/forum-films/";
 const filmLink = (title) => SITE + "?film=" + encodeURIComponent(title);  // opens the site with that film expanded
+const newsLink = (kind) => SITE + "?tab=nieuw&soort=" + kind;  // opens the site on Nieuw
 const FORUM = "https://forum.nl/nl/agenda/";
 const UA = { "User-Agent": "forum-films personal agenda (github.com/L-Dot/forum-films)" };
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,POST,OPTIONS", "Access-Control-Allow-Headers": "content-type, x-dev" };
@@ -244,7 +245,7 @@ async function listAlerts(env) {
     await env.LISTS.put("state:seen", JSON.stringify({ titles: [...new Set([...(seen?.titles || []), ...titles])].slice(-5000), series: [...new Set([...(seen?.series || []), ...series])].slice(-500) }));
   for (const u of await users(env)) {
     await sendNew(env, u, data, byTitle, fresh);
-    if (pref(u, "newSeries")) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", SITE, u);
+    if (pref(u, "newSeries")) for (const n of newSeries) await notify(u.topic, `Nieuwe reeks: ${n}`, "Bekijk de films van deze reeks op de site.", newsLink("reeks"), u);
     await sendList(env, u, byTitle, data.news);
     if (pref(u, "weekly")) await weekly(env, u, data, byTitle);
   }
@@ -262,7 +263,7 @@ async function sendNew(env, u, data, byTitle, fresh) {
   const first = (t) => byTitle[t][0], when = (s) => (s.t ? `${s.d} ${s.t}` : `${s.pre || "vanaf"} ${s.d}`), list = (ts) => ts.slice(0, 15).map((t) => `${t} (${when(first(t))})`).join("\n") + (ts.length > 15 ? `\n… en ${ts.length - 15} meer` : "");
   const head = (ts) => ts.length === 1 ? `Nieuw in de agenda: ${ts[0]}` : `${ts.length} nieuwe films in de agenda`;
   if (pref(u, "newFilms")) {
-    if (todo.length) { const err = await notify(u.topic, head(todo), list(todo), todo.length === 1 ? filmLink(todo[0]) : SITE, u); if (!err) todo.forEach(done); out.push({ title: head(todo), msg: todo.join(", "), fresh: !err, err }); }
+    if (todo.length) { const err = await notify(u.topic, head(todo), list(todo), newsLink("film"), u); if (!err) todo.forEach(done); out.push({ title: head(todo), msg: todo.join(", "), fresh: !err, err }); }
     const before = fresh.filter((t) => !todo.includes(t));
     if (before.length) out.push({ title: head(before), msg: before.join(", "), fresh: false, err: "" });
   } else if (pref(u, "newByDirector") && todo.length) {  // only when the full "new films" message is off
