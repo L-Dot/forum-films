@@ -195,3 +195,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - setMode op de telefoon zet alles in één keer (geen correcties in latere frames, die gaven zwart tijdens de slide): naar Voorstellingen → slider bovenaan, agenda eronder; naar Films met film → agenda (in de film) onder de slider; zonder film → onthouden rij, anders niet lager dan de slider.
 - Film inklappen: alleen scrollen als de titel boven beeld was; anders blijft de titel op dezelfde plek op het scherm (d._al = schermpositie).
 - Filters-teller (knop en zwevend bolletje) telt dag, film en zoekterm mee; het filterblad toont ze bovenaan als chips (.fcur, data-fx).
+- #list min-height = --lmin (lmin(): net genoeg dat de footer buiten beeld is op de thuispositie homeY(): telefoon = slider bovenaan, pc = 0). Was 100dvh+24: dat gaf een grote zwarte vlakte onder een korte lijst (Fjord/Behemoth gekozen, naar beneden gescrold) — dat was het "zwarte scherm".
+- Gekozen dag (concept A): gevuld met --acc, in strook en maand; "Gekozen:" uit de legenda (staat al in de filters). Vandaag-ring blijft voorlopig.
+- Swipen kan vanaf heel main (ook agenda en slider), niet vanaf de dagstrook (die scrolt zelf) en niet in het Nieuw-scherm.
