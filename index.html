@@ -96,13 +96,13 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .nintro{max-width:none!important;padding:10px 12px;border-radius:10px;background:var(--tint)}:is(#npanel,#fpanel) .msg{color:var(--acc);font-weight:600}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>span{width:5.2em;font-size:14px;color:#c3cfff}
-.chip{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
+.chip{min-height:32px;padding:3px 12px;border-radius:16px;border:1px solid #6f86d8;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
 .chip small{opacity:.7;margin-left:4px}
 .chip:disabled{opacity:.4;cursor:default}
 .chip[aria-pressed=true]{background:#fff;color:#1b3a9e;border-color:#fff;font-weight:600}
 .fbar{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fdd{position:relative}
-.fbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #6f86d8;border-radius:20px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
+.fbtn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border:1px solid #6f86d8;border-radius:17px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
 .fbtn[aria-expanded=true],.fbtn.act{background:#fff;color:#1b3a9e;font-weight:600}
 .fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:340px;max-width:min(440px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px}
 .fopt{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:6px;background:none;color:#111522;text-align:left;font:inherit;cursor:pointer}
@@ -198,7 +198,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .selb:hover,.trk:hover{color:var(--acc)}.trk[aria-pressed=true],.trk[aria-pressed=true]:hover{color:var(--warn)}
 .selb[aria-pressed=true],.selb[aria-pressed=true]:hover{color:var(--ok)}
 .bkd{display:inline-grid;place-items:center;width:30px;height:30px;color:var(--ok)}
-#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .strip,.calmore{display:none}
 .news{margin-top:16px;border:1px solid var(--edge);border-radius:12px;padding:16px;background:var(--bg);font:400 15px/1.5 Barlow,sans-serif}
 .news summary{cursor:pointer;font:600 17px/1.3 Barlow,sans-serif;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}.news summary::-webkit-details-marker{display:none}
@@ -231,11 +231,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   }
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
-#tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}
-::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
-#fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 56px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab>#fabd{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px;margin:-6px -2px}#fab .fct{min-width:2.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
-#fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;width:auto;height:36px;max-width:none;padding:0 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 56px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab>#fabd{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px;margin:-6px -2px}#fab .fct{min-width:2.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:30px;height:30px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
+#fab button{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;width:auto;height:32px;max-width:none;padding:0 11px;border-radius:16px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
@@ -648,25 +646,16 @@ const GAP=8,viewTop=()=>tabEdge(),viewBottom=()=>{const t=$('tabbar');return(t&&
 // scroll as little as needed to show el: its top under the slider, and as much of it as fits above the bottom bar
 function reveal(el,jump){if(!el)return;const r=el.getBoundingClientRect(),t=viewTop(),b=viewBottom();
   const d=r.top<t?r.top-t:r.bottom>b?Math.min(r.bottom-b,r.top-t):0;if(d)scrollTo({top:scrollY+d,behavior:jump?'instant':SMOOTH()})}
-// Film filter in Voorstellingen via the View Transitions API: rows that stay glide to their new place, the rest fade;
-// the tapped row keeps its place on screen. Browsers without the API just switch.
-// View transitions with a safety net: on some phones the transition's overlay stayed on screen after the slide
-// (a black block over the tab bar until you tapped). It is ended after its own length at the latest, a tap ends it
-// at once, and afterwards the page is nudged so everything repaints.
-let curVT=null;
-function vtStart(update){const t=document.startViewTransition(update);curVT=t;t.ready.catch(()=>{});
-  const k=setTimeout(()=>t.skipTransition?.(),650);
-  t.finished.catch(()=>{}).finally(()=>{clearTimeout(k);if(curVT===t)curVT=null;requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})});return t}
-addEventListener('pointerdown',()=>curVT?.skipTransition?.(),{capture:true,passive:true});
+// Film filter in Voorstellingen: the rows on screen slide out, the list is rebuilt (the tapped row keeps its place on
+// screen), then the rows now on screen slide in. Only the visible rows move (small, cheap), not the whole list.
+const onScreen=()=>[...list.querySelectorAll('.dhead,.srow')].filter(r=>{const b=r.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight});
 function filmFilter(row){
   const k=row?.dataset.k,y=row?.getBoundingClientRect().top;
   const apply=()=>{render();const r=k&&list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(r&&y!=null)scrollBy(0,r.getBoundingClientRect().top-y)};
-  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return apply();
-  const names=new Map(),nm=x=>names.get(x)||(names.set(x,'r'+names.size),names.get(x));
-  // name only rows near the screen: few snapshots, and the rest is off-screen anyway
-  const tag=()=>list.querySelectorAll('.srow').forEach(r=>{const b=r.getBoundingClientRect();if(b.bottom>-300&&b.top<innerHeight+300)r.style.viewTransitionName=nm(r.dataset.k)});
-  tag();const t=vtStart(()=>{apply();tag()});  // aborted (e.g. phone toolbar resizes the viewport): no animation, the update still happens
-  t.finished.finally(()=>list.querySelectorAll('.srow').forEach(r=>r.style.viewTransitionName=''))}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return apply();
+  const out=onScreen().filter(r=>r.dataset.k!==k).map(r=>r.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(-28px)'}],{duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+  Promise.all(out.map(a=>a.finished.catch(()=>{}))).then(()=>{apply();
+    onScreen().forEach((r,i)=>{if(r.dataset.k===k)return;r.animate([{opacity:0,transform:'translateX(28px)'},{opacity:1,transform:'none'}],{duration:240,delay:Math.min(i,8)*22,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})})}
 function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const top=()=>(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;
   back=null;if(mq.matches){const y=cal.getBoundingClientRect().top;glideRender(()=>null);scrollBy(0,cal.getBoundingClientRect().top-y);return}glideRender(()=>{const t=top();return scrollY>t?t:null})}
 // Re-render without the page jumping: hold the list height, stay where you were, then glide (eased, ~0.3-0.6 s) to target().
@@ -1023,7 +1012,7 @@ function tabGo(k){mineFrom=k==='mine'?document.body.dataset.screen:null;if(showF
   if(k==='mine'){openSel(false);openPanel(false);openFriends(false);$('mine').click()}
   if(k==='sel')openSel($('spanel').hidden);
   if(k==='vriend')openFriends($('fpanel').hidden);
-  hdrBtns();if(k!=='mine')scrollTo({top:k==='agenda'?homeY():0,behavior:SMOOTH()})}
+  hdrBtns();scrollTo({top:k==='agenda'||k==='mine'?homeY():0,behavior:SMOOTH()})}
 const homeY=()=>{const M=document.querySelector('main'),v=document.querySelector('.vtabs'),st=v?parseFloat(getComputedStyle(v).top)||0:0;
   return Math.max(0,(mq.matches?M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop):lt())-st)};  // top of a view: phones slider + calendar, pc the list
 const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4,mq.matches?innerHeight-viewTop():0)+'px');  // phones: any row can come up under the slider

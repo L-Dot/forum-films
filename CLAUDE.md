@@ -247,3 +247,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zwevende bubbels weer alleen als de filters (#fwrap) uit beeld zijn. Telefoon: Dag- en Film-chips verborgen (daybar en bubbels); resetten via ✕-bubbel of Wis alles.
 - Ticket aantikken → voorstelling op ~1/4 van het zichtbare deel. Daarvoor mag de lijst op de telefoon altijd zo hoog zijn dat elke rij onder de slider kan komen (lmin).
 - Agenda-tab scrolt naar homeY() (slider bovenaan), andere tabs naar boven.
+- Film kiezen in Voorstellingen: geen view transition meer. De zichtbare rijen schuiven uit (150 ms), de lijst wordt herbouwd (getikte rij blijft op zijn plek), de nieuwe zichtbare rijen schuiven gestaffeld in. Alleen losse rijen bewegen. vtStart en alle view-transition-CSS zijn weg.
+- Lager: filterknoppen 34px, chips 32px; zwevende bubbels 42px, chips 32px, ✕ 30px, pijl omhoog 42px.
+- Mijn lijst-tab scrolt ook naar homeY() (slider bovenaan).
