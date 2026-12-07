@@ -678,7 +678,7 @@ let alertsOpen=true;try{alertsOpen=localStorage.getItem('letop')!=='dicht'}catch
 const alertItems=()=>films.filter(f=>mine.has(f.title)&&!bookedFilm(f.title)).flatMap(f=>[...f.shows.filter(isFinal).slice(0,1).map(s=>[f,'Laatste voorstelling','b fn',s]),...f.shows.filter(isLast).map(s=>[f,'Laatste kaarten','b lk',s])]);
 function alerts(){
   const out=alertItems();
-  return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-go="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
+  return out.length?`<details class="alerts" aria-label="Let op"${alertsOpen?' open':''}><summary><h2><span aria-hidden="true">🔔</span>Let op (${out.length})<small>films op je lijst</small></h2></summary><ul>${out.map(([f,lab,cls,s])=>`<li><button data-letop="${esc(tkey(s))}" data-film="${esc(f.title)}"><span class="at">${esc(f.title)}</span><span class="${cls}">${lab}</span><span class="when"><time>${fmtD(s.date)}</time><b>${esc(s.t)}</b>${s.zaal?`<span class="zl">${esc(s.zaal)}</span>`:''}</span></button></li>`).join('')}</ul></details>`:'';
 }
 
 let checkRes=null;
@@ -869,9 +869,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openG){const g=open
 list.addEventListener('click',e=>{const st=e.target.closest('.heart'),go=e.target.closest('[data-go]');
   if(st){e.preventDefault();const t=st.dataset.star;mine.has(t)?mine.delete(t):mine.add(t);saveMine();
     if(onlyMine)return render();const on_=mine.has(t);list.querySelectorAll('.heart').forEach(b=>{if(b.dataset.star!==t)return;b.setAttribute('aria-pressed',on_);b.setAttribute('aria-label',on_?'Haal van mijn lijst':'Zet op mijn lijst');b.innerHTML=on_?HEARTF:HEART});hdrBtns()}
-  if(go)goFilm(go.dataset.go)});
+  if(go)goFilm(go.dataset.go);const lo=e.target.closest('[data-letop]');if(lo)goLetOp(lo.dataset.letop,lo.dataset.film)});
+function goLetOp(k,film){showNews=false;on.clear();neg.clear();$('q').value='';day=null;sel=null;mode='shows';render();
+  const r=list.querySelector(`.srow[data-k="${CSS.escape(k)}"]`);if(!r)return goFilm(film);
+  scrollBy(0,r.getBoundingClientRect().top-innerHeight*.35);r.classList.add('flash');setTimeout(()=>r.classList.add('fade'),1800);setTimeout(()=>r.classList.remove('flash','fade'),2700)}
 function goFilm(t){showNews=false;on.clear();neg.clear();day=null;if(!mine.has(t))mineOff(false);$('q').value='';mode='films';sel=t;render();const d=list.querySelector('details[name=film][open]');if(d)scrollBy(0,d.getBoundingClientRect().top-tabEdge())}
-$('mine').addEventListener('click',()=>{onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false);if(!$('fpanel').hidden)openFriends(false)}
+let mineFrom=null;$('mine').addEventListener('click',()=>{const from=mineFrom||document.body.dataset.screen;mineFrom=null;onlyMine=!onlyMine;$('mine').setAttribute('aria-pressed',onlyMine);if(onlyMine){if(!['agenda','mine','filters'].includes(from))mode='films';day=null;if(!$('spanel').hidden)openSel(false);if(!$('npanel').hidden)openPanel(false);if(!$('fpanel').hidden)openFriends(false)}
   glideRender(()=>null)});  // no scrolling: you stay where you are (pc and phone)
 list.addEventListener('click',e=>{if(e.target.closest('[data-unmine]'))$('mine').click()});
 list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;e.preventDefault();
@@ -982,10 +985,11 @@ const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
 $('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
 let calFull=false;try{calFull=localStorage.getItem('calfull')==='1'}catch(e){}
 const setFull=v=>{calFull=v;cal.classList.toggle('full',v);$('calmore').firstChild.textContent=v?'Alleen komende dagen':'Hele maand';$('calmore').setAttribute('aria-expanded',v);try{localStorage.setItem('calfull',v?'1':'0')}catch(e){}};
-setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin();if(calFull&&mq.matches)scrollTo({top:scrollY+cal.getBoundingClientRect().top-tabEdge(),behavior:SMOOTH()})});  // phones: the opened month right under the slideraddEventListener('resize',()=>lmin());
+setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin();if(calFull&&mq.matches)scrollTo({top:scrollY+cal.getBoundingClientRect().top-tabEdge(),behavior:SMOOTH()})});  // phones: the opened month right under the slider
+addEventListener('resize',()=>lmin());
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
-$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;showFilters=false;
+$('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;mineFrom=k==='mine'?document.body.dataset.screen:null;showFilters=false;
   showNews=k==='nieuw';if(showNews){openSel(false);openPanel(false);openFriends(false);$('news').open=true;newsSeen=NEWS.reduce((m,n)=>n.at>m?n.at:m,newsSeen);try{localStorage.setItem('nieuwgezien',newsSeen)}catch(e){}}
   if(k!=='mine')mineOff();
   if(k==='agenda'){openSel(false);openPanel(false);openFriends(false)}

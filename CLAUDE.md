@@ -214,3 +214,6 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Swipen: #side (agenda) schuift mee met de lijst tijdens het slepen en hoort op de telefoon bij de root-snapshot (geen eigen view-transition-name), dus schuift ook mee in de overgang. main krijgt overflow-x:clip tijdens het slepen.
 - vtStart(): elke view transition wordt na 650 ms afgebroken (skipTransition) als hij nog loopt, een tik breekt hem direct af, en daarna een scroll-duwtje van 1 px voor een volledige repaint. Tegen het zwarte blok over tabbalk/bubbels op Android dat pas na een tik verdween.
 - Uitverkocht in agenda (strook, maand, legenda): grijs, doorgestreept, grijze streepjes (--csold); ook als het de laatste voorstelling is.
+- Let op: knoppen hebben data-letop (tkey) → goLetOp(): naar Voorstellingen, Mijn lijst blijft aan, filters/dag/film/zoekterm uit, de voorstelling op ~1/3 van het scherm met flash.
+- Mijn lijst: vanaf de agenda (scherm agenda/mine/filters) blijft de huidige weergave (Voorstellingen blijft Voorstellingen); vanaf een ander scherm (Tickets, Meldingen, Vrienden, Nieuw) gaat hij naar Films. mineFrom = scherm op het moment van de tabtik.
+- Fix: addEventListener('resize', lmin) stond per ongeluk achter een commentaar.
