@@ -295,7 +295,10 @@ def update_news(shows, series, now, path=SEEN, days=14):
     news += times.values()
     names = {x["name"] for x in series}
     news += [{"at": v, "kind": "reeks", "title": n} for n, v in seen["series"].items() if n in names and recent(v)]
-    return sorted(news, key=lambda n: n["at"], reverse=True)[:40]
+    # new films and series always stay their full 14 days; only the (many) extra screening times are capped
+    news.sort(key=lambda n: n["at"], reverse=True)
+    extra = [n for n in news if n["kind"] == "tijden"][60:]
+    return [n for n in news if n not in extra]
 
 
 def main():
@@ -420,6 +423,13 @@ def selftest():
         n = update_news([a, a2, b], [{"name": "IDFA"}], "2026-12-06T16:00+00:00", sp)
         assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
         assert update_news([a2], [], "2026-12-30T16:00+00:00", sp) == []  # older than 14 days
+        many = [{"title": f"T{i}", "path": f"t{i}", "d": "10-12-2026", "t": "20:00"} for i in range(80)]
+        update_news(many, [], "2026-12-31T10:00+00:00", sp)  # T* are films now (seen first today)
+        more = [dict(x, d="11-12-2026") for x in many] + [dict(b, title="C", path="c")]
+        n = update_news(many + more, [], "2026-12-31T12:00+00:00", sp)
+        assert sum(x["kind"] == "tijden" for x in n) == 0 and {"C"} <= {x["title"] for x in n if x["kind"] == "film"}  # same day: no tijden
+        n = update_news(many + more + [dict(x, d="12-12-2026") for x in many], [], "2027-01-01T12:00+00:00", sp)
+        assert sum(x["kind"] == "tijden" for x in n) == 60 and sum(x["kind"] == "film" for x in n) == 81, n
     lbhtml = '<meta property="og:title" content="Behemoth! (2026)" /><p class="text-link text-footer">106&nbsp;mins &nbsp;More at</p>'
     assert MINS.search(lbhtml).group(1) == "106"
     print("selftest ok")

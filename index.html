@@ -143,8 +143,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:600px){.grp>span{width:100%}#daybar{display:flex;flex-wrap:wrap;gap:8px 18px}#daybar .grp{min-width:0;max-width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{align-self:start;min-height:var(--lmin,calc(100dvh + 24px))}
-.dayblk.fl{content-visibility:visible}  /* the Films list is one block: skipping it collapsed the page and broke jumping to a film */
-.dayblk{content-visibility:auto;contain-intrinsic-size:auto 640px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
+.dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
 #list .dhead{padding:0 4px;margin:26px 0 8px;color:var(--ink);font:700 26px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}
 #list .vtabs+.dhead{margin-top:6px}.dayblk .srow:last-child,#list .dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{display:block;font:600 17px/1.25 Barlow,sans-serif}
 #list .alerts{background:var(--bg)}
@@ -230,7 +229,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   #tabbar .dot{position:absolute;top:2px;left:calc(50% - 24px);width:10px;height:10px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 2px var(--bg)}#tabbar .dot.todo{background:var(--warn)}}
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
-#tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}html[data-sw]{overflow-anchor:none}html[data-sw] header{view-transition-name:hdr}html[data-sw] #side{view-transition-name:side}@media(max-width:760px){html[data-sw] #side{view-transition-name:none}}html[data-sw] .vtabs{view-transition-name:vtabs}html[data-sw] #fsheet{view-transition-name:fsheet}  /* while swiping only the list moves */html[data-sw]::view-transition-old(root){animation:vtOut .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}@keyframes vtOut{to{transform:translateX(calc(var(--vtx) * -1))}}html[data-sw]::view-transition-new(root){animation:vtIn .26s cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal}html[data-sw=l]{--vtx:100%}html[data-sw=r]{--vtx:-100%}@keyframes vtIn{from{transform:translateX(calc(var(--vtx) + var(--dx,0px)))}}  /* starts right against the old view, which is already moved by your finger */
+#tabbar{view-transition-name:tabbar}#fab{view-transition-name:fab}#totop{view-transition-name:totop}
 ::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:16px;height:16px}
 #fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -241,7 +240,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .fbtn svg{width:18px;height:18px}.fbtn.clr{border-color:transparent;background:rgba(255,255,255,.14);font-weight:500}.fbtn.clr svg{width:15px;height:15px}.lcol .fbtn.clr{border-color:transparent;background:#e3e8f7;color:#1b3a9e}.fbtn.clr:hover{background:rgba(255,255,255,.24)}.lcol .fbtn.clr:hover{background:#d3dbf3}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
-  #list,#side,main>.vtabs,#tabbar{touch-action:pan-y pinch-zoom}#tabbar,#fab,#totop{transform:translateZ(0)}
+  #list,#side,main>.vtabs{touch-action:pan-y pinch-zoom}#tabbar,#fab,#totop{transform:translateZ(0)}
   #tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--edge);padding:6px 4px env(safe-area-inset-bottom)}
   #tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 6px;border:0;background:none;color:var(--mut);font:500 12px Barlow,sans-serif;cursor:pointer;position:relative}
   #tabbar svg{box-sizing:content-box;padding:3px 16px;border-radius:14px}#tabbar button[aria-current=true]{color:var(--acc)}#tabbar button[aria-current=true] svg{background:color-mix(in srgb,var(--acc) 24%,transparent)}#tabbar [data-bar=meld][aria-current=true] svg{color:var(--warn);background:color-mix(in srgb,var(--warn) 22%,transparent)}#tabbar .rh{color:var(--hot)}#tabbar [data-bar=agenda]:not([aria-current=true]) svg{color:light-dark(#7a8091,#dfe4ee)}#tabbar [data-bar=sel] svg{color:var(--acc)}#tabbar [data-bar=nieuw] svg{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=vriend] svg{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=nieuw][aria-current=true]{color:light-dark(#0b75c9,#9fd0ff)}#tabbar [data-bar=nieuw][aria-current=true] svg{background:color-mix(in srgb,#5fb0f0 24%,transparent)}#tabbar [data-bar=vriend][aria-current=true]{color:light-dark(#c2307a,#ffa6d2)}#tabbar [data-bar=vriend][aria-current=true] svg{background:color-mix(in srgb,#ff7ab8 24%,transparent)}#tabbar [hidden]{display:none}
@@ -399,7 +398,7 @@ let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getIt
 const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
 // Notifications (Cloudflare Worker from api.json): a random code per visitor syncs the list and the sold-out tracker; pushes go via ntfy.
 let API=null,acct=null,track=[],prefs={},picks=[],nmsg='';
-let back=null;  // {y, sel}: where you were in Voorstellingen before a title tap; the Voorstellingen tab returns there
+let back=null;  // {sel}: the film chosen in Voorstellingen before a title tap opened another one in Films; going back restores it
 // Friends (via the Worker): each friend's name and upcoming booked screenings; going(x) = names of friends booked for screening x.
 let friends=[],myName='',myFid='',fmap=new Map();
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
@@ -543,9 +542,8 @@ list.addEventListener('click',e=>{const b=e.target.closest('[data-ck],.cbal');if
 const fillBody=d=>{const b=d.querySelector(':scope>.body');if(b&&!b.childElementCount){const f=films.find(x=>x.title===d.dataset.t);if(f){b.innerHTML=filmBody(f);aim(b)}}};
 let hl=null,hlT=null;  // highlighted day of the open film (Films view), and for which film
 const pk=k=>k===day||(!day&&mode==='films'&&sel&&hlT===sel&&k===hl);
-// the first row under the slider and its place on screen, to put back after a rebuild
-function keepRow(){try{const e=tabEdge(),r=[...list.querySelectorAll(ROWS)].find(x=>{const b=x.getBoundingClientRect();return b.bottom>e&&b.top<innerHeight});if(!r)return null;
-  const k=rkey(r),y=r.getBoundingClientRect().top;return()=>{const n=[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===k);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}}catch(e){return null}}
+// after a rebuild, the row you were looking at goes back to the same place on screen
+function keepRow(){const a=list.firstElementChild&&rowAt();return a&&(()=>toRow(a))}
 function render(){
   const keep=keepRow(),q=qv();
   shown=films.filter(f=>pass(f,q,[...on]));
@@ -1004,7 +1002,8 @@ $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?
   hdrBtns();if(k!=='mine')scrollTo({top:0,behavior:SMOOTH()})});
 // each view remembers where you were: the first row under the view tabs and its place on screen (pixel offsets
 // drift because off-screen days are only estimated); a view you haven't seen yet starts at its top
-const homeY=()=>{if(!mq.matches)return 0;const M=document.querySelector('main');const v=document.querySelector('.vtabs');return M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop)-(v?parseFloat(getComputedStyle(v).top)||0:0)};  // phones: slider at the top
+const homeY=()=>{const M=document.querySelector('main'),v=document.querySelector('.vtabs'),st=v?parseFloat(getComputedStyle(v).top)||0:0;
+  return Math.max(0,(mq.matches?M.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(M).paddingTop):lt())-st)};  // top of a view: phones slider + calendar, pc the list
 const lmin=()=>list.style.setProperty('--lmin',Math.max(0,innerHeight-(lt()-homeY())+4)+'px');
 const tabEdge=()=>{const v=document.querySelector('.vtabs');return v&&v.offsetParent?(parseFloat(getComputedStyle(v).top)||0)+v.offsetHeight+GAP:0};
 // after the list got shorter (filters, a film chosen, another view): if you're past its last row, go back to the rows;
@@ -1014,24 +1013,24 @@ function settle(){if(!list.offsetParent)return;const rs=list.querySelectorAll(RO
   if(f<innerHeight)scrollBy(0,f-innerHeight)}
 let lh=0;new ResizeObserver(()=>{const h=list.offsetHeight;if(h<lh-1)settle();lh=h}).observe(list);
 const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t]',rkey=r=>r.dataset.k||r.dataset.t;
-function setMode(m){if(m===mode)return;const was=scrollY-lt(),edge=(document.querySelector('.vtabs')?.getBoundingClientRect().bottom||0)+4;
-  const a=was>0&&[...list.querySelectorAll(ROWS)].find(r=>r.getBoundingClientRect().bottom>edge);vpos[mode]=a?{k:rkey(a),y:a.getBoundingClientRect().top,sel}:null;
-  const p=vpos[m],fix=()=>{const r=p&&[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===p.k);if(r)scrollBy(0,r.getBoundingClientRect().top-p.y);return r};
-  // phones, Voorstellingen: with a film chosen the slider at the top and the calendar under it, otherwise where you were.
-  // Films: where you were (also inside an open film); a film chosen since then opens just under the slider.
-  if(mq.matches){if(m==='shows'&&back){sel=back.sel;back=null}mode=m;render();const d=m==='films'&&sel&&list.querySelector('details[name=film][open]');
-    if(m==='shows'){if(sel)scrollTo(0,homeY());else if(fix())requestAnimationFrame(()=>requestAnimationFrame(fix));else scrollTo(0,Math.min(scrollY,homeY()))}
-    else if(d&&p?.sel!==sel)scrollBy(0,d.getBoundingClientRect().top-tabEdge());else if(!fix())d?scrollBy(0,d.getBoundingClientRect().top-tabEdge()):scrollTo(0,Math.min(scrollY,homeY()));
-    requestAnimationFrame(()=>requestAnimationFrame(settle));return}
-  if(m==='shows'&&back){mode=m;sel=back.sel;const y=back.y;back=null;render();scrollTo(0,y);requestAnimationFrame(settle);return}mode=m;render();
-    if(fix())requestAnimationFrame(()=>requestAnimationFrame(fix));else scrollTo(0,lt()+Math.min(was,0));  // again after the days around it are laid out
-  // keep the chosen film in view: its open card in Films, its first highlighted screening in Voorstellingen
-  if(sel)requestAnimationFrame(()=>reveal(list.querySelector(mode==='films'?'details[name=film][open]':'.dayblk')));requestAnimationFrame(()=>requestAnimationFrame(settle))}
+// the first visible row under the slider, its place on screen and the film chosen then; toRow puts it back there
+const rowAt=()=>{const e=viewTop(),r=[...list.querySelectorAll(ROWS)].find(x=>{const b=x.getBoundingClientRect();return b.bottom>e&&b.top<innerHeight});return r?{k:rkey(r),y:r.getBoundingClientRect().top,sel}:null};
+const toRow=a=>{const r=[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===a.k);if(r)scrollBy(0,r.getBoundingClientRect().top-a.y);return r};
+const anchorRow=()=>scrollY>lt()-viewTop()?rowAt():null;  // null while you're above the list (header, calendar)
+// Where a view opens:
+//  Voorstellingen with a film chosen: from the top (calendar in view). Otherwise each view returns to the row you
+//  left it at, as long as the same film (or none) is chosen. Films with a newly chosen film: that film under the slider.
+//  Nothing to return to: not lower than the top of the view.
+function setMode(m){if(m===mode)return;vpos[mode]=anchorRow();if(m==='shows'&&back){sel=back.sel;back=null}
+  mode=m;render();const p=vpos[m],d=m==='films'&&sel&&list.querySelector('details[name=film][open]');
+  const back_=p&&p.sel===sel&&!(m==='shows'&&sel)&&toRow(p);
+  if(!back_)d?scrollBy(0,d.getBoundingClientRect().top-viewTop()):scrollTo(0,m==='shows'&&sel?homeY():Math.min(scrollY,homeY()));
+  settle()}
 document.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
 list.addEventListener('click',e=>{const d=e.target.closest('details[name=film][open]');
   if(!d||e.target.closest('summary,a,button,input,select,textarea,label,.ct,.cbal,#cal,[role=button],[tabindex]')||getSelection().toString())return;
   d.querySelector(':scope>summary').click()});
-const swipeOn=(ev,fn,o)=>{for(const el of [document.querySelector('main'),$('tabbar')])el.addEventListener(ev,fn,o)};  // the page and the bottom tab bar
+const swipeOn=(ev,fn,o)=>document.querySelector('main').addEventListener(ev,fn,o);
 // swipe left = Films, right = Voorstellingen; only clearly horizontal swipes, so scrolling stays untouched
 let sx=null,sy=0;
 swipeOn('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&['agenda','mine'].includes(document.body.dataset.screen)&&!e.target.closest('input,select,textarea,#strip')?t.clientX:null;sy=t.clientY},{passive:true});
@@ -1043,20 +1042,14 @@ swipeOn('touchmove',e=>{if(sx===null)return;const t=e.touches[0],dx=t.clientX-sx
   if(!swp){if(Math.abs(dx)>10&&Math.abs(dx)>1.3*Math.abs(dy)){swp=true;sx=t.clientX-(dx>0?1:-1)}else{if(Math.abs(dy)>12)sx=null;return}}
   sxNow=t.clientX-sx;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!swp)return;const to=sxNow<0?'films':'shows';slide(sxNow*(to===mode?.25:.35))})},{passive:true});
 swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(!swp)return;swp=false;
-  const to=dx<0?'films':'shows',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(Math.abs(dx)<60||to===mode){slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');return}
-  if(still){slide(0);setMode(to);return}
-  // straight into a view transition: the list stays frozen where your finger left it (no empty dark page while
-  // the new view is built), then the old view slides out and the new one in, both on the compositor
-  if(document.startViewTransition){const R=document.documentElement;R.dataset.sw=dx<0?'l':'r';R.style.setProperty('--dx',Math.round(dx*.35)+'px');
-    const t=vtStart(()=>{slide(0);setMode(to)});t.finished.finally(()=>{delete R.dataset.sw;R.style.removeProperty('--dx')});return}
-  const w=innerWidth*(dx<0?-1:1),t0=performance.now();slide(w,'transform .15s cubic-bezier(.4,0,1,1)');
-  // the slide-out runs on the compositor, so the new view is built meanwhile instead of after it
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{setMode(to);const left=Math.max(0,150-(performance.now()-t0));
-    setTimeout(()=>{slide(-w*.4);requestAnimationFrame(()=>requestAnimationFrame(()=>{slide(0,'transform .22s cubic-bezier(.2,.8,.2,1)');setTimeout(()=>{list.style.willChange=''},260)}))},left)}))},{passive:true});
+  const to=dx<0?'films':'shows',ease='transform .26s cubic-bezier(.2,.8,.2,1)';
+  if(Math.abs(dx)<60||to===mode)return slide(0,ease);
+  // the new view is built and placed while the old one still sits where your finger left it, then slides in from that side
+  setMode(to);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return slide(0);
+  slide(-Math.sign(dx)*innerWidth*.3);list.offsetWidth;slide(0,ease)},{passive:true});
 swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0,'transform .2s ease-out')}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;back={y:scrollY,sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();back={sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};
