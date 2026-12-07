@@ -208,3 +208,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Nieuw-scherm: geen slider; swipen wisselt Alles/Films/Tijden/Reeksen; body[data-screen=nieuw] touch-action pan-y (anders browser-terug bij swipe naar rechts).
 - Worker: nieuwe films komen uit data.news (laatste 2 dagen) en worden per bezoeker in u.sent ("nf|titel") onthouden; een door ntfy geweigerd bericht wordt het volgende uur opnieuw geprobeerd. Test: /tmp/nf.mjs.
 - Vandaag: blauwe ring (--acc) om het vakje, vulling blijft zoals de dag anders zou zijn (filmdag gevuld). Gekozen dag = vol blauw. --today wordt niet meer gebruikt.
+- Grote agenda openklappen (telefoon): scrolt de maand direct onder de slider.
+- Worker: sendNew() (nieuwe films) draait elk uur én bij "Controleer nu"; /check geeft er regels voor terug (verstuurd / mislukt + reden / eerder verstuurd / off = staat uit bij Meldingen). Site toont "staat uit".

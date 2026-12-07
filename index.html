@@ -674,7 +674,7 @@ function alerts(){
 }
 
 let checkRes=null;
-const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(x.msg)} · ${x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></div>${x.key&&!x.fresh?`<button class="btn ghost" data-act="resend" data-k="${esc(x.key)}">Opnieuw</button>`:''}</li>`).join('')||'<li><div class="it"><small>Geen meldingen voor je lijst op dit moment.</small></div></li>'}
+const checkHTML=()=>!checkRes?'':`<ul>${checkRes.list.map(x=>`<li><div class="it"><b>${esc(x.title)}</b><small>${esc(x.msg)} · ${x.off?'melding voor nieuwe films staat uit (zet hem aan bij Meldingen)':x.err?`versturen mislukt (${esc(x.err)}); de volgende controle probeert het opnieuw`:x.fresh?'net verstuurd':'eerder al verstuurd (kijk in de ntfy-app)'}</small></div>${x.key&&!x.fresh?`<button class="btn ghost" data-act="resend" data-k="${esc(x.key)}">Opnieuw</button>`:''}</li>`).join('')||'<li><div class="it"><small>Geen meldingen voor je lijst op dit moment.</small></div></li>'}
   ${checkRes.track.map(t=>`<li><div class="it"><b>${esc(t.title)}</b><small>${esc(t.d)} · ${esc(t.t)} · ${esc(t.state)}</small></div></li>`).join('')}</ul>`;
 // "Tickets" (code name: Selectie, picks, #spanel): screenings to book together. Booking happens on Forum's site (Cineville card there); each item opens its own ticket page,
 // and Forum's basket holds them all. Calendar: a pre-filled Google Calendar link per screening.
@@ -974,7 +974,7 @@ const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
 $('days').addEventListener('click',pickDay);$('strip').addEventListener('click',pickDay);
 let calFull=false;try{calFull=localStorage.getItem('calfull')==='1'}catch(e){}
 const setFull=v=>{calFull=v;cal.classList.toggle('full',v);$('calmore').firstChild.textContent=v?'Alleen komende dagen':'Hele maand';$('calmore').setAttribute('aria-expanded',v);try{localStorage.setItem('calfull',v?'1':'0')}catch(e){}};
-setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin()});addEventListener('resize',()=>lmin());
+setFull(calFull);$('calmore').addEventListener('click',()=>{setFull(!calFull);lmin();if(calFull&&mq.matches)scrollTo({top:scrollY+cal.getBoundingClientRect().top-tabEdge(),behavior:SMOOTH()})});  // phones: the opened month right under the slideraddEventListener('resize',()=>lmin());
 addEventListener('scroll',()=>{$('totop').hidden=scrollY<500;fabs()},{passive:true});
 $('totop').addEventListener('click',()=>scrollTo({top:0,behavior:SMOOTH()}));
 $('tabbar').addEventListener('click',e=>{const k=e.target.closest('[data-bar]')?.dataset.bar;if(!k)return;showFilters=false;
