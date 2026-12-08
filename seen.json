@@ -131,12 +131,10 @@
   "Classics: Moonlight - 10th Anniversary": "2026-12-07T11:32+00:00",
   "Docs: Whispers in May": "2026-12-07T13:13+00:00",
   "RIP Michael Caine: Youth": "2026-12-07T15:01+00:00",
-  "RIP Michael Caine: The Italian Job": "2026-12-07T16:01+00:00"
+  "RIP Michael Caine: The Italian Job": "2026-12-07T16:01+00:00",
+  "Spruit Cinema (2+) 2026": "2026-12-08T13:01+00:00"
  },
  "shows": {
-  "film/wild-horse-nine|08-12-2026|13:00": "",
-  "film/i-love-boosters|08-12-2026|13:10": "",
-  "film/the-only-living-pickpocket-in-new-york|08-12-2026|13:20": "",
   "film/andiamo-a-bere-lultima|08-12-2026|14:15": "",
   "film/fjord|08-12-2026|15:10": "",
   "film/docs-a-little-gray-wolf-will-come|08-12-2026|15:20": "",
@@ -186,7 +184,6 @@
   "film/dune-part-one|12-12-2026|15:40": "",
   "groningse-nieuwe-152-parel-van-de-maiden|12-12-2026|16:00": "",
   "film/dune-part-two|12-12-2026|20:30": "",
-  "spruit-cinema|13-12-2026|10:30": "",
   "film/dune-part-one|13-12-2026|15:00": "",
   "film/national-theatre-live-fleabag|13-12-2026|16:00": "",
   "film/dune-part-two|13-12-2026|19:30": "",
@@ -211,7 +208,6 @@
   "the-holdovers|18-12-2026|21:20": "",
   "film/classics-moonrise-kingdom|19-12-2026|16:30": "",
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|19-12-2026|20:15": "",
-  "spruit-cinema|20-12-2026|10:30": "",
   "film/classics-fanny-and-alexander|20-12-2026|10:40": "",
   "het-boek-was-beter-2026|20-12-2026|14:30": "",
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|20-12-2026|14:40": "",
@@ -471,7 +467,6 @@
   "film/dune-part-three|22-12-2026|20:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|20:00": "2026-12-07T13:13+00:00",
-  "spruit-cinema|27-12-2026|10:30": "2026-12-07T13:13+00:00",
   "film/violette|10-12-2026|13:20": "2026-12-07T13:41+00:00",
   "film/violette|10-12-2026|18:20": "2026-12-07T13:41+00:00",
   "film/violette|11-12-2026|13:10": "2026-12-07T13:41+00:00",
@@ -485,7 +480,10 @@
   "film/rip-michael-caine-youth|24-12-2026|18:30": "2026-12-07T15:01+00:00",
   "film/rip-michael-caine-youth|26-12-2026|13:50": "2026-12-07T15:01+00:00",
   "film/rip-michael-caine-the-italian-job|25-12-2026|14:00": "2026-12-07T16:01+00:00",
-  "film/rip-michael-caine-the-italian-job|29-12-2026|21:00": "2026-12-07T16:01+00:00"
+  "film/rip-michael-caine-the-italian-job|29-12-2026|21:00": "2026-12-07T16:01+00:00",
+  "spruit-cinema-2-2026|13-12-2026|10:30": "2026-12-08T13:01+00:00",
+  "spruit-cinema-2-2026|20-12-2026|10:30": "2026-12-08T13:01+00:00",
+  "spruit-cinema-2-2026|27-12-2026|10:30": "2026-12-08T13:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",

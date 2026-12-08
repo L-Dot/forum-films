@@ -195,12 +195,6 @@
   "8-12 21:20": "Camera 5",
   "14-12 20:55": "Camera 3 Deluxe"
  },
- "spruit-cinema": {
-  "6-12 10:30": "Camera 4",
-  "13-12 10:30": "Camera 4",
-  "20-12 10:30": "Camera 4",
-  "27-12 10:30": "Camera 4"
- },
  "film/docs-the-cycle-of-love": {
   "6-12 12:30": "Camera 1",
   "9-12 13:55": "Camera 1",
@@ -246,9 +240,6 @@
  "film/all-of-a-sudden": {
   "8-12 12:00": "Camera 5",
   "17-12 11:10": "Camera 3 Deluxe"
- },
- "film/i-love-boosters": {
-  "8-12 13:10": "Camera 3 Deluxe"
  },
  "film/andiamo-a-bere-lultima": {
   "8-12 14:15": "Camera 4"
@@ -636,5 +627,10 @@
  "film/rip-michael-caine-the-italian-job": {
   "25-12 14:00": "Camera 1",
   "29-12 21:00": "Camera 2"
+ },
+ "spruit-cinema-2-2026": {
+  "13-12 10:30": "Camera 4",
+  "20-12 10:30": "Camera 4",
+  "27-12 10:30": "Camera 4"
  }
 }

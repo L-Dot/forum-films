@@ -2850,5 +2850,24 @@
    ]
   },
   "lbv": 4
+ },
+ "spruit-cinema-2-2026": {
+  "url": "https://forum.nl/nl/agenda/spruit-cinema",
+  "desc": "Speciaal voor peuters, kleuters en hun ouders organiseren we Spruit Cinema!",
+  "img": "https://static.forum.nl/cache/spruit-cinema-2-2026.14597/spruit-cinema-2-2026-s1920x1080.png",
+  "poster": null,
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/kareltje-kat/",
+   "rating": null,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/7/7/6/2/5/1277625-kareltje-kat-0-600-0-900-crop.jpg?v=5a8d22044a",
+   "year": null,
+   "min": null,
+   "dirs": []
+  },
+  "lbv": 4
  }
 }
