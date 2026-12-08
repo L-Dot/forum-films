@@ -266,3 +266,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - `.fdots i` heeft padding-top:.125em: Barlow-hoofdletters staan in een line-height:1-vak ~.06em te hoog.
 - Zoekbalk telefoon: placeholder clamp(11px, 4.5vw - 3.8px, 14px) (meegeschaald met de beschikbare breedte, gemeten met echte Barlow: past van 360 t/m 412px) en padding 4px boven / 8px onder zolang de placeholder zichtbaar is, zodat de kleinere letter verticaal in het midden staat (gemeten op inkt).
 - Scrape-workflow: pull+push in een retry-lus (5x), want een eigen push tussen pull en push liet de run falen (cannot lock ref).
+- Vriendenbolletjes op telefoon/smal: geboekt en wil-ook in één verticale stapel (.frc column, .fdots+.fdots -4px); geboekt staat eerst in de DOM en ligt dus onder.
