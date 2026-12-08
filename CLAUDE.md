@@ -270,7 +270,7 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Wil-ook ook in de agenda (cfr: dwant, max 3 samen, geboekt eerst) en in tijdsblokjes/ballonnetje (cfd(x,max)): horizontaal overlappend.
 - Maandagenda: vriendenbolletjes (.grid .cfr) over de hoek (top/right 0, translate 25% -50%), vrij van het dagcijfer. .cfd is inline-flex, zodat de bolletjes in een tijdsblokje precies in het midden staan.
 - Vriendenbolletjes stijl 2 (dec 2026): geboekt = 22% vulling + doorgetrokken rand (fc 60%); wil-ook = 6% vulling, gestippelde rand fc 40%, letter fc 75%.
-- Dag- en Film-chip (#daybar) naast elkaar (flex, nowrap; filmchip krimpt met ellips).
+- Dag-, Film- en Zoek-chip zonder label vooraan in #factive (onder de Filters-knop en Wis alles); #daybar bestaat niet meer. Klikken via $(chips): #dayx, #selx, #qchip.
 - `back` verwijderd: titel-tik in Voorstellingen → Films → terugswipen houdt nu de film die in Films open is als filter (eerder zette `back` de oude keuze terug, vaak geen).
 - Vriendenlijst: tweede regel "Interesse: N voorstellingen, N films" (want + films, alleen bij Deel mijn lijst).
 - Kopje "Nog boeken" heet nu "Wil gaan" (overal in teksten, ook de vriendenregel "Wil gaan: …" en filter "Vrienden willen gaan").

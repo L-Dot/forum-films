@@ -56,7 +56,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}.vtabs::before{translate:var(--drag,0px) 0}.vtabs.drag::before{transition:none}
 .vtabs button{position:relative;min-height:40px;transition:color .3s ease;border:0;background:none;color:var(--mut);font:600 16px Barlow,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.vtabs svg{width:18px;height:18px}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
-#daybar{margin-top:12px;display:flex;gap:8px 18px}#daybar .grp{flex:0 1 auto;min-width:0}#daybar .grp:has(#dayx){flex:none}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 #toasts{position:fixed;right:16px;bottom:76px;z-index:60;display:grid;gap:8px;width:min(360px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-left:4px solid var(--warn);border-radius:10px;padding:10px 34px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:400 14px/1.35 Barlow,sans-serif;cursor:pointer;animation:tin .25s ease-out;transition:opacity .3s,transform .3s}.toast b{display:block;font-weight:600;margin-bottom:2px}.toast.out{opacity:0;transform:translateY(8px)}.toast .tx{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:14px;cursor:pointer;padding:4px}@keyframes tin{from{opacity:0;transform:translateY(12px)}}
@@ -117,7 +117,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:600px){.fdd{position:static}.fmenu{left:0;right:0}}
 #fsheet:empty{display:none}
 .lcol>#fwrap{margin:0 0 14px}
-:is(.lcol,.fdark) #daybar,:is(.lcol,.fdark) #chips{margin-top:0}:is(.lcol,.fdark) #daybar{margin-bottom:8px}:is(.lcol,.fdark) .grp>span{color:var(--mut)}
+:is(.lcol,.fdark) #chips{margin-top:0}:is(.lcol,.fdark) .grp>span{color:var(--mut)}
 :is(.lcol,.fdark) :is(.fbtn,.chip){border-color:var(--edge);background:var(--bg);color:var(--ink)}
 :is(.lcol,.fdark) :is(.fbtn[aria-expanded=true],.fbtn.act,.chip[aria-pressed=true]){background:var(--acc);border-color:var(--acc);color:var(--bg)}
 
@@ -337,7 +337,7 @@ aside{position:sticky;top:16px;align-self:start}
     <button class="mine" id="nbtn" aria-expanded="false" aria-controls="npanel" hidden>🔔 Meldingen</button></span>
     <span class="count" id="count"></span>
   </div>
-  <div id="fwrap"><div id="daybar"></div><div id="chips"></div></div>
+  <div id="fwrap"><div id="chips"></div></div>
   <div id="fsheet"></div>
   <div id="intro" hidden></div>
   <div id="npanel" hidden></div>
@@ -496,9 +496,9 @@ function start(data){
 // All active chips must match (AND); each chip shows how many films remain if you add it.
 function drawChips(q){
   const qt=$('q').value.trim(),dd=day&&new Date(Math.floor(day/1e4),Math.floor(day/100)%100-1,day%100);
-  $('daybar').innerHTML=(dd?`<div class="grp"><span>Dag</span><button class="chip" id="dayx" aria-pressed="true">${fmtD(dd)} ✕</button></div>`:'')
-    +(sel?`<div class="grp"><span>Film</span><button class="chip" id="selx" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')
-    +(qt?`<div class="grp"><span>Zoek</span><button class="chip" id="qchip" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
+  const dchips=(dd?`<button class="chip" id="dayx" aria-pressed="true" aria-label="Dag ${fmtD(dd)} weghalen">${fmtD(dd)} ✕</button>`:'')
+    +(sel?`<button class="chip" id="selx" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button>`:'')
+    +(qt?`<button class="chip" id="qchip" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button>`:'');  // day, film, search: first among the active filters
   // One bar of drop-down menus; active filters as removable chips underneath. openG = the open menu.
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
@@ -506,7 +506,7 @@ function drawChips(q){
   const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
   const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=any?`<button class="fbtn clr" id="clr">${RESET}Wis alles</button>`:'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
-  const active=`<div id="factive">${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const active=`<div id="factive">${dchips}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`+(mode==='films'?`<button class="kidt" data-stars aria-pressed="${!noStars}"><span class="sw" aria-hidden="true"></span>Letterboxd-sterren tonen</button>`:'');
   const cur=(dd?`<div class="grp"><span>Dag</span><button class="chip" data-fx="day" aria-pressed="true" aria-label="Dagfilter weghalen">${fmtD(dd)} ✕</button></div>`:'')+(sel?`<div class="grp"><span>Film</span><button class="chip" data-fx="sel" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')+(qt?`<div class="grp"><span>Zoek</span><button class="chip" data-fx="q" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${cur?`<div class="fcur">${cur}</div>`:''}${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
@@ -994,7 +994,7 @@ list.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[nam
   if(d.open){sel=d.dataset.t;const s=films.find(x=>x.title===sel).shows[0].date;view=new Date(s.getFullYear(),s.getMonth(),1)}
   else if(sel===d.dataset.t&&!list.querySelector('details[name=film][open]'))sel=null;
   place();drawCal();drawChips(qv());fabs();if(!d.open&&d._al!=null){scrollBy(0,d.getBoundingClientRect().top-d._al);d._al=null}},true);  // the Film chip follows the open film
-$('daybar').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}if(e.target.closest('#qchip'))clearQ()});
+$('chips').addEventListener('click',e=>{if(e.target.closest('#dayx')){day=null;render()}if(e.target.closest('#selx')){sel=null;filmFilter(null)}if(e.target.closest('#qchip'))clearQ()});
 const pickDay=e=>{const b=e.target.closest('button[data-day]');if(!b)return;
   const k=+b.dataset.day,od=mode==='films'&&sel&&list.querySelector('details[name=film][open]');
   if(od&&!day){
