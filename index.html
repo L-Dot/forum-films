@@ -877,7 +877,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
-  const qt=$('q').value.trim(),n=on.size+neg.size+!!day+!!sel+!!qt;put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;if(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
+  const qt=$('q').value.trim(),c=on.size+neg.size+!!qt,n=c+!!day+!!sel;put($('fabf'),FILTER+(c?`<span class="cnt">${c}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;  // the badge leaves out day and film: those show at the topif(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
   // the floating row only carries the search; day and film show at the top
   const h=(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen"><span class="fct">“${esc(qt)}”</span>✕</button>`:'');
   put($('fabd'),h)};
