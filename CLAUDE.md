@@ -274,3 +274,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - `back` verwijderd: titel-tik in Voorstellingen → Films → terugswipen houdt nu de film die in Films open is als filter (eerder zette `back` de oude keuze terug, vaak geen).
 - Vriendenlijst: tweede regel "Interesse: N voorstellingen, N films" (want + films, alleen bij Deel mijn lijst).
 - Kopje "Nog boeken" heet nu "Wil gaan" (overal in teksten, ook de vriendenregel "Wil gaan: …" en filter "Vrienden willen gaan").
+- Agenda's bij een gekozen film: dag groen (.bk) als je daar zelf geboekt hebt (gaat voor uitverkocht/laatste), groen gestippelde omlijning (.wg) als er een voorstelling op Wil gaan staat; legenda toont Geboekt / Wil gaan.

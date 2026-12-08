@@ -315,7 +315,7 @@ aside{position:sticky;top:16px;align-self:start}
 
 .grid .on{background:var(--cday);color:var(--cdayt);font-weight:700}
 .grid .on.fin{background:var(--cfn);color:var(--cfnt)}.grid .on.lk{background:var(--clk);color:var(--clkt)}
-.grid .on.sold{background:var(--csold);color:var(--mut);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--csold);color:var(--mut)}
+.grid .on.sold{background:var(--csold);color:var(--mut);font-weight:600;text-decoration:line-through;text-decoration-thickness:1.5px}.grid .on.sold.fin{background:var(--csold);color:var(--mut)}:is(.strip,.grid) .on.bk{background:color-mix(in srgb,var(--ok) 24%,transparent);color:light-dark(#17703a,#8be0a8)}:is(.strip,.grid) .on.wg,.b.wg{outline:2px dashed var(--ok);outline-offset:-2px}.b.wg{background:none;outline-width:1.5px;outline-offset:-1.5px;color:light-dark(#17703a,#8be0a8)}
 @media(max-width:760px){.grid{gap:3px}.grid .d{aspect-ratio:auto;height:36px}}  /* phones: wider than tall, the month takes less room */
 .grid .oth{color:var(--mut)}.grid .oth::after{background:var(--mut);opacity:.6}
 .grid .today{box-shadow:inset 0 0 0 1.5px var(--acc)}
@@ -822,13 +822,13 @@ $('news').addEventListener('click',e=>{const k=e.target.closest('[data-nk]');if(
 // Phone: a scrollable strip of coming days instead of the whole month (button "Hele maand" opens the grid).
 function drawStrip(base,f,all){
   // all days stay; days that don't match (the chosen film, your search or filters) are grey and can't be tapped
-  const by={},add=(s,o)=>{if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1};
+  const by={},add=(s,o)=>{if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1;if(isBooked(s))o.bk=1;else if(inSel(s))o.wg=1};
   all.forEach(s=>{by[ymd(s.date)]??={date:s.date,open:0,fin:0,lk:0,n:0,film:null}});
   base.forEach(s=>{const o=by[ymd(s.date)];if(!o)return;o.n++;if(!f)add(s,o)});
   if(f)f.shows.forEach(s=>{const o=by[ymd(s.date)];if(o)add(s,o.film??={open:0,fin:0,lk:0})});
   const t=ymd(today),end=Math.max(...(f?f.shows.map(s=>ymd(s.date)):Object.keys(by).map(Number)),t),ks=[];
   for(const d=new Date(today.getFullYear(),today.getMonth(),today.getDate());ymd(d)<=end&&(f||ks.length<60);d.setDate(d.getDate()+1)){const k=ymd(d);by[k]??={date:new Date(d),open:0,fin:0,lk:0,n:0,film:null};ks.push(k)}
-  $('strip').innerHTML=ks.map(k=>{const d=by[k],o=f?d.film:d.n?d:null,c=[f?(o?'on':'oth'):o?'':'oth',o&&!o.open?'sold':'',o&&f&&o.fin?'fin':'',o&&f&&!o.fin&&o.lk?'lk':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
+  $('strip').innerHTML=ks.map(k=>{const d=by[k],o=f?d.film:d.n?d:null,b=o&&f&&o.bk,c=[f?(o?'on':'oth'):o?'':'oth',o&&!o.open&&!b?'sold':'',o&&f&&!b&&o.fin?'fin':'',o&&f&&!b&&!o.fin&&o.lk?'lk':'',b?'bk':'',o&&f&&!b&&o.wg?'wg':'',k===t?'today':'',pk(k)?'pick':''].filter(Boolean).join(' ');
     const tag=o?'button':'span';
     return `<${tag} class="${c}"${tag==='button'?` data-day="${k}" aria-pressed="${k===day}"`:''}>${cfr(k,f)}<small>${d.date.toLocaleDateString('nl-NL',{weekday:'short'}).replace('.','')}</small>${d.date.getDate()}<small>${d.date.toLocaleDateString('nl-NL',{month:'short'}).replace('.','')}</small></${tag}>`}).join('');
   const p=$('strip').querySelector('.pick')||(f&&$('strip').querySelector('.on'));if(p)$('strip').scrollLeft=p.offsetLeft-$('strip').clientWidth/2+p.clientWidth/2}
@@ -837,15 +837,15 @@ function drawCal(){
   const f=sel&&films.find(x=>x.title===sel),q=qv(),base=mode==='shows'?showsOf(q,[...on],false).map(x=>x[1]):films.filter(x=>pass(x,q,[...on],false)).flatMap(x=>x.shows),src=f?f.shows:base,days={},any={};
   visKeys=new Set(base.map(tkey));  // base already honours Mijn lijst
   base.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m)any[s.date.getDate()]=(any[s.date.getDate()]||0)+1});
-  src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1}});
+  src.forEach(s=>{if(s.date.getFullYear()===y&&s.date.getMonth()===m){const o=days[s.date.getDate()]??={n:0,open:0};o.n++;if(!isSold(s))o.open++;if(isFinal(s))o.fin=1;if(isLast(s))o.lk=1;if(isBooked(s))o.bk=1;else if(inSel(s))o.wg=1}});
   $('mon').textContent=view.toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
   let h=['ma','di','wo','do','vr','za','zo'].map(x=>`<span class="h">${x}</span>`).join('')+'<span></span>'.repeat(off);
   for(let d=1;d<=n;d++){const o=days[d],t=ymd(new Date(y,m,d))===ymd(today);
-    const a=any[d],c=['d',o?(f?'on':'dot'):f&&a&&'oth',o&&f&&!o.open&&'sold',o&&f&&o.fin&&'fin',o&&f&&!o.fin&&o.lk&&'lk',t&&'today'].filter(Boolean).join(' ');
+    const a=any[d],b=o&&f&&o.bk,c=['d',o?(f?'on':'dot'):f&&a&&'oth',o&&f&&!b&&!o.open&&'sold',o&&f&&!b&&o.fin&&'fin',o&&f&&!b&&!o.fin&&o.lk&&'lk',b&&'bk',o&&f&&!b&&o.wg&&'wg',t&&'today'].filter(Boolean).join(' ');
     const k=y*1e4+(m+1)*100+d,pick=pk(k)?' pick':'';
     h+=(f?o:o||a)?`<button class="${c}${pick}" data-day="${k}" aria-pressed="${!!pick}" title="${o?`${o.n} voorstelling${o.n>1?'en':''}${o.open?'':' (uitverkocht)'}`:`${a} voorstelling${a>1?'en':''} van andere films`}${dfr(k,f).length?' · '+esc(goingTxt(dfr(k,f)).replace(/<[^>]+>/g,'')):''}">${d}${cfr(k,f)}</button>`:`<span class="${c}">${d}</span>`}
   $('days').innerHTML=h;drawStrip(base,f,films.flatMap(x=>x.shows));
-  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}</span>`
+  $('leg').innerHTML=f?`<b>${esc(f.title)}</b><span class="lgb"><span class="b pr">Draait</span>${f.shows.some(isLast)?'<span class="b lk">Laatste kaarten</span>':''}${f.shows.some(isFinal)?'<span class="b fn">Laatste voorstelling</span>':''}${f.shows.some(isSold)?'<span class="b uvl">Uitverkocht</span>':''}${f.shows.some(isBooked)?'<span class="b ok">Geboekt</span>':''}${f.shows.some(x=>!isBooked(x)&&inSel(x))?'<span class="b wg">Wil gaan</span>':''}</span>`
     :`<span class="sw rg" style="--r:var(--acc)"></span>vandaag`;
 }
 
