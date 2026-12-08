@@ -10,7 +10,7 @@ const MONTHS = "januari februari maart april mei juni juli augustus september ok
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...CORS, "content-type": "application/json" } });
 const rand = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], name: u.name || "", fid: u.fid,
+const pub = (u) => ({ code: u.code, topic: u.topic, films: u.films, track: u.track, prefs: u.prefs || {}, sel: u.sel || [], name: u.name || "", fid: u.fid, fcol: u.fcol || {},
   devices: Object.entries(u.devices || {}).map(([id, d]) => ({ id, ...d })).sort((a, b) => b.last.localeCompare(a.last)) });
 const save = (env, u) => env.LISTS.put("u:" + u.code, JSON.stringify(u));
 const isTrack = (t) => t && typeof t === "object" && /^\d\d-\d\d-\d{4}$/.test(t.d) && /^\d\d:\d\d$/.test(t.t) && /^[\w\-/]{1,200}$/.test(t.path) && typeof t.title === "string";
@@ -154,6 +154,7 @@ export default {
         const rm = String(b.prefs.remind || "").split(","), RM = ["morning", "120", "60", "30"];
         if (b.prefs.remind === "off" || (rm.length && rm.every((x) => RM.includes(x)))) u.prefs.remind = b.prefs.remind === "off" ? "off" : RM.filter((x) => rm.includes(x)).join(",");
       }
+      if (b.fcol && typeof b.fcol === "object") u.fcol = Object.fromEntries(Object.entries(b.fcol).filter(([k, v]) => /^[\w-]{1,40}$/.test(k) && Number.isInteger(v) && v >= 0 && v < 12).slice(0, 200));  // friend fid -> colour index, same on every device
       if (typeof b.name === "string") u.name = b.name.trim().slice(0, 30);
       await save(env, u);
       if (u.friends?.length) ctx.waitUntil(tellFriends(env, u, before));

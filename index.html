@@ -407,9 +407,10 @@ const wants=t=>fwant.get(t)||[],wantsShow=x=>fwshow.get(tkey(x))||[];  // friend
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
 // each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
 const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
-// colour per friend, remembered on this device: a new friend takes the least used colour, nobody else changes
+// colour per friend, kept in your account (and on this device): a new friend takes the least used colour, nobody else changes
 let fcolOf={};try{fcolOf=JSON.parse(localStorage.getItem('fcol')||'{}')}catch{/* private mode */}
-function fcolAssign(){let ch=false;for(const f of [...friends].sort((a,b)=>a.fid<b.fid?-1:1)){if(fcolOf[f.fid]!=null)continue;const use=FCOL.map((_,i)=>friends.filter(x=>fcolOf[x.fid]===i).length);fcolOf[f.fid]=use.indexOf(Math.min(...use));ch=true}if(ch)try{localStorage.setItem('fcol',JSON.stringify(fcolOf))}catch{/* private mode */}}
+function fcolAssign(){let ch=false;for(const f of [...friends].sort((a,b)=>a.fid<b.fid?-1:1)){if(fcolOf[f.fid]!=null)continue;const use=FCOL.map((_,i)=>friends.filter(x=>fcolOf[x.fid]===i).length);fcolOf[f.fid]=use.indexOf(Math.min(...use));ch=true}if(ch){fcolSave();sync()}}
+function fcolSave(){try{localStorage.setItem('fcol',JSON.stringify(fcolOf))}catch{/* private mode */}}
 const fcol=f=>{const[l,d]=FCOL[(fcolOf[f.fid]??0)%FCOL.length];return `light-dark(${l},${d})`};
 let visKeys=new Set();  // screenings that pass the current search, filters and Mijn lijst (set in drawCal)
 const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going))]
@@ -438,7 +439,7 @@ const devName=(()=>{const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iP
 let devices=[];
 const call=(m,path,body)=>fetch(API+path+(acct?.code?(path.includes('?')?'&':'?')+'code='+encodeURIComponent(acct.code):''),{method:m,headers:{'content-type':'application/json','x-dev':devId+'|'+encodeURIComponent(devName)},body:body&&JSON.stringify(body)})
   .then(r=>r.ok?r.json():r.json().catch(()=>({})).then(j=>Promise.reject(new Error(j.error||r.status))));
-let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs,sel:picks}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
+let syncT=null;const sync=()=>{if(!API||!acct)return;clearTimeout(syncT);syncT=setTimeout(()=>call('PUT','/list',{films:[...mine],track,prefs,sel:picks,fcol:fcolOf}).catch(e=>{nmsg='Opslaan mislukt: '+e.message;drawNotif()}).finally(()=>{syncT=null}),500)};
 const tkey=x=>x.path+'|'+x.d+'|'+x.t,dkey=x=>{const d=toDate(x.d);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
 const showBy=k=>films.flatMap(f=>f.shows).find(s=>tkey(s)===k);
 const qv=()=>fold($('q').value.trim());
@@ -903,7 +904,7 @@ list.addEventListener('click',e=>{const b=e.target.closest('.trk');if(!b)return;
   if(i>=0)track.splice(i,1);else{const x=showBy(k);if(x)track.push({title:x.title,path:x.path,d:x.d,t:x.t})}
   saveN();sync();render()});
 // The server copy is the truth once a device is linked: deletions on one device then reach the others too.
-function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};const s=r.sel||[];picks=s.filter(upcoming);
+function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;fcolOf={...fcolOf,...r.fcol};fcolSave();myName=r.name||'';devices=r.devices||[];myFid=r.fid||'';loadFriends();mine=new Set(r.films);track=r.track.map(({avail,...t})=>t);prefs=r.prefs||{};const s=r.sel||[];picks=s.filter(upcoming);
   try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};saveN();if(picks.length<s.length)sync();drawNotif();if(films.length)render()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 let lastRemind='60';
