@@ -261,3 +261,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Site: `fwant` (titel → vrienden), `wants(t)`. Gestippeld bolletje (`.fdots.w`) naast de gevulde (geboekt), alleen vrienden die niet al geboekt hebben. Statusfilter "Vrienden willen" (in DYN). Schakelaar in het Vrienden-paneel bij "Jij".
 - Filtergroep Status staat altijd bovenaan (sort na GROUPS-opbouw).
 - Zoekbalk mobiel: placeholder 12px (11px ≤370px), zodat de hele zin past op 360px.
+- Filtermenu (dec 2026): kleuren via tokens (--bg/--ink/--mut/--acc/--edge/--xr), dus ook dark mode. Telefoon: zwevende kaart (10px marge, radius 16) boven de taakbalk; bottom/max-height gemeten met viewBottom() bij het tekenen. De gedimde pagina is #fsheet::before (fixed, z-index -1); een tik daarop (target === #fsheet) sluit en past toe.
