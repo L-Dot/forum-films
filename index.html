@@ -413,8 +413,8 @@ const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['
 const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
 let visKeys=new Set();  // screenings that pass the current search, filters and Mijn lijst (set in drawCal)
 const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going))]
-  :friends.filter(fr=>fr.booked.some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))));  // only friends going to something you're looking at
-const dwant=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(wantsShow))]:friends.filter(fr=>(fr.want||[]).some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))));
+  :friends.filter(fr=>fr.booked.some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))&&fmap.has(tkey(t))));  // only friends going to something you're looking at
+const dwant=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(wantsShow))]:friends.filter(fr=>(fr.want||[]).some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))&&fwshow.has(tkey(t))));  // fmap/fwshow are empty when the friend toggles are off
 const cfr=(k,f)=>{const n=dfr(k,f),w=dwant(k,f).filter(x=>!n.includes(x));return n.length+w.length?`<span class="cfr">${fdots(n.slice(0,3))}${fdots(w.slice(0,Math.max(0,3-n.length)),1)}</span>`:''};
 const cfd=(x,max=9)=>{if(!friends.length)return '';const g=going(x),w=wantsShow(x).filter(f=>!g.includes(f));return g.length+w.length?`<span class="cfd">${fdots(g.slice(0,max))}${fdots(w.slice(0,Math.max(0,max-g.length)),1)}</span>`:''};  // booked first = back layer
 const fdots=(n,w)=>n.length?`<span class="fdots${w?' w':''}" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen ook gaan':''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen ook gaan':''))}">${n.map(f=>`<i style="--fc:${fcol(f)}"><b>${esc((f.name.trim()[0]||'?').toUpperCase())}</b></i>`).join('')}</span>`:'';
