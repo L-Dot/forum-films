@@ -275,3 +275,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Vriendenlijst: tweede regel "Interesse: N voorstellingen, N films" (want + films, alleen bij Deel mijn lijst).
 - Kopje "Nog boeken" heet nu "Wil gaan" (overal in teksten, ook de vriendenregel "Wil gaan: …" en filter "Vrienden willen gaan").
 - Agenda's bij een gekozen film: dag groen (.bk) als je daar zelf geboekt hebt (gaat voor uitverkocht/laatste), groen gestippelde omlijning (.wg) als er een voorstelling op Wil gaan staat; legenda toont Geboekt / Wil gaan.
+- Vrienden → 'Bij de films': prefs frGo / frWant (standaard aan, PDEF + worker DEF/BOOL, dus mee met je account). Uit: setFriends bouwt fmap resp. fwant/fwshow niet; hasfr volgt fmap/fwshow.

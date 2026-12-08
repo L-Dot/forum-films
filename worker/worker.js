@@ -24,8 +24,8 @@ function nowAms() {
 
 // Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (minutes, or "morning"/"off");
 // everything else off unless switched on.
-const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60" };
-const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet", "shareList"];  // shareList: friends see your Mijn lijst
+const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60", frGo: true, frWant: true };
+const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet", "shareList", "frGo", "frWant"];  // shareList: friends see your Mijn lijst; frGo/frWant: show friends' dots (site only)
 const pref = (u, k) => u?.prefs?.[k] ?? DEF[k] ?? false;
 const quietNow = () => { const h = +nowAms().slice(8, 10); return h >= 23 || h < 8; };
 

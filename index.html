@@ -427,7 +427,7 @@ const fkeys=()=>friends.flatMap(f=>f.booked.map(t=>f.fid+'|'+t.path+'|'+t.d+'|'+
 const fnew=()=>fseen?fkeys().filter(k=>!fseen.includes(k)).length:0;
 const fmarkSeen=()=>{fseen=fkeys();try{localStorage.setItem('vriendgezien',JSON.stringify(fseen))}catch(e){}};
 // first time: what friends have booked now counts as seen
-function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();fwant=new Map();fwshow=new Map();for(const f of friends){for(const t of f.booked){const k=tkey(t);fmap.set(k,[...(fmap.get(k)||[]),f])}for(const t of new Set([...f.films||[],...(f.want||[]).map(x=>x.title)]))fwant.set(t,[...(fwant.get(t)||[]),f]);for(const t of f.want||[]){const k=tkey(t);fwshow.set(k,[...(fwshow.get(k)||[]),f])}}}
+function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();fwant=new Map();fwshow=new Map();for(const f of friends){if(pv('frGo'))for(const t of f.booked){const k=tkey(t);fmap.set(k,[...(fmap.get(k)||[]),f])}if(!pv('frWant'))continue;for(const t of new Set([...f.films||[],...(f.want||[]).map(x=>x.title)]))fwant.set(t,[...(fwant.get(t)||[]),f]);for(const t of f.want||[]){const k=tkey(t);fwshow.set(k,[...(fwshow.get(k)||[]),f])}}}
 const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);if(!$('fpanel').hidden)fmarkSeen();drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
@@ -569,7 +569,7 @@ function render(){
   if(sel&&!shown.some(f=>f.title===sel))sel=null;
   // phones: the filter sheet covers the page, so the list is only rebuilt when you close it ("Toon …")
   if(showFilters&&mq.matches){if(mode==='shows')showCount(showsOf(q,[...on]).filter(([f])=>!sel||f.title===sel));drawChips(q);hdrBtns();fabs();return}
-  list.classList.toggle('hasfr',friends.length>0);document.body.dataset.view=mode;
+  list.classList.toggle('hasfr',fmap.size+fwshow.size>0);document.body.dataset.view=mode;
   if(mode==='shows')renderShows(q);
   else list.innerHTML=shown.length?`<h3 class="dhead${onlyMine?' mlbar':''}">${onlyMine?`<span class="rh">${HEARTF}</span>Mijn lijst (${mine.size})<button data-unmine>Alle films</button>`:{az:'Films A–Z',next:'Films op eerstvolgende voorstelling',lb:'Films op Letterboxd-score'}[sort]}${dir<0&&!onlyMine?' (omgekeerd)':''}</h3><section class="dayblk fl">`+shown.map(f=>{
     const s=f.shows,sold=s.filter(isSold).length,pre=f.pre.map(x=>`<span class="b pr">${esc(x.pre)} ${fmtD(x.date)}</span>`).join(''),ds=day?s.filter(x=>ymd(x.date)===day):[];
@@ -740,6 +740,9 @@ function drawFriends(){
     <div class="row"><input id="fname" value="${esc(myName)}" placeholder="Je naam" maxlength="30" autocomplete="off" aria-label="Je naam"><button class="btn ghost" data-act="name">Bewaar</button></div>
     ${myName&&myFid?'<div class="row"><button class="btn" data-act="share">Deel je vriendlink</button><small>Wie hem opent, wordt je vriend, en jij de zijne. Jullie zien elkaars geboekte voorstellingen, en je lijst als je dat hieronder aanzet.</small></div>':'<p><small>Kies eerst een naam; die zien je vrienden. Daarna kun je je vriendlink delen.</small></p>'}
     <label class="nrow"><span class="t">Deel mijn lijst met vrienden<small>Je vrienden zien welke films op jouw lijst staan en welke voorstellingen je wilt gaan (gestippeld bolletje).</small></span><input type="checkbox" class="swi" data-pref="shareList"${pv('shareList')?' checked':''}></label>
+    </section><section class="ncard"><h3>Bij de films</h3>
+    <label class="nrow"><span class="t">Toon wie er gaat<small>Gevuld bolletje bij voorstellingen die een vriend heeft geboekt.</small></span><input type="checkbox" class="swi" data-pref="frGo"${pv('frGo')?' checked':''}></label>
+    <label class="nrow"><span class="t">Toon wie er wil gaan<small>Gestippeld bolletje bij wat op de lijst van een vriend staat.</small></span><input type="checkbox" class="swi" data-pref="frWant"${pv('frWant')?' checked':''}></label>
     </section><section class="ncard"><h3>Je vrienden (${friends.length})</h3>
     ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Wil gaan: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
     <p><small>Meldingen over vrienden zet je aan onder Meldingen.</small></p></section></div>
@@ -749,7 +752,7 @@ function drawFriends(){
 const XI=ic('<path d="M18 6L6 18M6 6l12 12"/>');
 const fmtSeen=s=>{const d=new Date(s+':00Z'),n=new Date(),t=d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});return ymd(d)===ymd(n)?'vandaag '+t:d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+t};
 // Notification settings (design A). Defaults must match DEF in worker/worker.js.
-const PDEF={lastChance:true,premiere:true,quiet:true,remind:'60'},pv=k=>prefs[k]??PDEF[k]??false;
+const PDEF={lastChance:true,premiere:true,quiet:true,remind:'60',frGo:true,frWant:true},pv=k=>prefs[k]??PDEF[k]??false;
 const REMIND=[['30','30 min'],['60','1 uur'],['120','2 uur'],['morning','ochtend']];
 function nsettings(){
   const sw=(k,t,s='')=>`<label class="nrow"><span class="t">${t}${s?`<small>${s}</small>`:''}</span><input type="checkbox" class="swi" data-pref="${k}"${pv(k)?' checked':''}></label>`;
@@ -907,7 +910,7 @@ function pull(){return call('GET','/list').then(r=>{acct.topic=r.topic;listen();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&API&&acct?.code&&!syncT)pull()});
 let lastRemind='60';
 const prefChange=e=>{const k=e.target.dataset?.pref;if(!k)return;
-  if(k==='remind'){if(pv('remind')!=='off')lastRemind=pv('remind');prefs.remind=e.target.checked?lastRemind:'off';drawNotif()}else prefs[k]=e.target.checked;saveN();sync()};
+  if(k==='remind'){if(pv('remind')!=='off')lastRemind=pv('remind');prefs.remind=e.target.checked?lastRemind:'off';drawNotif()}else prefs[k]=e.target.checked;saveN();sync();if(k==='frGo'||k==='frWant'){setFriends(friends);render()}};
 $('npanel').addEventListener('change',prefChange);$('fpanel').addEventListener('change',prefChange);
 const mineOff=(draw=true)=>{if(!onlyMine)return;onlyMine=false;$('mine').setAttribute('aria-pressed',false);if(draw)render()};  // opening Tickets/Meldingen leaves Mijn lijst
 function openSel(o){if(o){mineOff();openFriends(false)}$('spanel').hidden=!o;$('sbtn').setAttribute('aria-expanded',o);if(o){openPanel(false);drawSel()}hdrBtns()}
