@@ -380,7 +380,7 @@ const toDate=(d,t='')=>{const [dd,mm,yy]=d.split('-').map(Number),[hh,mi]=t?t.sp
 const upcoming=x=>toDate(x.d,x.t)>Date.now();  // saved picks and followed screenings that haven't started
 const TAGS=[['Laatste voorstelling',/laatste voorstelling/i],['Voorpremière',/voorpremi|preview/i],['Inleiding',/inleiding|introduction/i],['Nagesprek',/nagesprek|Q&A/i],['English subs',/english (subtitles|friendly)/i],['Met pauze',/met pauze|intermission|, pauze/i],['Drankje',/drankje/i]];
 // options that depend on your own data (bookings, friends) are shown only while they match something
-const DYN=new Set(['Geboekt','Vrienden gaan','Vrienden willen']);
+const DYN=new Set(['Geboekt','Vrienden gaan','Vrienden willen gaan']);
 const isIntro=s=>TAGS.some(([n,re])=>(n==='Inleiding'||n==='Nagesprek')&&re.test(s.tag));  // filter Inleiding/nagesprek = those two labels
 const isSold=s=>/uitverkocht/i.test(s.st), isLast=s=>/laatste kaarten/i.test(s.st+' '+s.tag), isSpec=s=>/special/i.test(s.tag), isFinal=s=>/laatste voorstelling/i.test(s.tag);
 const feat=x=>{const m=/Film:\s*(.+?)(?:,|$)/.exec(x.tag||'')||/\s\/\s*(.+?)(?:,|$)/.exec(x.tag||'');return m?m[1].trim():''};
@@ -417,7 +417,7 @@ const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going)
 const dwant=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(wantsShow))]:friends.filter(fr=>(fr.want||[]).some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))));
 const cfr=(k,f)=>{const n=dfr(k,f),w=dwant(k,f).filter(x=>!n.includes(x));return n.length+w.length?`<span class="cfr">${fdots(n.slice(0,3))}${fdots(w.slice(0,Math.max(0,3-n.length)),1)}</span>`:''};
 const cfd=(x,max=9)=>{if(!friends.length)return '';const g=going(x),w=wantsShow(x).filter(f=>!g.includes(f));return g.length+w.length?`<span class="cfd">${fdots(g.slice(0,max))}${fdots(w.slice(0,Math.max(0,max-g.length)),1)}</span>`:''};  // booked first = back layer
-const fdots=(n,w)=>n.length?`<span class="fdots${w?' w':''}" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen deze film ook zien':''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen deze film ook zien':''))}">${n.map(f=>`<i style="--fc:${fcol(f)}"><b>${esc((f.name.trim()[0]||'?').toUpperCase())}</b></i>`).join('')}</span>`:'';
+const fdots=(n,w)=>n.length?`<span class="fdots${w?' w':''}" role="img" aria-label="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen ook gaan':''))}" title="${esc(goingTxt(n).replace(/<[^>]+>/g,'')+(w?' willen ook gaan':''))}">${n.map(f=>`<i style="--fc:${fcol(f)}"><b>${esc((f.name.trim()[0]||'?').toUpperCase())}</b></i>`).join('')}</span>`:'';
 const fname=f=>`<b class="fnm" style="color:${fcol(f)}">${esc(f.name)}</b>`;
 // "Test gaat", "Test en Arno gaan", "Test, Arno en Peter gaan" (from five friends on: "… en 2 anderen gaan"); returns HTML
 const goingTxt=n=>{const s=n.length>4?[...n.slice(0,3).map(fname),`${n.length-3} anderen`]:n.map(fname);
@@ -481,7 +481,7 @@ function start(data){
       return [x.name.split(': ')[0],f=>[...f.paths].some(p=>P.has(p))||(x.kind==='reeks'&&f.title.startsWith(base))]}),
       ...EXTRA_REEKSEN.map(([n,re])=>[n,f=>re.test(f.title+' '+f.tags)])]],
     ['Zaal',[...new Set(rows.map(s=>s.zaal).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'nl',{numeric:true})).map(z=>[z,f=>f.shows.some(s=>s.zaal===z&&(!day||ymd(s.date)===day)),s=>s.zaal===z])],
-    ['Status',[['Première',f=>f.pre.length>0,s=>!s.t],['Laatste voorstelling',f=>f.shows.some(isFinal),isFinal],['Laatste kaarten',f=>f.shows.some(isLast),isLast],['Uitverkocht',f=>f.shows.some(isSold),isSold],['Geboekt',f=>f.shows.some(isBooked),isBooked],['Vrienden gaan',f=>f.shows.some(s=>going(s).length),s=>going(s).length>0],['Vrienden willen',f=>wants(f.title).length>0,s=>wantsShow(s).length>0]]]
+    ['Status',[['Première',f=>f.pre.length>0,s=>!s.t],['Laatste voorstelling',f=>f.shows.some(isFinal),isFinal],['Laatste kaarten',f=>f.shows.some(isLast),isLast],['Uitverkocht',f=>f.shows.some(isSold),isSold],['Geboekt',f=>f.shows.some(isBooked),isBooked],['Vrienden gaan',f=>f.shows.some(s=>going(s).length),s=>going(s).length>0],['Vrienden willen gaan',f=>wants(f.title).length>0,s=>wantsShow(s).length>0]]]
   ].map(([g,items])=>[g,items.filter(([n,fn])=>DYN.has(n)||films.some(fn))]).filter(([,items])=>items.length);
   GROUPS.sort((a,b)=>(b[0]==='Status')-(a[0]==='Status'));  // Status first
   FN=Object.fromEntries(GROUPS.flatMap(([g,items])=>items.map(([n,fn])=>[g+'|'+n,fn])));
@@ -714,11 +714,11 @@ function drawSel(){
       ${x.b?'':`<a class="ibtn acc" data-reserve="${k}" href="${esc(x.tk||'https://forum.nl/nl/agenda/'+x.path)}" target="_blank" rel="noopener" title="Reserveer" aria-label="Reserveer ${esc(x.title)}">${TICKET}</a>`}
       ${x.b?'':`<button class="ibtn" data-act="book" data-k="${k}" aria-pressed="false" title="Markeer als geboekt" aria-label="Markeer als geboekt">${OK}</button>`}
       ${x.b?`<a class="ibtn" href="${esc(gcal(x))}" target="_blank" rel="noopener" title="In Google Agenda" aria-label="In Google Agenda">${CAL}</a>`:''}
-      <button class="ibtn xr" data-act="${x.b?'unbook':'unsel'}" data-k="${k}" title="${x.b?'Terug naar Nog boeken':'Weghalen'}" aria-label="${x.b?'Terug naar Nog boeken':'Weghalen'}">${X}</button></div>
-    ${conf?.k===tkey(x)?`<div class="ask cf"><span>${conf.a==='book'?'Markeren als geboekt?':'Terug naar Nog boeken?'}</span><button class="btn" data-act="${conf.a}" data-k="${k}">${conf.a==='book'?'Ja, geboekt':'Ja, terugzetten'}</button><button class="btn ghost" data-act="noask">Annuleer</button></div>`:''}
+      <button class="ibtn xr" data-act="${x.b?'unbook':'unsel'}" data-k="${k}" title="${x.b?'Terug naar Wil gaan':'Weghalen'}" aria-label="${x.b?'Terug naar Wil gaan':'Weghalen'}">${X}</button></div>
+    ${conf?.k===tkey(x)?`<div class="ask cf"><span>${conf.a==='book'?'Markeren als geboekt?':'Terug naar Wil gaan?'}</span><button class="btn" data-act="${conf.a}" data-k="${k}">${conf.a==='book'?'Ja, geboekt':'Ja, terugzetten'}</button><button class="btn ghost" data-act="noask">Annuleer</button></div>`:''}
     ${askK===tkey(x)&&!x.b?`<div class="ask"><span>Gelukt?</span><button class="btn" data-act="book" data-k="${k}">Ja, geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}</li>`};
   $('spanel').innerHTML=!all.length?'<h3>Tickets</h3><p>Nog leeg. Tik bij een voorstelling op het plusje; daarna reserveer je ze hier achter elkaar in Forum\'s winkelmand, met je Cineville-pas.</p>'
-    :`<div class="ncards">${todo.length?`<section class="ncard"><h3>Nog boeken (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
+    :`<div class="ncards">${todo.length?`<section class="ncard"><h3>Wil gaan (${todo.length})</h3><ul>${todo.map(row).join('')}</ul>
     <p><small>Reserveer elke film (ticket-icoon) en zet hem in je winkelmand; daarna reken je in één keer af. Geboekt? Tik op het vinkje.</small></p>
     ${askAll?`<div class="ask"><span>Alles afgerekend?</span><button class="btn" data-act="bookall">Ja, alles geboekt</button><button class="btn ghost" data-act="noask">Nog niet</button></div>`:''}
     <div class="row"><a class="btn" data-basket href="${BASKET}" target="_blank" rel="noopener">Naar winkelmand ↗</a><button class="btn ghost" data-act="clearsel">Leegmaken</button></div></section>`:''}
@@ -739,9 +739,9 @@ function drawFriends(){
   $('fpanel').innerHTML=`${m}<div class="ncards"><div class="ncol"><section class="ncard"><h3>Jij</h3>
     <div class="row"><input id="fname" value="${esc(myName)}" placeholder="Je naam" maxlength="30" autocomplete="off" aria-label="Je naam"><button class="btn ghost" data-act="name">Bewaar</button></div>
     ${myName&&myFid?'<div class="row"><button class="btn" data-act="share">Deel je vriendlink</button><small>Wie hem opent, wordt je vriend, en jij de zijne. Jullie zien elkaars geboekte voorstellingen, en je lijst als je dat hieronder aanzet.</small></div>':'<p><small>Kies eerst een naam; die zien je vrienden. Daarna kun je je vriendlink delen.</small></p>'}
-    <label class="nrow"><span class="t">Deel mijn lijst met vrienden<small>Je vrienden zien welke films op jouw lijst staan en welke voorstellingen je nog wilt boeken (gestippeld bolletje).</small></span><input type="checkbox" class="swi" data-pref="shareList"${pv('shareList')?' checked':''}></label>
+    <label class="nrow"><span class="t">Deel mijn lijst met vrienden<small>Je vrienden zien welke films op jouw lijst staan en welke voorstellingen je wilt gaan (gestippeld bolletje).</small></span><input type="checkbox" class="swi" data-pref="shareList"${pv('shareList')?' checked':''}></label>
     </section><section class="ncard"><h3>Je vrienden (${friends.length})</h3>
-    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Interesse: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
+    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Wil gaan: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
     <p><small>Meldingen over vrienden zet je aan onder Meldingen.</small></p></section></div>
     <div class="ncol"><section class="ncard"><h3>Wie gaat wanneer${fr.length?` (${fr.length})`:''}</h3>${fr.length?friendList(fr):`<p><small>${friends.length?'Je vrienden hebben nog niets geboekt.':'Nog niemand. Zodra een vriend iets boekt, zie je het hier.'}</small></p>`}</section></div></div>`;
 }
@@ -1106,11 +1106,11 @@ function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
   <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
-  <li><b>Let op</b> (bij Mijn lijst): films op je lijst met laatste kaarten of een laatste voorstelling. Een terracotta getal onderin betekent dat daar iets staat, een geel getal bij Tickets dat je nog iets moet boeken.</li>
+  <li><b>Let op</b> (bij Mijn lijst): films op je lijst met laatste kaarten of een laatste voorstelling. Een terracotta getal onderin betekent dat daar iets staat, een geel getal bij Tickets dat er iets bij <b>Wil gaan</b> staat dat je nog moet boeken.</li>
   <li><b>Plusje</b>: zet een voorstelling bij <b>Tickets</b>. Let op: dat is handwerk. De site boekt niets voor je; je reserveert zelf op forum.nl (achter elkaar in de winkelmand, dan in één keer afrekenen) en zet daarna zelf het vinkje: geboekt. Pas daarna verschijnt het agenda-icoon om hem in Google Agenda te zetten.</li>
   <li><b>Belletje</b> bij een uitverkochte voorstelling: volgen, en bericht zodra er weer kaarten zijn.</li></ul></section>
   <section><h4>Meldingen en vrienden</h4><ul><li><b>Meldingen</b> komen via de gratis app ntfy: laatste kansen voor Mijn lijst, herinneringen voor je tickets en wat je verder aanzet.</li>
-  <li><b>Vrienden</b>: deel je vriendlink; jullie zien elkaars geboekte voorstellingen (gevuld bolletje). Zet je <b>Deel mijn lijst</b> aan, dan zien vrienden ook welke films je wilt zien en, bij Voorstellingen, welke voorstellingen je nog wilt boeken (gestippeld bolletje); met het filter <b>Vrienden willen</b> zie je wat je samen kunt plannen.</li>
+  <li><b>Vrienden</b>: deel je vriendlink; jullie zien elkaars geboekte voorstellingen (gevuld bolletje). Zet je <b>Deel mijn lijst</b> aan, dan zien vrienden ook welke films je wilt zien en, bij Voorstellingen, welke voorstellingen je wilt gaan (gestippeld bolletje); met het filter <b>Vrienden willen gaan</b> zie je wat je samen kunt plannen.</li>
   <li><b>Meer apparaten</b>: met de koppellink (onder Meldingen) heb je dezelfde lijst op telefoon en computer. Doe dat ook als reservekopie: wis je je browsergegevens, dan haal je zo alles terug.</li></ul></section>
   <section><h4>Hoe vers is het?</h4><ul><li>De agenda wordt overdag elk uur bij Forum opgehaald ('s nachts niet); rechtsboven zie je wanneer het laatst en wanneer weer. Een open pagina ververst zichzelf.</li>
   <li>Uitverkocht of laatste kaarten kan dus overdag tot een uur achterlopen ('s nachts langer); kijk bij twijfel op forum.nl. Gevolgde uitverkochte voorstellingen worden elke 5 minuten gecontroleerd. Reguliere films staan maar zo'n week vooruit gepland.</li></ul></section></div>
