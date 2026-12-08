@@ -56,7 +56,7 @@ header p{margin:6px 0 0;max-width:62ch;color:#dbe3ff}
 .vtabs[data-mode=films]::before{transform:translateX(100%)}.vtabs::before{translate:var(--drag,0px) 0}.vtabs.drag::before{transition:none}
 .vtabs button{position:relative;min-height:40px;transition:color .3s ease;border:0;background:none;color:var(--mut);font:600 16px Barlow,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}.vtabs svg{width:18px;height:18px}
 .vtabs button[aria-selected=true]{color:light-dark(#fff,#0b1020)}
-#daybar{margin-top:12px;display:grid;gap:8px}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#daybar{margin-top:12px;display:flex;gap:8px 18px}#daybar .grp{flex:0 1 auto;min-width:0}#daybar .grp:has(#dayx){flex:none}#daybar:empty{display:none}#selx{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 #toasts{position:fixed;right:16px;bottom:76px;z-index:60;display:grid;gap:8px;width:min(360px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-left:4px solid var(--warn);border-radius:10px;padding:10px 34px 10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font:400 14px/1.35 Barlow,sans-serif;cursor:pointer;animation:tin .25s ease-out;transition:opacity .3s,transform .3s}.toast b{display:block;font-weight:600;margin-bottom:2px}.toast.out{opacity:0;transform:translateY(8px)}.toast .tx{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mut);font-size:14px;cursor:pointer;padding:4px}@keyframes tin{from{opacity:0;transform:translateY(12px)}}
@@ -140,7 +140,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 @media(max-width:760px){#fsheet{position:fixed;left:10px;right:10px;z-index:40;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;border:1px solid var(--edge);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#fsheet::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.5)}#fsheet .fcard{margin:0;border-radius:16px}body[data-screen=filters] :is(#totop,#fab){display:none!important}body[data-screen=filters]{overflow:hidden}}
 @media(min-width:761px){#fsheet:not(:empty){position:fixed;left:max(16px,calc(50vw - 800px + 16px));bottom:84px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:min(72vh,680px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--edge);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35)}#fsheet .fcard{margin:0}#fsheet .fdone{bottom:0}}
 
-@media(max-width:600px){.grp>span{width:100%}#daybar{display:flex;flex-wrap:wrap;gap:8px 18px}#daybar .grp{min-width:0;max-width:100%}}
+@media(max-width:600px){.grp>span{width:100%}}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,48px);max-width:calc(1600px + 2 * max(5vw,16px));margin:0 auto;padding:clamp(18px,3vw,36px) max(5vw,16px) 48px}
 #list{align-self:start;min-height:var(--lmin,calc(100dvh + 24px))}
 .dayblk{background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 12px 6px;margin:0 0 6px}
@@ -181,7 +181,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .b.fn{background:var(--cfn);color:var(--cfnt)}
 .b.pr{background:color-mix(in srgb,var(--acc) 20%,transparent);color:light-dark(#1f45c9,#b3c4ff)}
 .frn .fnm{font-weight:700}
-.cfr{position:absolute;top:1px;right:1px;line-height:0;pointer-events:none}.cfr .fdots{padding:0}.cfr .fdots i{width:14px;height:14px;font-size:8px;box-shadow:0 0 0 1.5px var(--bg)}.cfr .fdots i+i,.cfr .fdots+.fdots{margin-left:-3px}.fdots.w i{background:color-mix(in srgb,var(--fc) 9%,var(--bg));box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--fc) 50%,var(--bg))}.fdots b{font:inherit}@supports(text-box:trim-both cap alphabetic){.fdots b{display:block;text-box:trim-both cap alphabetic}}.fdots+.fdots{margin-left:3px}.strip .cfr{top:-6px;right:-6px}.grid .cfr{top:0;right:0;translate:25% -50%}.fdots{display:inline-flex;align-items:center;flex:none;padding-left:2px}.fdots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;font-style:normal;color:var(--fc);background:color-mix(in srgb,var(--fc) 22%,var(--bg));box-shadow:0 0 0 2px var(--bg)}.fdots i+i{margin-left:-4px}
+.cfr{position:absolute;top:1px;right:1px;line-height:0;pointer-events:none}.cfr .fdots{padding:0}.cfr .fdots i{width:14px;height:14px;font-size:8px;box-shadow:0 0 0 1.5px var(--bg)}.cfr .fdots i+i,.cfr .fdots+.fdots{margin-left:-3px}.fdots.w i{background:color-mix(in srgb,var(--fc) 6%,var(--bg));box-shadow:none;border-style:dashed;border-color:color-mix(in srgb,var(--fc) 40%,var(--bg));color:color-mix(in srgb,var(--fc) 75%,var(--bg))}.fdots b{font:inherit}@supports(text-box:trim-both cap alphabetic){.fdots b{display:block;text-box:trim-both cap alphabetic}}.fdots+.fdots{margin-left:3px}.strip .cfr{top:-6px;right:-6px}.grid .cfr{top:0;right:0;translate:25% -50%}.fdots{display:inline-flex;align-items:center;flex:none;padding-left:2px}.fdots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;font-style:normal;color:var(--fc);background:color-mix(in srgb,var(--fc) 22%,var(--bg));border:1.5px solid color-mix(in srgb,var(--fc) 60%,var(--bg));box-shadow:0 0 0 2px var(--bg)}.fdots i+i{margin-left:-4px}
 .frc{display:flex;justify-content:center;align-items:center}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) 62px 30px 30px}
 #list.hasfr .srow{grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 62px 30px 30px}
 #list summary .frc{flex:none;width:62px;align-self:center}@media(max-width:1150px){#list summary .frc{width:auto;margin-right:-6px}#list summary .frc,#list summary .frc .fdots{flex-direction:column}#list summary .frc .fdots+.fdots{margin:-4px 0 0}#list summary .frc .fdots i+i{margin:-4px 0 0}}
@@ -404,7 +404,6 @@ let mine=new Set(),onlyMine=false;try{mine=new Set(JSON.parse(localStorage.getIt
 const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine]))}catch(e){};sync()};
 // Notifications (Cloudflare Worker from api.json): a random code per visitor syncs the list and the sold-out tracker; pushes go via ntfy.
 let API=null,acct=null,track=[],prefs={},picks=[],nmsg='';
-let back=null;  // {sel}: the film chosen in Voorstellingen before a title tap opened another one in Films; going back restores it
 // Friends (via the Worker): each friend's name and upcoming booked screenings; going(x) = names of friends booked for screening x.
 let friends=[],myName='',myFid='',fmap=new Map(),fwant=new Map(),fwshow=new Map();
 const wants=t=>fwant.get(t)||[],wantsShow=x=>fwshow.get(tkey(x))||[];  // friends who share their list: film on Mijn lijst or a show of it to book / this exact show on their to-book list
@@ -663,7 +662,7 @@ function filmFilter(row){
   Promise.all(out.map(a=>a.finished.catch(()=>{}))).then(()=>{apply();
     onScreen().forEach((r,i)=>{if(r.dataset.k===k)return;r.animate([{opacity:0,transform:'translateX(28px)'},{opacity:1,transform:'none'}],{duration:240,delay:Math.min(i,8)*22,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})})}
 function softRender(){if(mode==='films'&&sel&&list.querySelector('details[name=film][open]')){const el=()=>mq.matches?cal:list.querySelector('details[name=film][open]')||cal,y=el().getBoundingClientRect().top;render();scrollBy(0,el().getBoundingClientRect().top-y);return}const top=()=>(mq.matches?side:list).getBoundingClientRect().top+scrollY-10;
-  back=null;if(mq.matches){const y=cal.getBoundingClientRect().top;glideRender(()=>null);scrollBy(0,cal.getBoundingClientRect().top-y);return}glideRender(()=>{const t=top();return scrollY>t?t:null})}
+  if(mq.matches){const y=cal.getBoundingClientRect().top;glideRender(()=>null);scrollBy(0,cal.getBoundingClientRect().top-y);return}glideRender(()=>{const t=top();return scrollY>t?t:null})}
 // Re-render without the page jumping: hold the list height, stay where you were, then glide (eased, ~0.3-0.6 s) to target().
 function glideRender(target){const y0=scrollY;list.style.minHeight=list.offsetHeight+'px';render();scrollTo(0,y0);
   const t=target(),done=()=>{room();list.style.minHeight=''};if(t==null||Math.abs(t-scrollY)<2)return done();glide(t,done)}
@@ -742,7 +741,7 @@ function drawFriends(){
     ${myName&&myFid?'<div class="row"><button class="btn" data-act="share">Deel je vriendlink</button><small>Wie hem opent, wordt je vriend, en jij de zijne. Jullie zien elkaars geboekte voorstellingen, en je lijst als je dat hieronder aanzet.</small></div>':'<p><small>Kies eerst een naam; die zien je vrienden. Daarna kun je je vriendlink delen.</small></p>'}
     <label class="nrow"><span class="t">Deel mijn lijst met vrienden<small>Je vrienden zien welke films op jouw lijst staan en welke voorstellingen je nog wilt boeken (gestippeld bolletje).</small></span><input type="checkbox" class="swi" data-pref="shareList"${pv('shareList')?' checked':''}></label>
     </section><section class="ncard"><h3>Je vrienden (${friends.length})</h3>
-    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}${f.films?.length?' · '+pl(f.films.length,'film','films')+' op de lijst':''}</small></div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
+    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Interesse: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
     <p><small>Meldingen over vrienden zet je aan onder Meldingen.</small></p></section></div>
     <div class="ncol"><section class="ncard"><h3>Wie gaat wanneer${fr.length?` (${fr.length})`:''}</h3>${fr.length?friendList(fr):`<p><small>${friends.length?'Je vrienden hebben nog niets geboekt.':'Nog niemand. Zodra een vriend iets boekt, zie je het hier.'}</small></p>`}</section></div></div>`;
 }
@@ -855,7 +854,7 @@ const chipClick=e=>{const b=e.target.closest('button');if(!b||!(b.dataset.g||b.d
   if(b.dataset.x){const k=b.dataset.x;on.delete(k);neg.has(k)?neg.delete(k):neg.add(k)}
   else if(b.id==='clr'){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value=''}else{const k=b.dataset.k;
     if(!b.classList.contains('fopt')){on.delete(k);neg.delete(k)}else if(on.has(k))on.delete(k);else{neg.delete(k);on.add(k)}}
-  back=null;if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'';if(sel2)document.querySelector(sel2)?.focus({preventScroll:true})};
+  if(showFilters)render();else glideRender(()=>null);const sel2=b.dataset.x?`.fx[data-x="${CSS.escape(b.dataset.x)}"]`:b.classList.contains('fopt')?`.fopt[data-k="${CSS.escape(b.dataset.k)}"]`:'';if(sel2)document.querySelector(sel2)?.focus({preventScroll:true})};
 $('chips').addEventListener('click',chipClick);$('fsheet').addEventListener('click',chipClick);
 const kidClick=e=>{if(e.target.closest('[data-kids]'))setKids(!noKids);if(e.target.closest('[data-stars]'))setStars(!noStars)};$('chips').addEventListener('click',kidClick);$('fsheet').addEventListener('click',kidClick);
 // phones: Filters opens its own screen; "Toon …" closes it
@@ -880,7 +879,7 @@ const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab'
   // the floating row only carries the search; day and film show at the top
   const h=(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen"><span class="fct">“${esc(qt)}”</span>✕</button>`:'');
   put($('fabd'),h)};
-$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);if(e.target.closest('#fabx')){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value='';back=null;render();return}const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
+$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);if(e.target.closest('#fabx')){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value='';render();return}const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
 // PC: the filter panel closes on a click elsewhere or Escape
 document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showFilters&&!mq.matches)setFilters(false)});
@@ -1040,7 +1039,7 @@ const anchorRow=()=>scrollY>lt()-viewTop()?rowAt():null;  // null while you're a
 //  Voorstellingen with a film chosen: from the top (calendar in view). Otherwise each view returns to the row you
 //  left it at, as long as the same film (or none) is chosen. Films with a newly chosen film: that film under the slider.
 //  Nothing to return to: not lower than the top of the view.
-function setMode(m){if(m===mode)return;vpos[mode]=anchorRow();if(m==='shows'&&back){sel=back.sel;back=null}
+function setMode(m){if(m===mode)return;vpos[mode]=anchorRow();
   mode=m;render();const p=vpos[m],d=m==='films'&&sel&&list.querySelector('details[name=film][open]');
   const back_=p&&p.sel===sel&&!(m==='shows'&&sel)&&toRow(p);
   if(!back_)d?scrollBy(0,d.getBoundingClientRect().top-viewTop()):scrollTo(0,m==='shows'&&sel?homeY():Math.min(scrollY,homeY()));
@@ -1066,7 +1065,7 @@ swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-
   setMode(to);requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})},{passive:true});  // tiny nudge: makes the phone repaint everything
 swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0)}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();back={sel};mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};
