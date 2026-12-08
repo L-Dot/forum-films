@@ -228,9 +228,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
   }
 .srow.hl{background:var(--tint)}
 #totop[hidden]{display:none}
-#fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 62px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab>#fabd{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 2px;margin:-6px -2px}#fab .fct{min-width:2.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:18px;height:18px}
+#fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 62px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:18px;height:18px}
 #fab button>svg,#totop svg{width:24px;height:24px}#fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}#fabd{display:flex;gap:6px;align-items:center;min-width:0}#fabd:empty{display:none}#fab .fchip{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;width:auto;height:36px;max-width:none;padding:0 13px;border-radius:18px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:var(--bg);color:var(--acc);font:600 14px Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}
 #sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
 #sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
 #sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
@@ -343,7 +343,7 @@ aside{position:sticky;top:16px;align-self:start}
 </div></header>
 
 <button id="totop" aria-label="Terug naar boven" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6l6 6"/></svg></button>
-<div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button><button id="fabx" aria-label="Alle filters wissen" title="Alle filters wissen" hidden></button><span id="fabd"></span></div>
+<div id="fab" hidden><button id="fabf" aria-label="Filters"></button><button id="fabs" data-sortmenu aria-label="Sorteren"></button><button id="fabx" aria-label="Alle filters wissen" title="Alle filters wissen" hidden></button></div>
 <div id="sortmenu" hidden role="menu" aria-label="Sorteren"></div>
 <nav id="tabbar" aria-label="Snel naar"><button data-bar="agenda">Agenda</button><button data-bar="nieuw">Nieuw</button><button data-bar="mine">Mijn lijst</button><button data-bar="sel">Tickets</button><button data-bar="vriend" hidden>Vrienden</button></nav>
 <main>
@@ -877,11 +877,8 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-sortmenu]'
   if(!e.target.closest('#sortmenu'))$('sortmenu').hidden=true});
 // floating filter + sort buttons once the filter controls have scrolled away
 const fabs=()=>{const out=$('fwrap').getBoundingClientRect().bottom<0;if($('fab').hidden!==!out)$('fab').hidden=!out;if($('fabs').hidden!==(mode!=='films'))$('fabs').hidden=mode!=='films';
-  const qt=$('q').value.trim(),c=on.size+neg.size+!!qt,n=c+!!day+!!sel;put($('fabf'),FILTER+(c?`<span class="cnt">${c}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;  // the badge leaves out day and film: those show at the topif(!$('fabx').firstChild)$('fabx').innerHTML=RESET;
-  // the floating row only carries the search; day and film show at the top
-  const h=(qt?`<button class="fchip" data-fx="q" aria-label="Zoekopdracht ${esc(qt)} weghalen"><span class="fct">“${esc(qt)}”</span>✕</button>`:'');
-  put($('fabd'),h)};
-$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);if(e.target.closest('#fabx')){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value='';render();return}const x=e.target.closest('[data-fx]')?.dataset.fx;if(x==='day'){day=null;glideRender(()=>null)}if(x==='sel'){sel=null;filmFilter(null)}if(x==='q')clearQ()});
+  const n=on.size+neg.size+!!day+!!sel+!!$('q').value.trim();put($('fabf'),FILTER+(n?`<span class="cnt">${n}</span>`:''));if($('fabx').hidden!==!n)$('fabx').hidden=!n;if(!$('fabx').firstChild)$('fabx').innerHTML=RESET;};
+$('fab').addEventListener('click',e=>{if(e.target.closest('#fabf'))setFilters(!showFilters);if(e.target.closest('#fabx')){on.clear();neg.clear();openG=null;day=null;sel=null;$('q').value='';render()}});
 // PC: the filter panel closes on a click elsewhere or Escape
 document.addEventListener('click',e=>{if(showFilters&&!mq.matches&&!e.composedPath().some(n=>n.id==='fsheet'||n.id==='fabf'))setFilters(false)});  // composedPath: the clicked option may already be re-rendered away
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showFilters&&!mq.matches)setFilters(false)});

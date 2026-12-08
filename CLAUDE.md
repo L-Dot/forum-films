@@ -282,4 +282,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Filtermenu open (telefoon): drawChips laat #chips op de pagina ongemoeid. Een nieuwe chiprij eronder maakte de pagina 42px hoger en schoof scrollY mee (scroll anchoring); op Android schoof daardoor de taakbalk omhoog. Sluiten tekent de chips opnieuw.
 - Zwevende knoppen: filter/sorteer en omhoog 48px (icoon 24), wis-alles-bolletje 36px, zoekchip 36px hoog.
 - Vriendkleur: vast per vriend, in je account (u.fcol, fid → index; PUT /list fcol, GET geeft fcol) en lokaal ('fcol'). Bij pull wint de server; een nieuwe vriend krijgt de minst gebruikte kleur en dat gaat met sync() terug. Eerste keer in fid-volgorde (= de oude kleuren).
-- Zwevende filterknop: het getal telt alleen filters en zoekterm, niet de gekozen dag of film (die staan bovenaan). Het wis-alles-kruisje telt ze wel mee.
+- Zwevende knoppen: alleen filterknop (getal = alle filters incl. dag, film en zoekterm), wis-alles en sorteren. Geen bolletjes met dag, film of zoekterm meer onderaan (#fabd weg); die staan bovenaan.
