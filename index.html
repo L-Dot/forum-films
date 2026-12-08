@@ -401,6 +401,7 @@ const saveMine=()=>{try{localStorage.setItem('mijnlijst',JSON.stringify([...mine
 // Notifications (Cloudflare Worker from api.json): a random code per visitor syncs the list and the sold-out tracker; pushes go via ntfy.
 let API=null,acct=null,track=[],prefs={},picks=[],nmsg='';
 // Friends (via the Worker): each friend's name and upcoming booked screenings; going(x) = names of friends booked for screening x.
+let unf=null;  // fid of the friend whose ✕ waits for a yes
 let friends=[],myName='',myFid='',fmap=new Map(),fwant=new Map(),fwshow=new Map();
 const wants=t=>fwant.get(t)||[],wantsShow=x=>fwshow.get(tkey(x))||[];  // friends who share their list: film on Mijn lijst or a show of it to book / this exact show on their to-book list
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
@@ -740,7 +741,7 @@ function drawFriends(){
     <label class="nrow"><span class="t">Toon wie er gaat<small>Gevuld bolletje bij voorstellingen die een vriend heeft geboekt.</small></span><input type="checkbox" class="swi" data-pref="frGo"${pv('frGo')?' checked':''}></label>
     <label class="nrow"><span class="t">Toon wie er wil gaan<small>Gestippeld bolletje bij wat op de lijst van een vriend staat.</small></span><input type="checkbox" class="swi" data-pref="frWant"${pv('frWant')?' checked':''}></label>
     </section><section class="ncard"><h3>Je vrienden (${friends.length})</h3>
-    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Wil gaan: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button></li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
+    ${friends.length?`<ul>${friends.map(f=>`<li><div class="it">${fname(f)}<small>${f.booked.length?pl(f.booked.length,'voorstelling','voorstellingen')+' geboekt':'nog niets geboekt'}</small>${f.want?.length||f.films?.length?`<small>Wil gaan: ${[f.want?.length?pl(f.want.length,'voorstelling','voorstellingen'):'',f.films?.length?pl(f.films.length,'film','films'):''].filter(Boolean).join(', ')}</small>`:''}</div><button class="ibtn xr" data-act="unfriend" data-f="${esc(f.fid)}" title="Geen vrienden meer" aria-label="${esc(f.name)} weghalen">${XI}</button>${unf===f.fid?`<div class="ask cf"><span>${esc(f.name)} weghalen als vriend? Jullie zien elkaars voorstellingen en lijsten dan niet meer.</span><button class="btn" data-act="unfriend" data-f="${esc(f.fid)}">Ja, weghalen</button><button class="btn ghost" data-act="nounf">Annuleer</button></div>`:''}</li>`).join('')}</ul>`:'<p><small>Nog geen vrienden. Deel je vriendlink om te beginnen.</small></p>'}
     <p><small>Meldingen over vrienden zet je aan onder Meldingen.</small></p></section></div>
     <div class="ncol"><section class="ncard"><h3>Wie gaat wanneer${fr.length?` (${fr.length})`:''}</h3>${fr.length?friendList(fr):`<p><small>${friends.length?'Je vrienden hebben nog niets geboekt.':'Nog niemand. Zodra een vriend iets boekt, zie je het hier.'}</small></p>`}</section></div></div>`;
 }
@@ -959,7 +960,8 @@ const panelClick=async e=>{const rb=e.target.closest('[data-remind]');if(rb){con
     if(a==='copy'){await navigator.clipboard.writeText(acct.topic);nmsg='Gekopieerd.'}
     if(a==='name'){const r=await call('PUT','/list',{name:$('fname').value});myName=r.name;myFid=r.fid||myFid;nmsg=myName?'Naam bewaard.':'Naam gewist.'}
     if(a==='share')await shareLink(location.origin+location.pathname+'?vriend='+myFid,'Forum Filmagenda +',`${myName} wil met je delen welke films we gaan zien op Forum Filmagenda +`,'Vriendlink gekopieerd. Stuur hem naar je vriend.','share');
-    if(a==='unfriend'){const f=e.target.closest('[data-f]').dataset.f,n=friends.find(x=>x.fid===f)?.name;if(!confirm(`${n} weghalen als vriend? Jullie zien elkaars voorstellingen dan niet meer.`))return;await call('POST','/unfriend?f='+encodeURIComponent(f));setFriends(friends.filter(x=>x.fid!==f));render();nmsg=`${n} is weggehaald.`}
+    if(a==='nounf'){unf=null;return drawFriends()}
+    if(a==='unfriend'){const f=e.target.closest('[data-f]').dataset.f,n=friends.find(x=>x.fid===f)?.name;if(!e.target.closest('.ask')){unf=f;drawFriends();return reveal($('fpanel').querySelector('.ask'))}unf=null;await call('POST','/unfriend?f='+encodeURIComponent(f));setFriends(friends.filter(x=>x.fid!==f));render();nmsg=`${n} is weggehaald.`}
     if(a==='off'){acct=null;saveN();nmsg='Dit apparaat is ontkoppeld; je lijst staat nog wel hier.'}
   }catch(err){if(a==='link'||a==='on'||a==='fstart')acct=null;saveN();nmsg='Dat lukte niet: '+err.message}
   drawNotif();drawFriends();hdrBtns()};
