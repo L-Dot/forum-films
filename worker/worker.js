@@ -22,7 +22,7 @@ function nowAms() {
   return p.year + p.month + p.day + p.hour + p.minute;
 }
 
-// Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (minutes, or "morning"/"off");
+// Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (comma list of minutes and/or "morning", or "off");
 // everything else off unless switched on.
 const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60", frGo: true, frWant: true };
 const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet", "shareList", "frGo", "frWant"];  // shareList: friends see your Mijn lijst; frGo/frWant: show friends' dots (site only)
@@ -151,7 +151,8 @@ export default {
       if (Array.isArray(b.sel)) u.sel = b.sel.filter(isTrack).slice(0, 50).map((t) => ({ title: t.title.slice(0, 200), path: t.path, d: t.d, t: t.t, ...(t.b ? { b: 1 } : {}) }));  // b = booked
       if (b.prefs && typeof b.prefs === "object") {
         u.prefs = Object.fromEntries(BOOL.filter((k) => k in b.prefs).map((k) => [k, !!b.prefs[k]]));
-        if (["30", "60", "120", "morning", "off"].includes(b.prefs.remind)) u.prefs.remind = b.prefs.remind;
+        const rm = String(b.prefs.remind || "").split(","), RM = ["morning", "120", "60", "30"];
+        if (b.prefs.remind === "off" || (rm.length && rm.every((x) => RM.includes(x)))) u.prefs.remind = b.prefs.remind === "off" ? "off" : RM.filter((x) => rm.includes(x)).join(",");
       }
       if (typeof b.name === "string") u.name = b.name.trim().slice(0, 30);
       await save(env, u);
@@ -348,22 +349,24 @@ async function trackUser(env, u, pages, now) {
 // Also every 5 minutes: one push about an hour before each screening the visitor marked as booked (sel item with b).
 const toMin = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 6e4;
 async function remind(env, u, now, site) {
-  const key = (t) => `rem|${t.path}|${t.d}|${t.t}`, sent = new Set(u.sent || []), when = pref(u, "remind");
-  if (when === "off") return;
-  const morning = when === "morning", lim = morning ? 0 : +when || 60;
-  const due = (u.sel || []).filter((t) => t.b && !sent.has(key(t))).map((t) => [t, toMin(stamp(t.d, t.t)) - toMin(now)])
-    .filter(([t, m]) => m > 0 && (morning ? stamp(t.d, t.t).slice(0, 8) === now.slice(0, 8) && +now.slice(8, 10) >= 9 : m <= lim));
+  // remind: "off" or a comma list of "morning", "120", "60", "30" (several reminders per show)
+  const when = String(pref(u, "remind")).split(",").filter((x) => ["morning", "120", "60", "30"].includes(x));
+  if (!when.length) return;
+  const key = (o, t) => `rem${o}|${t.path}|${t.d}|${t.t}`, old = (t) => `rem|${t.path}|${t.d}|${t.t}`, sent = new Set(u.sent || []), n0 = sent.size;
+  const hit = (o, t, m) => o === "morning" ? stamp(t.d, t.t).slice(0, 8) === now.slice(0, 8) && +now.slice(8, 10) >= 9 : m <= +o;
+  const due = (u.sel || []).filter((t) => t.b && !sent.has(old(t))).map((t) => [t, toMin(stamp(t.d, t.t)) - toMin(now)])
+    .map(([t, m]) => [t, m, when.filter((o) => m > 0 && !sent.has(key(o, t)) && hit(o, t, m))]).filter(([, , os]) => os.length);
   if (!due.length) return;
   const shows = (await site()).data.shows;
-  for (const [t, m] of due) {
+  for (const [t, m, os] of due) {  // one message per show, even when several reminders fall due at once
     const s = shows.find((s) => s.path === t.path && s.d === t.d && s.t === t.t) || {};
     const film = (/Film:\s*(.+?)(?:,|$)/.exec(s.tag || "") || /\s\/\s*(.+?)(?:,|$)/.exec(s.tag || ""))?.[1].trim();  // series night: the film it shows
     const name = t.title + (film ? ` – ${film}` : "");
-    const head = morning ? "Vandaag" : m >= 115 ? "Over twee uur" : m >= 55 && m <= 60 ? "Over een uur" : m > 60 ? `Over ${Math.floor(m / 60)} uur ${m % 60} min` : `Over ${m} min`;
+    const head = os.every((o) => o === "morning") ? "Vandaag" : m >= 115 ? "Over twee uur" : m >= 55 && m <= 60 ? "Over een uur" : m > 60 ? `Over ${Math.floor(m / 60)} uur ${m % 60} min` : `Over ${m} min`;
     const err = await notify(u.topic, `${head}: ${name}`, `Vandaag om ${t.t}${s.zaal ? " · " + s.zaal : ""}`, filmLink(t.title), u);
-    if (!err) sent.add(key(t));
+    if (!err) os.forEach((o) => sent.add(key(o, t)));
   }
-  if (sent.size !== (u.sent || []).length) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
+  if (sent.size !== n0) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
 }
 
 async function tracker(env) {
