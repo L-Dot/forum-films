@@ -509,7 +509,7 @@ function drawChips(q){
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${cur?`<div class="fcur">${cur}</div>`:''}${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
       <div class="fdone">${any?'<button class="ghost" id="clr">Wis alles</button>':''}<button id="fclose">Toon ${esc($('count').textContent.split(' · ')[0])}</button></div></div>`:'';
   if(showFilters&&mq.matches){const b=viewBottom(),st=$('fsheet').style;st.bottom=innerHeight-b+'px';st.maxHeight=b-64+'px'}  // floats just above the tabbar, leaves the page visible at the top
-  if(mq.matches){
+  if(mq.matches){if(showFilters)return;  // sheet open: leave the page under it untouched (a taller chip row there shifted the tab bar on Android); closing redraws it
     $('chips').innerHTML=`<div class="fbar"><button class="fbtn${nall?' act':''}" id="fopen">${FILTER}Filters${nall?` (${nall})`:''}</button>${sortB}${clr}</div>${active}`;
     return}
   $('chips').innerHTML=`<div class="fbar">${groups.map(([g,items])=>{const act=items.filter(([n])=>st(g+'|'+n)).length,open=openG===g;

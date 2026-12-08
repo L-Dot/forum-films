@@ -279,3 +279,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Ticketherinnering: prefs.remind is "off" of een kommalijst (volgorde morning,120,60,30). Worker stuurt per optie één keer (sent-sleutel `rem<optie>|…`; oude `rem|…` dempt alles), en één bericht als er meerdere tegelijk vallen. Site: chips togglen, de laatste blijft staan.
 - Tandwiel (Meldingen) op telefoon scrolt naar boven: de pagina krimpt tot het paneel, anders bleef je onderaan hangen.
 - Vriend weghalen: bevestiging in de lijst zelf (unf = fid, .ask cf zoals bij Tickets) in plaats van confirm(); reveal() haalt hem boven de taakbalk.
+- Filtermenu open (telefoon): drawChips laat #chips op de pagina ongemoeid. Een nieuwe chiprij eronder maakte de pagina 42px hoger en schoof scrollY mee (scroll anchoring); op Android schoof daardoor de taakbalk omhoog. Sluiten tekent de chips opnieuw.
