@@ -45,8 +45,7 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "Agenda bijgewerkt [skip ci]"
           # main may have moved since checkout (re-runs, pushes during the run); fresh data wins on conflict
-          git pull --rebase -X theirs origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; [ $i = 5 ] && exit 1; sleep $((i*3)); done  # a push can land between pull and push
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
