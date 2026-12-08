@@ -255,3 +255,9 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Telefoon, kop: kleinere titel, zoekbalk (40px) met rechts de tellers onder elkaar (setCount(a,b): twee spans met een " · " die op de telefoon verborgen is; textContent houdt de punt, zodat "Toon …" blijft werken). Iets minder ruimte tussen kop, slider, agenda en filters (main gap 12px). Eerste voorstelling ~90px hoger.
 - Zwevende rij onderin toont alleen nog de zoekterm-chip; dag en film staan alleen bovenaan.
 - Telefoon: zoekbalk 36px, 16px onder de titel, geen focusrand.
+
+## Vrienden willen ook (dec 2026)
+- Worker: pref `shareList` (in BOOL); `/friends` geeft per vriend `films` (max 500) alleen als die vriend shareList aan heeft.
+- Site: `fwant` (titel → vrienden), `wants(t)`. Gestippeld bolletje (`.fdots.w`) naast de gevulde (geboekt), alleen vrienden die niet al geboekt hebben. Statusfilter "Vrienden willen" (in DYN). Schakelaar in het Vrienden-paneel bij "Jij".
+- Filtergroep Status staat altijd bovenaan (sort na GROUPS-opbouw).
+- Zoekbalk mobiel: placeholder 12px (11px ≤370px), zodat de hele zin past op 360px.

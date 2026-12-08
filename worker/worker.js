@@ -25,7 +25,7 @@ function nowAms() {
 // Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (minutes, or "morning"/"off");
 // everything else off unless switched on.
 const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60" };
-const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet"];
+const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet", "shareList"];  // shareList: friends see your Mijn lijst
 const pref = (u, k) => u?.prefs?.[k] ?? DEF[k] ?? false;
 const quietNow = () => { const h = +nowAms().slice(8, 10); return h >= 23 || h < 8; };
 
@@ -76,7 +76,7 @@ async function friendsOf(env, u) {
   const now = nowAms(), out = [];
   for (const c of u.friends || []) {
     const f = await getUser(env, c);
-    if (f) out.push({ name: f.name || "Vriend", fid: f.fid, booked: bookedOf(f, now) });
+    if (f) out.push({ name: f.name || "Vriend", fid: f.fid, booked: bookedOf(f, now), films: pref(f, "shareList") ? (f.films || []).slice(0, 500) : [] });
   }
   return out;
 }
