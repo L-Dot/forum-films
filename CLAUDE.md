@@ -281,3 +281,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Vriend weghalen: bevestiging in de lijst zelf (unf = fid, .ask cf zoals bij Tickets) in plaats van confirm(); reveal() haalt hem boven de taakbalk.
 - Filtermenu open (telefoon): drawChips laat #chips op de pagina ongemoeid. Een nieuwe chiprij eronder maakte de pagina 42px hoger en schoof scrollY mee (scroll anchoring); op Android schoof daardoor de taakbalk omhoog. Sluiten tekent de chips opnieuw.
 - Zwevende knoppen: filter/sorteer en omhoog 48px (icoon 24), wis-alles-bolletje 36px, zoekchip 36px hoog.
+- Vriendkleur: vast per vriend op dit apparaat (localStorage 'fcol', fid → index). Eerste keer in fid-volgorde (= de oude kleuren); een nieuwe vriend krijgt de minst gebruikte kleur.

@@ -407,7 +407,10 @@ const wants=t=>fwant.get(t)||[],wantsShow=x=>fwshow.get(tkey(x))||[];  // friend
 const going=x=>fmap.get(x.path+'|'+x.d+'|'+x.t)||[];
 // each friend a colour of their own (by position among the friends, sorted by friend id, so it stays the same)
 const FCOL=[['#b0306f','#ff9ecb'],['#0f766e','#5eead4'],['#b45309','#fdba74'],['#6d28d9','#c4b5fd'],['#15803d','#86efac'],['#92400e','#e7b98a']];
-const fcol=f=>{const i=[...friends].sort((a,b)=>a.fid<b.fid?-1:1).findIndex(x=>x.fid===f.fid),[l,d]=FCOL[Math.max(0,i)%FCOL.length];return `light-dark(${l},${d})`};
+// colour per friend, remembered on this device: a new friend takes the least used colour, nobody else changes
+let fcolOf={};try{fcolOf=JSON.parse(localStorage.getItem('fcol')||'{}')}catch{/* private mode */}
+function fcolAssign(){let ch=false;for(const f of [...friends].sort((a,b)=>a.fid<b.fid?-1:1)){if(fcolOf[f.fid]!=null)continue;const use=FCOL.map((_,i)=>friends.filter(x=>fcolOf[x.fid]===i).length);fcolOf[f.fid]=use.indexOf(Math.min(...use));ch=true}if(ch)try{localStorage.setItem('fcol',JSON.stringify(fcolOf))}catch{/* private mode */}}
+const fcol=f=>{const[l,d]=FCOL[(fcolOf[f.fid]??0)%FCOL.length];return `light-dark(${l},${d})`};
 let visKeys=new Set();  // screenings that pass the current search, filters and Mijn lijst (set in drawCal)
 const dfr=(k,f)=>f?[...new Set(f.shows.filter(s=>ymd(s.date)===k).flatMap(going))]
   :friends.filter(fr=>fr.booked.some(t=>ymd(toDate(t.d))===k&&visKeys.has(tkey(t))&&fmap.has(tkey(t))));  // only friends going to something you're looking at
@@ -424,7 +427,7 @@ const fkeys=()=>friends.flatMap(f=>f.booked.map(t=>f.fid+'|'+t.path+'|'+t.d+'|'+
 const fnew=()=>fseen?fkeys().filter(k=>!fseen.includes(k)).length:0;
 const fmarkSeen=()=>{fseen=fkeys();try{localStorage.setItem('vriendgezien',JSON.stringify(fseen))}catch(e){}};
 // first time: what friends have booked now counts as seen
-function setFriends(r){friends=r||[];if(!fseen)fmarkSeen();fmap=new Map();fwant=new Map();fwshow=new Map();for(const f of friends){if(pv('frGo'))for(const t of f.booked){const k=tkey(t);fmap.set(k,[...(fmap.get(k)||[]),f])}if(!pv('frWant'))continue;for(const t of new Set([...f.films||[],...(f.want||[]).map(x=>x.title)]))fwant.set(t,[...(fwant.get(t)||[]),f]);for(const t of f.want||[]){const k=tkey(t);fwshow.set(k,[...(fwshow.get(k)||[]),f])}}}
+function setFriends(r){friends=r||[];fcolAssign();if(!fseen)fmarkSeen();fmap=new Map();fwant=new Map();fwshow=new Map();for(const f of friends){if(pv('frGo'))for(const t of f.booked){const k=tkey(t);fmap.set(k,[...(fmap.get(k)||[]),f])}if(!pv('frWant'))continue;for(const t of new Set([...f.films||[],...(f.want||[]).map(x=>x.title)]))fwant.set(t,[...(fwant.get(t)||[]),f]);for(const t of f.want||[]){const k=tkey(t);fwshow.set(k,[...(fwshow.get(k)||[]),f])}}}
 const loadFriends=()=>call('GET','/friends').then(r=>{setFriends(r);if(!$('fpanel').hidden)fmarkSeen();drawFriends();hdrBtns();if(films.length)render()}).catch(()=>{});
 try{acct=JSON.parse(localStorage.getItem('fmeld')||'null');track=JSON.parse(localStorage.getItem('ftrack')||'[]');prefs=JSON.parse(localStorage.getItem('fprefs')||'{}');picks=JSON.parse(localStorage.getItem('fsel')||'[]')}catch(e){}
 const saveN=()=>{try{localStorage.setItem('fmeld',JSON.stringify(acct));localStorage.setItem('ftrack',JSON.stringify(track));localStorage.setItem('fprefs',JSON.stringify(prefs));localStorage.setItem('fsel',JSON.stringify(picks))}catch(e){}};
