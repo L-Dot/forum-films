@@ -76,7 +76,7 @@ async function friendsOf(env, u) {
   const now = nowAms(), out = [];
   for (const c of u.friends || []) {
     const f = await getUser(env, c);
-    if (f) out.push({ name: f.name || "Vriend", fid: f.fid, booked: bookedOf(f, now), films: pref(f, "shareList") ? (f.films || []).slice(0, 500) : [] });
+    if (f) out.push({ name: f.name || "Vriend", fid: f.fid, booked: bookedOf(f, now), films: pref(f, "shareList") ? (f.films || []).slice(0, 500) : [], want: pref(f, "shareList") ? (f.sel || []).filter((t) => !t.b && stamp(t.d, t.t) > now).slice(0, 200).map(({ title, path, d, t }) => ({ title, path, d, t })) : [] });  // want: shows still to book
   }
   return out;
 }

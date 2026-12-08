@@ -262,3 +262,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Filtergroep Status staat altijd bovenaan (sort na GROUPS-opbouw).
 - Zoekbalk mobiel: placeholder 12px (11px ≤370px), zodat de hele zin past op 360px.
 - Filtermenu (dec 2026): kleuren via tokens (--bg/--ink/--mut/--acc/--edge/--xr), dus ook dark mode. Telefoon: zwevende kaart (10px marge, radius 16) boven de taakbalk; bottom/max-height gemeten met viewBottom() bij het tekenen. De gedimde pagina is #fsheet::before (fixed, z-index -1); een tik daarop (target === #fsheet) sluit en past toe.
+- Vrienden willen per voorstelling: worker geeft bij shareList ook `want` (toekomstige, nog niet geboekte sel-items). Site: `fwshow` (tkey → vrienden), `wantsShow(x)`; voorstellingenrij en show-filter gebruiken die, filmkaart gebruikt `wants(title)` (lijst + films met een te boeken voorstelling).
+- `.fdots i` heeft padding-top:.125em: Barlow-hoofdletters staan in een line-height:1-vak ~.06em te hoog.
