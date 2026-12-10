@@ -659,7 +659,7 @@ function renderShows(q){
   showCount(rows);
   const days=[];for(const r of rows){const l=days[days.length-1];if(l&&l.d===r[1].d)l.r.push(r);else days.push({d:r[1].d,r:[r]})}
   const out=days.map(({d,r})=>{const z=zd.has(d),can=r.some(([,x])=>x.t&&x.e);
-    return `<h3 class="dhead"><span>${esc(r[0][1].date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</span>${can?`<span class="zseg" role="group" aria-label="Weergave van deze dag"><button data-zd="${esc(d)}" aria-pressed="${!z}">Lijst</button><button data-zd="${esc(d)}" aria-pressed="${z}">Zalen</button></span>`:''}</h3><section class="dayblk${z&&can?' tl':''}" data-d="${esc(d)}">${z&&can?(tlDays[d]=r,timeline(d,r)):r.map(srow).join('')}</section>`}).join('');
+    return `<h3 class="dhead"><span>${esc(r[0][1].date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</span>${can?`<span class="zseg" role="group" aria-label="Weergave van deze dag"><button data-zd="${esc(d)}" aria-pressed="${!z}">Lijst</button><button data-zd="${esc(d)}" aria-pressed="${z}">Zalen</button></span>`:''}</h3><section class="dayblk${z&&can?' tl':''}" data-d="${esc(d)}"${z&&can?` data-k="zalen|${esc(d)}"`:''}>${z&&can?(tlDays[d]=r,timeline(d,r)):r.map(srow).join('')}</section>`}).join('');
   list.innerHTML=out||'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
   list.querySelectorAll('.tls').forEach(el=>{el.scrollLeft=tsl[el.dataset.d]??+el.dataset.x})}
 const srow=([f,x])=>`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f.title)}" data-k="${esc(tkey(x))}"><span class="dt"><span><b${x.t?'':' class="pre"'}>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
@@ -1090,10 +1090,10 @@ const tabEdge=()=>{const v=document.querySelector('.vtabs');return v&&v.offsetPa
 // after the list got shorter (filters, a film chosen, another view): if you're past its last row, go back to the rows;
 // if the footer came into view, scroll up just enough to hide it
 function settle(){if(!list.offsetParent)return;const rs=list.querySelectorAll(ROWS),l=rs[rs.length-1],f=document.querySelector('.foot').getBoundingClientRect().top;
-  if(l&&l.getBoundingClientRect().bottom<viewTop()+l.offsetHeight)return scrollTo(0,Math.max(lt()-viewTop(),scrollY+l.getBoundingClientRect().bottom-viewBottom()));
+  if(l&&l.getBoundingClientRect().bottom<viewTop()+(l.matches('section.tl')?120:l.offsetHeight))return scrollTo(0,Math.max(lt()-viewTop(),scrollY+l.getBoundingClientRect().bottom-viewBottom()));
   if(f<innerHeight)scrollBy(0,f-innerHeight)}
 let lh=0;new ResizeObserver(()=>{const h=list.offsetHeight;if(h<lh-1)settle();lh=h}).observe(list);
-const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t]',rkey=r=>r.dataset.k||r.dataset.t;
+const vpos={},lt=()=>list.getBoundingClientRect().top+scrollY,ROWS='.srow[data-k],details[data-t],section.tl[data-k]',rkey=r=>r.dataset.k||r.dataset.t;
 // the first visible row under the slider, its place on screen and the film chosen then; toRow puts it back there
 const rowAt=()=>{const e=viewTop(),r=[...list.querySelectorAll(ROWS)].find(x=>{const b=x.getBoundingClientRect();return b.bottom>e&&b.top<innerHeight});return r?{k:rkey(r),y:r.getBoundingClientRect().top,sel}:null};
 const toRow=a=>{const r=[...list.querySelectorAll(ROWS)].find(x=>rkey(x)===a.k);if(r)scrollBy(0,r.getBoundingClientRect().top-a.y);return r};
@@ -1103,9 +1103,9 @@ const anchorRow=()=>scrollY>lt()-viewTop()?rowAt():null;  // null while you're a
 //  left it at, as long as the same film (or none) is chosen. Films with a newly chosen film: that film under the slider.
 //  Nothing to return to: not lower than the top of the view.
 function setMode(m){if(m===mode)return;vpos[mode]=anchorRow();
-  const pk=m==='shows'&&peek&&sel===peek.film;if(pk)sel=peek.prev;peek=null;
+  const pk=m==='shows'&&peek&&sel===peek.film&&peek;if(pk)sel=pk.prev;peek=null;
   mode=m;render();const p=vpos[m],d=m==='films'&&sel&&list.querySelector('details[name=film][open]');
-  const back_=p&&p.sel===sel&&!(m==='shows'&&sel&&!pk)&&toRow(p);
+  const back_=pk?(scrollTo(0,pk.y),1):p&&p.sel===sel&&!(m==='shows'&&sel)&&toRow(p);  // back from "Meer over de film": the exact same place
   if(!back_)d?scrollBy(0,d.getBoundingClientRect().top-viewTop()):scrollTo(0,m==='shows'&&sel?homeY():Math.min(scrollY,homeY()));
   settle()}
 document.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
@@ -1130,7 +1130,7 @@ swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-
 swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0)}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
 let peek=null;  // film opened from the halls timeline: back in Voorstellingen without its filter, at the same place
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();peek=b.closest('.tld')?{film:b.dataset.open,prev:sel}:null;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();peek=b.closest('.tld')?{film:b.dataset.open,prev:sel,y:scrollY}:null;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};
