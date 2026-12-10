@@ -693,7 +693,8 @@ function timeline(d,r){
   return h}  // shows without a time (premières with only a date) stay out of the halls view
 list.addEventListener('scroll',e=>{if(e.target.matches?.('.tls'))tsl[e.target.dataset.d]=e.target.scrollLeft},true);
 list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb');
-  if(z){const d=z.dataset.zd;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();return}
+  if(z){const d=z.dataset.zd,y=z.getBoundingClientRect().top;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();  // the day's own header stays put
+    const n=list.querySelector(`[data-zd="${CSS.escape(d)}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y);return}
   if(b){const k=b.dataset.tk,was=tsel;tprev=b.classList.contains('nx')?tsel:null;tsel=tsel===k?null:k;tlFold(was,b.closest('section'));return}
   if(e.target.closest('[data-tback]')){const was=tsel;tsel=tprev;tprev=null;tlFold(was,e.target.closest('section'))}});
 // the film under the timeline folds open and shut smoothly; switching films fades its content in
