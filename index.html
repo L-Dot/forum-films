@@ -153,7 +153,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tlb{--cb:color-mix(in srgb,var(--acc) 30%,var(--edge));position:absolute;top:6px;height:46px;margin-left:1.5px;box-sizing:border-box;border-radius:8px;border:1.5px solid var(--cb);background:var(--tint);color:var(--ink);padding:5px 7px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer;font:inherit}
 .tlb>b{display:block;font:600 13px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis}.tlb>i{display:block;font:400 11.5px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .tlb.lk{--cb:var(--warn)}.tlb.fn{--cb:var(--fin)}.tlb.pk,.tlb.bk{--cb:var(--ok)}.tlb.pk{border-style:dashed}.tlb.bk{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.tlb.sold b{text-decoration:line-through;color:var(--mut)}
-.tlb .cfd{position:absolute;right:5px;bottom:5px}.tlb .cfd .fdots i{width:13px;height:13px;font-size:7.5px}.tlb:is(.nx,:has(.cfd))>i{margin-right:30px;overflow:hidden;text-overflow:ellipsis}.tlb.nx:has(.cfd) .tgap{right:34px}.tlb.nx:has(.cfd)>i{margin-right:64px}.tlb.dim{opacity:.8}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on>i{color:inherit;opacity:.8}
+.tlb .cfd{position:absolute;right:5px;bottom:5px}.tlb .cfd .fdots i{width:13px;height:13px;font-size:7.5px}.tlb:is(.nx,:has(.cfd))>i{margin-right:30px;overflow:hidden;text-overflow:ellipsis}.tlb.nx:has(.cfd) .tgap{right:34px}.tlb.nx:has(.cfd)>i{margin-right:64px}.tlb.dim{opacity:.6}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on>i{color:inherit;opacity:.8}
 .tlb.nx{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}.tgap{position:absolute;bottom:5px;right:6px;font:600 11px Barlow,sans-serif;color:var(--acc)}
 .tld{margin:12px 12px 0;padding-top:10px;border-top:1px solid var(--edge)}
 .tlback{display:block;margin:0 0 8px;padding:0;border:0;background:none;color:var(--acc);font:600 13px Barlow,sans-serif;text-align:left;cursor:pointer}.tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tlwh .lbls{display:inline-flex;flex-wrap:wrap;gap:4px}
@@ -659,7 +659,7 @@ function renderShows(q){
   showCount(rows);
   const days=[];for(const r of rows){const l=days[days.length-1];if(l&&l.d===r[1].d)l.r.push(r);else days.push({d:r[1].d,r:[r]})}
   const out=days.map(({d,r})=>{const z=zd.has(d),can=r.some(([,x])=>x.t&&x.e);
-    return `<h3 class="dhead"><span>${esc(r[0][1].date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</span>${can?`<span class="zseg" role="group" aria-label="Weergave van deze dag"><button data-zd="${esc(d)}" aria-pressed="${!z}">Lijst</button><button data-zd="${esc(d)}" aria-pressed="${z}">Zalen</button></span>`:''}</h3><section class="dayblk${z&&can?' tl':''}">${z&&can?timeline(d,r):r.map(srow).join('')}</section>`}).join('');
+    return `<h3 class="dhead"><span>${esc(r[0][1].date.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}))}</span>${can?`<span class="zseg" role="group" aria-label="Weergave van deze dag"><button data-zd="${esc(d)}" aria-pressed="${!z}">Lijst</button><button data-zd="${esc(d)}" aria-pressed="${z}">Zalen</button></span>`:''}</h3><section class="dayblk${z&&can?' tl':''}" data-d="${esc(d)}">${z&&can?(tlDays[d]=r,timeline(d,r)):r.map(srow).join('')}</section>`}).join('');
   list.innerHTML=out||'<p class="empty">Geen voorstellingen gevonden met deze filters.</p>';
   list.querySelectorAll('.tls').forEach(el=>{el.scrollLeft=tsl[el.dataset.d]??+el.dataset.x})}
 const srow=([f,x])=>`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f.title)}" data-k="${esc(tkey(x))}"><span class="dt"><span><b${x.t?'':' class="pre"'}>${esc(x.t||x.pre)}</b>${x.e?`<sup>${esc(x.e)}</sup>`:''}</span></span>
@@ -668,15 +668,15 @@ const srow=([f,x])=>`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
       ${friends.length?(g=>`<span class="frc">${fdots(g)}${fdots(wantsShow(x).filter(w=>!g.includes(w)),1)}</span>`)(going(x)):''}<span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>`;
 // Halls timeline (per day, button Lijst | Zalen): one row per hall, blocks from start to end. Tap a block: its film
-// below the timeline, and what starts 0-60 min after it ends gets a blue outline with the minutes in between; tapping one
+// below the timeline, and the first show after it in every hall gets a blue outline with the minutes in between; tapping one
 // shows one line back to where you came from.
-let zd=new Set(),tsel=null,tprev=null;const tsl={};  // days shown as halls, chosen block, the block it was reached from, scroll per day
+let zd=new Set(),tsel=null,tprev=null;const tsl={},tlDays={};  // days shown as halls, chosen block, the block it was reached from, scroll per day
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),tEnd=x=>{const e=mins(x.e);return e<mins(x.t)?e+1440:e};
 function timeline(d,r){
   const xs=r.filter(([,x])=>x.t&&x.e);
   const t0=Math.floor(Math.min(...xs.map(([,x])=>mins(x.t)))/60)*60,t1=Math.ceil(Math.max(...xs.map(([,x])=>tEnd(x)))/60)*60,R=t1-t0;
   const halls=[...new Set(xs.map(([,x])=>x.zaal||''))].sort((a,b)=>!a-!b||a.localeCompare(b,'nl',{numeric:true}));
-  const S=xs.find(([,x])=>tkey(x)===tsel),se=S&&tEnd(S[1]),gap=x=>mins(x.t)-se,nx=S?xs.filter(([,x])=>x!==S[1]&&gap(x)>=0&&gap(x)<=60):[];
+  const S=xs.find(([,x])=>tkey(x)===tsel),se=S&&tEnd(S[1]),gap=x=>mins(x.t)-se,nx=S?halls.map(z=>xs.filter(([,x])=>(x.zaal||'')===z&&x!==S[1]&&gap(x)>=0).sort((a,b)=>gap(a[1])-gap(b[1]))[0]).filter(Boolean):[];  // the first one after it in every hall
   const pc=v=>(v/R*100).toFixed(3)+'%',now=new Date(),td=ymd(now)===ymd(r[0][1].date)?mins(now.toTimeString())-30-t0:0;
   const blk=([f,x])=>{const k=tkey(x),c=S?(x===S[1]?' on':nx.some(n=>n[1]===x)?' nx':' dim'):'';
     return `<button class="tlb ${chipCls(x)}${c}" data-tk="${esc(k)}" style="left:${pc(mins(x.t)-t0)};width:calc(${pc(tEnd(x)-mins(x.t))} - 3px)" aria-pressed="${x===S?.[1]}">${c===' nx'?`<span class="tgap">+${gap(x)}m</span>`:''}<b>${esc(f.title)}</b><i>${esc(x.t)}–${esc(x.e)}</i>${cfd(x,3)}</button>`};
@@ -694,13 +694,15 @@ function timeline(d,r){
 list.addEventListener('scroll',e=>{if(e.target.matches?.('.tls'))tsl[e.target.dataset.d]=e.target.scrollLeft},true);
 list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb');
   if(z){const d=z.dataset.zd;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();return}
-  if(b){const k=b.dataset.tk,was=tsel;tprev=b.classList.contains('nx')?tsel:null;tsel=tsel===k?null:k;tlFold(was,()=>render());return}
-  if(e.target.closest('[data-tback]')){const was=tsel;tsel=tprev;tprev=null;tlFold(was,()=>render())}});
+  if(b){const k=b.dataset.tk,was=tsel;tprev=b.classList.contains('nx')?tsel:null;tsel=tsel===k?null:k;tlFold(was,b.closest('section'));return}
+  if(e.target.closest('[data-tback]')){const was=tsel;tsel=tprev;tprev=null;tlFold(was,e.target.closest('section'))}});
 // the film under the timeline folds open and shut smoothly; switching films fades its content in
 const tlEase='cubic-bezier(.4,0,.2,1)';
-function tlFold(was,go){const old=list.querySelector('.tld');
-  if(!tsel&&old){old.animate([{height:old.offsetHeight+'px',opacity:1},{height:0,opacity:0,marginTop:0,paddingTop:0}],{duration:220,easing:tlEase}).finished.then(go,go);old.style.overflow='hidden';return}
-  go();const n=list.querySelector('.tld');if(!n)return;
+// only that day is redrawn and scroll anchoring is off meanwhile, so the page itself never moves
+function tlFold(was,sec){const d=sec.dataset.d,old=sec.querySelector('.tld'),H=document.documentElement;H.style.overflowAnchor='none';clearTimeout(tlFold.t);tlFold.t=setTimeout(()=>H.style.overflowAnchor='',400);
+  const go=()=>{sec.innerHTML=timeline(d,tlDays[d]);const t=sec.querySelector('.tls');if(t)t.scrollLeft=tsl[d]??+t.dataset.x};
+  if(!tsel&&old){old.animate([{height:old.offsetHeight+'px',opacity:1},{height:0,opacity:0,marginTop:0,paddingTop:0}],{duration:220,easing:tlEase,fill:'forwards'}).finished.then(go,go);old.style.overflow='hidden';return}
+  go();const n=sec.querySelector('.tld');if(!n)return;
   if(!was){n.style.overflow='hidden';n.animate([{height:0,opacity:0,marginTop:0,paddingTop:0},{height:n.offsetHeight+'px',opacity:1}],{duration:300,easing:tlEase}).finished.then(()=>n.style.overflow='',()=>{})}
   else n.animate([{opacity:.35},{opacity:1}],{duration:180,easing:'ease-out'})}
 
@@ -1167,7 +1169,7 @@ function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   <li><b>Agenda</b>: tik op een dag voor het programma van die dag. In Voorstellingen: tik op de kaart van een voorstelling (niet op de titel) voor alle voorstellingen van die film, en op de titel voor de filmdetails. De agenda kleurt dan zijn speeldagen (geel = laatste kaarten, terracotta = laatste voorstelling, grijs doorgestreept = uitverkocht). Blauwe ring = vandaag, vol blauw = de dag die je gekozen hebt. Op de telefoon zie je eerst alleen de komende dagen; met <b>Hele maand</b> klap je de hele maand open (en met <b>Alleen komende dagen</b> weer dicht).</li>
   <li><b>Nieuw</b>: films, reeksen en extra speeltijden die de afgelopen twee weken in de agenda zijn gekomen. Wat je nog niet gezien hebt staat vet.</li>
   <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
-  <li><b>Zalen</b>: met de knop bij een dag in Voorstellingen zie je per zaal wat er draait en tot hoe laat. Tik een voorstelling aan: eronder staat de film, en wat binnen een uur na afloop begint krijgt een blauwe rand met de minuten ertussen. Tik die aan voor de volgende film; een regel erboven brengt je terug.</li>
+  <li><b>Zalen</b>: met de knop bij een dag in Voorstellingen zie je per zaal wat er draait en tot hoe laat. Tik een voorstelling aan: eronder staat de film, en per zaal de eerstvolgende voorstelling krijgt een blauwe rand met de minuten ertussen. Tik die aan voor de volgende film; een regel erboven brengt je terug.</li>
   <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
   <li><b>Let op</b> (bij Mijn lijst): films op je lijst met laatste kaarten of een laatste voorstelling. Een terracotta getal onderin betekent dat daar iets staat, een geel getal bij Tickets dat er iets bij <b>Wil gaan</b> staat dat je nog moet boeken.</li>
