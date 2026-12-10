@@ -159,7 +159,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tlwh .lbls{display:inline-flex;flex-wrap:wrap;gap:4px}
 .tlf{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start}.tlf .pst{width:54px;height:72px;border-radius:6px;object-fit:cover;background:var(--tint)}
 .tlf .stitle{font:600 17px Barlow,sans-serif}.tlm{margin:2px 0 4px;font:400 13px Barlow,sans-serif;color:var(--mut)}
-.tlx{margin:0;font:400 14px/1.35 Barlow,sans-serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 .tlmore{border:0;background:none;padding:4px 0 0;color:var(--acc);font:600 13px Barlow,sans-serif;cursor:pointer}
 .tlf .acts{display:flex;flex-direction:column;gap:6px;align-items:center}
 
@@ -685,7 +685,7 @@ function timeline(d,r){
     ${halls.map(z=>`<div class="tlr">${xs.filter(([,x])=>(x.zaal||'')===z).map(blk).join('')}</div>`).join('')}</div></div></div>`;
   if(S){const [f,x]=S,i=f.info,meta=[i.dir,i.year,i.min&&dur(i.min),i.lb?.rating&&'★ '+i.lb.rating.toFixed(1).replace('.',',')].filter(Boolean).map(esc).join(' · ');
     h+=`<div class="tld"><p class="tlwh">${esc(fmtD(x.date))} · ${esc(x.t)}–${esc(x.e)}${x.zaal?' · '+esc(x.zaal):''}${labels(x)?` <span class="lbls">${labels(x)}</span>`:''}</p>
-      <div class="tlf">${i.poster?`<img class="pst" src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}<div><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button>${meta?`<p class="tlm">${meta}</p>`:''}${i.desc?`<p class="tlx">${esc(i.desc)}</p>`:''}<button class="tlmore" data-open="${esc(f.title)}">Meer over de film ›</button></div>
+      <div class="tlf">${i.poster?`<img class="pst" src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}<div><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button>${meta?`<p class="tlm">${meta}</p>`:''}<button class="tlmore" data-open="${esc(f.title)}">Meer over de film ›</button></div>
       <span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>
       </div>`}
   return h+rest.map(srow).join('')}
