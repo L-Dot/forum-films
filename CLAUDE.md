@@ -283,3 +283,5 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zwevende knoppen: filter/sorteer en omhoog 48px (icoon 24), wis-alles-bolletje 36px, zoekchip 36px hoog.
 - Vriendkleur: vast per vriend, in je account (u.fcol, fid → index; PUT /list fcol, GET geeft fcol) en lokaal ('fcol'). Bij pull wint de server; een nieuwe vriend krijgt de minst gebruikte kleur en dat gaat met sync() terug. Eerste keer in fid-volgorde (= de oude kleuren).
 - Zwevende knoppen: alleen filterknop (getal = alle filters incl. dag, film en zoekterm), wis-alles en sorteren. Geen bolletjes met dag, film of zoekterm meer onderaan (#fabd weg); die staan bovenaan.
+- PC-filtermenu's (.fmenu, #sortmenu) via tokens (--bg/--ink/--edge/--tint/--mut): ook donker, was wit met witte tekst.
+- Melding "Nieuwe film van een regisseur uit je lijst" (newByDirector) verwijderd uit site en worker (dirOf/dirs weg). Weekoverzicht (ma 08:15, cron :15) en stil 23–08 (ntfy priority 2) gecontroleerd met /tmp/nt.mjs.

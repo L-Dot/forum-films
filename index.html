@@ -101,7 +101,7 @@ h1 .plus{color:#9fd0ff}#nbtn[hidden],#vbtn[hidden]{display:none}
 .fdd{position:relative}
 .fbtn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border:1px solid #6f86d8;border-radius:17px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
 .fbtn[aria-expanded=true],.fbtn.act{background:#fff;color:#1b3a9e;font-weight:600}
-.fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:340px;max-width:min(440px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px}
+.fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:340px;max-width:min(440px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px}
 .fopt{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .fopt:hover{background:var(--tint)}
 .frow{display:flex;align-items:center;gap:4px}.frow .fopt{flex:1}
@@ -231,9 +231,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #fab{position:fixed;left:max(16px,env(safe-area-inset-left));right:calc(max(16px,env(safe-area-inset-right)) + 62px);bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;pointer-events:none}#fab>*{pointer-events:auto;flex:none}#fab[hidden],#fab [hidden]{display:none}#fab #fabx{width:36px;height:36px;align-self:center;color:var(--mut)}#fab #fabx svg{width:18px;height:18px}
 #fab button>svg,#totop svg{width:24px;height:24px}#fab button{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #fab .cnt{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--bg)}
-#sortmenu{position:fixed;z-index:60;min-width:200px;background:#fff;color:#111522;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
-#sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:#111522;cursor:pointer}
-#sortmenu button[aria-pressed=true]{background:#eef2fc;color:#1b3a9e;font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:#5d6372}
+#sortmenu{position:fixed;z-index:60;min-width:200px;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px}#sortmenu[hidden]{display:none}
+#sortmenu button{display:block;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:6px;background:none;text-align:left;font:500 16px Barlow,sans-serif;color:var(--ink);cursor:pointer}
+#sortmenu button[aria-pressed=true]{background:var(--tint);color:var(--acc);font-weight:700}#sortmenu p{margin:4px 12px 6px;font-size:13px;color:var(--mut)}
 .fbtn svg{width:18px;height:18px}.fbtn.clr{border-color:transparent;background:rgba(255,255,255,.14);font-weight:500}.fbtn.clr svg{width:15px;height:15px}:is(.lcol,.fdark) .fbtn.clr{border-color:transparent;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.fbtn.clr:hover{background:rgba(255,255,255,.24)}:is(.lcol,.fdark) .fbtn.clr:hover{background:color-mix(in srgb,var(--acc) 26%,transparent)}
 #tabbar{display:none}
 @media(max-width:760px){.in>.mine,#mine,#sbtn,#nbtn,#vbtn{display:none!important}#gear:not([hidden]){display:grid}main{padding-bottom:24px}.foot{margin-top:0;padding-bottom:calc(26px + 64px + env(safe-area-inset-bottom) + var(--room,0px))}#totop,#fab{bottom:calc(76px + env(safe-area-inset-bottom))}body:not([data-screen=agenda]):not([data-screen=mine]) #fab{display:none}
@@ -762,7 +762,7 @@ function nsettings(){
     <p class="g">Mijn lijst</p>${sw('lastChance','Laatste voorstelling of laatste kaarten')}${sw('premiere','Speeltijden bekend voor een première')}${sw('extraShow','Extra voorstelling ingepland')}
     <p class="g">Tickets</p><label class="nrow"><span class="t">Herinnering vóór een geboekte voorstelling<small>Kies er één of meer.</small></span><input type="checkbox" class="swi" data-pref="remind"${on?' checked':''}></label>
     ${on?`<div class="nchips">${REMIND.map(([v,l])=>`<button data-remind="${v}" aria-pressed="${rs.includes(v)}">${l}</button>`).join('')}</div>`:''}
-    <p class="g">Nieuw op de agenda</p>${sw('newFilms','Nieuwe films','één bericht per update')}${sw('newSeries','Nieuwe reeksen en retrospectieven')}${sw('newByDirector','Nieuwe film van een regisseur uit je lijst','alleen als “Nieuwe films” uit staat')}
+    <p class="g">Nieuw op de agenda</p>${sw('newFilms','Nieuwe films','één bericht per update')}${sw('newSeries','Nieuwe reeksen en retrospectieven')}
     <p class="g">Vrienden</p>${sw('friendBooked','Een vriend boekt iets')}${sw('friendMine','Een vriend gaat naar een film uit jouw lijst')}
     <p class="g">Overzicht</p>${sw('weekly','Weekoverzicht op maandag','rond 08:15: laatste kansen, je tickets, vrienden en nieuwe films')}${sw('quiet','Stil tussen 23:00 en 08:00','berichten komen dan zonder geluid binnen')}</div>`;
 }

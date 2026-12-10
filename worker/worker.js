@@ -25,7 +25,7 @@ function nowAms() {
 // Notification settings (site: Meldingen). On unless switched off: lastChance, premiere, quiet; remind "60" (comma list of minutes and/or "morning", or "off");
 // everything else off unless switched on.
 const DEF = { lastChance: true, premiere: true, quiet: true, remind: "60", frGo: true, frWant: true };
-const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "newByDirector", "friendBooked", "friendMine", "weekly", "quiet", "shareList", "frGo", "frWant"];  // shareList: friends see your Mijn lijst; frGo/frWant: show friends' dots (site only)
+const BOOL = ["lastChance", "premiere", "extraShow", "newFilms", "newSeries", "friendBooked", "friendMine", "weekly", "quiet", "shareList", "frGo", "frWant"];  // shareList: friends see your Mijn lijst; frGo/frWant: show friends' dots (site only)
 const pref = (u, k) => u?.prefs?.[k] ?? DEF[k] ?? false;
 const quietNow = () => { const h = +nowAms().slice(8, 10); return h >= 23 || h < 8; };
 
@@ -268,21 +268,10 @@ async function sendNew(env, u, data, byTitle, fresh) {
     if (todo.length) { const err = await notify(u.topic, head(todo), list(todo), newsLink("film"), u); if (!err) todo.forEach(done); out.push({ title: head(todo), msg: todo.join(", "), fresh: !err, err }); }
     const before = fresh.filter((t) => !todo.includes(t));
     if (before.length) out.push({ title: head(before), msg: before.join(", "), fresh: false, err: "" });
-  } else if (pref(u, "newByDirector") && todo.length) {  // only when the full "new films" message is off
-    const mine = new Set(u.films.filter((t) => byTitle[t]).flatMap((t) => dirs(dirOf(data, t, byTitle))));
-    for (const t of todo) {
-      if (!dirs(dirOf(data, t, byTitle)).some((x) => mine.has(x))) continue;
-      const title = `Nieuwe film van ${dirOf(data, t, byTitle)}: ${t}`, err = await notify(u.topic, title, when(first(t)), filmLink(t), u);
-      if (!err) done(t); out.push({ title, msg: when(first(t)), fresh: !err, err });
-    }
   } else if (fresh.length) out.push({ title: head(fresh), msg: fresh.join(", "), fresh: false, err: "", off: true });
   if (sent.size > n0) { u.sent = [...sent].slice(-300); await env.LISTS.put("u:" + u.code, JSON.stringify(u)); }
   return out;
 }
-
-// director of a film on the agenda (Forum's "Regie"), and its surnames for matching ("Joel Coen, Ethan Coen" -> coen)
-const dirOf = (data, title, byTitle) => data.info?.[byTitle[title]?.[0]?.path]?.dir || "";
-const dirs = (d) => d.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/,|\ben\b|&/).map((n) => n.trim().split(/\s+/).pop()).filter((n) => n && n.length > 2);
 
 // Monday around 08:15 (hourly cron): one overview of the week ahead. Key week|<monday> in sent.
 async function weekly(env, u, data, byTitle) {
