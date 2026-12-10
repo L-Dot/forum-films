@@ -285,17 +285,25 @@ def update_news(shows, series, now, path=SEEN, days=14):
     recent = lambda v: bool(v) and v >= cut
     titles, path_title = {x["title"] for x in shows}, {x["path"]: x["title"] for x in shows}
     names = {x["name"] for x in series}
-    # Gone: a film (after its last screening) or series that was on the agenda last run and isn't now. When more than
-    # half of them vanish at once the scrape went wrong, not Forum; a title that comes back is no longer gone.
+    # Gone: a film or series that was on the agenda last run and isn't now. A film only counts once it has had the
+    # label "Laatste voorstelling" (otherwise it may just have a day without screenings). When more than half vanish
+    # at once the scrape went wrong, not Forum; a title that comes back is no longer gone.
+    final = seen.setdefault("final", {})
+    for x in shows:
+        if re.search(r"laatste voorstelling", x.get("tag", ""), re.I):
+            final[x["title"]] = now
     gone, prev = seen.setdefault("gone", {}), seen.get("live")
     if prev and stamp:
         for what, before, cur in (("film", prev["films"], titles), ("reeks", prev["series"], names)):
             lost = set(before) - cur
             if len(lost) <= max(5, len(before) // 2):
                 for t in lost:
-                    gone.setdefault(f"{what}|{t}", now)
-    seen["gone"] = {k: v for k, v in gone.items() if k.split("|", 1)[1] not in (titles if k[0] == "f" else names) and recent(v)}
+                    if what == "reeks" or t in final:
+                        gone.setdefault(f"{what}|{t}", now)
+    seen["gone"] = {k: v for k, v in gone.items() if k.split("|", 1)[1] not in (titles if k[0] == "f" else names) and recent(v)
+                    and (k[0] == "r" or k.split("|", 1)[1] in final)}  # also clears films marked gone before this rule
     seen["live"] = {"films": sorted(titles), "series": sorted(names)}
+    seen["final"] = {t: v for t, v in final.items() if t in titles or recent(v)}
     path.write_text(json.dumps(seen, ensure_ascii=False, indent=1))
     news = [{"at": v, "kind": "film", "title": t} for t, v in seen["films"].items() if t in titles and recent(v)]
     newfilm = {(n["title"], n["at"][:10]) for n in news}
@@ -431,7 +439,7 @@ def selftest():
     with tempfile.TemporaryDirectory() as d:
         sp, a = Path(d) / "seen.json", {"title": "A", "path": "a", "d": "10-12-2026", "t": "20:00"}
         assert update_news([a], [], "2026-12-06T10:00+00:00", sp) == []  # first run = baseline
-        b, a2 = {"title": "B", "path": "b", "d": "11-12-2026", "t": ""}, dict(a, d="12-12-2026")
+        b, a2 = {"title": "B", "path": "b", "d": "11-12-2026", "t": "", "tag": "Film Laatste voorstelling"}, dict(a, d="12-12-2026")
         n = update_news([a, a2, b], [{"name": "IDFA"}], "2026-12-06T16:00+00:00", sp)
         assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
         n = update_news([a2], [], "2026-12-30T16:00+00:00", sp)  # older than 14 days; B and IDFA are gone now
@@ -439,7 +447,8 @@ def selftest():
         n = update_news([a2, b], [], "2026-12-30T17:00+00:00", sp)  # B is back: no longer gone, not new either
         assert {(x["kind"], x["title"]) for x in n} == {("weg", "IDFA")}, n
         many = [{"title": f"T{i}", "path": f"t{i}", "d": "10-12-2026", "t": "20:00"} for i in range(80)]
-        update_news(many, [], "2026-12-31T10:00+00:00", sp)  # T* are films now (seen first today)
+        n = update_news(many, [], "2026-12-31T10:00+00:00", sp)  # T* are films now (seen first today)
+        assert {x["title"] for x in n if x["kind"] == "weg" and x["what"] == "film"} == {"B"}, n  # A never had "Laatste voorstelling": not gone
         n = update_news(many[:20], [], "2026-12-31T11:00+00:00", sp)  # 60 of 80 gone at once: a bad scrape, nothing gone
         assert not [x for x in n if x["kind"] == "weg" and x["title"].startswith("T")], n
         update_news(many, [], "2026-12-31T11:30+00:00", sp)
