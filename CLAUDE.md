@@ -297,3 +297,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Terug na 'Meer over de film' (peek): exact dezelfde scrollY (peek.y), ook als je boven de lijst zat of alleen een zalen-dag in beeld was (die telt nu als rij: section.tl[data-k=zalen|d]; settle() kijkt daar alleen naar de onderste 120px).
 - Lijst | Zalen wisselen: de kop van die dag blijft op dezelfde schermhoogte (scrollBy na render).
 - Uitverkocht: titel doorgestreept in de voorstellingenlijst (.srow.sold .stitle); in de zalen grijze rand en grijze +Nm als een uitverkocht blok erna past.
+- Nieuw: geen eigen tab Weg meer; weg-films staan onder Films, weg-reeksen onder Reeksen (filter n.what===nkind), en allebei onder Alles.
