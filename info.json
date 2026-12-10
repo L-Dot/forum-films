@@ -2869,5 +2869,81 @@
    "dirs": []
   },
   "lbv": 4
+ },
+ "film/laffaire-marie-claire": {
+  "url": "https://forum.nl/nl/agenda/film/laffaire-marie-claire",
+  "desc": "Indringend rechtbankdrama van het Franse regisseursduo Escaffre en Yvo Muller. Gebaseerd op de waargebeurde rechtszaak die een keerpunt vormde in de Franse strijd voor het recht op abortus.",
+  "img": "https://static.forum.nl/cache/laffaire-marie-claire.29508/laffaire-marie-claire-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29509/-s240x320.jpg",
+  "dir": "Lauriane Escaffre",
+  "year": 2026,
+  "min": 102,
+  "land": "Frankrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/women-on-trial-2026/",
+   "rating": 3.48,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/4/0/8/1/904081-women-on-trial-2026-0-600-0-900-crop.jpg?v=7f1d5c2997",
+   "year": 2026,
+   "min": 102,
+   "dirs": [
+    [
+     "Lauriane Escaffre",
+     "https://letterboxd.com/director/lauriane-escaffre/"
+    ],
+    [
+     "Yvo Muller",
+     "https://letterboxd.com/director/yvonnick-muller/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "film/elsinore": {
+  "url": "https://forum.nl/nl/agenda/film/elsinore",
+  "desc": "Andrew Scott kruipt in dit krachtige waargebeurde verhaal in de huid van de Britse acteur Ian Charleson. Ondanks de diagnose AIDS, stort hij zich op de rol van zijn leven: Hamlet.",
+  "img": "https://static.forum.nl/cache/elsinore.29510/elsinore-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29511/-s240x320.jpg",
+  "dir": "Simon Stone",
+  "year": 2026,
+  "min": 111,
+  "land": "Verenigd Koninkrijk",
+  "lb": {
+   "url": "https://letterboxd.com/film/elsinore/",
+   "rating": 3.91,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/6/7/5/9/6/1467596-elsinore-0-600-0-900-crop.jpg?v=858fb58a95",
+   "year": 2026,
+   "min": 111,
+   "dirs": [
+    [
+     "Simon Stone",
+     "https://letterboxd.com/director/simon-stone/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "film/artificial": {
+  "url": "https://forum.nl/nl/agenda/film/artificial",
+  "desc": "Regisseur Luca Guadagnino ( Call me by your name, A Bigger Splash ) vertelt het verhaal van OpenAI en de twee decennia durende wapenwedloop op het gebied van kunstmatige intelligentie. Andrew Garfield (Spiderman) vertolkt de rol van Sam Altman.",
+  "img": "https://static.forum.nl/cache/artificial.29512/artificial-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29513/-s240x320.jpg",
+  "dir": "Luca Guadagnino",
+  "year": 2026,
+  "min": null,
+  "land": "VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/artificial-2026/",
+   "rating": 3.72,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/6/8/6/7/2/1368672-artificial-2026-0-600-0-900-crop.jpg?v=dcf7eb1991",
+   "year": 2026,
+   "min": 141,
+   "dirs": [
+    [
+     "Luca Guadagnino",
+     "https://letterboxd.com/director/luca-guadagnino/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
