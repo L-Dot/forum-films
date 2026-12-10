@@ -241,10 +241,6 @@
   "8-12 12:00": "Camera 5",
   "17-12 11:10": "Camera 3 Deluxe"
  },
- "docs-time-and-water": {
-  "9-12 11:50": "Camera 4",
-  "10-12 11:10": "Camera 3 Deluxe"
- },
  "docs-you-can-see-everything": {
   "9-12 18:00": "Camera 5",
   "11-12 20:30": "Camera 5",
@@ -254,9 +250,6 @@
  "film/primetime": {
   "9-12 21:35": "Camera 5",
   "14-12 18:00": "Camera 4"
- },
- "film/stand-up": {
-  "10-12 11:00": "Camera 2"
  },
  "film/classics-persona": {
   "10-12 18:30": "Camera 2",

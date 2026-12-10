@@ -135,7 +135,6 @@
   "Spruit Cinema (2+) 2026": "2026-12-08T13:01+00:00"
  },
  "shows": {
-  "film/stand-up|10-12-2026|11:00": "",
   "film/classics-persona|10-12-2026|18:30": "",
   "film/national-theatre-live-fleabag|10-12-2026|19:00": "",
   "film/classics-moonrise-kingdom|11-12-2026|19:00": "",
@@ -267,8 +266,6 @@
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|26-05-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "docs-time-and-water|10-12-2026|11:10": "2026-12-07T13:13+00:00",
-  "film/queen-at-sea|10-12-2026|11:20": "2026-12-07T13:13+00:00",
   "film/docs-a-little-gray-wolf-will-come|10-12-2026|12:00": "2026-12-07T13:13+00:00",
   "film/wicker|10-12-2026|12:10": "2026-12-07T13:13+00:00",
   "film/behemoth|10-12-2026|13:10": "2026-12-07T13:13+00:00",
