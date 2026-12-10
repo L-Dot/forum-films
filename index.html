@@ -153,7 +153,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tlb{--cb:color-mix(in srgb,var(--acc) 30%,var(--edge));position:absolute;top:6px;height:40px;margin-left:1.5px;box-sizing:border-box;border-radius:8px;border:1.5px solid var(--cb);background:var(--tint);color:var(--ink);padding:3px 7px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer;font:inherit}
 .tlb b{display:block;font:600 13px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis}.tlb i{display:block;font:400 11.5px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .tlb.lk{--cb:var(--warn)}.tlb.fn{--cb:var(--fin)}.tlb.pk,.tlb.bk{--cb:var(--ok)}.tlb.pk{border-style:dashed}.tlb.bk{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.tlb.sold b{text-decoration:line-through;color:var(--mut)}
-.tlb.dim{opacity:.35}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on i{color:inherit;opacity:.8}
+.tlb .cfd{position:absolute;right:5px;bottom:4px}.tlb:has(.cfd) i{margin-right:34px;overflow:hidden;text-overflow:ellipsis}.tlb.dim{opacity:.35}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on i{color:inherit;opacity:.8}
 .tlb.nx{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}.tgap{position:absolute;top:3px;right:6px;font:600 11px Barlow,sans-serif;color:var(--acc)}
 .tld{margin:12px 12px 0;padding-top:10px;border-top:1px solid var(--edge)}
 .tlback{display:block;margin:0 0 8px;padding:0;border:0;background:none;color:var(--acc);font:600 13px Barlow,sans-serif;text-align:left;cursor:pointer}.tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tlwh .lbls{display:inline-flex;flex-wrap:wrap;gap:4px}
@@ -673,13 +673,13 @@ const srow=([f,x])=>`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f
 let zd=new Set(),tsel=null,tprev=null;const tsl={};  // days shown as halls, chosen block, the block it was reached from, scroll per day
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),tEnd=x=>{const e=mins(x.e);return e<mins(x.t)?e+1440:e};
 function timeline(d,r){
-  const xs=r.filter(([,x])=>x.t&&x.e),rest=r.filter(([,x])=>!(x.t&&x.e));
+  const xs=r.filter(([,x])=>x.t&&x.e);
   const t0=Math.floor(Math.min(...xs.map(([,x])=>mins(x.t)))/60)*60,t1=Math.ceil(Math.max(...xs.map(([,x])=>tEnd(x)))/60)*60,R=t1-t0;
   const halls=[...new Set(xs.map(([,x])=>x.zaal||''))].sort((a,b)=>!a-!b||a.localeCompare(b,'nl',{numeric:true}));
   const S=xs.find(([,x])=>tkey(x)===tsel),se=S&&tEnd(S[1]),gap=x=>mins(x.t)-se,nx=S?xs.filter(([,x])=>x!==S[1]&&gap(x)>=0&&gap(x)<=60):[];
   const pc=v=>(v/R*100).toFixed(3)+'%',now=new Date(),td=ymd(now)===ymd(r[0][1].date)?mins(now.toTimeString())-30-t0:0;
   const blk=([f,x])=>{const k=tkey(x),c=S?(x===S[1]?' on':nx.some(n=>n[1]===x)?' nx':' dim'):'';
-    return `<button class="tlb ${chipCls(x)}${c}" data-tk="${esc(k)}" style="left:${pc(mins(x.t)-t0)};width:calc(${pc(tEnd(x)-mins(x.t))} - 3px)" aria-pressed="${x===S?.[1]}">${c===' nx'?`<span class="tgap">+${gap(x)}m</span>`:''}<b>${esc(f.title)}</b><i>${esc(x.t)}–${esc(x.e)}</i></button>`};
+    return `<button class="tlb ${chipCls(x)}${c}" data-tk="${esc(k)}" style="left:${pc(mins(x.t)-t0)};width:calc(${pc(tEnd(x)-mins(x.t))} - 3px)" aria-pressed="${x===S?.[1]}">${c===' nx'?`<span class="tgap">+${gap(x)}m</span>`:''}<b>${esc(f.title)}</b><i>${esc(x.t)}–${esc(x.e)}</i>${cfd(x,3)}</button>`};
   const hrs=[];for(let t=t0+60;t<t1;t+=60)hrs.push(t);
   let h=`<div class="tlw"><div class="tlz"><span></span>${halls.map(z=>`<span><i class="zl-l">${esc(z||'Zaal onbekend')}</i><i class="zl-s">${esc(z?z.replace('Camera ','Cam ').replace(' Deluxe',' D').replace('Rabo Studio','Rabo'):'?')}</i></span>`).join('')}</div>
     <div class="tls" data-d="${esc(d)}" data-x="${Math.max(0,td)}"><div class="tlt" style="--r:${R}">${hrs.map(t=>`<span class="tlh" style="left:${pc(t-t0)}"><i>${t/60%24}:00</i></span>`).join('')}
@@ -690,7 +690,7 @@ function timeline(d,r){
       <div class="tlf">${i.poster?`<img class="pst" src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}<div><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button>${meta?`<p class="tlm">${meta}</p>`:''}<button class="tlmore" data-open="${esc(f.title)}">Meer over de film ›</button></div>
       <span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>
       </div>`}
-  return h+rest.map(srow).join('')}
+  return h}  // shows without a time (premières with only a date) stay out of the halls view
 list.addEventListener('scroll',e=>{if(e.target.matches?.('.tls'))tsl[e.target.dataset.d]=e.target.scrollLeft},true);
 list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb');
   if(z){const d=z.dataset.zd;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();return}
