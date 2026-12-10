@@ -260,7 +260,13 @@ def load_series():
     for x in series:
         p = agenda_path(x["url"])
         try:
-            x["paths"] = [p] if p else series_members(get(x["url"]))
+            if p:
+                x["paths"] = [p]
+            else:
+                h = get(x["url"])
+                if "marvelous" in x["url"]:  # shortcut: debug copy to see which links belong to the series; remove after the fix
+                    (DEBUG / "series-landing.html").write_text(h)
+                x["paths"] = series_members(h)
         except Exception as e:  # one broken landing page must not drop the rest
             print("skip series:", x["name"], e); x["paths"] = []
     return series, specials
