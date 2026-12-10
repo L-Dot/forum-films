@@ -291,3 +291,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zalen: tik op een blauw omrand blok → dat wordt `tsel`, de vorige `tprev`; boven de details één regel "‹ Na Fjord (tot 21:06) · 24 min ertussen" (`[data-tback]`) terug.
 - Zalen: premières zonder tijd staan niet in de zalen-weergave; vriendenbolletjes (cfd(x,3)) rechtsonder in het blok.
 - Zalen: '+Nm' rechtsonder in het blok (links van de vriendenbolletjes als die er zijn); de tijd maakt ruimte, de titel loopt er niet meer doorheen.
+- Zalen: selectors op het blok zijn .tlb>b/.tlb>i (de vriendenbolletjes zijn ook <i><b>, die werden groot en verschoven). Bolletjes 13px rechtsonder; rijen 58px, blokken 46px.
