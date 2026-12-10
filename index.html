@@ -484,8 +484,9 @@ const setStars=v=>{noStars=v;try{localStorage.setItem('geensterren',v?'1':'0')}c
 const setKids=v=>{noKids=v;try{localStorage.setItem('geenkids',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
 const passS=(s,f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
 const showsOf=(q,keys,useDay=true)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys,useDay)).map(s=>[f,s]));
-const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys,k=>FN[k](f))&&[...neg].every(k=>!FN[k](f));  // Zaal in Films: a film with a screening in that hall
+const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
 
+const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't apply
 let lastData=null,lastStart=0;
 function start(data){
   if(!lastData)$('news').open=!mq.matches;lastData=data;lastStart=Date.now();
@@ -528,10 +529,10 @@ function drawChips(q){
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
     return `<div class="frow"><button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)==='in'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${st(k)==='out'?'niet':c}</small></button><button class="fx" data-x="${esc(k)}" aria-pressed="${st(k)==='out'}" aria-label="${esc(n)} uitsluiten" title="Uitsluiten: alles behalve ${esc(n)}">${BAN}</button></div>`};
-  const groups=GROUPS.map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
+  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
   const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=any?`<button class="fbtn clr" id="clr">${RESET}Wis alles</button>`:'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
-  const active=`<div id="factive">${dchips}${[...on].map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const active=`<div id="factive">${dchips}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`+(mode==='films'?`<button class="kidt" data-stars aria-pressed="${!noStars}"><span class="sw" aria-hidden="true"></span>Letterboxd-sterren tonen</button>`:'');
   const cur=(dd?`<div class="grp"><span>Dag</span><button class="chip" data-fx="day" aria-pressed="true" aria-label="Dagfilter weghalen">${fmtD(dd)} ✕</button></div>`:'')+(sel?`<div class="grp"><span>Film</span><button class="chip" data-fx="sel" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')+(qt?`<div class="grp"><span>Zoek</span><button class="chip" data-fx="q" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${cur?`<div class="fcur">${cur}</div>`:''}${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
@@ -1129,8 +1130,8 @@ swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-
   setMode(to);requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})},{passive:true});  // tiny nudge: makes the phone repaint everything
 swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0)}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
-let peek=null;  // film opened from the halls timeline: back in Voorstellingen without its filter, at the same place
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();peek=b.closest('.tld')?{film:b.dataset.open,prev:sel,y:scrollY}:null;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+let peek=null;  // film opened from Voorstellingen (title, Meer over de film): back there without its filter, at the same place
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();peek=mode==='shows'?{film:b.dataset.open,prev:sel,y:scrollY}:null;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};

@@ -300,6 +300,7 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Nieuw: geen eigen tab Weg meer; weg-films staan onder Films, weg-reeksen onder Reeksen (filter n.what===nkind), en allebei onder Alles.
 - Reeksen: series_members() negeert links in Forum's carrousel 'gerelateerd' (.contentblock-relatedItems); daardoor stonden LOTR, It's a Wonderful Life en niet-filmactiviteiten onder Marvelous Mind.
 - Reeksen: series_members() slaat een "Misschien vind je dit ook leuk"-blok over (International Movie Night had 8 vreemde films). Andere relatedItems-blokken zijn juist de films van de reeks (Bergman, Film x Philosophy). Marvelous Mind: Forum zet zelf LOTR e.d. in het blok "Marvelous Mind", dat nemen we over.
-- Zaal-filter ook in Films (film met een voorstelling in die zaal); filmKey/vis weg.
+- Zaal-filter alleen in Voorstellingen (even ook in Films geweest, op verzoek teruggedraaid; filmKey/vis).
 - Genre in filmdetail: aan elkaar geplakte Forum-labels gesplitst na Doc/Docs/Kinderfilm ("Doc IDFA" → "Doc, IDFA").
 - Voorstellingenregel: poster 42×56 (was 36×48); tijdkolom telefoon 3.2em, pc 5.9em.
+- Titel aantikken in Voorstellingen (lijst of zalen) = `peek`: terugvegen geeft Voorstellingen zonder filmfilter op exact dezelfde plek. Kies je in Films zelf een andere film, dan geldt die wel als filter.
