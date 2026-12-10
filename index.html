@@ -153,7 +153,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tlb{--cb:color-mix(in srgb,var(--acc) 30%,var(--edge));position:absolute;top:6px;height:46px;margin-left:1.5px;box-sizing:border-box;border-radius:8px;border:1.5px solid var(--cb);background:var(--tint);color:var(--ink);padding:5px 7px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer;font:inherit}
 .tlb>b{display:block;font:600 13px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis}.tlb>i{display:block;font:400 11.5px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .tlb.lk{--cb:var(--warn)}.tlb.fn{--cb:var(--fin)}.tlb.pk,.tlb.bk{--cb:var(--ok)}.tlb.pk{border-style:dashed}.tlb.bk{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.tlb.sold b{text-decoration:line-through;color:var(--mut)}
-.tlb .cfd{position:absolute;right:5px;bottom:5px}.tlb .cfd .fdots i{width:13px;height:13px;font-size:7.5px}.tlb:is(.nx,:has(.cfd))>i{margin-right:30px;overflow:hidden;text-overflow:ellipsis}.tlb.nx:has(.cfd) .tgap{right:34px}.tlb.nx:has(.cfd)>i{margin-right:64px}.tlb.dim{opacity:.35}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on>i{color:inherit;opacity:.8}
+.tlb .cfd{position:absolute;right:5px;bottom:5px}.tlb .cfd .fdots i{width:13px;height:13px;font-size:7.5px}.tlb:is(.nx,:has(.cfd))>i{margin-right:30px;overflow:hidden;text-overflow:ellipsis}.tlb.nx:has(.cfd) .tgap{right:34px}.tlb.nx:has(.cfd)>i{margin-right:64px}.tlb.dim{opacity:.8}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on>i{color:inherit;opacity:.8}
 .tlb.nx{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}.tgap{position:absolute;bottom:5px;right:6px;font:600 11px Barlow,sans-serif;color:var(--acc)}
 .tld{margin:12px 12px 0;padding-top:10px;border-top:1px solid var(--edge)}
 .tlback{display:block;margin:0 0 8px;padding:0;border:0;background:none;color:var(--acc);font:600 13px Barlow,sans-serif;text-align:left;cursor:pointer}.tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tlwh .lbls{display:inline-flex;flex-wrap:wrap;gap:4px}
@@ -694,8 +694,15 @@ function timeline(d,r){
 list.addEventListener('scroll',e=>{if(e.target.matches?.('.tls'))tsl[e.target.dataset.d]=e.target.scrollLeft},true);
 list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb');
   if(z){const d=z.dataset.zd;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();return}
-  if(b){const k=b.dataset.tk;tprev=b.classList.contains('nx')?tsel:null;tsel=tsel===k?null:k;render();return}
-  if(e.target.closest('[data-tback]')){tsel=tprev;tprev=null;render()}});
+  if(b){const k=b.dataset.tk,was=tsel;tprev=b.classList.contains('nx')?tsel:null;tsel=tsel===k?null:k;tlFold(was,()=>render());return}
+  if(e.target.closest('[data-tback]')){const was=tsel;tsel=tprev;tprev=null;tlFold(was,()=>render())}});
+// the film under the timeline folds open and shut smoothly; switching films fades its content in
+const tlEase='cubic-bezier(.4,0,.2,1)';
+function tlFold(was,go){const old=list.querySelector('.tld');
+  if(!tsel&&old){old.animate([{height:old.offsetHeight+'px',opacity:1},{height:0,opacity:0,marginTop:0,paddingTop:0}],{duration:220,easing:tlEase}).finished.then(go,go);old.style.overflow='hidden';return}
+  go();const n=list.querySelector('.tld');if(!n)return;
+  if(!was){n.style.overflow='hidden';n.animate([{height:0,opacity:0,marginTop:0,paddingTop:0},{height:n.offsetHeight+'px',opacity:1}],{duration:300,easing:tlEase}).finished.then(()=>n.style.overflow='',()=>{})}
+  else n.animate([{opacity:.35},{opacity:1}],{duration:180,easing:'ease-out'})}
 
 // Day times left of the film title in the Films tab; switched off now that the Voorstellingen tab shows them. Set true to bring back.
 const FILM_DAY_TIMES=false;
