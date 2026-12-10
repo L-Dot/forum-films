@@ -296,3 +296,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zalen: tikken herbouwt alleen die dag (`tlFold(was,section)`, rijen in `tlDays[d]`) met scroll anchoring even uit (`overflow-anchor:none` op html, 400 ms): de pagina beweegt niet bij openen, wisselen of sluiten; sluiten = hoogte naar 0 (fill forwards) en dan pas herbouwen. Andere blokken opacity .6.
 - Terug na 'Meer over de film' (peek): exact dezelfde scrollY (peek.y), ook als je boven de lijst zat of alleen een zalen-dag in beeld was (die telt nu als rij: section.tl[data-k=zalen|d]; settle() kijkt daar alleen naar de onderste 120px).
 - Lijst | Zalen wisselen: de kop van die dag blijft op dezelfde schermhoogte (scrollBy na render).
+- Uitverkocht: titel doorgestreept in de voorstellingenlijst (.srow.sold .stitle); in de zalen grijze rand en grijze +Nm als een uitverkocht blok erna past.
