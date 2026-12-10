@@ -298,3 +298,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Lijst | Zalen wisselen: de kop van die dag blijft op dezelfde schermhoogte (scrollBy na render).
 - Uitverkocht: titel doorgestreept in de voorstellingenlijst (.srow.sold .stitle); in de zalen grijze rand en grijze +Nm als een uitverkocht blok erna past.
 - Nieuw: geen eigen tab Weg meer; weg-films staan onder Films, weg-reeksen onder Reeksen (filter n.what===nkind), en allebei onder Alles.
+- Reeksen: series_members() negeert links in Forum's carrousel 'gerelateerd' (.contentblock-relatedItems); daardoor stonden LOTR, It's a Wonderful Life en niet-filmactiviteiten onder Marvelous Mind.

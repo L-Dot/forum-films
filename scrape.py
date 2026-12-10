@@ -250,7 +250,9 @@ def parse_series(html):
 
 
 def series_members(html):
-    return sorted({p for a in BeautifulSoup(html, "html.parser").select('a[href*="/nl/agenda/"]') if (p := agenda_path(a["href"]))})
+    """Agenda links on a series page, except Forum's "related items" carousel (other events, e.g. LOTR on Marvelous Mind)."""
+    return sorted({p for a in BeautifulSoup(html, "html.parser").select('a[href*="/nl/agenda/"]')
+                   if not a.find_parent(class_="contentblock-relatedItems") and (p := agenda_path(a["href"]))})
 
 
 def load_series():
@@ -260,13 +262,7 @@ def load_series():
     for x in series:
         p = agenda_path(x["url"])
         try:
-            if p:
-                x["paths"] = [p]
-            else:
-                h = get(x["url"])
-                if "marvelous" in x["url"]:  # shortcut: debug copy to see which links belong to the series; remove after the fix
-                    (DEBUG / "series-landing.html").write_text(h)
-                x["paths"] = series_members(h)
+            x["paths"] = [p] if p else series_members(get(x["url"]))
         except Exception as e:  # one broken landing page must not drop the rest
             print("skip series:", x["name"], e); x["paths"] = []
     return series, specials
@@ -465,6 +461,8 @@ def selftest():
         assert sum(x["kind"] == "tijden" for x in n) == 60 and sum(x["kind"] == "film" for x in n) == 81, n
     lbhtml = '<meta property="og:title" content="Behemoth! (2026)" /><p class="text-link text-footer">106&nbsp;mins &nbsp;More at</p>'
     assert MINS.search(lbhtml).group(1) == "106"
+    rel = '<section class="contentblock-relatedItems"><a href="https://forum.nl/nl/agenda/film/lotr">x</a></section><a href="https://forum.nl/nl/agenda/film/memento">y</a>'
+    assert series_members(rel) == ["film/memento"], series_members(rel)
     print("selftest ok")
 
 
