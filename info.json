@@ -2945,5 +2945,29 @@
    ]
   },
   "lbv": 4
+ },
+ "film/the-meltdown": {
+  "url": "https://forum.nl/nl/agenda/film/the-meltdown",
+  "desc": "Besneeuwde hellingen, een afgelegen berghotel en het Andeslandschap vormen het decor van het mysterieuze drama The Meltdown .",
+  "img": "https://static.forum.nl/cache/the-meltdown.29515/the-meltdown-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29516/-s240x320.jpg",
+  "dir": "Manuela Martelli",
+  "year": 2026,
+  "min": 108,
+  "land": "Chili, VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-meltdown/",
+   "rating": 3.52,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/9/4/5/4/5/1094545-the-meltdown-0-600-0-900-crop.jpg?v=f419acdb48",
+   "year": 2026,
+   "min": 110,
+   "dirs": [
+    [
+     "Manuela Martelli",
+     "https://letterboxd.com/director/manuela-martelli/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
