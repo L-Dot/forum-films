@@ -205,7 +205,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .frn .fnm{font-weight:700}
 .cfr{position:absolute;top:1px;right:1px;line-height:0;pointer-events:none}.cfr .fdots{padding:0}.cfr .fdots i{width:14px;height:14px;font-size:8px;box-shadow:0 0 0 1.5px var(--bg)}.cfr .fdots i+i,.cfr .fdots+.fdots{margin-left:-3px}.fdots.w i{background:color-mix(in srgb,var(--fc) 6%,var(--bg));box-shadow:none;border-style:dashed;border-color:color-mix(in srgb,var(--fc) 40%,var(--bg));color:color-mix(in srgb,var(--fc) 75%,var(--bg))}.fdots b{font:inherit}@supports(text-box:trim-both cap alphabetic){.fdots b{display:block;text-box:trim-both cap alphabetic}}.fdots+.fdots{margin-left:3px}.strip .cfr{top:-6px;right:-6px}.grid .cfr{top:0;right:0;translate:25% -50%}.fdots{display:inline-flex;align-items:center;flex:none;padding-left:2px}.fdots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;font-style:normal;color:var(--fc);background:color-mix(in srgb,var(--fc) 22%,var(--bg));border:1.5px solid color-mix(in srgb,var(--fc) 60%,var(--bg));box-shadow:0 0 0 2px var(--bg)}.fdots i+i{margin-left:-4px}
 .frc{display:flex;justify-content:center;align-items:center}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) 62px 30px 30px}
-#list.hasfr .srow{grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 62px 30px 30px}
+#list.hasfr .srow{grid-template-columns:5.9em 42px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 62px 30px 30px}
 #list summary .frc{flex:none;width:62px;align-self:center}@media(max-width:1150px){#list summary .frc{width:auto;margin-right:-6px}#list summary .frc,#list summary .frc .fdots{flex-direction:column}#list summary .frc .fdots+.fdots{margin:-4px 0 0}#list summary .frc .fdots i+i{margin:-4px 0 0}}
 .frn{color:var(--mut)}.frn .fnm{display:inline}
 .b.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:light-dark(#17703a,#8be0a8)}
@@ -271,8 +271,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 #tabbar .cnt{position:absolute;top:0;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;display:grid;place-items:center;font:700 11px/1 Barlow,sans-serif;background:var(--acc);color:light-dark(#fff,#0b1020);box-shadow:0 0 0 2px var(--bg)}
 #tabbar .cnt.alert{background:var(--fin);color:#fff}#tabbar .cnt.todo{background:var(--warn);color:#2b1d00}
   }#totop:hover{background:var(--tint)}
-.srow{cursor:pointer;display:grid;grid-template-columns:6em 36px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
-.srow .acts{display:contents}.srow .pst{width:36px;height:48px}.srow .dt{min-width:0}
+.srow{cursor:pointer;display:grid;grid-template-columns:5.9em 42px minmax(0,1fr) minmax(0,clamp(260px,38%,430px)) 30px 30px;align-items:center;gap:6px 12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.srow .acts{display:contents}.srow .pst{width:42px;height:56px}.srow .dt{min-width:0}
 .stitle{border:0;background:none;padding:0;color:var(--ink);font:600 17px/1.25 Barlow,sans-serif;text-align:left;cursor:pointer}
 .stitle:hover{color:var(--acc)}
 .smid{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:4px 8px}.lbls{display:flex;flex-wrap:wrap;gap:4px 6px}.smid .zl{margin:0 4px 0 0;color:var(--mut);font:400 14px Barlow,sans-serif}.smid .b{margin:0}
@@ -281,8 +281,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 
 a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--acc)!important;text-decoration:none!important;padding:0!important;margin:0!important}a.tkt:hover{background:var(--tint)}.stk{display:grid;place-items:center}.sbt{display:grid;place-items:center}.sbt .selb,.sbt .trk{margin:0}
 .srow.sold .tm,.srow.sold .dt,.srow.sold .pst{opacity:.55}.srow.sold .stitle{text-decoration:line-through}
-@media(max-width:760px){.srow{grid-template-columns:3.4em 36px minmax(0,1fr) 30px;grid-template-rows:1fr auto auto 1fr;gap:0 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/5/2;align-self:center}.srow .pst{grid-area:1/2/5/3;align-self:center}.srow .tm{grid-column:3;grid-row:2}.srow .smid{align-self:start;margin-top:2px}
-  .smid{grid-column:3/4;grid-row:3;display:flex;flex-wrap:wrap}.srow .acts{grid-column:4;grid-row:1/5;align-self:center;display:flex;flex-direction:column-reverse;gap:4px}#list.hasfr .srow{grid-template-columns:3.4em 36px minmax(0,1fr) 24px 30px}#list.hasfr .srow .acts{grid-column:5}.srow .frc{grid-column:4;grid-row:1/5;align-self:center}.srow .frc,.srow .frc .fdots{flex-direction:column}.srow .frc .fdots+.fdots{margin:-4px 0 0}.srow .frc .fdots i+i{margin:-4px 0 0}.srow .sbt:empty{display:none}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:15px}.smid .zl{white-space:normal}}
+@media(max-width:760px){.srow{grid-template-columns:3.2em 42px minmax(0,1fr) 30px;grid-template-rows:1fr auto auto 1fr;gap:0 8px;align-items:center}.srow .dt b{font-size:20px}.srow .dt{grid-area:1/1/5/2;align-self:center}.srow .pst{grid-area:1/2/5/3;align-self:center}.srow .tm{grid-column:3;grid-row:2}.srow .smid{align-self:start;margin-top:2px}
+  .smid{grid-column:3/4;grid-row:3;display:flex;flex-wrap:wrap}.srow .acts{grid-column:4;grid-row:1/5;align-self:center;display:flex;flex-direction:column-reverse;gap:4px}#list.hasfr .srow{grid-template-columns:3.2em 42px minmax(0,1fr) 24px 30px}#list.hasfr .srow .acts{grid-column:5}.srow .frc{grid-column:4;grid-row:1/5;align-self:center}.srow .frc,.srow .frc .fdots{flex-direction:column}.srow .frc .fdots+.fdots{margin:-4px 0 0}.srow .frc .fdots i+i{margin:-4px 0 0}.srow .sbt:empty{display:none}.srow .dt span{display:flex;flex-direction:column;align-items:flex-start}.srow .dt sup{top:0;margin:2px 0 0}.srow .dt b.pre{font-size:15px}.smid .zl{white-space:normal}}
 #list ol li .et{font:400 14px Barlow,sans-serif;color:var(--mut);margin-left:6px}
 #list ol li.nd{border-top:1px solid light-dark(#b8bfce,#59617a)}
 .zl{color:var(--mut);font:400 14px Barlow,sans-serif;margin:0 8px 0 6px;white-space:nowrap}
@@ -472,7 +472,6 @@ const qv=()=>fold($('q').value.trim());
 // Filters: on = include, neg = exclude. Within Zaal and Reeks any choice matches (OR); other groups must all match.
 const AND=new Set(['Kenmerk']);  // every other group: any of its choices (or); groups combine with and; exclusions (neg) always win
 const ok=(keys,test)=>{const by={};keys.forEach(k=>(by[k.split('|')[0]]||=[]).push(k));return Object.entries(by).every(([g,ks])=>AND.has(g)?ks.every(test):ks.some(test))};
-const filmKey=k=>!k.startsWith('Zaal|');  // in the Films tab hall filters don't apply
 // search: title, director, country and the film of a series night, without accents ("almodovar" finds Almodóvar)
 const fold=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const hay=f=>f._hay??=fold([f.title,f.info.dir,f.info.land,f.info.year,...feats(f)].filter(Boolean).join(' | '));
@@ -485,7 +484,7 @@ const setStars=v=>{noStars=v;try{localStorage.setItem('geensterren',v?'1':'0')}c
 const setKids=v=>{noKids=v;try{localStorage.setItem('geenkids',v?'1':'0')}catch(e){};if(showFilters)render();else glideRender(()=>null)};
 const passS=(s,f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||ymd(s.date)===day)&&ok(keys,k=>SFN[k]?SFN[k](s):FN[k](f))&&[...neg].every(k=>!(SFN[k]?SFN[k](s):FN[k](f)));
 const showsOf=(q,keys,useDay=true)=>films.flatMap(f=>f.shows.filter(s=>passS(s,f,q,keys,useDay)).map(s=>[f,s]));
-const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys.filter(filmKey),k=>FN[k](f))&&[...neg].filter(filmKey).every(k=>!FN[k](f));
+const pass=(f,q,keys,useDay=true)=>kidOk(f)&&hay(f).includes(q)&&(!onlyMine||mine.has(f.title))&&(!useDay||!day||f.shows.some(s=>ymd(s.date)===day))&&ok(keys,k=>FN[k](f))&&[...neg].every(k=>!FN[k](f));  // Zaal in Films: a film with a screening in that hall
 
 let lastData=null,lastStart=0;
 function start(data){
@@ -529,10 +528,10 @@ function drawChips(q){
   const st=k=>on.has(k)?'in':neg.has(k)?'out':'';
   const opt=(g,n)=>{const k=g+'|'+n,c=mode==='shows'?showsOf(q,[...on,k]).length:films.filter(f=>pass(f,q,[...on,k])).length;
     return `<div class="frow"><button class="fopt ${st(k)}" data-k="${esc(k)}" aria-pressed="${st(k)==='in'}" aria-label="${esc(n)}${st(k)==='in'?', gekozen':st(k)==='out'?', uitgesloten':''}"><span class="ck" aria-hidden="true">${st(k)==='in'?'✓':st(k)==='out'?'✕':''}</span>${esc(n)}<small>${st(k)==='out'?'niet':c}</small></button><button class="fx" data-x="${esc(k)}" aria-pressed="${st(k)==='out'}" aria-label="${esc(n)} uitsluiten" title="Uitsluiten: alles behalve ${esc(n)}">${BAN}</button></div>`};
-  const vis=k=>mode==='shows'||filmKey(k),groups=GROUPS.filter(([g])=>vis(g+'|')).map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].filter(vis).length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
+  const groups=GROUPS.map(([g,items])=>[g,items.filter(([n,fn])=>!DYN.has(n)||films.some(fn))]),nact=[...on,...neg].length,any=nact||day||sel||qt,nall=nact+!!day+!!sel+!!qt;
   const hint='<p class="fhint">Binnen een groep: of · tussen groepen: en (Kenmerk: allebei). Het rondje met streep = uitsluiten, dat gaat altijd voor.</p>',clr=any?`<button class="fbtn clr" id="clr">${RESET}Wis alles</button>`:'';
   const sortB=mode==='films'?`<button class="fbtn sbtn" data-sortmenu>${SORTI}${SORTL[sort]}${dir<0?' ↑':''}</button>`:'';
-  const active=`<div id="factive">${dchips}${[...on].filter(vis).map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].filter(vis).map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
+  const active=`<div id="factive">${dchips}${[...on].map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="true" aria-label="Filter ${esc(k.split('|')[1])} weghalen">${esc(k.split('|')[1])} ✕</button>`).join('')}${[...neg].map(k=>`<button class="chip neg" data-k="${esc(k)}" aria-pressed="true" aria-label="Uitsluiting ${esc(k.split('|')[1])} weghalen">niet ${esc(k.split('|')[1])} ✕</button>`).join('')}</div>`;
   const kidT=`<button class="kidt" data-kids aria-pressed="${noKids}"><span class="sw" aria-hidden="true"></span>Kinderfilms verbergen <small>(blijft bewaard)</small></button>`+(mode==='films'?`<button class="kidt" data-stars aria-pressed="${!noStars}"><span class="sw" aria-hidden="true"></span>Letterboxd-sterren tonen</button>`:'');
   const cur=(dd?`<div class="grp"><span>Dag</span><button class="chip" data-fx="day" aria-pressed="true" aria-label="Dagfilter weghalen">${fmtD(dd)} ✕</button></div>`:'')+(sel?`<div class="grp"><span>Film</span><button class="chip" data-fx="sel" aria-pressed="true" aria-label="Filter ${esc(sel)} weghalen">${esc(sel)} ✕</button></div>`:'')+(qt?`<div class="grp"><span>Zoek</span><button class="chip" data-fx="q" aria-pressed="true" aria-label="Zoekopdracht ${esc(qt)} weghalen">“${esc(qt)}” ✕</button></div>`:'');
   $('fsheet').innerHTML=showFilters?`<div class="fcard"><h3>Filters</h3>${cur?`<div class="fcur">${cur}</div>`:''}${kidT}${groups.map(([g,items])=>`<section><h4>${esc(g)}</h4>${items.map(([n])=>opt(g,n)).join('')}</section>`).join('')}${hint}
@@ -548,7 +547,7 @@ function drawChips(q){
 const dur=m=>m<60?`${m} min`:`${Math.floor(m/60)}u ${String(m%60).padStart(2,'0')}m`;
 const stars=r=>r?`<span class="str">★ ${r.toFixed(1).replace('.',',')}</span>`:'';
 function infoHTML(f){
-  const i=f.info,lb=i.lb||{},g0=genre(f.shows[0].tag),lt=listTag(g0),g=[...genreOnly(g0).split(' '),...(lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?[lt]:[])].filter(Boolean).join(', '),pic=i.img||lb.poster,s=f.shows,
+  const i=f.info,lb=i.lb||{},g0=genre(f.shows[0].tag),lt=listTag(g0),g=[...genreOnly(g0).split(' '),...(lt&&!f.title.toLowerCase().includes(lt.toLowerCase())?lt.split(/(?<=\b(?:Docs?|Kinderfilm)) /):[])].filter(Boolean).join(', '),pic=i.img||lb.poster,s=f.shows,
     range=s.length>1?`${fmtD(s[0].date)} – ${fmtD(s.at(-1).date)}`:fmtD(s[0].date),
     fs=feats(f),facts=[[fs.length>1?'Films':'Film',fs.length&&esc(fs.join(', '))],['Letterboxd',lb.rating&&`${stars(lb.rating)} <small>van 5</small>`],['Regie',lb.dirs?.length?lb.dirs.map(([n,u])=>`<a class="dl" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(n)} op Letterboxd">${esc(n)}</a>`).join(', '):i.dir&&esc(i.dir)],['Jaar',i.year&&esc(i.year)],['Duur',i.min&&dur(i.min)],['Land',i.land&&esc(i.land)],['Genre',g&&esc(g)],['Speelt',esc(range)]].filter(x=>x[1]);
   // poster | facts | description + links side by side (stacked on phones), so nothing leaves an empty block under the poster

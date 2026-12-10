@@ -250,9 +250,13 @@ def parse_series(html):
 
 
 def series_members(html):
-    """Agenda links on a series page, except Forum's "related items" carousel (other events, e.g. LOTR on Marvelous Mind)."""
-    return sorted({p for a in BeautifulSoup(html, "html.parser").select('a[href*="/nl/agenda/"]')
-                   if (p := agenda_path(a["href"]))})
+    """Agenda links on a series page, except a "Misschien vind je dit ook leuk" block (other events). Other related-item
+    blocks hold the series' own films (Bergman, Film x Philosophy), so those stay."""
+    def other(a):
+        b = a.find_parent(class_="contentblock-relatedItems")
+        h = b and b.find(["h1", "h2", "h3"])
+        return bool(h and re.search(r"misschien|ook leuk|ook interessant", h.get_text(" "), re.I))
+    return sorted({p for a in BeautifulSoup(html, "html.parser").select('a[href*="/nl/agenda/"]') if not other(a) and (p := agenda_path(a["href"]))})
 
 
 def load_series():
@@ -262,13 +266,7 @@ def load_series():
     for x in series:
         p = agenda_path(x["url"])
         try:
-            if p:
-                x["paths"] = [p]
-            else:
-                h = get(x["url"])
-                if any(k in x["url"] for k in ("marvelous", "bergman", "philosophy", "movie-night")):  # shortcut: temporary debug copies
-                    (DEBUG / ("series-" + x["url"].rstrip("/").rsplit("/", 1)[-1][:40] + ".html")).write_text(h)
-                x["paths"] = series_members(h)
+            x["paths"] = [p] if p else series_members(get(x["url"]))
         except Exception as e:  # one broken landing page must not drop the rest
             print("skip series:", x["name"], e); x["paths"] = []
     return series, specials
@@ -467,6 +465,9 @@ def selftest():
         assert sum(x["kind"] == "tijden" for x in n) == 60 and sum(x["kind"] == "film" for x in n) == 81, n
     lbhtml = '<meta property="og:title" content="Behemoth! (2026)" /><p class="text-link text-footer">106&nbsp;mins &nbsp;More at</p>'
     assert MINS.search(lbhtml).group(1) == "106"
+    rel = ('<section class="contentblock-relatedItems"><h2>Misschien vind je dit ook leuk</h2><a href="https://forum.nl/nl/agenda/film/lotr">x</a></section>'
+           '<section class="contentblock-relatedItems"><h3>Classics: Persona</h3><a href="https://forum.nl/nl/agenda/film/persona">p</a></section><a href="https://forum.nl/nl/agenda/film/memento">y</a>')
+    assert series_members(rel) == ["film/memento", "film/persona"], series_members(rel)
     print("selftest ok")
 
 
