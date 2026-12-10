@@ -154,18 +154,18 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(20px,3vw,4
 .tlb b{display:block;font:600 13px Barlow,sans-serif;overflow:hidden;text-overflow:ellipsis}.tlb i{display:block;font:400 11.5px Barlow,sans-serif;font-style:normal;color:var(--mut)}
 .tlb.lk{--cb:var(--warn)}.tlb.fn{--cb:var(--fin)}.tlb.pk,.tlb.bk{--cb:var(--ok)}.tlb.pk{border-style:dashed}.tlb.bk{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.tlb.sold b{text-decoration:line-through;color:var(--mut)}
 .tlb.dim{opacity:.35}.tlb.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1020)}.tlb.on i{color:inherit;opacity:.8}
-.tlb.nx{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.tgap{position:absolute;top:3px;right:6px;font:600 11px Barlow,sans-serif;color:var(--ok)}
+.tlb.nx{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}.tgap{position:absolute;top:3px;right:6px;font:600 11px Barlow,sans-serif;color:var(--acc)}
 .tld{margin:12px 12px 0;padding-top:10px;border-top:1px solid var(--edge)}
-.tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut)}
+.tlwh{margin:0 0 8px;font:400 13px Barlow,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.tlwh .lbls{display:inline-flex;flex-wrap:wrap;gap:4px}
 .tlf{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:start}.tlf .pst{width:54px;height:72px;border-radius:6px;object-fit:cover;background:var(--tint)}
 .tlf .stitle{font:600 17px Barlow,sans-serif}.tlm{margin:2px 0 4px;font:400 13px Barlow,sans-serif;color:var(--mut)}
 .tlx{margin:0;font:400 14px/1.35 Barlow,sans-serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tlmore{border:0;background:none;padding:4px 0 0;color:var(--acc);font:600 13px Barlow,sans-serif;cursor:pointer}
 .tlf .acts{display:flex;flex-direction:column;gap:6px;align-items:center}
-.tlnh{margin:14px 0 4px;font:600 13px Barlow,sans-serif;color:var(--mut)}
-.tln{display:flex;justify-content:space-between;gap:10px;width:100%;margin:0 0 4px;padding:8px 10px;border:1px solid var(--edge);border-radius:10px;background:none;color:var(--ink);font:400 15px Barlow,sans-serif;text-align:left;cursor:pointer}.tln em{font-style:normal;font-weight:600;color:var(--ok);white-space:nowrap}
-.tln[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
-.tlplan{margin-top:6px}
+
+
+
+
 @media(max-width:760px){.tlt{width:max(100%,calc(var(--r) * 1.05px))}.zl-l{display:none}.zl-s{display:inline}.tlz span{padding:0 10px}}
 #list .vtabs+.dhead{margin-top:6px}.dayblk .srow:last-child,#list .dayblk details:last-child{border-bottom:0}#list summary .pst{width:54px;height:72px}#list summary .t{display:block;font:600 17px/1.25 Barlow,sans-serif}
 #list details.alerts,#list details.alerts[open]{border:1px solid var(--line);border-radius:12px;padding:2px 14px;margin:0 0 14px;background:transparent;box-shadow:none}
@@ -325,7 +325,7 @@ a.tkt{display:inline-grid;place-items:center;width:30px;height:30px;border-radiu
   #list ol li{--lc:calc(var(--lw) - 42px);grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 30px 30px}#list.hasfr ol li{grid-template-columns:7.5em 6.2em 16px minmax(0,1fr) var(--lc) 62px 30px 30px}
   #list ol li .lmid{display:contents}#list ol li .zl{grid-column:4}#list ol li .lbls{grid-column:5}}
 aside{position:sticky;top:16px;align-self:start}
-@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}header .lede{display:none}header{padding-top:14px}header h1{font-size:30px}.top{margin-top:16px;flex-wrap:nowrap;gap:8px}.qw{flex:1 1 auto;min-width:0}.top input{min-height:36px;padding-top:6px;padding-bottom:6px}.qw #qx{width:28px;height:28px}#q::placeholder{font-size:clamp(11px,4.5vw - 3.8px,14px)}#q:placeholder-shown{padding:4px 10px 8px!important}@media(max-width:370px){.top .count{font-size:12px}}.count{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.25}.count .sep{display:none}main{gap:12px}#side>#cal{padding:8px 10px}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
+@media(max-width:760px){aside{position:static;order:-1}main>.vtabs{order:-2;margin:0}main>#fwrap{order:0;margin:0}header .lede{display:none}header{padding-top:14px}header h1{font-size:30px}.top{margin-top:16px;flex-wrap:nowrap;gap:8px}.qw{flex:1 1 auto;min-width:0}.top .count{flex:0 0 9.1em;overflow:hidden}.top input{min-height:36px;padding-top:6px;padding-bottom:6px}.qw #qx{width:28px;height:28px}#q::placeholder{font-size:clamp(11px,4.5vw - 3.8px,14px)}#q:placeholder-shown{padding:4px 10px 8px!important}@media(max-width:370px){.top .count{font-size:12px}}.count{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:13px;line-height:1.25}.count .sep{display:none}main{gap:12px}#side>#cal{padding:8px 10px}main>#lcol{order:1}body[data-screen=nieuw] main>#fwrap{display:none}body[data-view=films]:not([data-screen=nieuw]) #side{display:none}body[data-screen=nieuw] main>.vtabs{display:none}body[data-screen=nieuw]{touch-action:pan-y pinch-zoom}#list>.dhead:first-child{margin-top:2px}}
 #cal{border:1px solid var(--edge);border-radius:10px;padding:14px;background:var(--bg)}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .ch h2{margin:0;font-size:24px;text-transform:capitalize}
@@ -668,8 +668,8 @@ const srow=([f,x])=>`<div class="srow${isSold(x)?' sold':''}" data-film="${esc(f
       <span class="smid"><span class="zl">${esc(x.zaal||'')}</span><span class="lbls">${labels(x)}</span></span>
       ${friends.length?(g=>`<span class="frc">${fdots(g)}${fdots(wantsShow(x).filter(w=>!g.includes(w)),1)}</span>`)(going(x)):''}<span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>`;
 // Halls timeline (per day, button Lijst | Zalen): one row per hall, blocks from start to end. Tap a block: its film
-// below the timeline, and what starts 10-60 min after it ends lights up ("Daarna te halen"); tap those to plan your evening.
-let zd=new Set(),tsel=null,tplan=new Set();const tsl={};  // days shown as halls, chosen block, planned next ones, scroll per day
+// below the timeline, and what starts 10-60 min after it ends gets a blue outline with the minutes in between.
+let zd=new Set(),tsel=null;const tsl={};  // days shown as halls, chosen block, scroll per day
 const mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),tEnd=x=>{const e=mins(x.e);return e<mins(x.t)?e+1440:e};
 function timeline(d,r){
   const xs=r.filter(([,x])=>x.t&&x.e),rest=r.filter(([,x])=>!(x.t&&x.e));
@@ -684,20 +684,15 @@ function timeline(d,r){
     <div class="tls" data-d="${esc(d)}" data-x="${Math.max(0,td)}"><div class="tlt" style="--r:${R}">${hrs.map(t=>`<span class="tlh" style="left:${pc(t-t0)}"><i>${t/60%24}:00</i></span>`).join('')}
     ${halls.map(z=>`<div class="tlr">${xs.filter(([,x])=>(x.zaal||'')===z).map(blk).join('')}</div>`).join('')}</div></div></div>`;
   if(S){const [f,x]=S,i=f.info,meta=[i.dir,i.year,i.min&&dur(i.min),i.lb?.rating&&'★ '+i.lb.rating.toFixed(1).replace('.',',')].filter(Boolean).map(esc).join(' · ');
-    const plan=[x,...nx.map(n=>n[1]).filter(y=>tplan.has(tkey(y)))].filter(y=>!inSel(y)&&!isBooked(y)&&!isSold(y)&&y.tk),n=plan.length;
-    h+=`<div class="tld"><p class="tlwh">${esc(fmtD(x.date))} · ${esc(x.t)}–${esc(x.e)}${x.zaal?' · '+esc(x.zaal):''}</p>
+    h+=`<div class="tld"><p class="tlwh">${esc(fmtD(x.date))} · ${esc(x.t)}–${esc(x.e)}${x.zaal?' · '+esc(x.zaal):''}${labels(x)?` <span class="lbls">${labels(x)}</span>`:''}</p>
       <div class="tlf">${i.poster?`<img class="pst" src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">`:'<span class="pst" aria-hidden="true"></span>'}<div><button class="stitle" data-open="${esc(f.title)}">${esc(f.title)}</button>${meta?`<p class="tlm">${meta}</p>`:''}${i.desc?`<p class="tlx">${esc(i.desc)}</p>`:''}<button class="tlmore" data-open="${esc(f.title)}">Meer over de film ›</button></div>
       <span class="acts"><span class="stk">${tktLink(x)}</span><span class="sbt">${selBtn(x)||trkBtn(x)}</span></span></div>
-      ${nx.length?`<p class="tlnh">Daarna te halen</p>${nx.sort((a,b)=>gap(a[1])-gap(b[1])).map(([g,y])=>`<button class="tln" data-tn="${esc(tkey(y))}" aria-pressed="${tplan.has(tkey(y))}"><span>${esc(y.t)} ${esc(g.title)}${y.zaal?' · '+esc(y.zaal.replace('Camera ','Cam ')):''}</span><em>+${gap(y)} min</em></button>`).join('')}`:''}
-      ${tplan.size&&n?`<button class="btn tlplan" data-tlplan>${n===1?'Zet op Wil gaan':n===2?'Zet allebei op Wil gaan':`Zet alle ${n} op Wil gaan`}</button>`:''}</div>`}
+      </div>`}
   return h+rest.map(srow).join('')}
 list.addEventListener('scroll',e=>{if(e.target.matches?.('.tls'))tsl[e.target.dataset.d]=e.target.scrollLeft},true);
-list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb'),n=e.target.closest('[data-tn]'),p=e.target.closest('[data-tlplan]');
+list.addEventListener('click',e=>{const z=e.target.closest('[data-zd]'),b=e.target.closest('.tlb');
   if(z){const d=z.dataset.zd;if(z.textContent==='Zalen')zd.add(d);else zd.delete(d);render();return}
-  if(b){const k=b.dataset.tk;tsel=tsel===k?null:k;tplan.clear();render();return}
-  if(n){const k=n.dataset.tn;tplan.has(k)?tplan.delete(k):tplan.add(k);render();return}
-  if(p){const x=showBy(tsel),ys=[x,...[...tplan].map(showBy)].filter(y=>y&&!inSel(y)&&!isBooked(y)&&!isSold(y)&&y.tk);
-    for(const y of ys)picks.push({title:y.title,path:y.path,d:y.d,t:y.t});tplan.clear();saveN();sync();render()}});
+  if(b){const k=b.dataset.tk;tsel=tsel===k?null:k;render()}});
 
 // Day times left of the film title in the Films tab; switched off now that the Voorstellingen tab shows them. Set true to bring back.
 const FILM_DAY_TIMES=false;
@@ -1096,8 +1091,9 @@ const anchorRow=()=>scrollY>lt()-viewTop()?rowAt():null;  // null while you're a
 //  left it at, as long as the same film (or none) is chosen. Films with a newly chosen film: that film under the slider.
 //  Nothing to return to: not lower than the top of the view.
 function setMode(m){if(m===mode)return;vpos[mode]=anchorRow();
+  const pk=m==='shows'&&peek&&sel===peek.film;if(pk)sel=peek.prev;peek=null;
   mode=m;render();const p=vpos[m],d=m==='films'&&sel&&list.querySelector('details[name=film][open]');
-  const back_=p&&p.sel===sel&&!(m==='shows'&&sel)&&toRow(p);
+  const back_=p&&p.sel===sel&&!(m==='shows'&&sel&&!pk)&&toRow(p);
   if(!back_)d?scrollBy(0,d.getBoundingClientRect().top-viewTop()):scrollTo(0,m==='shows'&&sel?homeY():Math.min(scrollY,homeY()));
   settle()}
 document.addEventListener('click',e=>{const b=e.target.closest('.vtabs [data-view]');if(b)setMode(b.dataset.view)});
@@ -1121,7 +1117,8 @@ swipeOn('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-
   setMode(to);requestAnimationFrame(()=>{scrollBy(0,1);scrollBy(0,-1)})},{passive:true});  // tiny nudge: makes the phone repaint everything
 swipeOn('touchcancel',()=>{if(swp){swp=false;slide(0)}sx=null},{passive:true});
 const openFilmTop=()=>{const d=list.querySelector('details[name=film][open]'),tb=document.querySelector('.vtabs');return d?d.getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight+16:12):null};  // open film just under the slider
-list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
+let peek=null;  // film opened from the halls timeline: back in Voorstellingen without its filter, at the same place
+list.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;vpos.shows=anchorRow();peek=b.closest('.tld')?{film:b.dataset.open,prev:sel}:null;mode='films';sel=b.dataset.open;glideRender(openFilmTop)});
 // Title in Tickets: close the panel and open that film in Films; filters, day and search are cleared so the film is surely in the list.
 const titleOpen=e=>{const b=e.target.closest('[data-film]');if(!b||b.dataset.show)return;openSel(false);openFriends(false);
   on.clear();neg.clear();day=null;onlyMine=false;$('mine').setAttribute('aria-pressed',false);$('q').value='';mode='films';sel=b.dataset.film;glideRender(openFilmTop)};
@@ -1160,7 +1157,7 @@ function showHelp(){const i=$('intro');i.className='intro';i.hidden=false;
   <li><b>Agenda</b>: tik op een dag voor het programma van die dag. In Voorstellingen: tik op de kaart van een voorstelling (niet op de titel) voor alle voorstellingen van die film, en op de titel voor de filmdetails. De agenda kleurt dan zijn speeldagen (geel = laatste kaarten, terracotta = laatste voorstelling, grijs doorgestreept = uitverkocht). Blauwe ring = vandaag, vol blauw = de dag die je gekozen hebt. Op de telefoon zie je eerst alleen de komende dagen; met <b>Hele maand</b> klap je de hele maand open (en met <b>Alleen komende dagen</b> weer dicht).</li>
   <li><b>Nieuw</b>: films, reeksen en extra speeltijden die de afgelopen twee weken in de agenda zijn gekomen. Wat je nog niet gezien hebt staat vet.</li>
   <li><b>Zoeken</b> werkt op titel, regisseur, land en jaar.</li>
-  <li><b>Zalen</b>: met de knop bij een dag in Voorstellingen zie je per zaal wat er draait en tot hoe laat. Tik een voorstelling aan: eronder staat de film, en wat 10 tot 60 minuten na afloop begint licht groen op. Tik die aan om je avond te plannen en zet alles in één keer op Wil gaan.</li>
+  <li><b>Zalen</b>: met de knop bij een dag in Voorstellingen zie je per zaal wat er draait en tot hoe laat. Tik een voorstelling aan: eronder staat de film, en wat 10 tot 60 minuten na afloop begint krijgt een blauwe rand met de minuten ertussen.</li>
   <li><b>Filters</b>: soort, kenmerk, reeks, zaal en status; het rondje met streep sluit iets uit. Kinderfilms kun je verbergen, Letterboxd-sterren aanzetten.</li></ul></section>
   <section><h4>Bewaren en boeken</h4><ul><li><b>Hartje</b>: zet een film op <b>Mijn lijst</b>.</li>
   <li><b>Let op</b> (bij Mijn lijst): films op je lijst met laatste kaarten of een laatste voorstelling. Een terracotta getal onderin betekent dat daar iets staat, een geel getal bij Tickets dat er iets bij <b>Wil gaan</b> staat dat je nog moet boeken.</li>
