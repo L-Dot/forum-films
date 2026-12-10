@@ -19,7 +19,7 @@ Persoonlijk overzicht van de filmagenda van Forum Groningen (forum.nl). Live op 
 - LET OP: GitHub's eigen `schedule` heeft nooit gevuurd. De Worker-cron `0 7-22 * * *` (elk uur overdag, dec 2026; eerst 4x per dag) start de scrape met `workflow_dispatch` (`startScrape()`). `REFRESH_UTC` in index.html moet daarmee kloppen (de site toont "volgende sync rond …").
 
 ## Data (`films.json`)
-`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM"|"" , e:"HH:MM", pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], news:[{at, kind:"film"|"tijden"|"reeks", title, n}], info:{path:{url, desc, img, poster, dir, year, min, land, lb:{url, rating, poster, year, min}, lbv}}}`
+`{updated, shows:[{d:"DD-MM-YYYY", t:"HH:MM"|"" , e:"HH:MM", pre, title, tag, st, tk, path, zaal}], series:[{name, kind:"retro"|"reeks", url, paths}], specials:[path], news:[{at, kind:"film"|"tijden"|"reeks"|"weg", title, n, what:"film"|"reeks" (bij weg)}], info:{path:{url, desc, img, poster, dir, year, min, land, lb:{url, rating, poster, year, min}, lbv}}}`
 - `tag` = alle labels achter elkaar ("Film Drama Special, English subtitles"); de site haalt Special, Laatste voorstelling, Inleiding enz. eruit met regex (`TAGS`, `isSpec`, `isFinal`, `isLast`).
 - `st` = "Tickets" of "Uitverkocht"; `tk` = directe bestellink (ontbreekt bij uitverkocht). `t:""` + `pre` ("Première") = datum zonder speeltijd.
 - Films worden op `title` gegroepeerd; info hoort bij het pad van de eerste voorstelling. Forum's jaar/duur gaan voor; `lb.year`/`lb.min` vullen alleen aan.
@@ -285,3 +285,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Zwevende knoppen: alleen filterknop (getal = alle filters incl. dag, film en zoekterm), wis-alles en sorteren. Geen bolletjes met dag, film of zoekterm meer onderaan (#fabd weg); die staan bovenaan.
 - PC-filtermenu's (.fmenu, #sortmenu) via tokens (--bg/--ink/--edge/--tint/--mut): ook donker, was wit met witte tekst.
 - Melding "Nieuwe film van een regisseur uit je lijst" (newByDirector) verwijderd uit site en worker (dirOf/dirs weg). Weekoverzicht (ma 08:15, cron :15) en stil 23–08 (ntfy priority 2) gecontroleerd met /tmp/nt.mjs.
+- Nieuw, soort "weg" (dec 2026): scraper bewaart in seen.json `live` (films/reeksen van de vorige run) en `gone` ("film|T"/"reeks|N" → tijd). Weg = vorige run wel, nu niet; verdwijnt meer dan de helft (min. 5) tegelijk, dan telt het als mislukte scrape en wordt niets weg. Komt een titel terug, dan is hij niet meer weg (en niet nieuw). Site: tab "Weg", terracotta min-icoon, niet klikbaar.

@@ -281,10 +281,22 @@ def update_news(shows, series, now, path=SEEN, days=14):
         seen["series"].setdefault(x["name"], stamp)
     live = {key(x) for x in shows if x["t"]}
     seen["shows"] = {k: v for k, v in seen["shows"].items() if k in live}
-    path.write_text(json.dumps(seen, ensure_ascii=False, indent=1))
     cut = (datetime.fromisoformat(now) - timedelta(days=days)).isoformat(timespec="minutes")
     recent = lambda v: bool(v) and v >= cut
     titles, path_title = {x["title"] for x in shows}, {x["path"]: x["title"] for x in shows}
+    names = {x["name"] for x in series}
+    # Gone: a film (after its last screening) or series that was on the agenda last run and isn't now. When more than
+    # half of them vanish at once the scrape went wrong, not Forum; a title that comes back is no longer gone.
+    gone, prev = seen.setdefault("gone", {}), seen.get("live")
+    if prev and stamp:
+        for what, before, cur in (("film", prev["films"], titles), ("reeks", prev["series"], names)):
+            lost = set(before) - cur
+            if len(lost) <= max(5, len(before) // 2):
+                for t in lost:
+                    gone.setdefault(f"{what}|{t}", now)
+    seen["gone"] = {k: v for k, v in gone.items() if k.split("|", 1)[1] not in (titles if k[0] == "f" else names) and recent(v)}
+    seen["live"] = {"films": sorted(titles), "series": sorted(names)}
+    path.write_text(json.dumps(seen, ensure_ascii=False, indent=1))
     news = [{"at": v, "kind": "film", "title": t} for t, v in seen["films"].items() if t in titles and recent(v)]
     newfilm = {(n["title"], n["at"][:10]) for n in news}
     times = {}
@@ -293,8 +305,8 @@ def update_news(shows, series, now, path=SEEN, days=14):
         if t and recent(v) and (t, v[:10]) not in newfilm:  # new screenings of a film that wasn't new that same day
             n = times.setdefault((t, v[:10]), {"at": v, "kind": "tijden", "title": t, "n": 0}); n["n"] += 1; n["at"] = max(n["at"], v)
     news += times.values()
-    names = {x["name"] for x in series}
     news += [{"at": v, "kind": "reeks", "title": n} for n, v in seen["series"].items() if n in names and recent(v)]
+    news += [{"at": v, "kind": "weg", "what": k.split("|", 1)[0], "title": k.split("|", 1)[1]} for k, v in seen["gone"].items()]
     # new films and series always stay their full 14 days; only the (many) extra screening times are capped
     news.sort(key=lambda n: n["at"], reverse=True)
     extra = [n for n in news if n["kind"] == "tijden"][60:]
@@ -422,9 +434,15 @@ def selftest():
         b, a2 = {"title": "B", "path": "b", "d": "11-12-2026", "t": ""}, dict(a, d="12-12-2026")
         n = update_news([a, a2, b], [{"name": "IDFA"}], "2026-12-06T16:00+00:00", sp)
         assert {(x["kind"], x["title"], x.get("n")) for x in n} == {("film", "B", None), ("tijden", "A", 1), ("reeks", "IDFA", None)}, n
-        assert update_news([a2], [], "2026-12-30T16:00+00:00", sp) == []  # older than 14 days
+        n = update_news([a2], [], "2026-12-30T16:00+00:00", sp)  # older than 14 days; B and IDFA are gone now
+        assert {(x["kind"], x.get("what"), x["title"]) for x in n} == {("weg", "film", "B"), ("weg", "reeks", "IDFA")}, n
+        n = update_news([a2, b], [], "2026-12-30T17:00+00:00", sp)  # B is back: no longer gone, not new either
+        assert {(x["kind"], x["title"]) for x in n} == {("weg", "IDFA")}, n
         many = [{"title": f"T{i}", "path": f"t{i}", "d": "10-12-2026", "t": "20:00"} for i in range(80)]
         update_news(many, [], "2026-12-31T10:00+00:00", sp)  # T* are films now (seen first today)
+        n = update_news(many[:20], [], "2026-12-31T11:00+00:00", sp)  # 60 of 80 gone at once: a bad scrape, nothing gone
+        assert not [x for x in n if x["kind"] == "weg" and x["title"].startswith("T")], n
+        update_news(many, [], "2026-12-31T11:30+00:00", sp)
         more = [dict(x, d="11-12-2026") for x in many] + [dict(b, title="C", path="c")]
         n = update_news(many + more, [], "2026-12-31T12:00+00:00", sp)
         assert sum(x["kind"] == "tijden" for x in n) == 0 and {"C"} <= {x["title"] for x in n if x["kind"] == "film"}  # same day: no tijden
