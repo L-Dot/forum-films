@@ -139,9 +139,6 @@
   "The Meltdown": "2026-12-10T17:01+00:00"
  },
  "shows": {
-  "film/iffr-special-displacement-film-fund|12-12-2026|15:30": "",
-  "film/dune-part-one|12-12-2026|15:40": "",
-  "groningse-nieuwe-152-parel-van-de-maiden|12-12-2026|16:00": "",
   "film/dune-part-two|12-12-2026|20:30": "",
   "film/dune-part-one|13-12-2026|15:00": "",
   "film/national-theatre-live-fleabag|13-12-2026|16:00": "",
@@ -474,13 +471,11 @@
    "Framed X Kaboom Anime: 3x3 Eyes",
    "Gabin",
    "George Michael - The Faith Tour",
-   "Groningse Nieuwe #152: Parel van de Maiden",
    "Grownup movies, baby friendly",
    "Het boek was beter!",
    "Het boek was beter! 2026",
    "Hoe lees ik een film?",
    "I Play Rocky",
-   "IFFR Special: Displacement Film Fund",
    "INK",
    "Kinderfilmspecial: Fantastic Mr. Fox (9+)",
    "Kinderfilmspecial: Matilda (9+)",
@@ -546,10 +541,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-12T14:01+00:00",
-  "Amarga Navidad": "2026-12-12T14:01+00:00",
-  "Docs: Whispers in May": "2026-12-12T14:01+00:00",
-  "Docs: Naza": "2026-12-12T14:01+00:00",
-  "Vier minus drei": "2026-12-12T14:01+00:00"
+  "I Play Rocky": "2026-12-12T15:01+00:00",
+  "Amarga Navidad": "2026-12-12T15:01+00:00",
+  "Docs: Whispers in May": "2026-12-12T15:01+00:00",
+  "Docs: Naza": "2026-12-12T15:01+00:00",
+  "Vier minus drei": "2026-12-12T15:01+00:00"
  }
 }
