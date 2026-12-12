@@ -266,8 +266,6 @@
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|26-05-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/docs-a-little-gray-wolf-will-come|12-12-2026|10:40": "2026-12-07T13:13+00:00",
-  "film/behemoth|12-12-2026|10:50": "2026-12-07T13:13+00:00",
   "film/fatherland|12-12-2026|11:10": "2026-12-07T13:13+00:00",
   "film/docs-the-cycle-of-love|12-12-2026|11:20": "2026-12-07T13:13+00:00",
   "film/minotaur|12-12-2026|12:50": "2026-12-07T13:13+00:00",
@@ -556,10 +554,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-12T09:01+00:00",
-  "Amarga Navidad": "2026-12-12T09:01+00:00",
-  "Docs: Whispers in May": "2026-12-12T09:01+00:00",
-  "Docs: Naza": "2026-12-12T09:01+00:00",
-  "Vier minus drei": "2026-12-12T09:01+00:00"
+  "I Play Rocky": "2026-12-12T10:01+00:00",
+  "Amarga Navidad": "2026-12-12T10:01+00:00",
+  "Docs: Whispers in May": "2026-12-12T10:01+00:00",
+  "Docs: Naza": "2026-12-12T10:01+00:00",
+  "Vier minus drei": "2026-12-12T10:01+00:00"
  }
 }
