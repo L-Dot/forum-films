@@ -139,7 +139,6 @@
   "The Meltdown": "2026-12-10T17:01+00:00"
  },
  "shows": {
-  "film/dune-part-two|12-12-2026|20:30": "",
   "film/dune-part-one|13-12-2026|15:00": "",
   "film/national-theatre-live-fleabag|13-12-2026|16:00": "",
   "film/dune-part-two|13-12-2026|19:30": "",
@@ -534,10 +533,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-12T19:01+00:00",
-  "Amarga Navidad": "2026-12-12T19:01+00:00",
-  "Docs: Whispers in May": "2026-12-12T19:01+00:00",
-  "Docs: Naza": "2026-12-12T19:01+00:00",
-  "Vier minus drei": "2026-12-12T19:01+00:00"
+  "I Play Rocky": "2026-12-12T20:01+00:00",
+  "Amarga Navidad": "2026-12-12T20:01+00:00",
+  "Docs: Whispers in May": "2026-12-12T20:01+00:00",
+  "Docs: Naza": "2026-12-12T20:01+00:00",
+  "Vier minus drei": "2026-12-12T20:01+00:00"
  }
 }
