@@ -139,7 +139,6 @@
   "The Meltdown": "2026-12-10T17:01+00:00"
  },
  "shows": {
-  "film/framed-x-kaboom-anime-3x3-eyes|13-12-2026|20:15": "",
   "film/classics-the-grand-budapest-hotel|14-12-2026|18:30": "",
   "film/dune-part-three|15-12-2026|20:00": "",
   "film/dune-part-three|16-12-2026|15:00": "",
@@ -259,7 +258,6 @@
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|26-05-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/the-only-living-pickpocket-in-new-york|13-12-2026|20:45": "2026-12-07T13:13+00:00",
   "the-texas-chain-saw-massacre-50th-anniversary|13-12-2026|20:55": "2026-12-07T13:13+00:00",
   "film/the-only-living-pickpocket-in-new-york|14-12-2026|12:00": "2026-12-07T13:13+00:00",
   "film/youri|14-12-2026|12:00": "2026-12-07T13:13+00:00",
@@ -433,7 +431,6 @@
    "Fjord",
    "Flesh and Fuel",
    "Forêt ivre",
-   "Framed X Kaboom Anime: 3x3 Eyes",
    "Gabin",
    "George Michael - The Faith Tour",
    "Grownup movies, baby friendly",
@@ -506,10 +503,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-13T19:01+00:00",
-  "Amarga Navidad": "2026-12-13T19:01+00:00",
-  "Docs: Whispers in May": "2026-12-13T19:01+00:00",
-  "Docs: Naza": "2026-12-13T19:01+00:00",
-  "Vier minus drei": "2026-12-13T19:01+00:00"
+  "I Play Rocky": "2026-12-13T20:01+00:00",
+  "Amarga Navidad": "2026-12-13T20:01+00:00",
+  "Docs: Whispers in May": "2026-12-13T20:01+00:00",
+  "Docs: Naza": "2026-12-13T20:01+00:00",
+  "Vier minus drei": "2026-12-13T20:01+00:00"
  }
 }
