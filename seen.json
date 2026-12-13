@@ -139,7 +139,6 @@
   "The Meltdown": "2026-12-10T17:01+00:00"
  },
  "shows": {
-  "film/dune-part-one|13-12-2026|15:00": "",
   "film/national-theatre-live-fleabag|13-12-2026|16:00": "",
   "film/dune-part-two|13-12-2026|19:30": "",
   "film/framed-x-kaboom-anime-3x3-eyes|13-12-2026|20:15": "",
@@ -262,9 +261,6 @@
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|26-05-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/minotaur|13-12-2026|15:20": "2026-12-07T13:13+00:00",
-  "film/the-diary-of-a-chambermaid|13-12-2026|15:35": "2026-12-07T13:13+00:00",
-  "film/the-debut|13-12-2026|15:45": "2026-12-07T13:13+00:00",
   "film/victorian-psycho|13-12-2026|17:40": "2026-12-07T13:13+00:00",
   "film/the-debut|13-12-2026|18:00": "2026-12-07T13:13+00:00",
   "film/club-kid|13-12-2026|18:10": "2026-12-07T13:13+00:00",
@@ -433,7 +429,6 @@
    "Docs: Tin Castle",
    "Docs: Whispers in May",
    "Docs: You Can See Everything",
-   "Dune: Part One [Double Bill]",
    "Dune: Part Three",
    "Dune: Part Two [Double Bill]",
    "Een introductie tot Wes Anderson",
@@ -519,10 +514,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-13T14:01+00:00",
-  "Amarga Navidad": "2026-12-13T14:01+00:00",
-  "Docs: Whispers in May": "2026-12-13T14:01+00:00",
-  "Docs: Naza": "2026-12-13T14:01+00:00",
-  "Vier minus drei": "2026-12-13T14:01+00:00"
+  "I Play Rocky": "2026-12-13T15:01+00:00",
+  "Amarga Navidad": "2026-12-13T15:01+00:00",
+  "Docs: Whispers in May": "2026-12-13T15:01+00:00",
+  "Docs: Naza": "2026-12-13T15:01+00:00",
+  "Vier minus drei": "2026-12-13T15:01+00:00"
  }
 }
