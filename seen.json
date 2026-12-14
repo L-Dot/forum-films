@@ -142,7 +142,8 @@
   "Framed x Kaboom Anime: Liz and the Bluebird": "2026-12-14T12:01+00:00",
   "Framed x Kaboom Anime: The White Snake Enchantress": "2026-12-14T12:01+00:00",
   "Framed x Kaboom Anime: Mobile Suit Gundam: Char’s Counterattack": "2026-12-14T12:01+00:00",
-  "Framed x Kaboom Anime: Chainsaw Man - The Movie: Reze Arc": "2026-12-14T13:01+00:00"
+  "Framed x Kaboom Anime: Chainsaw Man - The Movie: Reze Arc": "2026-12-14T13:01+00:00",
+  "Best of IDFA on tour 2027": "2026-12-14T16:01+00:00"
  },
  "shows": {
   "film/classics-the-grand-budapest-hotel|14-12-2026|18:30": "",
@@ -263,8 +264,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/the-debut|14-12-2026|16:05": "2026-12-07T13:13+00:00",
-  "film/the-diary-of-a-chambermaid|14-12-2026|16:20": "2026-12-07T13:13+00:00",
   "film/primetime|14-12-2026|18:00": "2026-12-07T13:13+00:00",
   "film/the-diary-of-a-chambermaid|14-12-2026|18:20": "2026-12-07T13:13+00:00",
   "film/the-debut|14-12-2026|18:45": "2026-12-07T13:13+00:00",
@@ -497,7 +496,8 @@
   "classics-donnie-darko-25th-anniversary|26-12-2026|21:30": "2026-12-14T14:02+00:00",
   "film/classics-the-grand-budapest-hotel|28-12-2026|18:30": "2026-12-14T14:02+00:00",
   "tristan-forever|10-01-2027|13:40": "2026-12-14T14:02+00:00",
-  "rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-14T14:02+00:00"
+  "rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-14T14:02+00:00",
+  "film/best-of-idfa-on-tour-2027|24-01-2027|10:30": "2026-12-14T16:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -521,6 +521,7 @@
    "Amarga Navidad",
    "Artificial",
    "Behemoth!",
+   "Best of IDFA on tour 2027",
    "Camembert (Family Quiz)",
    "Cinekid Presenteert: Dikkie Dik krijgt bezoek (3+)",
    "Classics: Amélie – 25th anniversary",
@@ -660,13 +661,13 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-14T15:01+00:00",
-  "Amarga Navidad": "2026-12-14T15:01+00:00",
-  "Docs: Whispers in May": "2026-12-14T15:01+00:00",
-  "Docs: Naza": "2026-12-14T15:01+00:00",
-  "Vier minus drei": "2026-12-14T15:01+00:00",
-  "Queen at Sea": "2026-12-14T15:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-14T15:01+00:00",
-  "Docs: Time and Water": "2026-12-14T15:01+00:00"
+  "I Play Rocky": "2026-12-14T16:01+00:00",
+  "Amarga Navidad": "2026-12-14T16:01+00:00",
+  "Docs: Whispers in May": "2026-12-14T16:01+00:00",
+  "Docs: Naza": "2026-12-14T16:01+00:00",
+  "Vier minus drei": "2026-12-14T16:01+00:00",
+  "Queen at Sea": "2026-12-14T16:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-14T16:01+00:00",
+  "Docs: Time and Water": "2026-12-14T16:01+00:00"
  }
 }

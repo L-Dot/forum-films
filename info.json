@@ -3101,5 +3101,17 @@
    ]
   },
   "lbv": 4
+ },
+ "film/best-of-idfa-on-tour-2027": {
+  "url": "https://forum.nl/nl/agenda/film/best-of-idfa-on-tour-2027",
+  "desc": "Bekijk tijdens Best of IDFA on Tour vier films in één dag die zijn bekroond met een IDFA Award; omdat ze urgente verhalen vertellen of omdat ze je op een bijzondere manier raken.",
+  "img": "https://static.forum.nl/cache/best-of-idfa-on-tour-2027.29544/best-of-idfa-on-tour-2027-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29543/-s240x320.jpg",
+  "dir": "Diverse regisseurs",
+  "year": 2027,
+  "min": null,
+  "land": "Diverse landen",
+  "lb": null,
+  "lbv": 4
  }
 }
