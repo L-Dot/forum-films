@@ -3077,5 +3077,29 @@
    ]
   },
   "lbv": 4
+ },
+ "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc": {
+  "url": "https://forum.nl/nl/agenda/film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc",
+  "desc": "Deze wereldwijde hit, het bioscoopvervolg op de animereeks uit 2022, passeerde met z’n dertiende plek op de internationale box-office-ranglijst aller tijden voor Japanse films.",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-.29539/framed-x-kaboom-anime-chainsaw-man-the-movie-reze--s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29540/-s240x320.jpg",
+  "dir": "Tatsuya Yoshihara",
+  "year": 2025,
+  "min": 100,
+  "land": "Japan",
+  "lb": {
+   "url": "https://letterboxd.com/film/chainsaw-man-the-movie-reze-arc/",
+   "rating": 4.36,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/0/2/6/7/3/1102673-chainsaw-man-the-movie-reze-arc-0-600-0-900-crop.jpg?v=d9227a11bd",
+   "year": 2025,
+   "min": 100,
+   "dirs": [
+    [
+     "Tatsuya Yoshihara",
+     "https://letterboxd.com/director/tatsuya-yoshihara/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
