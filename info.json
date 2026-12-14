@@ -2969,5 +2969,113 @@
    ]
   },
   "lbv": 4
+ },
+ "film/framed-x-kaboom-anime-your-name": {
+  "url": "https://forum.nl/nl/agenda/film/framed-x-kaboom-anime-your-name",
+  "desc": "In 2016 verdrong Makoto Shinkai’s Your Name Hayao Miyazaki’s Spirited Away (2001) van de eerste plek van de internationale anime-boxoffice aller tijden. En inmiddels is hij een inspiratiebron geworden voor een volgende generatie animatieregisseurs.",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-your-name.10998/framed-x-kaboom-anime-your-name-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.10999/-s240x320.jpg",
+  "dir": "Makoto Shinkai",
+  "year": 2016,
+  "min": 106,
+  "land": "Japan",
+  "lb": {
+   "url": "https://letterboxd.com/film/your-name/",
+   "rating": 4.24,
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/md/ku/l7/m5/xq1Ugd62d23K2knRUx6xxuALTZB-0-600-0-900-crop.jpg?v=443be7928f",
+   "year": 2016,
+   "min": 106,
+   "dirs": [
+    [
+     "Makoto Shinkai",
+     "https://letterboxd.com/director/makoto-shinkai/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "film/framed-x-kaboom-anime-genius-party": {
+  "url": "https://forum.nl/nl/agenda/film/framed-x-kaboom-anime-genius-party",
+  "desc": "De fameuze Studio 4ºC liet zeven animeregisseurs (onder wie Masaaki Yuasa en Shinichirō Watanabe) doen wat ze wilden. Nul beperkingen! Wat krijg je dan? Zweedse CG-zombies, een psychedelisch peinzende James Dean, een magische pen en nog veel meer!",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-genius-party.29531/framed-x-kaboom-anime-genius-party-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29532/-s240x320.jpg",
+  "dir": "Diverse regisseurs",
+  "year": 2007,
+  "min": 85,
+  "land": "Japan",
+  "lb": null,
+  "lbv": 4
+ },
+ "framed-x-kaboom-anime-liz-and-the-bluebird": {
+  "url": "https://forum.nl/nl/agenda/framed-x-kaboom-anime-liz-and-the-bluebird",
+  "desc": "Niemand animeert vriendschappen gevoeliger dan delicate virtuoos Naoko Yamada ( A Silent Voice , 2016; The Colors Within , 2024). Hechte, randje romantische schoolvriendinnen Mizore (introvert) en Nozomi (extravert) ontdekken gaandeweg het instuderen van bijzonder een orkeststuk.",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-liz-and-the-bluebird.29533/framed-x-kaboom-anime-liz-and-the-bluebird-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29534/-s240x320.jpg",
+  "dir": "Naoko Yamada",
+  "year": 2018,
+  "min": 90,
+  "land": "Japan",
+  "lb": {
+   "url": "https://letterboxd.com/film/liz-and-the-blue-bird/",
+   "rating": 4.01,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/1/3/0/2/5/413025-liz-and-the-blue-bird-0-600-0-900-crop.jpg?v=e972b03408",
+   "year": 2018,
+   "min": 91,
+   "dirs": [
+    [
+     "Naoko Yamada",
+     "https://letterboxd.com/director/naoko-yamada/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "film/framed-x-kaboom-anime-the-white-snake-enchantress": {
+  "url": "https://forum.nl/nl/agenda/film/framed-x-kaboom-anime-the-white-snake-enchantress",
+  "desc": "Dit was de eerste: lange anime in kleur. In dit Disneyesk vormgegeven Chinese sprookje wordt de demonische yokai Bai Niang verliefd op jongeman Xu Xian (waarna bioscoopbezoeker Hayao Miyazaki verliefd werd op Bai en anime). Twee kawaii panda-sidekicks stelen de show.",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-the-white-snake-enchantress.29535/framed-x-kaboom-anime-the-white-snake-enchantress-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29536/-s240x320.jpg",
+  "dir": "Taiji Yabushita",
+  "year": 1958,
+  "min": 78,
+  "land": "Japan",
+  "lb": {
+   "url": "https://letterboxd.com/film/panda-and-the-magic-serpent/",
+   "rating": 3.3,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/8/8/88-panda-and-the-magic-serpent-0-600-0-900-crop.jpg?v=f3e20a7f43",
+   "year": 1958,
+   "min": 79,
+   "dirs": [
+    [
+     "Taiji Yabushita",
+     "https://letterboxd.com/director/taiji-yabushita/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack": {
+  "url": "https://forum.nl/nl/agenda/film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack",
+  "desc": "Eerste oorspronkelijke Mobile Suit Gundam -bioscoopfilm is nog steeds een hoogtepunt uit het mecha-genre, met z’n spectaculaire, handmatig geanimeerde actiescènes in de ruimte en z’n grimmige mensbeeld.",
+  "img": "https://static.forum.nl/cache/framed-x-kaboom-anime-mobile-suit-gundam-chars-cou.29537/framed-x-kaboom-anime-mobile-suit-gundam-chars-cou-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29538/-s240x320.jpg",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/mobile-suit-gundam-chars-counterattack/",
+   "rating": 3.91,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/1/7/8/5/41785-mobile-suit-gundam-char-s-counterattack-0-600-0-900-crop.jpg?v=c22f99b173",
+   "year": 1988,
+   "min": 120,
+   "dirs": [
+    [
+     "Yoshiyuki Tomino",
+     "https://letterboxd.com/director/yoshiyuki-tomino/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }

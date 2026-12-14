@@ -136,7 +136,12 @@
   "L'Affaire Marie-Claire": "2026-12-10T13:01+00:00",
   "Elsinore": "2026-12-10T13:01+00:00",
   "Artificial": "2026-12-10T13:01+00:00",
-  "The Meltdown": "2026-12-10T17:01+00:00"
+  "The Meltdown": "2026-12-10T17:01+00:00",
+  "Framed x Kaboom Anime: Your Name": "2026-12-14T12:01+00:00",
+  "Framed x Kaboom Anime: Genius Party": "2026-12-14T12:01+00:00",
+  "Framed x Kaboom Anime: Liz and the Bluebird": "2026-12-14T12:01+00:00",
+  "Framed x Kaboom Anime: The White Snake Enchantress": "2026-12-14T12:01+00:00",
+  "Framed x Kaboom Anime: Mobile Suit Gundam: Char’s Counterattack": "2026-12-14T12:01+00:00"
  },
  "shows": {
   "film/classics-the-grand-budapest-hotel|14-12-2026|18:30": "",
@@ -257,9 +262,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/the-only-living-pickpocket-in-new-york|14-12-2026|12:00": "2026-12-07T13:13+00:00",
-  "film/youri|14-12-2026|12:00": "2026-12-07T13:13+00:00",
-  "film/paper-tiger|14-12-2026|12:20": "2026-12-07T13:13+00:00",
   "film/behemoth|14-12-2026|13:00": "2026-12-07T13:13+00:00",
   "film/fatherland|14-12-2026|14:15": "2026-12-07T13:13+00:00",
   "film/minotaur|14-12-2026|15:00": "2026-12-07T13:13+00:00",
@@ -339,7 +341,6 @@
   "film/dune-part-three|22-12-2026|20:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|20:00": "2026-12-07T13:13+00:00",
-  "film/violette|14-12-2026|12:30": "2026-12-07T13:41+00:00",
   "film/violette|14-12-2026|18:10": "2026-12-07T13:41+00:00",
   "film/violette|15-12-2026|12:15": "2026-12-07T13:41+00:00",
   "film/violette|16-12-2026|20:15": "2026-12-07T13:41+00:00",
@@ -348,7 +349,13 @@
   "film/rip-michael-caine-the-italian-job|25-12-2026|14:00": "2026-12-07T16:01+00:00",
   "film/rip-michael-caine-the-italian-job|29-12-2026|21:00": "2026-12-07T16:01+00:00",
   "spruit-cinema-2-2026|20-12-2026|10:30": "2026-12-08T13:01+00:00",
-  "spruit-cinema-2-2026|27-12-2026|10:30": "2026-12-08T13:01+00:00"
+  "spruit-cinema-2-2026|27-12-2026|10:30": "2026-12-08T13:01+00:00",
+  "film/framed-x-kaboom-anime-your-name|17-01-2027|20:15": "2026-12-14T12:01+00:00",
+  "film/framed-x-kaboom-anime-genius-party|21-02-2027|20:15": "2026-12-14T12:01+00:00",
+  "framed-x-kaboom-anime-liz-and-the-bluebird|21-03-2027|20:15": "2026-12-14T12:01+00:00",
+  "film/framed-x-kaboom-anime-the-white-snake-enchantress|18-04-2027|20:15": "2026-12-14T12:01+00:00",
+  "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
+  "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -429,6 +436,11 @@
    "Fjord",
    "Flesh and Fuel",
    "Forêt ivre",
+   "Framed x Kaboom Anime: Genius Party",
+   "Framed x Kaboom Anime: Liz and the Bluebird",
+   "Framed x Kaboom Anime: Mobile Suit Gundam: Char’s Counterattack",
+   "Framed x Kaboom Anime: The White Snake Enchantress",
+   "Framed x Kaboom Anime: Your Name",
    "Gabin",
    "George Michael - The Faith Tour",
    "Grownup movies, baby friendly",
@@ -471,7 +483,6 @@
    "The Lord of the Rings: The Return of the King (Extended Edition)",
    "The Lord of the Rings: The Two Towers (Extended Edition)",
    "The Meltdown",
-   "The Only Living Pickpocket in New York",
    "The Phoenician Scheme",
    "The Siege of Paradise",
    "To Hold A Mountain",
@@ -482,8 +493,7 @@
    "Werwulf",
    "Wild Horse Nine",
    "Wildwood",
-   "Wonka (NL) (6+)",
-   "Youri"
+   "Wonka (NL) (6+)"
   ],
   "series": [
    "Film x Philosophy",
@@ -500,10 +510,10 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-14T11:01+00:00",
-  "Amarga Navidad": "2026-12-14T11:01+00:00",
-  "Docs: Whispers in May": "2026-12-14T11:01+00:00",
-  "Docs: Naza": "2026-12-14T11:01+00:00",
-  "Vier minus drei": "2026-12-14T11:01+00:00"
+  "I Play Rocky": "2026-12-14T12:01+00:00",
+  "Amarga Navidad": "2026-12-14T12:01+00:00",
+  "Docs: Whispers in May": "2026-12-14T12:01+00:00",
+  "Docs: Naza": "2026-12-14T12:01+00:00",
+  "Vier minus drei": "2026-12-14T12:01+00:00"
  }
 }

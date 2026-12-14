@@ -58,18 +58,6 @@
   "12-12 13:40": "Camera 4",
   "13-12 12:40": "Camera 4"
  },
- "film/the-only-living-pickpocket-in-new-york": {
-  "5-12 14:00": "Rabo Studio",
-  "5-12 18:30": "Rabo Studio",
-  "6-12 10:20": "Rabo Studio",
-  "7-12 20:55": "Camera 3 Deluxe",
-  "8-12 13:20": "Rabo Studio",
-  "9-12 12:10": "Camera 2",
-  "10-12 14:00": "Camera 1",
-  "11-12 13:20": "Camera 3 Deluxe",
-  "13-12 20:45": "Camera 4",
-  "14-12 12:00": "Camera 1"
- },
  "film/minotaur": {
   "5-12 15:40": "Camera 4",
   "5-12 20:40": "Camera 4",
@@ -537,9 +525,6 @@
   "13-12 18:20": "Camera 1",
   "20-12 18:30": "Camera 2"
  },
- "film/youri": {
-  "14-12 12:00": "Camera 2"
- },
  "film/i-play-rocky": {
   "17-12 11:20": "Camera 2"
  },
@@ -585,5 +570,20 @@
   "13-12 10:30": "Camera 4",
   "20-12 10:30": "Camera 4",
   "27-12 10:30": "Camera 4"
+ },
+ "film/framed-x-kaboom-anime-your-name": {
+  "17-1 20:15": "Camera 2"
+ },
+ "film/framed-x-kaboom-anime-genius-party": {
+  "21-2 20:15": "Camera 2"
+ },
+ "framed-x-kaboom-anime-liz-and-the-bluebird": {
+  "21-3 20:15": "Camera 2"
+ },
+ "film/framed-x-kaboom-anime-the-white-snake-enchantress": {
+  "18-4 20:15": "Camera 2"
+ },
+ "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack": {
+  "16-5 20:15": "Camera 2"
  }
 }
