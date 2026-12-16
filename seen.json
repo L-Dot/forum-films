@@ -259,7 +259,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/the-debut|16-12-2026|21:00": "2026-12-07T13:13+00:00",
   "film/all-of-a-sudden|17-12-2026|11:10": "2026-12-07T13:13+00:00",
   "film/i-play-rocky|17-12-2026|11:20": "2026-12-07T13:13+00:00",
   "film/amarga-navidad|17-12-2026|11:30": "2026-12-07T13:13+00:00",
@@ -622,13 +621,13 @@
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-16T20:01+00:00",
-  "Amarga Navidad": "2026-12-16T20:01+00:00",
-  "Docs: Whispers in May": "2026-12-16T20:01+00:00",
-  "Docs: Naza": "2026-12-16T20:01+00:00",
-  "Vier minus drei": "2026-12-16T20:01+00:00",
-  "Queen at Sea": "2026-12-16T20:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-16T20:01+00:00",
-  "Docs: Time and Water": "2026-12-16T20:01+00:00"
+  "I Play Rocky": "2026-12-16T21:01+00:00",
+  "Amarga Navidad": "2026-12-16T21:01+00:00",
+  "Docs: Whispers in May": "2026-12-16T21:01+00:00",
+  "Docs: Naza": "2026-12-16T21:01+00:00",
+  "Vier minus drei": "2026-12-16T21:01+00:00",
+  "Queen at Sea": "2026-12-16T21:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-16T21:01+00:00",
+  "Docs: Time and Water": "2026-12-16T21:01+00:00"
  }
 }
