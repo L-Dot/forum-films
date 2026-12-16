@@ -148,8 +148,6 @@
   "Marvelous Mind: Little Miss Sunshine": "2026-12-16T10:01+00:00"
  },
  "shows": {
-  "film/dune-part-three|16-12-2026|20:00": "",
-  "sneak-preview-2026|16-12-2026|20:30": "",
   "film/dune-part-three|17-12-2026|11:00": "",
   "film/classics-fanny-and-alexander|17-12-2026|14:10": "",
   "film/dune-part-three|17-12-2026|15:00": "",
@@ -261,7 +259,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/fjord|16-12-2026|20:30": "2026-12-07T13:13+00:00",
   "film/the-debut|16-12-2026|21:00": "2026-12-07T13:13+00:00",
   "film/all-of-a-sudden|17-12-2026|11:10": "2026-12-07T13:13+00:00",
   "film/i-play-rocky|17-12-2026|11:20": "2026-12-07T13:13+00:00",
@@ -288,7 +285,6 @@
   "film/dune-part-three|22-12-2026|20:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|23-12-2026|20:00": "2026-12-07T13:13+00:00",
-  "film/violette|16-12-2026|20:15": "2026-12-07T13:41+00:00",
   "film/rip-michael-caine-youth|24-12-2026|18:30": "2026-12-07T15:01+00:00",
   "film/rip-michael-caine-youth|26-12-2026|13:50": "2026-12-07T15:01+00:00",
   "film/rip-michael-caine-the-italian-job|25-12-2026|14:00": "2026-12-07T16:01+00:00",
@@ -476,7 +472,8 @@
   "Hoe lees ik een film? 2026": "2026-12-16T10:01+00:00"
  },
  "gone": {
-  "reeks|Hoe lees ik een film?": "2026-12-16T10:01+00:00"
+  "reeks|Hoe lees ik een film?": "2026-12-16T10:01+00:00",
+  "reeks|Sneak Preview 2026": "2026-12-16T20:01+00:00"
  },
  "live": {
   "films": [
@@ -584,7 +581,6 @@
    "Rose",
    "Shaun het Schaap: Het Beest van de Boerderij (6+)",
    "Sneak Preview",
-   "Sneak Preview 2026",
    "Spinoza",
    "Spruit Cinema (2+) 2026",
    "The Clearing",
@@ -621,19 +617,18 @@
    "International Movie Night",
    "Koolhovens Keuze 2026",
    "Marvelous Mind",
-   "Sneak Preview 2026",
    "The Films of Ingmar Bergman",
    "The Films of Wes Anderson"
   ]
  },
  "final": {
-  "I Play Rocky": "2026-12-16T19:01+00:00",
-  "Amarga Navidad": "2026-12-16T19:01+00:00",
-  "Docs: Whispers in May": "2026-12-16T19:01+00:00",
-  "Docs: Naza": "2026-12-16T19:01+00:00",
-  "Vier minus drei": "2026-12-16T19:01+00:00",
-  "Queen at Sea": "2026-12-16T19:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-16T19:01+00:00",
-  "Docs: Time and Water": "2026-12-16T19:01+00:00"
+  "I Play Rocky": "2026-12-16T20:01+00:00",
+  "Amarga Navidad": "2026-12-16T20:01+00:00",
+  "Docs: Whispers in May": "2026-12-16T20:01+00:00",
+  "Docs: Naza": "2026-12-16T20:01+00:00",
+  "Vier minus drei": "2026-12-16T20:01+00:00",
+  "Queen at Sea": "2026-12-16T20:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-16T20:01+00:00",
+  "Docs: Time and Water": "2026-12-16T20:01+00:00"
  }
 }
