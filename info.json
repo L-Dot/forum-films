@@ -3113,5 +3113,57 @@
   "land": "Diverse landen",
   "lb": null,
   "lbv": 4
+ },
+ "hoe-lees-ik-een-film-2026": {
+  "url": "https://forum.nl/nl/agenda/hoe-lees-ik-een-film",
+  "desc": "Wat is de functie van de titel van een film? Welke cameraperspectieven worden gebruikt, en waarom? Deze en andere vragen stelt Lidewijde Paris in het programma Hoe lees ik een film?.",
+  "img": "https://static.forum.nl/cache/hoe-lees-ik-een-film-2026.17766/hoe-lees-ik-een-film-2026-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.21700/-s240x320.jpg",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/persona/",
+   "rating": 4.37,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/5/5/51355-persona-0-600-0-900-crop.jpg?v=aca1e0fd3d",
+   "year": 1966,
+   "min": 85,
+   "dirs": [
+    [
+     "Ingmar Bergman",
+     "https://letterboxd.com/director/ingmar-bergman/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "marvelous-mind-little-miss-sunshine": {
+  "url": "https://forum.nl/nl/agenda/marvelous-mind-little-miss-sunshine",
+  "desc": "Een disfunctioneel Amerikaans gezin (wanhopig positieve man, verstandige vrouw, puberende zoon, losgeslagen grootvader en suïcidale oom) gaat in een oude, gele VW-bus op weg naar Californië.",
+  "img": "https://static.forum.nl/cache/marvelous-mind-little-miss-sunshine.29555/marvelous-mind-little-miss-sunshine-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29556/-s240x320.jpg",
+  "dir": "Jonathan Dayton en Valerie Faris",
+  "year": 2006,
+  "min": 101,
+  "land": "Verenigde Staten",
+  "lb": {
+   "url": "https://letterboxd.com/film/little-miss-sunshine/",
+   "rating": 4.22,
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/h6/xm/om/q7/dOeM4R55TsAFBXCPNIDDMiJkePr-0-600-0-900-crop.jpg?v=09383296c6",
+   "year": 2006,
+   "min": 102,
+   "dirs": [
+    [
+     "Valerie Faris",
+     "https://letterboxd.com/director/valerie-faris/"
+    ],
+    [
+     "Jonathan Dayton",
+     "https://letterboxd.com/director/jonathan-dayton/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
