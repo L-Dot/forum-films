@@ -148,7 +148,6 @@
   "Marvelous Mind: Little Miss Sunshine": "2026-12-16T10:01+00:00"
  },
  "shows": {
-  "film/dune-part-three|17-12-2026|11:00": "",
   "film/classics-fanny-and-alexander|17-12-2026|14:10": "",
   "film/dune-part-three|17-12-2026|15:00": "",
   "film/dune-part-three|17-12-2026|20:00": "",
@@ -259,10 +258,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/all-of-a-sudden|17-12-2026|11:10": "2026-12-07T13:13+00:00",
-  "film/i-play-rocky|17-12-2026|11:20": "2026-12-07T13:13+00:00",
-  "film/amarga-navidad|17-12-2026|11:30": "2026-12-07T13:13+00:00",
-  "docs-whispers-in-may|17-12-2026|11:40": "2026-12-07T13:13+00:00",
   "film/docs-tin-castle|17-12-2026|13:50": "2026-12-07T13:13+00:00",
   "film/la-vie-dune-femme|17-12-2026|16:00": "2026-12-07T13:13+00:00",
   "film/mouse|17-12-2026|16:35": "2026-12-07T13:13+00:00",
@@ -472,13 +467,15 @@
  },
  "gone": {
   "reeks|Hoe lees ik een film?": "2026-12-16T10:01+00:00",
-  "reeks|Sneak Preview 2026": "2026-12-16T20:01+00:00"
+  "reeks|Sneak Preview 2026": "2026-12-16T20:01+00:00",
+  "film|I Play Rocky": "2026-12-17T11:01+00:00",
+  "film|Amarga Navidad": "2026-12-17T11:01+00:00",
+  "film|Docs: Whispers in May": "2026-12-17T11:01+00:00"
  },
  "live": {
   "films": [
    "A Talent For Murder",
    "All of a Sudden",
-   "Amarga Navidad",
    "Artificial",
    "Behemoth!",
    "Best of IDFA on tour 2027",
@@ -528,7 +525,6 @@
    "Docs: The Cycle of Love",
    "Docs: Time and Water",
    "Docs: Tin Castle",
-   "Docs: Whispers in May",
    "Docs: You Can See Everything",
    "Dune: Part Three",
    "Een introductie tot Wes Anderson",
@@ -554,7 +550,6 @@
    "Het boek was beter! 2026",
    "Hoe lees ik een film?",
    "Hoe lees ik een film? 2026",
-   "I Play Rocky",
    "INK",
    "Kinderfilmspecial: Fantastic Mr. Fox (9+)",
    "Kinderfilmspecial: Matilda (9+)",
@@ -624,10 +619,10 @@
   "I Play Rocky": "2026-12-17T10:01+00:00",
   "Amarga Navidad": "2026-12-17T10:01+00:00",
   "Docs: Whispers in May": "2026-12-17T10:01+00:00",
-  "Docs: Naza": "2026-12-17T10:01+00:00",
-  "Vier minus drei": "2026-12-17T10:01+00:00",
-  "Queen at Sea": "2026-12-17T10:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-17T10:01+00:00",
-  "Docs: Time and Water": "2026-12-17T10:01+00:00"
+  "Docs: Naza": "2026-12-17T11:01+00:00",
+  "Vier minus drei": "2026-12-17T11:01+00:00",
+  "Queen at Sea": "2026-12-17T11:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-17T11:01+00:00",
+  "Docs: Time and Water": "2026-12-17T11:01+00:00"
  }
 }
