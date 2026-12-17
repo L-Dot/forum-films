@@ -257,7 +257,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/national-theatre-live-fleabag|17-12-2026|18:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|18-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|18-12-2026|20:40": "2026-12-07T13:13+00:00",
   "film/docs-naza|19-12-2026|10:10": "2026-12-07T13:13+00:00",
@@ -288,10 +287,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/violette|17-12-2026|18:10": "2026-12-14T14:02+00:00",
-  "film/the-diary-of-a-chambermaid|17-12-2026|18:20": "2026-12-14T14:02+00:00",
-  "film/the-debut|17-12-2026|18:30": "2026-12-14T14:02+00:00",
-  "film/la-vie-dune-femme|17-12-2026|18:40": "2026-12-14T14:02+00:00",
   "film/fatherland|17-12-2026|19:10": "2026-12-14T14:02+00:00",
   "film/behemoth|17-12-2026|20:30": "2026-12-14T14:02+00:00",
   "film/fjord|17-12-2026|20:40": "2026-12-14T14:02+00:00",
@@ -616,10 +611,10 @@
   "I Play Rocky": "2026-12-17T10:01+00:00",
   "Amarga Navidad": "2026-12-17T10:01+00:00",
   "Docs: Whispers in May": "2026-12-17T10:01+00:00",
-  "Docs: Naza": "2026-12-17T17:01+00:00",
-  "Vier minus drei": "2026-12-17T17:01+00:00",
-  "Queen at Sea": "2026-12-17T17:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-17T17:01+00:00",
-  "Docs: Time and Water": "2026-12-17T17:01+00:00"
+  "Docs: Naza": "2026-12-17T18:01+00:00",
+  "Vier minus drei": "2026-12-17T18:01+00:00",
+  "Queen at Sea": "2026-12-17T18:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-17T18:01+00:00",
+  "Docs: Time and Water": "2026-12-17T18:01+00:00"
  }
 }
