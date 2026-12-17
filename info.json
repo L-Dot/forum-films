@@ -3165,5 +3165,29 @@
    ]
   },
   "lbv": 4
+ },
+ "film/classics-pans-labyrinth-20th-anniversary": {
+  "url": "https://forum.nl/nl/agenda/film/classics-pans-labyrinth-20th-anniversary",
+  "desc": "Horrorsprookje van de Mexicaanse fantast Guillermo del Toro ( The Devil's Backbone, Hellboy ), over meisje dat zich verliest in een donkere droomwereld.",
+  "img": "https://static.forum.nl/cache/classics-pans-labyrinth-20th-anniversary.29564/classics-pans-labyrinth-20th-anniversary-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29565/-s240x320.jpg",
+  "dir": "Guillermo del Toro",
+  "year": 2006,
+  "min": 113,
+  "land": "Mexico",
+  "lb": {
+   "url": "https://letterboxd.com/film/pans-labyrinth/",
+   "rating": 4.16,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/0/4/7/51047-pan-s-labyrinth-0-600-0-900-crop.jpg?v=79f89e7325",
+   "year": 2006,
+   "min": 118,
+   "dirs": [
+    [
+     "Guillermo del Toro",
+     "https://letterboxd.com/director/guillermo-del-toro/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
