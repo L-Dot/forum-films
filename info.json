@@ -3189,5 +3189,29 @@
    ]
   },
   "lbv": 4
+ },
+ "iffr-preview-tender-loving-care": {
+  "url": "https://forum.nl/nl/agenda/iffr-preview-tender-loving-care",
+  "desc": "Kun je niet wachten tot het festival begint? Wil je alvast een voorproefje van het aankomende festivalprogramma? Kom dan naar de landelijke IFFR Preview film!",
+  "img": "https://static.forum.nl/cache/iffr-preview-tender-loving-care.29588/iffr-preview-tender-loving-care-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29589/-s240x320.jpg",
+  "dir": "Mike Leigh",
+  "year": 2026,
+  "min": 107,
+  "land": "Verenigd Koninkrijk, VS",
+  "lb": {
+   "url": "https://letterboxd.com/film/tender-loving-care-2026/",
+   "rating": 3.88,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/5/7/3/9/7/1257397-tender-loving-care-2026-0-600-0-900-crop.jpg?v=c83d659d8d",
+   "year": 2026,
+   "min": 108,
+   "dirs": [
+    [
+     "Mike Leigh",
+     "https://letterboxd.com/director/mike-leigh/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
