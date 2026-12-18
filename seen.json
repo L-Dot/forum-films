@@ -151,8 +151,6 @@
   "Pussy Riot - A Punk Prayer": "2026-12-18T15:01+00:00"
  },
  "shows": {
-  "classics-the-muppet-christmas-carol|18-12-2026|18:30": "",
-  "film/classics-its-a-wonderful-life-80th-anniversary|18-12-2026|18:40": "",
   "film/classics-home-alone|18-12-2026|19:00": "",
   "koolhovens-keuze-2026|18-12-2026|19:30": "",
   "classics-eyes-wide-shut|18-12-2026|20:55": "",
@@ -286,8 +284,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/la-vie-dune-femme|18-12-2026|18:20": "2026-12-14T14:02+00:00",
-  "film/mouse|18-12-2026|18:50": "2026-12-14T14:02+00:00",
   "film/the-debut|18-12-2026|21:30": "2026-12-14T14:02+00:00",
   "film/the-only-living-pickpocket-in-new-york|19-12-2026|09:50": "2026-12-14T14:02+00:00",
   "film/classics-amelie-25th-anniversary|19-12-2026|10:00": "2026-12-14T14:02+00:00",
@@ -468,7 +464,6 @@
    "Classics: Fantastic Mr. Fox",
    "Classics: Home Alone",
    "Classics: Isle of Dogs",
-   "Classics: It's a Wonderful Life - 80th Anniversary",
    "Classics: Killer of Sheep",
    "Classics: La La Land - 10th Anniversary",
    "Classics: Les Amants Du Pont-Neuf",
@@ -486,7 +481,6 @@
    "Classics: The Good, The Bad And The Ugly - 60th Anniversary",
    "Classics: The Grand Budapest Hotel",
    "Classics: The Life Aquatic with Steve Zissou",
-   "Classics: The Muppet Christmas Carol",
    "Classics: The Royal Tenenbaums",
    "Classics: The Seventh Seal",
    "Classics: Wild Strawberries",
@@ -599,10 +593,10 @@
   "I Play Rocky": "2026-12-17T10:01+00:00",
   "Amarga Navidad": "2026-12-17T10:01+00:00",
   "Docs: Whispers in May": "2026-12-17T10:01+00:00",
-  "Docs: Naza": "2026-12-18T17:01+00:00",
-  "Vier minus drei": "2026-12-18T17:01+00:00",
-  "Queen at Sea": "2026-12-18T17:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-18T17:01+00:00",
-  "Docs: Time and Water": "2026-12-18T17:01+00:00"
+  "Docs: Naza": "2026-12-18T18:01+00:00",
+  "Vier minus drei": "2026-12-18T18:01+00:00",
+  "Queen at Sea": "2026-12-18T18:01+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-18T18:01+00:00",
+  "Docs: Time and Water": "2026-12-18T18:01+00:00"
  }
 }
