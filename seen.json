@@ -151,8 +151,6 @@
   "Pussy Riot - A Punk Prayer": "2026-12-18T15:01+00:00"
  },
  "shows": {
-  "film/classics-home-alone|18-12-2026|19:00": "",
-  "koolhovens-keuze-2026|18-12-2026|19:30": "",
   "classics-eyes-wide-shut|18-12-2026|20:55": "",
   "classics-love-actually|18-12-2026|21:10": "",
   "the-holdovers|18-12-2026|21:20": "",
@@ -444,7 +442,8 @@
   "reeks|Sneak Preview 2026": "2026-12-16T20:01+00:00",
   "film|I Play Rocky": "2026-12-17T11:01+00:00",
   "film|Amarga Navidad": "2026-12-17T11:01+00:00",
-  "film|Docs: Whispers in May": "2026-12-17T11:01+00:00"
+  "film|Docs: Whispers in May": "2026-12-17T11:01+00:00",
+  "reeks|Koolhovens Keuze 2026": "2026-12-18T18:39+00:00"
  },
  "live": {
   "films": [
@@ -462,7 +461,6 @@
    "Classics: Eyes Wide Shut",
    "Classics: Fanny and Alexander",
    "Classics: Fantastic Mr. Fox",
-   "Classics: Home Alone",
    "Classics: Isle of Dogs",
    "Classics: Killer of Sheep",
    "Classics: La La Land - 10th Anniversary",
@@ -528,7 +526,6 @@
    "Kinderfilmspecial: Fantastic Mr. Fox (9+)",
    "Kinderfilmspecial: Matilda (9+)",
    "Knit-along: La La Land - 10th Anniversary",
-   "Koolhovens Keuze 2026",
    "L'Affaire Marie-Claire",
    "La Bola Negra",
    "La vie d'une femme",
@@ -583,7 +580,6 @@
    "Het boek was beter!",
    "Hoe lees ik een film? 2026",
    "International Movie Night",
-   "Koolhovens Keuze 2026",
    "Marvelous Mind",
    "The Films of Ingmar Bergman",
    "The Films of Wes Anderson"
@@ -593,10 +589,10 @@
   "I Play Rocky": "2026-12-17T10:01+00:00",
   "Amarga Navidad": "2026-12-17T10:01+00:00",
   "Docs: Whispers in May": "2026-12-17T10:01+00:00",
-  "Docs: Naza": "2026-12-18T18:01+00:00",
-  "Vier minus drei": "2026-12-18T18:01+00:00",
-  "Queen at Sea": "2026-12-18T18:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-18T18:01+00:00",
-  "Docs: Time and Water": "2026-12-18T18:01+00:00"
+  "Docs: Naza": "2026-12-18T18:39+00:00",
+  "Vier minus drei": "2026-12-18T18:39+00:00",
+  "Queen at Sea": "2026-12-18T18:39+00:00",
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-18T18:39+00:00",
+  "Docs: Time and Water": "2026-12-18T18:39+00:00"
  }
 }
