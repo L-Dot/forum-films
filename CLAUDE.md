@@ -304,3 +304,4 @@ Beide workflows sturen een ntfy-melding naar secret `NTFY_TOPIC` als iets misgaa
 - Genre in filmdetail: aan elkaar geplakte Forum-labels gesplitst na Doc/Docs/Kinderfilm ("Doc IDFA" → "Doc, IDFA").
 - Voorstellingenregel: poster 42×56 (was 36×48); tijdkolom telefoon 3.2em, pc 5.9em.
 - Titel aantikken in Voorstellingen (lijst of zalen) = `peek`: terugvegen geeft Voorstellingen zonder filmfilter op exact dezelfde plek. Kies je in Films zelf een andere film, dan geldt die wel als filter.
+- notify(): weigert ntfy het token (401/403, bv. verlopen), dan direct opnieuw zonder token (anoniem quotum) en een logregel 'ntfy token refused'. Test: /tmp/tok.mjs.

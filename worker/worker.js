@@ -37,7 +37,12 @@ let NTFY_TOKEN = "";
 async function notify(topic, title, message, click, u) {
   try {
     const body = { topic, title, message, click, tags: ["clapper"], ...(u && pref(u, "quiet") && quietNow() ? { priority: 2 } : {}) };
-    const r = await fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body), headers: NTFY_TOKEN ? { authorization: "Bearer " + NTFY_TOKEN } : {} });
+    const send = (auth) => fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify(body), headers: auth ? { authorization: "Bearer " + NTFY_TOKEN } : {} });
+    let r = await send(!!NTFY_TOKEN);
+    if (NTFY_TOKEN && (r.status === 401 || r.status === 403)) {  // token expired or revoked: still deliver (anonymously) and leave a trace
+      console.log("ntfy token refused", r.status, await r.text());
+      r = await send(false);
+    }
     if (r.ok) return "";
     const t = await r.text();
     console.log("ntfy", r.status, t);
