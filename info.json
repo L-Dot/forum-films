@@ -3213,5 +3213,33 @@
    ]
   },
   "lbv": 4
+ },
+ "film/pussy-riot-a-punk-prayer": {
+  "url": "https://forum.nl/nl/agenda/film/pussy-riot-a-punk-prayer",
+  "desc": "ESNS en Podiumkunst.net organiseren in Forum Groningen een vertoning van de indrukwekkende documentaire Pussy Riot: A Punk Prayer .",
+  "img": "https://static.forum.nl/cache/pussy-riot-a-punk-prayer.29593/pussy-riot-a-punk-prayer-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29594/-s240x320.jpg",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/pussy-riot-a-punk-prayer/",
+   "rating": 3.53,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/5/5/5/118555-pussy-riot-a-punk-prayer-0-600-0-900-crop.jpg?v=3babe2d59b",
+   "year": 2013,
+   "min": 90,
+   "dirs": [
+    [
+     "Mike Lerner",
+     "https://letterboxd.com/director/mike-lerner/"
+    ],
+    [
+     "Maxim Pozdorovkin",
+     "https://letterboxd.com/director/maxim-pozdorovkin/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
