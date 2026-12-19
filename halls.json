@@ -193,17 +193,6 @@
   "23-12 10:10": "Camera 1",
   "23-12 20:35": "Camera 1"
  },
- "film/docs-a-little-gray-wolf-will-come": {
-  "5-12 19:05": "Camera 1",
-  "6-12 11:00": "Camera 2",
-  "7-12 18:55": "Camera 3 Deluxe",
-  "8-12 15:20": "Rabo Studio",
-  "9-12 14:15": "Camera 2",
-  "10-12 12:00": "Camera 1",
-  "12-12 10:40": "Camera 5",
-  "15-12 11:50": "Camera 2",
-  "19-12 10:20": "Camera 2"
- },
  "film/foret-ivre": {
   "5-12 19:15": "Camera 3 Deluxe",
   "8-12 16:00": "Camera 5",
@@ -257,24 +246,12 @@
   "21-12 10:40": "Camera 1",
   "22-12 18:20": "Camera 1"
  },
- "film/nagi-notes": {
-  "6-12 17:15": "Rabo Studio",
-  "7-12 18:00": "Camera 2",
-  "9-12 18:40": "Camera 3 Deluxe",
-  "11-12 10:50": "Camera 2",
-  "15-12 15:30": "Rabo Studio",
-  "19-12 10:50": "Camera 3 Deluxe"
- },
  "film/grownup-movies-baby-friendly": {
   "7-12 12:00": "Camera 3 Deluxe",
   "4-1 12:00": "Camera 3 Deluxe",
   "1-2 12:00": "Camera 3 Deluxe",
   "1-3 12:00": "Camera 3 Deluxe",
   "5-4 12:00": "Camera 3 Deluxe"
- },
- "film/docs-naza": {
-  "7-12 14:40": "Camera 3 Deluxe",
-  "19-12 10:10": "Camera 1"
  },
  "film/digger": {
   "7-12 18:00": "Camera 1",
