@@ -3293,5 +3293,33 @@
    ]
   },
   "lbv": 4
+ },
+ "film/witch-on-the-holy-night": {
+  "url": "https://forum.nl/nl/agenda/film/witch-on-the-holy-night",
+  "desc": "Een langverwacht magisch spektakel verschijnt eindelijk op het witte doek: een betoverend verhaal over Aoko Aozaki, een jong meisje met een heksengeheim.",
+  "img": "https://static.forum.nl/cache/witch-on-the-holy-night.29613/witch-on-the-holy-night-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29612/-s240x320.jpg",
+  "dir": "Hikaru Kondô, Tony Oliver, Masaru Takeuchi",
+  "year": 2027,
+  "min": null,
+  "land": null,
+  "lb": {
+   "url": "https://letterboxd.com/film/witch-on-the-holy-night/",
+   "rating": null,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/8/2/6/0/3/4/826034-witch-on-the-holy-night-0-600-0-900-crop.jpg?v=2ec20c390c",
+   "year": 2026,
+   "min": 130,
+   "dirs": [
+    [
+     "Hikaru Kondô",
+     "https://letterboxd.com/director/hikaru-kondo/"
+    ],
+    [
+     "Masaru Takeuchi",
+     "https://letterboxd.com/director/masaru-takeuchi/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
