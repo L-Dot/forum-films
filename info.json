@@ -3241,5 +3241,57 @@
    ]
   },
   "lbv": 4
+ },
+ "docs-tristan-forever": {
+  "url": "https://forum.nl/nl/agenda/docs-tristan-forever",
+  "desc": "Tristan da Cunha is het meest afgelegen bewoonde eiland ter wereld. De Parijse Loran Bonnardot komt al dertig jaar op het eiland en wil zich er permanent vestigen. Dat gaat niet zomaar.",
+  "img": "https://static.forum.nl/cache/docs-tristan-forever.28705/docs-tristan-forever-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29527/-s240x320.jpg",
+  "dir": "Tobias Nölle",
+  "year": 2026,
+  "min": 90,
+  "land": "Zwitserland",
+  "lb": {
+   "url": "https://letterboxd.com/film/tristan-forever/",
+   "rating": 3.5,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/5/7/9/8/1485798-tristan-forever-0-600-0-900-crop.jpg?v=e4db654454",
+   "year": 2026,
+   "min": 90,
+   "dirs": [
+    [
+     "Tobias Nölle",
+     "https://letterboxd.com/director/tobias-nolle/"
+    ],
+    [
+     "Loran Bonnardot",
+     "https://letterboxd.com/director/loran-bonnardot-1/"
+    ]
+   ]
+  },
+  "lbv": 4
+ },
+ "docs-rehearsals-for-a-revolution": {
+  "url": "https://forum.nl/nl/agenda/docs-rehearsals-for-a-revolution",
+  "desc": "In vijf indringende portretten van familieleden en dierbaren vervlecht de Iraanse filmmaker en acteur Pegah Ahangarani haar levensgeschiedenis met die van Iran.",
+  "img": "https://static.forum.nl/cache/docs-rehearsals-for-a-revolution.28692/docs-rehearsals-for-a-revolution-s1920x1080.png",
+  "poster": "https://static.forum.nl/cache/.28693/-s240x320.jpg",
+  "dir": "Pegah Ahangarani",
+  "year": 2026,
+  "min": 95,
+  "land": "Tsjechië, Spanje",
+  "lb": {
+   "url": "https://letterboxd.com/film/rehearsals-for-a-revolution/",
+   "rating": 3.89,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/2/9/4/6/9/1529469-rehearsals-for-a-revolution-0-600-0-900-crop.jpg?v=ef7b4c2805",
+   "year": 2026,
+   "min": 101,
+   "dirs": [
+    [
+     "Pegah Ahangarani",
+     "https://letterboxd.com/director/pegah-ahangarani/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }

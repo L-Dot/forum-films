@@ -125,14 +125,6 @@
   "21-12 21:00": "Camera 3 Deluxe",
   "23-12 21:05": "Rabo Studio"
  },
- "film/spinoza": {
-  "5-12 16:00": "Camera 2",
-  "6-12 10:40": "Camera 1",
-  "7-12 14:25": "Camera 2",
-  "13-12 11:00": "Camera 3 Deluxe",
-  "16-12 14:20": "Camera 2",
-  "21-12 10:00": "Rabo Studio"
- },
  "film/wild-horse-nine": {
   "5-12 16:10": "Camera 5",
   "5-12 21:10": "Camera 1",
@@ -200,13 +192,6 @@
   "15-12 11:50": "Camera 1",
   "21-12 11:50": "Rabo Studio"
  },
- "film/queen-at-sea": {
-  "5-12 20:30": "Rabo Studio",
-  "8-12 12:30": "Camera 2",
-  "10-12 11:20": "Camera 4",
-  "16-12 11:50": "Camera 2",
-  "21-12 10:10": "Camera 5"
- },
  "film/paper-tiger": {
   "5-12 21:20": "Camera 3 Deluxe",
   "6-12 12:40": "Camera 4",
@@ -224,15 +209,6 @@
   "8-12 21:20": "Camera 5",
   "14-12 20:55": "Camera 3 Deluxe",
   "26-12 21:30": "Camera 2"
- },
- "film/docs-the-cycle-of-love": {
-  "6-12 12:30": "Camera 1",
-  "9-12 13:55": "Camera 1",
-  "12-12 11:20": "Camera 2",
-  "13-12 10:50": "Camera 1",
-  "15-12 14:20": "Camera 4",
-  "19-12 12:20": "Camera 2",
-  "21-12 10:20": "Camera 2"
  },
  "film/classics-amelie-25th-anniversary": {
   "6-12 15:30": "Camera 2",
@@ -674,13 +650,6 @@
  "film/youri": {
   "23-12 10:20": "Camera 5"
  },
- "tristan-forever": {
-  "10-1 13:40": "Camera 1"
- },
- "rehearsals-for-a-revolution": {
-  "28-1 19:00": "Camera 2",
-  "29-1 18:50": "Camera 4"
- },
  "film/best-of-idfa-on-tour-2027": {
   "24-1 10:30": "Camera 1"
  },
@@ -695,5 +664,12 @@
  },
  "film/pussy-riot-a-punk-prayer": {
   "14-1 18:50": "Camera 4"
+ },
+ "docs-tristan-forever": {
+  "10-1 13:40": "Camera 1"
+ },
+ "docs-rehearsals-for-a-revolution": {
+  "28-1 19:00": "Camera 2",
+  "29-1 18:50": "Camera 4"
  }
 }

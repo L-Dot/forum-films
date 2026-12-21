@@ -148,7 +148,9 @@
   "Marvelous Mind: Little Miss Sunshine": "2026-12-16T10:01+00:00",
   "Classics: Pan's Labyrinth - 20th Anniversary": "2026-12-17T12:01+00:00",
   "IFFR Preview: Tender Loving Care": "2026-12-18T11:01+00:00",
-  "Pussy Riot - A Punk Prayer": "2026-12-18T15:01+00:00"
+  "Pussy Riot - A Punk Prayer": "2026-12-18T15:01+00:00",
+  "Docs: Tristan Forever": "2026-12-21T10:01+00:00",
+  "Docs: Rehearsals for a Revolution": "2026-12-21T10:01+00:00"
  },
  "shows": {
   "film/the-lord-of-the-rings-the-fellowship-of-the-ring-extended-edition|21-12-2026|13:00": "",
@@ -262,11 +264,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/spinoza|21-12-2026|10:00": "2026-12-14T14:02+00:00",
-  "film/queen-at-sea|21-12-2026|10:10": "2026-12-14T14:02+00:00",
-  "film/docs-the-cycle-of-love|21-12-2026|10:20": "2026-12-14T14:02+00:00",
-  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|21-12-2026|10:30": "2026-12-14T14:02+00:00",
-  "film/classics-amelie-25th-anniversary|21-12-2026|10:40": "2026-12-14T14:02+00:00",
   "film/fatherland|21-12-2026|11:00": "2026-12-14T14:02+00:00",
   "film/foret-ivre|21-12-2026|11:50": "2026-12-14T14:02+00:00",
   "shaun-het-schaap-het-beest-van-de-boerderij|21-12-2026|12:10": "2026-12-14T14:02+00:00",
@@ -339,8 +336,6 @@
   "film/digger|25-12-2026|15:00": "2026-12-14T14:02+00:00",
   "classics-donnie-darko-25th-anniversary|26-12-2026|21:30": "2026-12-14T14:02+00:00",
   "film/classics-the-grand-budapest-hotel|28-12-2026|18:30": "2026-12-14T14:02+00:00",
-  "tristan-forever|10-01-2027|13:40": "2026-12-14T14:02+00:00",
-  "rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-14T14:02+00:00",
   "film/best-of-idfa-on-tour-2027|24-01-2027|10:30": "2026-12-14T16:01+00:00",
   "film/classics-bottle-rocket|09-01-2027|16:30": "2026-12-15T22:01+00:00",
   "hoe-lees-ik-een-film-2026|30-12-2026|18:50": "2026-12-16T10:01+00:00",
@@ -352,10 +347,12 @@
   "hoe-lees-ik-een-film|26-05-2027|18:45": "2026-12-16T10:01+00:00",
   "hoe-lees-ik-een-film|30-06-2027|18:45": "2026-12-16T10:01+00:00",
   "hoe-lees-ik-een-film|25-08-2027|18:45": "2026-12-16T10:01+00:00",
-  "rehearsals-for-a-revolution|29-01-2027|18:50": "2026-12-17T17:01+00:00",
   "iffr-preview-tender-loving-care|12-01-2027|19:00": "2026-12-18T11:01+00:00",
   "film/pussy-riot-a-punk-prayer|14-01-2027|18:50": "2026-12-18T15:01+00:00",
-  "hoe-lees-ik-een-film|29-09-2027|18:45": "2026-12-20T18:01+00:00"
+  "hoe-lees-ik-een-film|29-09-2027|18:45": "2026-12-20T18:01+00:00",
+  "docs-tristan-forever|10-01-2027|13:40": "2026-12-21T10:01+00:00",
+  "docs-rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-21T10:01+00:00",
+  "docs-rehearsals-for-a-revolution|29-01-2027|18:50": "2026-12-21T10:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -380,7 +377,8 @@
   "film|Docs: Whispers in May": "2026-12-17T11:01+00:00",
   "reeks|Koolhovens Keuze 2026": "2026-12-18T18:39+00:00",
   "film|Docs: Naza": "2026-12-19T10:01+00:00",
-  "film|Vier minus drei": "2026-12-19T12:01+00:00"
+  "film|Vier minus drei": "2026-12-19T12:01+00:00",
+  "film|Queen at Sea": "2026-12-21T10:01+00:00"
  },
  "live": {
   "films": [
@@ -425,9 +423,10 @@
    "Docs: Billy Preston: That's The Way God Planned It",
    "Docs: Everest: The Other Side",
    "Docs: How to Catch a Butterfly",
-   "Docs: The Cycle of Love",
+   "Docs: Rehearsals for a Revolution",
    "Docs: Time and Water",
    "Docs: Tin Castle",
+   "Docs: Tristan Forever",
    "Docs: You Can See Everything",
    "Dune: Part Three",
    "Een introductie tot Wes Anderson",
@@ -469,14 +468,11 @@
    "Paper Tiger",
    "Primetime",
    "Pussy Riot - A Punk Prayer",
-   "Queen at Sea",
    "RIP Michael Caine: The Italian Job",
    "RIP Michael Caine: Youth",
-   "Rehearsals for a Revolution",
    "Rose",
    "Shaun het Schaap: Het Beest van de Boerderij (6+)",
    "Sneak Preview",
-   "Spinoza",
    "Spruit Cinema (2+) 2026",
    "The Clearing",
    "The Debut",
@@ -491,7 +487,6 @@
    "The Siege of Paradise",
    "The Texas Chain Saw Massacre - 50th Anniversary",
    "To Hold A Mountain",
-   "Tristan Forever",
    "Violette",
    "Werwulf",
    "Wicker",
@@ -519,7 +514,7 @@
   "Docs: Naza": "2026-12-19T09:01+00:00",
   "Vier minus drei": "2026-12-19T11:01+00:00",
   "Queen at Sea": "2026-12-21T09:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T09:01+00:00",
-  "Docs: Time and Water": "2026-12-21T09:01+00:00"
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T10:01+00:00",
+  "Docs: Time and Water": "2026-12-21T10:01+00:00"
  }
 }
