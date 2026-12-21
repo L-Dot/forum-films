@@ -29,7 +29,15 @@
   "21-12 11:00": "Camera 3 Deluxe",
   "21-12 18:00": "Camera 5",
   "22-12 16:15": "Camera 5",
-  "23-12 18:00": "Camera 5"
+  "23-12 18:00": "Camera 5",
+  "24-12 16:20": "Camera 3 Deluxe",
+  "24-12 18:00": "Camera 5",
+  "25-12 13:00": "Camera 2",
+  "26-12 18:00": "Camera 5",
+  "27-12 18:05": "Camera 2",
+  "28-12 18:00": "Camera 5",
+  "29-12 12:50": "Camera 5",
+  "30-12 18:15": "Camera 2"
  },
  "film/behemoth": {
   "5-12 13:00": "Camera 4",
@@ -60,7 +68,9 @@
   "20-12 19:30": "Rabo Studio",
   "21-12 20:20": "Rabo Studio",
   "22-12 12:20": "Rabo Studio",
-  "23-12 11:00": "Rabo Studio"
+  "23-12 11:00": "Rabo Studio",
+  "26-12 09:50": "Camera 2",
+  "27-12 21:10": "Rabo Studio"
  },
  "disneys-hexed-nl": {
   "5-12 13:50": "Camera 3 Deluxe",
@@ -77,7 +87,9 @@
   "20-12 12:50": "Camera 1",
   "21-12 13:10": "Camera 3 Deluxe",
   "22-12 12:30": "Camera 3 Deluxe",
-  "23-12 12:50": "Camera 3 Deluxe"
+  "23-12 12:50": "Camera 3 Deluxe",
+  "26-12 12:25": "Camera 2",
+  "27-12 13:50": "Camera 3 Deluxe"
  },
  "film/minotaur": {
   "5-12 15:40": "Camera 4",
@@ -110,7 +122,14 @@
   "21-12 18:10": "Camera 3 Deluxe",
   "22-12 15:40": "Camera 4",
   "23-12 13:10": "Camera 1",
-  "23-12 20:55": "Camera 3 Deluxe"
+  "23-12 20:55": "Camera 3 Deluxe",
+  "24-12 20:50": "Camera 2",
+  "25-12 11:10": "Camera 3 Deluxe",
+  "26-12 20:45": "Camera 3 Deluxe",
+  "27-12 11:00": "Camera 2",
+  "28-12 20:40": "Camera 4",
+  "29-12 10:00": "Camera 5",
+  "30-12 20:40": "Camera 3 Deluxe"
  },
  "film/club-kid": {
   "5-12 15:50": "Rabo Studio",
@@ -123,7 +142,9 @@
   "15-12 20:50": "Camera 3 Deluxe",
   "20-12 20:50": "Camera 4",
   "21-12 21:00": "Camera 3 Deluxe",
-  "23-12 21:05": "Rabo Studio"
+  "23-12 21:05": "Rabo Studio",
+  "28-12 15:30": "Camera 1",
+  "29-12 21:10": "Rabo Studio"
  },
  "film/wild-horse-nine": {
   "5-12 16:10": "Camera 5",
@@ -151,7 +172,14 @@
   "20-12 21:00": "Camera 1",
   "21-12 21:30": "Camera 2",
   "22-12 21:40": "Camera 2",
-  "23-12 15:50": "Rabo Studio"
+  "23-12 15:50": "Rabo Studio",
+  "24-12 21:00": "Rabo Studio",
+  "25-12 15:50": "Rabo Studio",
+  "26-12 21:00": "Rabo Studio",
+  "27-12 16:40": "Rabo Studio",
+  "28-12 20:20": "Rabo Studio",
+  "29-12 15:30": "Camera 1",
+  "30-12 18:05": "Camera 1"
  },
  "film/fjord": {
   "5-12 16:10": "Camera 1",
@@ -183,7 +211,14 @@
   "21-12 20:30": "Camera 1",
   "22-12 13:00": "Camera 1",
   "23-12 10:10": "Camera 1",
-  "23-12 20:35": "Camera 1"
+  "23-12 20:35": "Camera 1",
+  "24-12 18:10": "Camera 3 Deluxe",
+  "25-12 10:50": "Camera 1",
+  "26-12 18:40": "Camera 1",
+  "27-12 10:50": "Camera 3 Deluxe",
+  "28-12 20:30": "Camera 1",
+  "29-12 10:10": "Camera 1",
+  "30-12 20:30": "Camera 1"
  },
  "film/paper-tiger": {
   "5-12 21:20": "Camera 3 Deluxe",
@@ -195,7 +230,8 @@
   "14-12 12:20": "Camera 4",
   "15-12 12:00": "Camera 4",
   "16-12 19:45": "Rabo Studio",
-  "22-12 10:20": "Camera 2"
+  "22-12 10:20": "Camera 2",
+  "24-12 10:10": "Camera 5"
  },
  "classics-donnie-darko-25th-anniversary": {
   "5-12 21:35": "Camera 5",
@@ -213,7 +249,8 @@
   "16-12 12:20": "Camera 5",
   "19-12 10:00": "Camera 5",
   "21-12 10:40": "Camera 1",
-  "22-12 18:20": "Camera 1"
+  "22-12 18:20": "Camera 1",
+  "28-12 10:00": "Camera 5"
  },
  "film/grownup-movies-baby-friendly": {
   "7-12 12:00": "Camera 3 Deluxe",
@@ -225,7 +262,8 @@
  "film/digger": {
   "7-12 18:00": "Camera 1",
   "15-12 18:30": "Camera 4",
-  "25-12 15:00": "Camera 2"
+  "25-12 15:00": "Camera 2",
+  "28-12 10:40": "Camera 3 Deluxe"
  },
  "film/classics-the-devils": {
   "7-12 21:05": "Camera 5",
@@ -235,7 +273,8 @@
  "film/all-of-a-sudden": {
   "8-12 12:00": "Camera 5",
   "17-12 11:10": "Camera 3 Deluxe",
-  "24-12 10:00": "Camera 3 Deluxe"
+  "24-12 10:00": "Camera 3 Deluxe",
+  "26-12 10:10": "Camera 3 Deluxe"
  },
  "docs-you-can-see-everything": {
   "9-12 18:00": "Camera 5",
@@ -246,7 +285,8 @@
  "film/primetime": {
   "9-12 21:35": "Camera 5",
   "14-12 18:00": "Camera 4",
-  "21-12 16:00": "Rabo Studio"
+  "21-12 16:00": "Rabo Studio",
+  "26-12 16:40": "Camera 4"
  },
  "film/classics-persona": {
   "10-12 18:30": "Camera 2",
@@ -254,7 +294,8 @@
   "13-12 10:40": "Camera 5",
   "19-12 14:40": "Camera 2",
   "20-12 18:00": "Camera 5",
-  "22-12 18:10": "Camera 5"
+  "22-12 18:10": "Camera 5",
+  "27-12 18:35": "Camera 5"
  },
  "film/national-theatre-live-fleabag": {
   "10-12 19:00": "Camera 1",
@@ -263,7 +304,11 @@
   "16-12 18:00": "Camera 5",
   "17-12 18:00": "Camera 5",
   "19-12 14:30": "Camera 1",
-  "23-12 18:50": "Rabo Studio"
+  "23-12 18:50": "Rabo Studio",
+  "24-12 13:50": "Rabo Studio",
+  "25-12 18:30": "Camera 4",
+  "26-12 14:00": "Rabo Studio",
+  "29-12 18:00": "Camera 5"
  },
  "film/classics-moonrise-kingdom": {
   "11-12 19:00": "Camera 1",
@@ -299,7 +344,23 @@
   "22-12 15:00": "Camera 3 Deluxe",
   "22-12 20:00": "Camera 5",
   "23-12 15:00": "Camera 5",
-  "23-12 20:00": "Camera 5"
+  "23-12 20:00": "Camera 5",
+  "24-12 14:50": "Camera 5",
+  "24-12 20:00": "Camera 5",
+  "25-12 15:30": "Camera 5",
+  "25-12 19:30": "Camera 5",
+  "26-12 15:00": "Camera 5",
+  "26-12 20:00": "Camera 5",
+  "27-12 16:10": "Camera 4",
+  "27-12 20:30": "Camera 5",
+  "28-12 14:50": "Camera 5",
+  "28-12 20:00": "Camera 5",
+  "29-12 10:30": "Camera 3 Deluxe",
+  "29-12 14:50": "Camera 5",
+  "29-12 20:00": "Camera 5",
+  "30-12 10:45": "Camera 3 Deluxe",
+  "30-12 15:30": "Camera 5",
+  "30-12 20:10": "Camera 2"
  },
  "film/classics-fanny-and-alexander": {
   "17-12 14:10": "Camera 2",
@@ -307,12 +368,14 @@
   "23-12 19:00": "Camera 2",
   "27-12 14:10": "Camera 2",
   "3-1 12:30": "Camera 2",
-  "30-1 14:30": "Camera 2"
+  "30-1 14:30": "Camera 2",
+  "25-12 19:00": "Camera 3 Deluxe"
  },
  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary": {
   "19-12 20:15": "Camera 2",
   "20-12 14:40": "Camera 2",
-  "22-12 18:00": "Camera 2"
+  "22-12 18:00": "Camera 2",
+  "27-12 20:00": "Camera 2"
  },
  "film/the-lord-of-the-rings-the-fellowship-of-the-ring-extended-edition": {
   "21-12 13:00": "Camera 2",
@@ -345,7 +408,8 @@
   "29-12 13:15": "Camera 1",
   "30-12 11:00": "Camera 2",
   "19-12 12:10": "Camera 4",
-  "22-12 12:10": "Camera 4"
+  "22-12 12:10": "Camera 4",
+  "24-12 12:10": "Camera 4"
  },
  "film/missie-muizenjacht-6": {
   "28-12 13:15": "Camera 1",
@@ -498,7 +562,18 @@
   "22-12 16:00": "Camera 1",
   "22-12 21:15": "Camera 3 Deluxe",
   "23-12 15:30": "Camera 3 Deluxe",
-  "23-12 18:20": "Camera 1"
+  "23-12 18:20": "Camera 1",
+  "24-12 16:10": "Camera 1",
+  "24-12 21:20": "Camera 3 Deluxe",
+  "25-12 16:15": "Camera 4",
+  "26-12 17:00": "Camera 2",
+  "26-12 21:15": "Camera 4",
+  "27-12 10:40": "Camera 5",
+  "27-12 21:20": "Camera 4",
+  "28-12 16:15": "Camera 4",
+  "29-12 16:15": "Camera 4",
+  "30-12 15:40": "Camera 1",
+  "30-12 21:30": "Camera 5"
  },
  "film/the-diary-of-a-chambermaid": {
   "10-12 16:30": "Camera 4",
@@ -518,18 +593,28 @@
   "20-12 18:50": "Camera 1",
   "21-12 14:00": "Rabo Studio",
   "22-12 19:10": "Camera 3 Deluxe",
-  "23-12 13:40": "Rabo Studio"
+  "23-12 13:40": "Rabo Studio",
+  "25-12 11:00": "Camera 5",
+  "27-12 14:30": "Rabo Studio",
+  "28-12 18:20": "Rabo Studio",
+  "30-12 21:10": "Rabo Studio"
  },
  "film/wildwood": {
   "13-12 18:20": "Camera 1",
   "20-12 18:30": "Camera 2",
-  "23-12 15:40": "Camera 4"
+  "23-12 15:40": "Camera 4",
+  "25-12 20:15": "Camera 1",
+  "30-12 12:40": "Camera 5"
  },
  "film/docs-tin-castle": {
   "17-12 13:50": "Camera 1",
   "19-12 18:10": "Camera 5",
   "21-12 13:20": "Camera 1",
-  "23-12 12:40": "Camera 5"
+  "23-12 12:40": "Camera 5",
+  "24-12 09:50": "Rabo Studio",
+  "26-12 10:00": "Rabo Studio",
+  "27-12 10:00": "Rabo Studio",
+  "28-12 10:50": "Camera 1"
  },
  "film/la-vie-dune-femme": {
   "17-12 16:00": "Camera 1",
@@ -544,7 +629,15 @@
   "21-12 18:40": "Camera 4",
   "22-12 10:10": "Camera 3 Deluxe",
   "22-12 21:05": "Camera 4",
-  "23-12 18:30": "Camera 4"
+  "23-12 18:30": "Camera 4",
+  "24-12 12:20": "Camera 2",
+  "25-12 18:10": "Camera 1",
+  "26-12 12:45": "Camera 5",
+  "27-12 11:55": "Camera 1",
+  "27-12 18:45": "Camera 3 Deluxe",
+  "28-12 18:50": "Camera 3 Deluxe",
+  "29-12 18:20": "Camera 3 Deluxe",
+  "30-12 13:50": "Camera 3 Deluxe"
  },
  "film/mouse": {
   "17-12 16:35": "Camera 4",
@@ -555,7 +648,14 @@
   "20-12 16:00": "Camera 4",
   "21-12 16:10": "Camera 4",
   "22-12 18:30": "Camera 4",
-  "23-12 20:45": "Camera 4"
+  "23-12 20:45": "Camera 4",
+  "24-12 16:00": "Rabo Studio",
+  "25-12 20:25": "Rabo Studio",
+  "26-12 16:00": "Rabo Studio",
+  "27-12 20:50": "Camera 1",
+  "28-12 20:50": "Camera 2",
+  "29-12 20:40": "Camera 4",
+  "30-12 16:10": "Camera 4"
  },
  "film/violette": {
   "10-12 13:20": "Camera 2",
@@ -575,7 +675,11 @@
   "21-12 15:30": "Camera 1",
   "22-12 10:00": "Camera 1",
   "23-12 09:50": "Camera 3 Deluxe",
-  "23-12 18:10": "Camera 3 Deluxe"
+  "23-12 18:10": "Camera 3 Deluxe",
+  "24-12 10:45": "Camera 1",
+  "25-12 20:00": "Camera 2",
+  "26-12 10:45": "Camera 1",
+  "29-12 20:30": "Camera 3 Deluxe"
  },
  "film/rip-michael-caine-youth": {
   "24-12 18:30": "Camera 1",
@@ -610,7 +714,8 @@
  },
  "film/the-only-living-pickpocket-in-new-york": {
   "19-12 09:50": "Rabo Studio",
-  "21-12 18:20": "Rabo Studio"
+  "21-12 18:20": "Rabo Studio",
+  "26-12 14:20": "Camera 3 Deluxe"
  },
  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek": {
   "19-12 10:30": "Camera 4",
@@ -622,26 +727,43 @@
   "22-12 10:30": "Camera 4",
   "22-12 14:00": "Camera 4",
   "23-12 14:00": "Camera 4",
-  "23-12 10:00": "Camera 4"
+  "23-12 10:00": "Camera 4",
+  "24-12 10:30": "Camera 4",
+  "24-12 14:10": "Camera 4",
+  "25-12 10:30": "Camera 4",
+  "25-12 14:20": "Camera 4",
+  "26-12 10:20": "Camera 4",
+  "26-12 14:10": "Camera 4",
+  "27-12 10:15": "Camera 1",
+  "27-12 14:20": "Camera 4",
+  "28-12 10:15": "Camera 4",
+  "29-12 10:15": "Camera 4",
+  "30-12 10:15": "Camera 4"
  },
  "shaun-het-schaap-het-beest-van-de-boerderij": {
   "21-12 12:10": "Camera 4",
-  "23-12 12:00": "Camera 4"
+  "23-12 12:00": "Camera 4",
+  "25-12 12:15": "Camera 4"
  },
  "the-texas-chain-saw-massacre-50th-anniversary": {
   "21-12 18:30": "Camera 1"
  },
  "film/wicker": {
-  "22-12 09:50": "Rabo Studio"
+  "22-12 09:50": "Rabo Studio",
+  "25-12 13:30": "Rabo Studio"
  },
  "docs-time-and-water": {
   "22-12 10:40": "Camera 5"
  },
  "film/classics-la-la-land-10th-anniversary": {
-  "22-12 20:55": "Camera 1"
+  "22-12 20:55": "Camera 1",
+  "27-12 18:15": "Camera 1",
+  "29-12 18:10": "Camera 1",
+  "30-12 10:30": "Camera 1"
  },
  "film/youri": {
-  "23-12 10:20": "Camera 5"
+  "23-12 10:20": "Camera 5",
+  "31-12 10:30": "Camera 2"
  },
  "film/best-of-idfa-on-tour-2027": {
   "24-1 10:30": "Camera 1"
@@ -659,10 +781,90 @@
   "14-1 18:50": "Camera 4"
  },
  "docs-tristan-forever": {
-  "10-1 13:40": "Camera 1"
+  "10-1 13:40": "Camera 1",
+  "24-12 14:30": "Camera 2",
+  "25-12 18:20": "Rabo Studio",
+  "26-12 12:05": "Rabo Studio",
+  "27-12 19:05": "Rabo Studio",
+  "28-12 12:05": "Camera 4",
+  "29-12 12:00": "Camera 4",
+  "30-12 19:00": "Rabo Studio"
  },
  "docs-rehearsals-for-a-revolution": {
   "28-1 19:00": "Camera 2",
   "29-1 18:50": "Camera 4"
+ },
+ "film/docs-a-little-gray-wolf-will-come": {
+  "24-12 10:20": "Camera 2"
+ },
+ "film/classics-killer-of-sheep": {
+  "24-12 12:00": "Rabo Studio"
+ },
+ "film/docs-the-cycle-of-love": {
+  "24-12 12:35": "Camera 5",
+  "26-12 10:30": "Camera 5",
+  "28-12 12:35": "Camera 5"
+ },
+ "everybody-to-kenmure-street": {
+  "24-12 13:40": "Camera 1",
+  "24-12 18:50": "Rabo Studio",
+  "25-12 16:05": "Camera 1",
+  "26-12 18:50": "Rabo Studio",
+  "27-12 16:30": "Camera 5",
+  "28-12 13:30": "Camera 3 Deluxe",
+  "29-12 19:00": "Rabo Studio",
+  "30-12 14:00": "Camera 4"
+ },
+ "film/everybody-digs-bill-evans": {
+  "24-12 14:00": "Camera 3 Deluxe",
+  "24-12 20:40": "Camera 4",
+  "25-12 14:10": "Camera 3 Deluxe",
+  "26-12 11:55": "Camera 4",
+  "26-12 18:30": "Camera 3 Deluxe",
+  "27-12 12:05": "Camera 4",
+  "28-12 21:00": "Camera 3 Deluxe",
+  "29-12 13:40": "Camera 3 Deluxe",
+  "30-12 18:25": "Camera 3 Deluxe"
+ },
+ "film/a-talent-for-murder": {
+  "24-12 15:50": "Camera 4",
+  "24-12 18:20": "Camera 4",
+  "25-12 16:30": "Camera 3 Deluxe",
+  "25-12 20:35": "Camera 4",
+  "26-12 16:15": "Camera 3 Deluxe",
+  "26-12 19:00": "Camera 4",
+  "27-12 16:20": "Camera 3 Deluxe",
+  "27-12 21:00": "Camera 3 Deluxe",
+  "28-12 15:50": "Camera 3 Deluxe",
+  "28-12 18:10": "Camera 1",
+  "29-12 16:00": "Camera 3 Deluxe",
+  "29-12 20:50": "Camera 1",
+  "30-12 16:00": "Camera 3 Deluxe",
+  "30-12 18:40": "Camera 4"
+ },
+ "film/camembert-family-quiz": {
+  "24-12 16:30": "Camera 2",
+  "24-12 18:40": "Camera 2",
+  "25-12 13:10": "Camera 5",
+  "25-12 18:00": "Camera 2",
+  "26-12 14:55": "Camera 2",
+  "26-12 19:15": "Camera 2",
+  "27-12 14:00": "Camera 1",
+  "27-12 19:15": "Camera 4",
+  "28-12 14:10": "Camera 4",
+  "28-12 18:40": "Camera 4",
+  "29-12 14:05": "Camera 4",
+  "29-12 18:40": "Camera 4",
+  "30-12 12:00": "Camera 4",
+  "30-12 21:00": "Camera 4"
+ },
+ "film/nagi-notes": {
+  "25-12 10:40": "Camera 2"
+ },
+ "film/foret-ivre": {
+  "25-12 11:20": "Rabo Studio"
+ },
+ "film/victorian-psycho": {
+  "26-12 21:40": "Camera 1"
  }
 }
