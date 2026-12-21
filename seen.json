@@ -266,8 +266,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/primetime|21-12-2026|16:00": "2026-12-14T14:02+00:00",
-  "film/mouse|21-12-2026|16:10": "2026-12-14T14:02+00:00",
   "film/fatherland|21-12-2026|18:00": "2026-12-14T14:02+00:00",
   "film/minotaur|21-12-2026|18:10": "2026-12-14T14:02+00:00",
   "film/the-only-living-pickpocket-in-new-york|21-12-2026|18:20": "2026-12-14T14:02+00:00",
@@ -430,7 +428,6 @@
   "film/dune-part-three|26-12-2026|20:00": "2026-12-21T13:03+00:00",
   "film/minotaur|26-12-2026|20:45": "2026-12-21T13:03+00:00",
   "film/wild-horse-nine|26-12-2026|21:00": "2026-12-21T13:03+00:00",
-  "film/the-debut|26-12-2026|21:15": "2026-12-21T13:03+00:00",
   "film/victorian-psycho|26-12-2026|21:40": "2026-12-21T13:03+00:00",
   "film/docs-tin-castle|27-12-2026|10:00": "2026-12-21T13:03+00:00",
   "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|27-12-2026|10:15": "2026-12-21T13:03+00:00",
@@ -568,7 +565,8 @@
   "spruit-cinema-xl|14-02-2027|10:00": "2026-12-21T15:02+00:00",
   "spruit-cinema-xl|14-02-2027|10:30": "2026-12-21T15:02+00:00",
   "spruit-cinema-xl|14-02-2027|10:45": "2026-12-21T15:02+00:00",
-  "lezing-uit-de-schatkamer-van-wes-anderson|21-02-2027|14:30": "2026-12-21T15:02+00:00"
+  "lezing-uit-de-schatkamer-van-wes-anderson|21-02-2027|14:30": "2026-12-21T15:02+00:00",
+  "film/the-debut|26-12-2026|21:20": "2026-12-21T16:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -739,7 +737,7 @@
   "Docs: Naza": "2026-12-19T09:01+00:00",
   "Vier minus drei": "2026-12-19T11:01+00:00",
   "Queen at Sea": "2026-12-21T09:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T15:02+00:00",
-  "Docs: Time and Water": "2026-12-21T15:02+00:00"
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T16:01+00:00",
+  "Docs: Time and Water": "2026-12-21T16:01+00:00"
  }
 }
