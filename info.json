@@ -3321,5 +3321,29 @@
    ]
   },
   "lbv": 4
+ },
+ "spruit-cinema-xl": {
+  "url": "https://forum.nl/nl/agenda/spruit-cinema-xl",
+  "desc": "Kinderen tussen 2 en 6 jaar kunnen iedere zondagochtend bij ons terecht om de allerleukste animatiefilmpjes te kijken en te spelen, met hun ouders binnen handbereik. Twee keer per jaar pakken we het groots aan tijdens Spruit Cinema XL!",
+  "img": "https://static.forum.nl/cache/spruit-cinema-xl-2.25390/spruit-cinema-xl-2-s1920x1080.jpg",
+  "poster": null,
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": null,
+  "lbv": 4
+ },
+ "lezing-uit-de-schatkamer-van-wes-anderson": {
+  "url": "https://forum.nl/nl/agenda/lezing-uit-de-schatkamer-van-wes-anderson",
+  "desc": "Een speurtocht door de schatkamer van Wes Anderson. Filmcriticus Hugo Emmerzael leidt je langs de rekwisieten uit Wes Anderson: The Archives en laat zien hoe Anderson zijn films als verzamelingen bouwt.",
+  "img": "https://static.forum.nl/cache/lezing-uit-de-schatkamer-van-wes-anderson.26621/lezing-uit-de-schatkamer-van-wes-anderson-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29443/-s240x320.png",
+  "dir": null,
+  "year": null,
+  "min": null,
+  "land": null,
+  "lb": null,
+  "lbv": 4
  }
 }

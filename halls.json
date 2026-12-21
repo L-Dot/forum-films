@@ -909,5 +909,14 @@
   "30-1 15:20": "Camera 1",
   "31-1 20:10": "Camera 1",
   "2-2 18:30": "Camera 1"
+ },
+ "spruit-cinema-xl": {
+  "14-2 09:30": "Camera 3 Deluxe",
+  "14-2 10:00": "Camera 2",
+  "14-2 10:30": "Camera 3 Deluxe",
+  "14-2 10:45": "Camera 1"
+ },
+ "lezing-uit-de-schatkamer-van-wes-anderson": {
+  "21-2 14:30": "Camera 2"
  }
 }

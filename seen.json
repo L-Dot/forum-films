@@ -152,7 +152,9 @@
   "Docs: Tristan Forever": "2026-12-21T10:01+00:00",
   "Docs: Rehearsals for a Revolution": "2026-12-21T10:01+00:00",
   "Docs: Everybody To Kenmure Street": "2026-12-21T14:01+00:00",
-  "Witch on the Holy Night": "2026-12-21T14:01+00:00"
+  "Witch on the Holy Night": "2026-12-21T14:01+00:00",
+  "Spruit Cinema XL (2+)": "2026-12-21T15:02+00:00",
+  "Lezing: (Uit) de Schatkamer van Wes Anderson": "2026-12-21T15:02+00:00"
  },
  "shows": {
   "film/knit-along-la-la-land-10th-anniversary|21-12-2026|19:00": "",
@@ -247,7 +249,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/dune-part-three|21-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|21-12-2026|20:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|22-12-2026|15:00": "2026-12-07T13:13+00:00",
   "film/dune-part-three|22-12-2026|20:00": "2026-12-07T13:13+00:00",
@@ -265,8 +266,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/violette|21-12-2026|15:30": "2026-12-14T14:02+00:00",
-  "film/the-debut|21-12-2026|15:50": "2026-12-14T14:02+00:00",
   "film/primetime|21-12-2026|16:00": "2026-12-14T14:02+00:00",
   "film/mouse|21-12-2026|16:10": "2026-12-14T14:02+00:00",
   "film/fatherland|21-12-2026|18:00": "2026-12-14T14:02+00:00",
@@ -564,7 +563,12 @@
   "film/la-bola-negra|27-01-2027|20:00": "2026-12-21T14:01+00:00",
   "film/witch-on-the-holy-night|30-01-2027|15:20": "2026-12-21T14:01+00:00",
   "film/witch-on-the-holy-night|31-01-2027|20:10": "2026-12-21T14:01+00:00",
-  "film/witch-on-the-holy-night|02-02-2027|18:30": "2026-12-21T14:01+00:00"
+  "film/witch-on-the-holy-night|02-02-2027|18:30": "2026-12-21T14:01+00:00",
+  "spruit-cinema-xl|14-02-2027|09:30": "2026-12-21T15:02+00:00",
+  "spruit-cinema-xl|14-02-2027|10:00": "2026-12-21T15:02+00:00",
+  "spruit-cinema-xl|14-02-2027|10:30": "2026-12-21T15:02+00:00",
+  "spruit-cinema-xl|14-02-2027|10:45": "2026-12-21T15:02+00:00",
+  "lezing-uit-de-schatkamer-van-wes-anderson|21-02-2027|14:30": "2026-12-21T15:02+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -675,6 +679,7 @@
    "L'Affaire Marie-Claire",
    "La Bola Negra",
    "La vie d'une femme",
+   "Lezing: (Uit) de Schatkamer van Wes Anderson",
    "Magische Jungle (6+)",
    "Marvelous Mind: Little Miss Sunshine",
    "Minotaur",
@@ -691,6 +696,7 @@
    "Shaun het Schaap: Het Beest van de Boerderij (6+)",
    "Sneak Preview",
    "Spruit Cinema (2+) 2026",
+   "Spruit Cinema XL (2+)",
    "The Clearing",
    "The Debut",
    "The Diary of a Chambermaid",
@@ -733,7 +739,7 @@
   "Docs: Naza": "2026-12-19T09:01+00:00",
   "Vier minus drei": "2026-12-19T11:01+00:00",
   "Queen at Sea": "2026-12-21T09:01+00:00",
-  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T14:01+00:00",
-  "Docs: Time and Water": "2026-12-21T14:01+00:00"
+  "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T15:02+00:00",
+  "Docs: Time and Water": "2026-12-21T15:02+00:00"
  }
 }
