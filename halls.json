@@ -395,9 +395,6 @@
   "21-12 13:00": "Camera 2",
   "31-12 13:00": "Camera 2"
  },
- "film/knit-along-la-la-land-10th-anniversary": {
-  "21-12 19:00": "Camera 2"
- },
  "film/the-lord-of-the-rings-the-two-towers-extended-edition": {
   "22-12 13:00": "Camera 2",
   "1-1 13:00": "Camera 2"
@@ -643,7 +640,8 @@
   "24-12 09:50": "Rabo Studio",
   "26-12 10:00": "Rabo Studio",
   "27-12 10:00": "Rabo Studio",
-  "28-12 10:50": "Camera 1"
+  "28-12 10:50": "Camera 1",
+  "27-12 10:20": "Rabo Studio"
  },
  "film/la-vie-dune-femme": {
   "17-12 16:00": "Camera 1",
@@ -767,7 +765,8 @@
   "27-12 14:20": "Camera 4",
   "28-12 10:15": "Camera 4",
   "29-12 10:15": "Camera 4",
-  "30-12 10:15": "Camera 4"
+  "30-12 10:15": "Camera 4",
+  "27-12 10:20": "Camera 1"
  },
  "shaun-het-schaap-het-beest-van-de-boerderij": {
   "21-12 12:10": "Camera 4",

@@ -157,7 +157,6 @@
   "Lezing: (Uit) de Schatkamer van Wes Anderson": "2026-12-21T15:02+00:00"
  },
  "shows": {
-  "film/knit-along-la-la-land-10th-anniversary|21-12-2026|19:00": "",
   "docs-you-can-see-everything|22-12-2026|12:50": "",
   "film/the-lord-of-the-rings-the-two-towers-extended-edition|22-12-2026|13:00": "",
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|22-12-2026|18:00": "",
@@ -424,8 +423,6 @@
   "film/minotaur|26-12-2026|20:45": "2026-12-21T13:03+00:00",
   "film/wild-horse-nine|26-12-2026|21:00": "2026-12-21T13:03+00:00",
   "film/victorian-psycho|26-12-2026|21:40": "2026-12-21T13:03+00:00",
-  "film/docs-tin-castle|27-12-2026|10:00": "2026-12-21T13:03+00:00",
-  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|27-12-2026|10:15": "2026-12-21T13:03+00:00",
   "film/the-debut|27-12-2026|10:40": "2026-12-21T13:03+00:00",
   "film/fjord|27-12-2026|10:50": "2026-12-21T13:03+00:00",
   "film/minotaur|27-12-2026|11:00": "2026-12-21T13:03+00:00",
@@ -561,7 +558,9 @@
   "spruit-cinema-xl|14-02-2027|10:30": "2026-12-21T15:02+00:00",
   "spruit-cinema-xl|14-02-2027|10:45": "2026-12-21T15:02+00:00",
   "lezing-uit-de-schatkamer-van-wes-anderson|21-02-2027|14:30": "2026-12-21T15:02+00:00",
-  "film/the-debut|26-12-2026|21:20": "2026-12-21T16:01+00:00"
+  "film/the-debut|26-12-2026|21:20": "2026-12-21T16:01+00:00",
+  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|27-12-2026|10:20": "2026-12-21T19:01+00:00",
+  "film/docs-tin-castle|27-12-2026|10:20": "2026-12-21T19:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -669,7 +668,6 @@
    "INK",
    "Kinderfilmspecial: Fantastic Mr. Fox (9+)",
    "Kinderfilmspecial: Matilda (9+)",
-   "Knit-along: La La Land - 10th Anniversary",
    "L'Affaire Marie-Claire",
    "La Bola Negra",
    "La vie d'une femme",
@@ -733,6 +731,6 @@
   "Vier minus drei": "2026-12-19T11:01+00:00",
   "Queen at Sea": "2026-12-21T09:01+00:00",
   "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T17:01+00:00",
-  "Docs: Time and Water": "2026-12-21T18:01+00:00"
+  "Docs: Time and Water": "2026-12-21T19:01+00:00"
  }
 }
