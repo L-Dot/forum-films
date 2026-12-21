@@ -266,11 +266,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/fatherland|21-12-2026|18:00": "2026-12-14T14:02+00:00",
-  "film/minotaur|21-12-2026|18:10": "2026-12-14T14:02+00:00",
-  "film/the-only-living-pickpocket-in-new-york|21-12-2026|18:20": "2026-12-14T14:02+00:00",
-  "the-texas-chain-saw-massacre-50th-anniversary|21-12-2026|18:30": "2026-12-14T14:02+00:00",
-  "film/la-vie-dune-femme|21-12-2026|18:40": "2026-12-14T14:02+00:00",
   "film/behemoth|21-12-2026|20:20": "2026-12-14T14:02+00:00",
   "film/fjord|21-12-2026|20:30": "2026-12-14T14:02+00:00",
   "film/the-debut|21-12-2026|20:50": "2026-12-14T14:02+00:00",
@@ -592,7 +587,8 @@
   "reeks|Koolhovens Keuze 2026": "2026-12-18T18:39+00:00",
   "film|Docs: Naza": "2026-12-19T10:01+00:00",
   "film|Vier minus drei": "2026-12-19T12:01+00:00",
-  "film|Queen at Sea": "2026-12-21T10:01+00:00"
+  "film|Queen at Sea": "2026-12-21T10:01+00:00",
+  "film|The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T18:01+00:00"
  },
  "live": {
   "films": [
@@ -706,7 +702,6 @@
    "The Only Living Pickpocket in New York",
    "The Phoenician Scheme",
    "The Siege of Paradise",
-   "The Texas Chain Saw Massacre - 50th Anniversary",
    "To Hold A Mountain",
    "Victorian Psycho",
    "Violette",
@@ -738,6 +733,6 @@
   "Vier minus drei": "2026-12-19T11:01+00:00",
   "Queen at Sea": "2026-12-21T09:01+00:00",
   "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T17:01+00:00",
-  "Docs: Time and Water": "2026-12-21T17:01+00:00"
+  "Docs: Time and Water": "2026-12-21T18:01+00:00"
  }
 }
