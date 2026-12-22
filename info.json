@@ -3345,5 +3345,17 @@
   "land": null,
   "lb": null,
   "lbv": 4
+ },
+ "film/docs-vergeet-ons-niet-terug-naar-de-molukken": {
+  "url": "https://forum.nl/nl/agenda/film/docs-vergeet-ons-niet-terug-naar-de-molukken",
+  "desc": "Vergeet ons niet is een intieme en filmische documentaire over afkomst, verbondenheid en de kracht van een cultuur die zelfs ver van haar oorsprong blijft voortleven.",
+  "img": "https://static.forum.nl/cache/docs-vergeet-ons-niet-terug-naar-de-molukken.29619/docs-vergeet-ons-niet-terug-naar-de-molukken-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29620/-s240x320.jpg",
+  "dir": "Jesse van Beek",
+  "year": 2026,
+  "min": 65,
+  "land": "Nederland",
+  "lb": null,
+  "lbv": 4
  }
 }

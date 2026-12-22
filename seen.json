@@ -154,7 +154,8 @@
   "Docs: Everybody To Kenmure Street": "2026-12-21T14:01+00:00",
   "Witch on the Holy Night": "2026-12-21T14:01+00:00",
   "Spruit Cinema XL (2+)": "2026-12-21T15:02+00:00",
-  "Lezing: (Uit) de Schatkamer van Wes Anderson": "2026-12-21T15:02+00:00"
+  "Lezing: (Uit) de Schatkamer van Wes Anderson": "2026-12-21T15:02+00:00",
+  "Docs: Vergeet ons niet, terug naar de Molukken": "2026-12-22T14:01+00:00"
  },
  "shows": {
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|22-12-2026|18:00": "",
@@ -262,7 +263,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|22-12-2026|14:00": "2026-12-14T14:02+00:00",
   "film/minotaur|22-12-2026|15:40": "2026-12-14T14:02+00:00",
   "film/the-debut|22-12-2026|16:00": "2026-12-14T14:02+00:00",
   "film/fatherland|22-12-2026|16:15": "2026-12-14T14:02+00:00",
@@ -552,7 +552,8 @@
   "film/classics-the-grand-budapest-hotel|28-05-2027|19:00": "2026-12-21T22:01+00:00",
   "film/classics-the-french-dispatch|04-06-2027|19:00": "2026-12-21T22:01+00:00",
   "film/classics-asteroid-city|11-06-2027|19:00": "2026-12-21T22:01+00:00",
-  "film/the-phoenician-scheme|18-06-2027|19:00": "2026-12-21T22:01+00:00"
+  "film/the-phoenician-scheme|18-06-2027|19:00": "2026-12-21T22:01+00:00",
+  "film/docs-vergeet-ons-niet-terug-naar-de-molukken|24-01-2027|14:10": "2026-12-22T14:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -632,6 +633,7 @@
    "Docs: The Cycle of Love",
    "Docs: Tin Castle",
    "Docs: Tristan Forever",
+   "Docs: Vergeet ons niet, terug naar de Molukken",
    "Docs: You Can See Everything",
    "Dune: Part Three",
    "Een introductie tot Wes Anderson",
