@@ -156,7 +156,8 @@
   "Spruit Cinema XL (2+)": "2026-12-21T15:02+00:00",
   "Lezing: (Uit) de Schatkamer van Wes Anderson": "2026-12-21T15:02+00:00",
   "Docs: Vergeet ons niet, terug naar de Molukken": "2026-12-22T14:01+00:00",
-  "Docs: The Clearing": "2026-12-23T09:01+00:00"
+  "Docs: The Clearing": "2026-12-23T09:01+00:00",
+  "Best of IFFR: Favorites": "2026-12-23T11:01+00:00"
  },
  "shows": {
   "film/the-lord-of-the-rings-the-return-of-the-king-extended-edition|23-12-2026|13:00": "",
@@ -258,7 +259,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/behemoth|23-12-2026|11:00": "2026-12-14T14:02+00:00",
   "shaun-het-schaap-het-beest-van-de-boerderij|23-12-2026|12:00": "2026-12-14T14:02+00:00",
   "film/docs-tin-castle|23-12-2026|12:40": "2026-12-14T14:02+00:00",
   "disneys-hexed-nl|23-12-2026|12:50": "2026-12-14T14:02+00:00",
@@ -534,7 +534,8 @@
   "film/classics-the-french-dispatch|04-06-2027|19:00": "2026-12-21T22:01+00:00",
   "film/classics-asteroid-city|11-06-2027|19:00": "2026-12-21T22:01+00:00",
   "film/the-phoenician-scheme|18-06-2027|19:00": "2026-12-21T22:01+00:00",
-  "film/docs-vergeet-ons-niet-terug-naar-de-molukken|24-01-2027|14:10": "2026-12-22T14:01+00:00"
+  "film/docs-vergeet-ons-niet-terug-naar-de-molukken|24-01-2027|14:10": "2026-12-22T14:01+00:00",
+  "best-of-iffr-favorites|07-02-2027|10:30": "2026-12-23T11:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
@@ -571,6 +572,7 @@
    "Artificial",
    "Behemoth!",
    "Best of IDFA on tour 2027",
+   "Best of IFFR: Favorites",
    "Camembert (Family Quiz)",
    "Classics: Amélie – 25th anniversary",
    "Classics: Asteroid City",
