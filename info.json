@@ -3357,5 +3357,29 @@
   "land": "Nederland",
   "lb": null,
   "lbv": 4
+ },
+ "film/docs-the-clearing": {
+  "url": "https://forum.nl/nl/agenda/film/docs-the-clearing",
+  "desc": "In de vroege twintigste eeuw wordt een Javaans meisje naar een Nederlandse koloniale rubberplantage op buureiland Sumatra gelokt met valse beloftes van een beter leven.",
+  "img": "https://static.forum.nl/cache/docs-the-clearing.28736/docs-the-clearing-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.28736/-s240x320.jpg",
+  "dir": "Sabine Groenewegen",
+  "year": 2026,
+  "min": 89,
+  "land": "Nederland, Indonesië",
+  "lb": {
+   "url": "https://letterboxd.com/film/the-clearing-2026/",
+   "rating": null,
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/5/7/7/0/0/7/1577007-the-clearing-2026-0-600-0-900-crop.jpg?v=4dd6e5eff7",
+   "year": 2026,
+   "min": 89,
+   "dirs": [
+    [
+     "Sabine Groenewegen",
+     "https://letterboxd.com/director/sabine-groenewegen/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
