@@ -391,7 +391,15 @@
   "19-12 20:15": "Camera 2",
   "20-12 14:40": "Camera 2",
   "22-12 18:00": "Camera 2",
-  "27-12 20:00": "Camera 2"
+  "27-12 20:00": "Camera 2",
+  "31-12 14:00": "Camera 1",
+  "1-1 19:00": "Camera 5",
+  "2-1 12:30": "Camera 5",
+  "2-1 20:00": "Camera 1",
+  "3-1 19:00": "Camera 1",
+  "4-1 12:10": "Camera 5",
+  "5-1 19:30": "Camera 2",
+  "6-1 12:10": "Camera 5"
  },
  "film/the-lord-of-the-rings-the-fellowship-of-the-ring-extended-edition": {
   "21-12 13:00": "Camera 2",
@@ -801,7 +809,8 @@
   "12-1 19:00": "Camera 2"
  },
  "film/pussy-riot-a-punk-prayer": {
-  "14-1 18:50": "Camera 4"
+  "14-1 18:50": "Camera 4",
+  "15-1 18:50": "Camera 4"
  },
  "docs-tristan-forever": {
   "10-1 13:40": "Camera 1",

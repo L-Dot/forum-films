@@ -160,7 +160,6 @@
   "Best of IFFR: Favorites": "2026-12-23T11:01+00:00"
  },
  "shows": {
-  "film/the-lord-of-the-rings-the-return-of-the-king-extended-edition|23-12-2026|13:00": "",
   "film/classics-fanny-and-alexander|23-12-2026|19:00": "",
   "film/classics-moonrise-kingdom|26-12-2026|16:30": "",
   "docs-you-can-see-everything|27-12-2026|13:00": "",
@@ -259,8 +258,6 @@
   "film/framed-x-kaboom-anime-mobile-suit-gundam-chars-counterattack|16-05-2027|20:15": "2026-12-14T12:01+00:00",
   "film/sneak-preview|26-05-2027|20:30": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
-  "film/minotaur|23-12-2026|13:10": "2026-12-14T14:02+00:00",
-  "film/the-diary-of-a-chambermaid|23-12-2026|13:40": "2026-12-14T14:02+00:00",
   "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|23-12-2026|14:00": "2026-12-14T14:02+00:00",
   "film/the-debut|23-12-2026|15:30": "2026-12-14T14:02+00:00",
   "film/wildwood|23-12-2026|15:40": "2026-12-14T14:02+00:00",
@@ -292,7 +289,6 @@
   "hoe-lees-ik-een-film|30-06-2027|18:45": "2026-12-16T10:01+00:00",
   "hoe-lees-ik-een-film|25-08-2027|18:45": "2026-12-16T10:01+00:00",
   "iffr-preview-tender-loving-care|12-01-2027|19:00": "2026-12-18T11:01+00:00",
-  "film/pussy-riot-a-punk-prayer|14-01-2027|18:50": "2026-12-18T15:01+00:00",
   "hoe-lees-ik-een-film|29-09-2027|18:45": "2026-12-20T18:01+00:00",
   "docs-tristan-forever|10-01-2027|13:40": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-21T10:01+00:00",
@@ -532,7 +528,16 @@
   "film/classics-asteroid-city|11-06-2027|19:00": "2026-12-21T22:01+00:00",
   "film/the-phoenician-scheme|18-06-2027|19:00": "2026-12-21T22:01+00:00",
   "film/docs-vergeet-ons-niet-terug-naar-de-molukken|24-01-2027|14:10": "2026-12-22T14:01+00:00",
-  "best-of-iffr-favorites|07-02-2027|10:30": "2026-12-23T11:01+00:00"
+  "best-of-iffr-favorites|07-02-2027|10:30": "2026-12-23T11:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|31-12-2026|14:00": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|01-01-2027|19:00": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|02-01-2027|12:30": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|02-01-2027|20:00": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|03-01-2027|19:00": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|04-01-2027|12:10": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|05-01-2027|19:30": "2026-12-23T13:01+00:00",
+  "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|06-01-2027|12:10": "2026-12-23T13:01+00:00",
+  "film/pussy-riot-a-punk-prayer|15-01-2027|18:50": "2026-12-23T13:01+00:00"
  },
  "series": {
   "The Films of Andrey Zvyagintsev": "",
