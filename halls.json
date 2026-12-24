@@ -220,19 +220,6 @@
   "29-12 10:10": "Camera 1",
   "30-12 20:30": "Camera 1"
  },
- "film/paper-tiger": {
-  "5-12 21:20": "Camera 3 Deluxe",
-  "6-12 12:40": "Camera 4",
-  "7-12 16:30": "Camera 3 Deluxe",
-  "8-12 20:50": "Camera 3 Deluxe",
-  "9-12 15:45": "Camera 4",
-  "11-12 11:10": "Camera 4",
-  "14-12 12:20": "Camera 4",
-  "15-12 12:00": "Camera 4",
-  "16-12 19:45": "Rabo Studio",
-  "22-12 10:20": "Camera 2",
-  "24-12 10:10": "Camera 5"
- },
  "classics-donnie-darko-25th-anniversary": {
   "5-12 21:35": "Camera 5",
   "8-12 21:20": "Camera 5",
@@ -825,9 +812,6 @@
  "docs-rehearsals-for-a-revolution": {
   "28-1 19:00": "Camera 2",
   "29-1 18:50": "Camera 4"
- },
- "film/docs-a-little-gray-wolf-will-come": {
-  "24-12 10:20": "Camera 2"
  },
  "film/classics-killer-of-sheep": {
   "24-12 12:00": "Rabo Studio"
