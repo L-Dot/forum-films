@@ -228,7 +228,6 @@
   "film/grownup-movies-baby-friendly|05-04-2027|12:00": "",
   "film/sneak-preview|28-04-2027|20:30": "",
   "film/sneak-preview|23-06-2027|20:30": "",
-  "film/rip-michael-caine-the-italian-job|29-12-2026|21:00": "2026-12-07T16:01+00:00",
   "film/framed-x-kaboom-anime-genius-party|21-02-2027|20:15": "2026-12-14T12:01+00:00",
   "framed-x-kaboom-anime-liz-and-the-bluebird|21-03-2027|20:15": "2026-12-14T12:01+00:00",
   "film/framed-x-kaboom-anime-the-white-snake-enchantress|18-04-2027|20:15": "2026-12-14T12:01+00:00",
@@ -251,10 +250,6 @@
   "docs-tristan-forever|10-01-2027|13:40": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|29-01-2027|18:50": "2026-12-21T10:01+00:00",
-  "film/dune-part-three|29-12-2026|20:00": "2026-12-21T13:03+00:00",
-  "film/violette|29-12-2026|20:30": "2026-12-21T13:03+00:00",
-  "film/mouse|29-12-2026|20:40": "2026-12-21T13:03+00:00",
-  "film/a-talent-for-murder|29-12-2026|20:50": "2026-12-21T13:03+00:00",
   "film/club-kid|29-12-2026|21:10": "2026-12-21T13:03+00:00",
   "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|30-12-2026|10:15": "2026-12-21T13:03+00:00",
   "film/classics-la-la-land-10th-anniversary|30-12-2026|10:30": "2026-12-21T13:03+00:00",
@@ -601,7 +596,6 @@
    "National Theatre Live: Fleabag",
    "Primetime",
    "Pussy Riot - A Punk Prayer",
-   "RIP Michael Caine: The Italian Job",
    "Rose",
    "Shaun het Schaap: Het Beest van de Boerderij (6+)",
    "Sneak Preview",
@@ -648,9 +642,9 @@
   "Queen at Sea": "2026-12-21T09:01+00:00",
   "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T17:01+00:00",
   "Docs: Time and Water": "2026-12-22T09:01+00:00",
-  "Forêt ivre": "2026-12-29T19:01+00:00",
-  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-29T19:01+00:00",
-  "Victorian Psycho": "2026-12-29T19:01+00:00",
-  "Behemoth!": "2026-12-29T19:01+00:00"
+  "Forêt ivre": "2026-12-29T20:01+00:00",
+  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-29T20:01+00:00",
+  "Victorian Psycho": "2026-12-29T20:01+00:00",
+  "Behemoth!": "2026-12-29T20:01+00:00"
  }
 }
