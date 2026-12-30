@@ -231,7 +231,6 @@
   "film/framed-x-kaboom-anime-chainsaw-man-the-movie-reze-arc|13-06-2027|20:15": "2026-12-14T13:01+00:00",
   "film/best-of-idfa-on-tour-2027|24-01-2027|10:30": "2026-12-14T16:01+00:00",
   "film/classics-bottle-rocket|09-01-2027|16:30": "2026-12-15T22:01+00:00",
-  "hoe-lees-ik-een-film-2026|30-12-2026|18:50": "2026-12-16T10:01+00:00",
   "marvelous-mind-little-miss-sunshine|25-01-2027|19:00": "2026-12-16T10:01+00:00",
   "hoe-lees-ik-een-film|27-01-2027|18:45": "2026-12-16T10:01+00:00",
   "hoe-lees-ik-een-film|24-02-2027|18:45": "2026-12-16T10:01+00:00",
@@ -245,10 +244,6 @@
   "docs-tristan-forever|10-01-2027|13:40": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|29-01-2027|18:50": "2026-12-21T10:01+00:00",
-  "film/wild-horse-nine|30-12-2026|18:05": "2026-12-21T13:03+00:00",
-  "film/fatherland|30-12-2026|18:15": "2026-12-21T13:03+00:00",
-  "film/everybody-digs-bill-evans|30-12-2026|18:25": "2026-12-21T13:03+00:00",
-  "film/a-talent-for-murder|30-12-2026|18:40": "2026-12-21T13:03+00:00",
   "docs-tristan-forever|30-12-2026|19:00": "2026-12-21T13:03+00:00",
   "film/dune-part-three|30-12-2026|20:10": "2026-12-21T13:03+00:00",
   "film/fjord|30-12-2026|20:30": "2026-12-21T13:03+00:00",
@@ -493,7 +488,8 @@
   "film|Vier minus drei": "2026-12-19T12:01+00:00",
   "film|Queen at Sea": "2026-12-21T10:01+00:00",
   "film|The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T18:01+00:00",
-  "film|Docs: Time and Water": "2026-12-22T10:01+00:00"
+  "film|Docs: Time and Water": "2026-12-22T10:01+00:00",
+  "reeks|Hoe lees ik een film? 2026": "2026-12-30T18:01+00:00"
  },
  "live": {
   "films": [
@@ -563,7 +559,6 @@
    "Grownup movies, baby friendly",
    "Het boek was beter!",
    "Hoe lees ik een film?",
-   "Hoe lees ik een film? 2026",
    "IFFR Preview: Tender Loving Care",
    "INK",
    "L'Affaire Marie-Claire",
@@ -609,7 +604,6 @@
    "Grownup movies, baby friendly",
    "Het boek was beter!",
    "Hoe lees ik een film?",
-   "Hoe lees ik een film? 2026",
    "International Movie Night",
    "Koolhovens Keuze",
    "Marvelous Mind",
@@ -626,9 +620,9 @@
   "Queen at Sea": "2026-12-21T09:01+00:00",
   "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T17:01+00:00",
   "Docs: Time and Water": "2026-12-22T09:01+00:00",
-  "Forêt ivre": "2026-12-30T17:01+00:00",
-  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-30T17:01+00:00",
-  "Victorian Psycho": "2026-12-30T17:01+00:00",
-  "Behemoth!": "2026-12-30T17:01+00:00"
+  "Forêt ivre": "2026-12-30T18:01+00:00",
+  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-30T18:01+00:00",
+  "Victorian Psycho": "2026-12-30T18:01+00:00",
+  "Behemoth!": "2026-12-30T18:01+00:00"
  }
 }
