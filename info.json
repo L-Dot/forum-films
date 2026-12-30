@@ -3393,5 +3393,29 @@
   "land": "Diverse landen",
   "lb": null,
   "lbv": 4
+ },
+ "film/vampier-in-de-school": {
+  "url": "https://forum.nl/nl/agenda/film/vampier-in-de-school",
+  "desc": "Jacko moet logeren bij zijn vergeetachtige opa, die hem waarschuwt voor een vampier op school. Natuurlijk gelooft Jacko daar niets van, want vampiers bestaan niet… toch?",
+  "img": "https://static.forum.nl/cache/vampier-in-de-school.29660/vampier-in-de-school-s1920x1080.jpg",
+  "poster": "https://static.forum.nl/cache/.29661/-s240x320.jpg",
+  "dir": "Jonathan Elbers",
+  "year": 2027,
+  "min": null,
+  "land": "Nederland",
+  "lb": {
+   "url": "https://letterboxd.com/film/vampier-in-de-school/",
+   "rating": null,
+   "poster": null,
+   "year": null,
+   "min": null,
+   "dirs": [
+    [
+     "Jonathan Elbers",
+     "https://letterboxd.com/director/jonathan-elbers/"
+    ]
+   ]
+  },
+  "lbv": 4
  }
 }
