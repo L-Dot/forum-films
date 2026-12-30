@@ -160,7 +160,6 @@
   "Best of IFFR: Favorites": "2026-12-23T11:01+00:00"
  },
  "shows": {
-  "wonka-nl|30-12-2026|10:00": "",
   "magische-jungle|30-12-2026|11:00": "",
   "disneys-hexed-nl|30-12-2026|13:15": "",
   "film/missie-muizenjacht-6|30-12-2026|13:30": "",
@@ -250,9 +249,6 @@
   "docs-tristan-forever|10-01-2027|13:40": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|28-01-2027|19:00": "2026-12-21T10:01+00:00",
   "docs-rehearsals-for-a-revolution|29-01-2027|18:50": "2026-12-21T10:01+00:00",
-  "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|30-12-2026|10:15": "2026-12-21T13:03+00:00",
-  "film/classics-la-la-land-10th-anniversary|30-12-2026|10:30": "2026-12-21T13:03+00:00",
-  "film/dune-part-three|30-12-2026|10:45": "2026-12-21T13:03+00:00",
   "film/camembert-family-quiz|30-12-2026|12:00": "2026-12-21T13:03+00:00",
   "film/wildwood|30-12-2026|12:40": "2026-12-21T13:03+00:00",
   "film/la-vie-dune-femme|30-12-2026|13:50": "2026-12-21T13:03+00:00",
@@ -496,10 +492,10 @@
   "International Movie Night": "",
   "Groningse Nieuwe: jouw film in première in het Forum?": "",
   "Marvelous Mind": "",
-  "Hoe lees ik een film? 2026": "2026-12-16T10:01+00:00"
+  "Hoe lees ik een film? 2026": "2026-12-16T10:01+00:00",
+  "Koolhovens Keuze": "2026-12-30T10:01+00:00"
  },
  "gone": {
-  "reeks|Hoe lees ik een film?": "2026-12-16T10:01+00:00",
   "reeks|Sneak Preview 2026": "2026-12-16T20:01+00:00",
   "film|I Play Rocky": "2026-12-17T11:01+00:00",
   "film|Amarga Navidad": "2026-12-17T11:01+00:00",
@@ -617,7 +613,6 @@
    "Wild Horse Nine",
    "Wildwood",
    "Witch on the Holy Night",
-   "Wonka (NL) (6+)",
    "Youri"
   ],
   "series": [
@@ -625,8 +620,10 @@
    "Groningse Nieuwe: jouw film in première in het Forum?",
    "Grownup movies, baby friendly",
    "Het boek was beter!",
+   "Hoe lees ik een film?",
    "Hoe lees ik een film? 2026",
    "International Movie Night",
+   "Koolhovens Keuze",
    "Marvelous Mind",
    "The Films of Ingmar Bergman",
    "The Films of Wes Anderson"
@@ -641,9 +638,9 @@
   "Queen at Sea": "2026-12-21T09:01+00:00",
   "The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T17:01+00:00",
   "Docs: Time and Water": "2026-12-22T09:01+00:00",
-  "Forêt ivre": "2026-12-30T09:01+00:00",
-  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-30T09:01+00:00",
-  "Victorian Psycho": "2026-12-30T09:01+00:00",
-  "Behemoth!": "2026-12-30T09:01+00:00"
+  "Forêt ivre": "2026-12-30T10:01+00:00",
+  "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-30T10:01+00:00",
+  "Victorian Psycho": "2026-12-30T10:01+00:00",
+  "Behemoth!": "2026-12-30T10:01+00:00"
  }
 }
