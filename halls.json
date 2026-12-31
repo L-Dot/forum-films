@@ -347,10 +347,6 @@
   "5-1 19:30": "Camera 2",
   "6-1 12:10": "Camera 5"
  },
- "film/the-lord-of-the-rings-the-fellowship-of-the-ring-extended-edition": {
-  "21-12 13:00": "Camera 2",
-  "31-12 13:00": "Camera 2"
- },
  "film/the-lord-of-the-rings-the-two-towers-extended-edition": {
   "22-12 13:00": "Camera 2",
   "1-1 13:00": "Camera 2"
@@ -880,9 +876,6 @@
  },
  "best-of-iffr-favorites": {
   "7-2 10:30": "Camera 2"
- },
- "shaun-het-schaap-het-beest-van-de-boerderij": {
-  "31-12 13:50": "Camera 3 Deluxe"
  },
  "film/classics-amelie-25th-anniversary": {
   "1-1 13:00": "Camera 1"
