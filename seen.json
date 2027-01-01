@@ -161,7 +161,6 @@
   "Vampier in de School": "2026-12-30T14:01+00:00"
  },
  "shows": {
-  "film/the-lord-of-the-rings-the-two-towers-extended-edition|01-01-2027|13:00": "",
   "film/werwulf|01-01-2027|15:30": "",
   "film/classics-bottle-rocket|01-01-2027|20:50": "",
   "film/the-lord-of-the-rings-the-return-of-the-king-extended-edition|02-01-2027|13:00": "",
@@ -303,10 +302,6 @@
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|05-01-2027|19:30": "2026-12-23T13:01+00:00",
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|06-01-2027|12:10": "2026-12-23T13:01+00:00",
   "film/pussy-riot-a-punk-prayer|15-01-2027|18:50": "2026-12-23T13:01+00:00",
-  "film/classics-amelie-25th-anniversary|01-01-2027|13:00": "2026-12-28T14:02+00:00",
-  "disneys-hexed-nl|01-01-2027|13:15": "2026-12-28T14:02+00:00",
-  "film/camembert-family-quiz|01-01-2027|13:30": "2026-12-28T14:02+00:00",
-  "film/everybody-digs-bill-evans|01-01-2027|13:40": "2026-12-28T14:02+00:00",
   "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|01-01-2027|14:30": "2026-12-28T14:02+00:00",
   "film/dune-part-three|01-01-2027|15:40": "2026-12-28T14:02+00:00",
   "film/wild-horse-nine|01-01-2027|15:50": "2026-12-28T14:02+00:00",
@@ -473,7 +468,6 @@
    "Best of IDFA on tour 2027",
    "Best of IFFR: Favorites",
    "Camembert (Family Quiz)",
-   "Classics: Amélie – 25th anniversary",
    "Classics: Asteroid City",
    "Classics: Bottle Rocket",
    "Classics: Fanny and Alexander",
@@ -500,7 +494,6 @@
    "De Eerste Zone",
    "Digger",
    "Dikkie Dik 3: Dikkie Dik krijgt bezoek (3+)",
-   "Disney's Hexed (NL) (6+)",
    "Docs: Billy Preston: That's The Way God Planned It",
    "Docs: Everest: The Other Side",
    "Docs: Everybody To Kenmure Street",
@@ -552,7 +545,6 @@
    "The Diary of a Chambermaid",
    "The Illusion of an Everlasting Summer",
    "The Lord of the Rings: The Return of the King (Extended Edition)",
-   "The Lord of the Rings: The Two Towers (Extended Edition)",
    "The Meltdown",
    "The Only Living Pickpocket in New York",
    "The Phoenician Scheme",
@@ -588,7 +580,7 @@
   "Docs: Time and Water": "2026-12-22T09:01+00:00",
   "Forêt ivre": "2026-12-31T10:01+00:00",
   "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-31T12:01+00:00",
-  "Victorian Psycho": "2027-01-01T12:01+00:00",
-  "Behemoth!": "2027-01-01T12:01+00:00"
+  "Victorian Psycho": "2027-01-01T13:01+00:00",
+  "Behemoth!": "2027-01-01T13:01+00:00"
  }
 }
