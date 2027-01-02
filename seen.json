@@ -161,7 +161,6 @@
   "Vampier in de School": "2026-12-30T14:01+00:00"
  },
  "shows": {
-  "film/the-lord-of-the-rings-the-return-of-the-king-extended-edition|02-01-2027|13:00": "",
   "film/docs-billy-preston-thats-the-way-god-planned-it|02-01-2027|16:00": "",
   "een-introductie-tot-wes-anderson|02-01-2027|16:30": "",
   "film/werwulf|02-01-2027|21:00": "",
@@ -298,7 +297,6 @@
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|05-01-2027|19:30": "2026-12-23T13:01+00:00",
   "film/classics-the-good-the-bad-and-the-ugly-60th-anniversary|06-01-2027|12:10": "2026-12-23T13:01+00:00",
   "film/pussy-riot-a-punk-prayer|15-01-2027|18:50": "2026-12-23T13:01+00:00",
-  "film/everybody-digs-bill-evans|02-01-2027|13:50": "2026-12-28T14:02+00:00",
   "film/dikkie-dik-3-dikkie-dik-krijgt-bezoek|02-01-2027|14:10": "2026-12-28T14:02+00:00",
   "film/dune-part-three|02-01-2027|15:10": "2026-12-28T14:02+00:00",
   "film/wildwood|02-01-2027|15:20": "2026-12-28T14:02+00:00",
@@ -422,7 +420,6 @@
   "Koolhovens Keuze": "2026-12-30T10:01+00:00"
  },
  "gone": {
-  "film|Vier minus drei": "2026-12-19T12:01+00:00",
   "film|Queen at Sea": "2026-12-21T10:01+00:00",
   "film|The Texas Chain Saw Massacre - 50th Anniversary": "2026-12-21T18:01+00:00",
   "film|Docs: Time and Water": "2026-12-22T10:01+00:00",
@@ -513,7 +510,6 @@
    "The Debut",
    "The Diary of a Chambermaid",
    "The Illusion of an Everlasting Summer",
-   "The Lord of the Rings: The Return of the King (Extended Edition)",
    "The Meltdown",
    "The Only Living Pickpocket in New York",
    "The Phoenician Scheme",
@@ -547,7 +543,7 @@
   "Docs: Time and Water": "2026-12-22T09:01+00:00",
   "Forêt ivre": "2026-12-31T10:01+00:00",
   "Shaun het Schaap: Het Beest van de Boerderij (6+)": "2026-12-31T12:01+00:00",
-  "Victorian Psycho": "2027-01-02T12:01+00:00",
-  "Behemoth!": "2027-01-02T12:01+00:00"
+  "Victorian Psycho": "2027-01-02T13:01+00:00",
+  "Behemoth!": "2027-01-02T13:01+00:00"
  }
 }
